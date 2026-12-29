@@ -1,0 +1,85 @@
+law de_equity_grant "Is the stock or the option validly granted?" of "Delaware".
+
+source s157 "8 Del. C. § 157: rights and options" url "https://delcode.delaware.gov/title8/c001/sc05/#157" file "sources/us-de/del-8-157.txt".
+source s152 "8 Del. C. § 152: issuance of stock" url "https://delcode.delaware.gov/title8/c001/sc05/#152" file "sources/us-de/del-8-152.txt".
+source s153 "8 Del. C. § 153: consideration for stock" url "https://delcode.delaware.gov/title8/c001/sc05/#153" file "sources/us-de/del-8-153.txt".
+source s161 "8 Del. C. § 161: issuance of additional stock" url "https://delcode.delaware.gov/title8/c001/sc05/#161" file "sources/us-de/del-8-161.txt".
+source s141 "8 Del. C. § 141: board of directors" url "https://delcode.delaware.gov/title8/c001/sc04/#141" file "sources/us-de/del-8-141.txt".
+
+fact thing "the thing that is granted" : one of "an option or a warrant" or "shares", ask "What is granted: an option (or warrant), or shares?".
+fact approved_by "the person or body that approved the grant" : one of "the board" or "a person or committee to whom the board gave this power" or "nobody yet: it is only in an offer letter or an email", ask "Who approved this grant?".
+fact at_meeting "the board decided at a meeting with a quorum and a majority" or "the board decided without a meeting" : yes or no, ask "Did the board decide at a meeting where a quorum was present and a majority voted for it?".
+fact all_signed "all directors consented in writing or by email" or "some director did not consent in writing or by email" : yes or no, ask "If there was no meeting: has every director in office consented in writing or electronically, also one who gets the grant or who is away?".
+fact names_terms "the resolution says how many, when and at what price" or "the resolution leaves out how many, when or at what price" : yes or no, ask "Does the board's resolution set the number, the time and the price (or a clear formula for them)?".
+fact cap_fixed "the board fixed the highest number of shares, the time and the lowest price for the grants of that person" or "the board left out the highest number, the time or the lowest price" : yes or no, ask "If the board gave the power to somebody: does its resolution fix the maximum number of shares, the period, and the minimum price?".
+fact within_cap "the grant stays within those limits" or "the grant goes beyond those limits" : yes or no, ask "Is this grant within those limits?".
+fact to_self "the person who approved it gets it" or "somebody else gets it" : yes or no, ask "Does the person to whom the board gave the power receive this grant?".
+fact price "the price per share in hundredths of a cent" : count, ask "What does the recipient pay for each share, in hundredths of a cent? (1 means $0.0001; for an option: the exercise price; for shares given for property or work: what the board took that to be worth per share, not 0)".
+fact par "the par value per share in hundredths of a cent" : count, ask "What is the par value of a share, in hundredths of a cent? (1 means $0.0001; 0 if there is no par value)".
+fact shares_granted "the number of shares in the grant" : count, ask "How many shares does the grant cover (for several grants at once: all together)?".
+fact shares_free "the number of authorized shares that are not issued or reserved" : count, ask "How many authorized shares of that class are neither issued nor reserved for others? (Reserved are: options already granted, SAFEs and notes, warrants, and the common stock into which preferred stock converts. The unused rest of the option pool counts as free for a grant from the pool.)".
+
+define board_acted "the board has decided in a valid way" or "the board has not decided in a valid way" : yes or no.
+  §141(b) of s141 "A majority of the total number of directors shall constitute a quorum for the transaction of business"
+    yes if at_meeting.
+  §141(f) of s141 "may be taken without a meeting if all members of the board or committee, as the case may be, consent thereto in writing, or by electronic transmission"
+    yes if not at_meeting and all_signed.
+  otherwise no.
+
+define approved "the grant has a valid approval" or "the grant has no valid approval" : yes or no.
+  §157(b) of s157 "in the numbers, at the times and for the consideration as set forth in a resolution of the board of directors"
+    yes if thing is "an option or a warrant" and approved_by is "the board" and board_acted and names_terms.
+  §157(c) of s157 "provided that the resolution fixes (i) the maximum number of shares issuable upon exercise of the rights or options that may be issued pursuant to such resolution"
+    yes if thing is "an option or a warrant" and approved_by is "a person or committee to whom the board gave this power" and board_acted and cap_fixed and within_cap.
+  §157(c)(self) of s157 "No such resolution shall permit a person or body to issue rights or options to such person or body"
+    despite §157(c): no if thing is "an option or a warrant" and approved_by is "a person or committee to whom the board gave this power" and to_self.
+  §152(a) of s152 "in the numbers, at the times and for the consideration as set forth in a resolution of the board of directors"
+    yes if thing is "shares" and approved_by is "the board" and board_acted and names_terms.
+  §152(b) of s152 "provided the resolution fixes (i) a maximum number of shares that may be issued pursuant to such resolution"
+    yes if thing is "shares" and approved_by is "a person or committee to whom the board gave this power" and board_acted and cap_fixed and within_cap.
+  §152(b)(self) of s152 "No such resolution shall permit a person or body to issue stock to such person or body"
+    despite §152(b): no if thing is "shares" and approved_by is "a person or committee to whom the board gave this power" and to_self.
+  otherwise no.
+
+define price_enough "the price is at least the par value" or "the price is below the par value" : yes or no.
+  §153(a) of s153 "having a value not less than the par value of the shares so issued"
+    yes if price >= par.
+  otherwise no.
+define shares_enough "there are enough authorized shares" or "there are not enough authorized shares" : yes or no.
+  §161 of s161 "issue or take subscriptions for additional shares of its capital stock up to the amount authorized in its certificate of incorporation"
+    yes if shares_granted <= shares_free.
+  otherwise no.
+
+define shares_short "the authorized shares that are missing for the grant" : count.
+  §161(short) of s161 "issue or take subscriptions for additional shares of its capital stock up to the amount authorized in its certificate of incorporation"
+    is greater of [shares_granted - shares_free] and 0 always.
+
+define valid "the grant is valid" or "the grant is not valid yet" : yes or no.
+  §157(e) of s157 "shall be no less than the consideration (if any) required by § 153 of this title"
+    yes if thing is "an option or a warrant" and approved and price_enough.
+  §152(e) of s152 "may not be less than the consideration (if any) required under § 153 of this title"
+    yes if thing is "shares" and approved and price_enough and shares_enough.
+  otherwise no.
+
+claim offer_letter "Options promised in a signed offer letter are granted" :
+  when approved_by is "nobody yet: it is only in an offer letter or an email", then valid.
+claim one_missing "A board consent that one director has not signed grants nothing" :
+  when not at_meeting and not all_signed, then not valid.
+claim ceo "A chief executive to whom the board gave the power can grant options to the team" :
+  when thing is "an option or a warrant" and approved_by is "a person or committee to whom the board gave this power" and board_acted and cap_fixed and within_cap and not to_self and price >= par and shares_granted <= shares_free, then valid.
+claim ceo_self "But not to themself" :
+  when approved_by is "a person or committee to whom the board gave this power" and to_self, then not valid.
+claim open_power "A power without a highest number of shares is enough" :
+  when approved_by is "a person or committee to whom the board gave this power" and not cap_fixed, then valid.
+
+question "My offer letter promises options. Do I have them?" answers valid, approved.
+question "Can our chief executive grant options?" answers approved.
+question "Are there enough shares, and how many more do we have to authorize?" answers shares_enough, shares_short.
+question "Is this grant valid?" answers valid, board_acted, price_enough, shares_enough.
+
+omits "Options on more shares than the certificate allows: no section here makes such a grant invalid, but the shares cannot be issued at the exercise until the certificate is changed".
+omits "The date of the grant for tax, on which the price has to be at least the value of a share: see option_price and iso".
+omits "What an offer letter still gives: a claim for breach of contract, which is worth less than the option".
+omits "Limits in the certificate of incorporation, the option plan and investor agreements, and the vote of stockholders on a plan that incentive stock options need".
+omits "Repairing a grant that was not valid (8 Del. C. §§ 204 and 205), and stock paid later or in part".
+omits "Securities law: see team_equity for the exemption that the grant needs".

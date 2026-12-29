@@ -1,0 +1,11 @@
+29 CFR 1910.268  § 1910.268 Telecommunications.
+https://www.ecfr.gov/current/title-29/section-1910.268
+Electronic Code of Federal Regulations, title 29, as amended through Dec. 9, 2026 (bulk file of 14 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-29/ECFR-title29.xml)
+Retrieved 2026-12-27
+
+[...]
+(11) Handling poles near energized power conductors. (i) Joint use poles may not be set, moved, or removed where the nominal voltage of open electrical power conductors exceeds 34.5kV phase to phase (20kV to ground).
+(ii) Poles that are to be placed, moved or removed during heavy rains, sleet or wet snow in joint lines carrying more than 8.7kV phase to phase voltage (5kV to ground) shall be guarded or otherwise prevented from direct contact with overhead energized power conductors.
+(iii)(A) In joint lines where the power voltage is greater than 750 volts but less than 34.5kV phase to phase (20 kV to ground), wet poles being placed, moved or removed shall be insulated with either a rubber insulating blanket, a fiberglass box guide, or equivalent protective equipment.
+(B) In joint lines where the power voltage is greater than 8.7 kV phase to phase (5kV to ground) but less than 34.5kV phase to phase (20 kV to ground), dry poles being placed, moved, or removed shall be insulated with either a rubber insulating blanket, a fiberglass box guide, or equivalent protective equipment.
+[...]

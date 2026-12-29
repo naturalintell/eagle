@@ -1,0 +1,18 @@
+law power_line_poles "Setting a wet telephone pole next to power lines, mended" of "United States".
+source rule "29 CFR § 1910.268: telecommunications" url "https://www.ecfr.gov/current/title-29/section-1910.268" file "findings/power-line-poles/cfr-29-1910.268.txt".
+
+fact volts "the voltage of the power line between phases" : count, ask "What is the phase-to-phase voltage of the power line?".
+
+define allowed "the pole may be handled near the line" or "the pole may not be handled near the line" : yes or no.
+  §1910.268(n)(11)(i) of rule "Joint use poles may not be set, moved, or removed where the nominal voltage of open electrical power conductors exceeds 34.5kV phase to phase (20kV to ground)."
+    no if volts > 34500.
+  otherwise yes.
+define insulated "a wet pole must be insulated" or "a wet pole need not be insulated" : yes or no.
+  §1910.268(n)(11)(iii)(A) of rule "In joint lines where the power voltage is greater than 750 volts but less than 34.5kV phase to phase (20 kV to ground), wet poles being placed, moved or removed shall be insulated"
+    yes if volts > 750 and volts <= 34500.
+  otherwise no.
+
+claim highest "Above 750 volts a wet pole is insulated wherever it may be handled" : when allowed and volts > 750, then insulated.
+
+question "Must the crew insulate the pole?" answers allowed, insulated.
+omits "Dry poles, whose rule has the same upper end, the insulating gloves in (n)(11)(iv), and the guard for work in heavy rain, sleet or wet snow in (n)(11)(ii)".

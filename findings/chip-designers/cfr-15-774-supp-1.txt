@@ -1,0 +1,15 @@
+15 CFR [3.1.1.1.17.0.1.3.45] Supplement No. 1 to Part 774—The Commerce Control List  Supplement No. 1 to Part 774—The Commerce Control List
+https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-774/appendix-Supplement%20No.%201%20to%20Part%20774
+Electronic Code of Federal Regulations, title 15, as amended through Dec. 3, 2026 (bulk file of 23 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-15/ECFR-title15.xml)
+Retrieved 2026-12-27
+
+[...]
+Note 1 to 3A090.a:
+When a “front-end fabricator” or “OSAT” company is seeking to export, reexport, or transfer (in-country) an “applicable advanced logic integrated circuit,” there is a presumption that the item is 3A090.a and designed or marketed for datacenters. If the “front-end fabricator” or “OSAT” company cannot overcome this presumption, then it must comply with all license requirements applicable to items specified in 3A090.a. However, this presumption does not apply to any entity other than the “front-end fabricator” or “OSAT” company. A “front-end fabricator” or “OSAT” company can overcome this presumption in any of the following three ways outlined in paragraphs a. through c. of this Note 1.
+a. If the designer of the “applicable advanced logic integrated circuit” is an approved or authorized integrated circuit designer, then a datasheet or other attestation of the 'total processing performance' and the 'performance density' from the approved or authorized integrated circuit designer indicating that the IC is not specified in 3A090.a will overcome the presumption for the “front-end fabricator” or “OSAT” company that the IC is specified in ECCN 3A090.a.
+(1) Approved integrated circuit designers are listed in supplement no. 6 to this part of the EAR;
+(2) Prior to December 31, 2026, authorized integrated circuit designers include all integrated circuit designers:
+(i) Headquartered in Taiwan or a destination specified in Country Group A:1 or A:5, that are neither located in nor have an ultimate parent headquartered in Macau or a destination specified in Country Group D:5 of supplement no. 1 to part 740 of the EAR; and
+(ii) That have agreed to submit applicable information described in § 743.9(b) to the “front-end fabricator,” which the “front-end fabricator” must then report to BIS.
+(3) After December 31, 2026, authorized integrated circuit designers include any integrated circuit designer that both meets the criteria specified in subparagraph (2) and has submitted an application to become an approved integrated circuit designer. However, any company deemed an authorized IC designer after December 31, 2026, will cease to be an authorized IC designer 180 days after the submission of its application to become an approved IC designer.
+[...]

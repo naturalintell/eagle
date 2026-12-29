@@ -1,0 +1,15 @@
+law medevac_rest "Rest after a helicopter ambulance assignment, mended" of "United States".
+source rule "14 CFR § 135.271: helicopter hospital emergency medical evacuation service" url "https://www.ecfr.gov/current/title-14/section-135.271" file "findings/medevac-rest/cfr-14-135.271.txt".
+
+fact shift "the length of the assignment at the hospital" : hours, ask "How long was the assignment at the hospital?".
+given "an assignment may not be longer than 72 hours": shift <= 72 hours.
+
+define rest "the rest that the pilot must be given before any further duty" : hours.
+  §135.271(h)(1) of rule "At least 12 consecutive hours for an assignment of less than 48 hours."
+    is 12 hours if shift < 48 hours.
+  §135.271(h)(2) of rule "At least 16 consecutive hours for an assignment of more than 48 hours."
+    is 16 hours if shift >= 48 hours.
+  otherwise silent.
+
+question "How long must the pilot rest?" answers rest.
+omits "The rest before and during the assignment in § 135.271(b) and (d), and the limits on flight time".

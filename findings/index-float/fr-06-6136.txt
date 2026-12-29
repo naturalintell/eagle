@@ -1,0 +1,21 @@
+71 FR 39534  Joint Final Rules: Application of the Definition of Narrow-Based Security Index to Debt Securities Indexes and Security Futures on Debt Securities
+https://www.federalregister.gov/documents/2006/07/13/06-6136/joint-final-rules-application-of-the-definition-of-narrow-based-security-index-to-debt-securities
+Federal Register document 06-6136, published 2006-07-13
+Retrieved 2026-12-27
+
+[...]
+    For securities that are not exempted securities, CEA Rule 41.15 and 
+Exchange Act Rule 3a55-4 require that the issuer of a component 
+security: (1) Be required to file reports pursuant to section 13 or 
+15(d) of the Exchange Act; (2) have worldwide market value of its 
+outstanding common equity held by non-affiliates of $700 million or 
+more; (3) have outstanding securities that are notes, bonds, 
+[...]
+    (B) The issuer of the security has a worldwide market value of its 
+outstanding common equity held by non-affiliates of $700 million or 
+more;
+[...]
+    (B) The issuer of the security has a [Worldwide market value of its 
+outstanding common equity held by non-affiliates of $71 million or 
+more;
+[...]

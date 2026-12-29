@@ -1,0 +1,53 @@
+law noncompete "Contracts not to compete" of "California, United States".
+
+source bpc "Business and Professions Code, sections 16600 to 16602.5" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=16600." file "sources/us-ca/bpc-16600.txt".
+case edwards "Edwards v. Arthur Andersen LLP" cited "44 Cal.4th 937 (2008)" court "Supreme Court of California" decided 2008-08-07 url "https://static.case.law/cal-4th/44/cases/0937-01.json" file "sources/cases/us/edwards.txt".
+
+fact restrains "the contract keeps a person from working in a profession, trade or business" or "the contract does not keep anyone from working in a profession, trade or business" : yes or no, ask "After the person leaves, does the contract stop them from any kind of work: for a competitor, in a business of their own, or for certain clients? A mere duty to keep secrets: no.".
+fact narrow "the restraint is narrow" or "the restraint is broad" : yes or no, ask "Is the restraint narrow, for example short or limited to a few clients?".
+fact employment "the restraint is in an employment contract" or "the restraint is not in an employment contract" : yes or no, ask "Is it part of an employment contract or a condition of the job?".
+fact business_sold "it was agreed in the sale of a business, for the area where the business ran, with a buyer who carries it on" or "it was not agreed in the sale of a business, or goes beyond that area, or the buyer no longer carries it on" : yes or no, ask "Was it agreed when the person sold a business with its goodwill, all of their share in it, or all or nearly all assets (or all shares) of a division or subsidiary; is it limited to the area where that business was carried on; and does the buyer, or whoever took over from the buyer, still carry on a like business there? Selling only some shares, or getting stock options: no.".
+fact partnership "it was agreed on leaving or ending a partnership, for the area where the partnership worked, and a partner carries the business on" or "it was not agreed on leaving or ending a partnership, or goes beyond that area, or nobody carries the business on" : yes or no, ask "Was it agreed when, or in expectation that, a partnership ended or a partner left; is it limited to the area where the partnership did business; and does another partner, or whoever took over from one, still carry on a like business there?".
+fact company_member "it was agreed on leaving or ending a limited liability company, by a member of it, for the area where the company worked, and another member carries the business on" or "it was not agreed by a member leaving a limited liability company, or goes beyond that area, or nobody carries the business on" : yes or no, ask "Was it agreed by a member of an LLC when, or in expectation that, the LLC ended or the member's share ended; is it limited to the area where the LLC did business; and does another member, or whoever took over from one, still carry on a like business there?".
+fact enforced "the employer tries to enforce the restraint" or "the employer does not try to enforce the restraint" : yes or no, ask "Is the employer trying to enforce it, for example with a letter or a lawsuit?".
+usually "it was not agreed on leaving or ending a partnership": not partnership.
+usually "it was not agreed by a member leaving a limited liability company": not company_member.
+
+define excepted "an exception for business owners applies" or "no exception for business owners applies" : yes or no.
+  §16601 of bpc "may agree with the buyer to refrain from carrying on a similar business within a specified geographic area"
+    yes if business_sold.
+  §16602 of bpc "agree that he or she will not carry on a similar business within a specified geographic area where the partnership business has been transacted"
+    yes if partnership.
+  §16602.5 of bpc "agree that he or she or it will not carry on a similar business within a specified geographic area where the limited liability company business has been transacted"
+    yes if company_member.
+  otherwise no.
+
+define void "the restraint is void" or "the restraint is not void" : yes or no.
+  §16600(a) of bpc "every contract by which anyone is restrained from engaging in a lawful profession, trade, or business of any kind is to that extent void"
+    yes if restrains and employment and not excepted.
+  §16600(a)(exceptions) of bpc "Except as provided in this chapter"
+    no if excepted or not restrains.
+  otherwise silent.
+
+duty not_include "the employer must not put the restraint in the contract" or "section 16600.1 does not forbid the clause"
+  must not be done: restrains.
+  §16600.1(a) of bpc "It shall be unlawful to include a noncompete clause in an employment contract, or to require an employee to enter a noncompete agreement, that does not satisfy an exception in this chapter"
+    yes if employment and not excepted.
+  otherwise no.
+
+duty not_enforce "the employer must not try to enforce the restraint" or "section 16600.5 does not forbid enforcing the clause"
+  must not be done: enforced.
+  §16600.5(b) of bpc "An employer or former employer shall not attempt to enforce a contract that is void under this chapter regardless of whether the contract was signed and the employment was maintained outside of California"
+    yes if void and employment.
+  otherwise no.
+
+claim narrow_no_help "Making the restraint narrow does not save it" :
+  when restrains and narrow and employment and not business_sold and not partnership and not company_member, then void.
+
+question "Is my non-compete valid?" answers void.
+question "Can we ask employees to sign a non-compete?" answers not_include, void.
+question "Can my old employer enforce my non-compete?" answers not_enforce, void.
+
+omits "Restraints between businesses, which a court tests for reasonableness (Ixchel Pharma v. Biogen, 2020)".
+omits "Clauses against hiring coworkers, and clauses that only protect trade secrets; contract terms that make a worker pay money when the job ends (section 16608, for contracts made from January 1, 2027 on); the 2024 duty to tell employees that old clauses are void; remedies".
+omits "A clause that is wider than the exceptions for owners allow is void only to that extent; what a court keeps of it is not covered".

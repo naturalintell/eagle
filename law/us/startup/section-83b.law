@@ -1,0 +1,120 @@
+law election_83b "The section 83(b) election" of "United States".
+
+source s83 "26 U.S.C. § 83: property for services" url "https://uscode.house.gov/us/usc/t26/s83/" file "sources/us/startup/usc-26-83.txt".
+source r832 "26 CFR § 1.83-2: the election" url "https://www.ecfr.gov/current/title-26/section-1.83-2" file "sources/us/startup/cfr-26-1.83-2.txt".
+source r834 "26 CFR § 1.83-4: holding period and basis" url "https://www.ecfr.gov/current/title-26/section-1.83-4" file "sources/us/startup/cfr-26-1.83-4.txt".
+source s7503 "26 U.S.C. § 7503: last day on a weekend or holiday" url "https://uscode.house.gov/us/usc/t26/s7503/" file "sources/us/startup/usc-26-7503.txt".
+
+fact got "the thing that the person got" : one of "shares of stock" or "an option that is not exercised yet" or "a promise of shares later, such as an RSU", ask "What did the person get: actual shares (also by exercising an option early), an option not yet exercised, or an RSU?".
+fact at_risk "the shares can still be lost if the person stops working" or "the shares cannot be lost any more" : yes or no, ask "On the day the person got the shares: could they still lose them, or have to sell them back at cost, by leaving (are they unvested)? A right of first refusal, or a right of the company to buy at full value, is no such risk.".
+fact for_work "the shares were given in connection with work" or "the shares have nothing to do with work" : yes or no, ask "Did the person get the shares in connection with their work, founders included?".
+fact transferred_on "the date on which the person got the shares" : date, ask "On which date did the person get the shares (the day of the purchase or of the early exercise, not the day on which papers were scanned)?".
+fact last_day_holiday "the first weekday on or after the thirtieth day is a legal holiday" or "the first weekday on or after the thirtieth day is not a legal holiday" : yes or no, ask "Is the last day (the 30th day, or the Monday after it if that is a weekend) a legal holiday in the District of Columbia, or in the whole State of the IRS office to which the election goes?".
+fact election_sent "the election has been filed" or "the election has not been filed" : yes or no, ask "Has the person sent the election to the IRS?".
+fact election_on "the date on which the election was filed" : date, ask "On which date was it filed (sent by certified mail, or submitted online)? It may also be a day before the shares were received.".
+fact election_today "the date of the question" : date, ask "What is the date today?".
+fact paid "the price paid for the shares" : money, ask "What did the person pay for the shares, all together?".
+fact value_then "the value of the shares on the day the person got them" : money, ask "What were the shares worth on the day the person got them, all together (as if there were no vesting)?".
+fact vested_on "the date on which the shares vested" : date, ask "On which date did (or will) these shares vest?".
+fact value_vested "the value of the shares on the day they vested" : money, ask "What were (or could) these shares be worth on the day they vest, all together?".
+
+define thirtieth_day "the thirtieth day" : date.
+  §83(b)(2) of s83 "shall be made not later than 30 days after the date of such transfer"
+    is [transferred_on + 30 days] always.
+-- 1970-01-05 was a Monday: 0 is Monday, 5 is Saturday, 6 is Sunday.
+define e_days "the number of days from Monday January 5, 1970 to the thirtieth day" : count.
+  §7503(days) of s7503 "falls on Saturday, Sunday, or a legal holiday"
+    is number of days in [thirtieth_day - 1970-01-05] always.
+define e_weeks "the number of whole weeks in those days" : count.
+  §7503(weeks) of s7503 "falls on Saturday, Sunday, or a legal holiday"
+    is rounded down 1/7 of e_days always.
+define e_weekday "the place of the thirtieth day in its week with Monday as 0" : count.
+  §7503(day-of-week) of s7503 "falls on Saturday, Sunday, or a legal holiday"
+    is [e_days - [7 * e_weeks]] always.
+define e_weekday_due "the first weekday on or after the thirtieth day" : date.
+  §7503(Saturday) of s7503 "falls on Saturday, Sunday, or a legal holiday, the performance of such act shall be considered timely if it is performed on the next succeeding day which is not a Saturday, Sunday, or a legal holiday"
+    is [thirtieth_day + 2 days] if e_weekday = 5.
+  §7503(Sunday) of s7503 "falls on Saturday, Sunday, or a legal holiday, the performance of such act shall be considered timely if it is performed on the next succeeding day which is not a Saturday, Sunday, or a legal holiday"
+    is [thirtieth_day + 1 day] if e_weekday = 6.
+  §83(b)(2)(weekday) of s83 "not later than 30 days after the date of such transfer"
+    is thirtieth_day if e_weekday <= 4.
+  otherwise silent.
+define election_due "the last day for the election" : date.
+  §1.83-2(b) of r832 "shall be filed not later than 30 days after the date the property was transferred"
+    is e_weekday_due if not last_day_holiday.
+  §7503(Friday-holiday) of s7503 "the next succeeding day which is not a Saturday, Sunday, or a legal holiday"
+    is [e_weekday_due + 3 days] if last_day_holiday and e_weekday = 4.
+  §7503(holiday) of s7503 "the next succeeding day which is not a Saturday, Sunday, or a legal holiday"
+    is [e_weekday_due + 1 day] if last_day_holiday and e_weekday != 4.
+  otherwise silent.
+
+define can_elect "the person can make the election" or "there is nothing to elect" : yes or no.
+  §83(b)(1) of s83 "Any person who performs services in connection with which property is transferred to any person may elect to include in his gross income for the taxable year in which such property is transferred"
+    yes if for_work and got is "shares of stock" and at_risk.
+  §83(e)(3) of s83 "the transfer of an option without a readily ascertainable fair market value"
+    no if got is "an option that is not exercised yet".
+  otherwise no.
+
+define elected "a valid election was made" or "no valid election was made" : yes or no.
+  §83(b)(2)(made) of s83 "An election under paragraph (1) with respect to any transfer of property shall be made in such manner as the Secretary prescribes"
+    yes if can_elect and election_sent and election_on on_or_before election_due.
+  otherwise no.
+
+define still_time "there is still time for the election" or "there is no more time for the election" : yes or no.
+  §83(b)(2)(time) of s83 "not later than 30 days after the date of such transfer"
+    yes if can_elect and election_today on_or_before election_due.
+  otherwise no.
+
+define income_now "the income in the year the person got the shares" : money.
+  §83(b)(1)(A) of s83 "the fair market value of such property at the time of transfer (determined without regard to any restriction other than a restriction which by its terms will never lapse), over"
+    is greater of [value_then - paid] and $0 if elected.
+  §83(a)(vested) of s83 "the excess of"
+    is greater of [value_then - paid] and $0 if for_work and got is "shares of stock" and not at_risk.
+  otherwise is $0.
+
+define income_later "the income on the day the shares vest" : money.
+  §83(a) of s83 "at the first time the rights of the person having the beneficial interest in such property are transferable or are not subject to a substantial risk of forfeiture, whichever occurs earlier, over"
+    is greater of [value_vested - paid] and $0 if for_work and got is "shares of stock" and at_risk.
+  §83(b)(1)(effect) of s83 "If such election is made, subsection (a) shall not apply with respect to the transfer of such property"
+    despite §83(a): is $0 if elected.
+  otherwise is $0.
+
+define holding_from "the day after which the time of holding runs" : date.
+  §1.83-4(a) of r834 "the holding period of transferred property to which section 83(a) applies shall begin just after such property is substantially vested"
+    is vested_on if can_elect and not elected.
+  §1.83-4(a)(election) of r834 "has made an election under section 83(b), the holding period of such property shall begin just after the date such property is transferred"
+    is transferred_on if elected.
+  §1.83-4(a)(vested) of r834 "shall begin just after such property is substantially vested"
+    is transferred_on if got is "shares of stock" and not can_elect.
+  otherwise silent.
+
+define loss_if_left "the loss that counts if the person leaves and gets nothing back" : money.
+  §1.83-2(a) of r832 "The amount paid (if any) for such property, over,"
+    is paid always.
+
+claim full_price "Whoever paid the full value for unvested shares needs no election" :
+  when can_elect and paid = value_then and not elected, then income_later = $0.
+claim full_price_free "For founders who pay the full value, the election costs no tax at all" :
+  when elected and paid = value_then, then income_now = $0 and income_later = $0.
+claim month "The last day for the election is one month after the shares" :
+  then election_due = [transferred_on + 1 month].
+claim five_weeks "Even with a weekend and a holiday, an election 34 days after the shares is always too late" :
+  when election_on = [transferred_on + 34 days], then not elected.
+claim weekend "For shares received on December 3, 2026, whose thirtieth day is a Saturday, the last day is January 4, 2027" :
+  when transferred_on = 2026-12-03 and not last_day_holiday, then election_due = 2027-01-04.
+claim bad_bet "Whoever leaves and loses the shares gets a loss for the income that was taxed on the election" :
+  when elected and value_then > paid, then loss_if_left >= value_then.
+claim options_too "An election protects somebody who holds options" :
+  when got is "an option that is not exercised yet" and election_sent, then elected.
+
+question "Do I have to file an 83(b) election, and by when?" answers can_elect, election_due, still_time.
+question "What happens if I miss it?" answers income_later, holding_from.
+question "What does the election cost me today?" answers income_now.
+question "When does my holding period start?" answers holding_from.
+question "I paid full value for my founder shares. Do I still need the election?" answers can_elect, income_later.
+
+omits "What the statement must contain, where it goes and the copy for the company (26 CFR § 1.83-2(c) to (e)), and proof of mailing under 26 U.S.C. § 7502".
+omits "How the income is taxed: rates, payroll taxes, withholding by the company and State tax".
+omits "Early exercise of incentive stock options, for which the election works for the alternative minimum tax only".
+omits "Vesting in parts: work out each part with its own date and value".
+omits "Other limits on shares that count as a risk of losing them, such as section 16(b), shares received for founders' older shares in a financing, and revoking an election, which needs the consent of the IRS".

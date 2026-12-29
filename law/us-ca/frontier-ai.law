@@ -1,0 +1,87 @@
+law ca_frontier "California's law on frontier artificial intelligence (SB 53)" of "California, United States".
+uses frontier_model.
+
+source sb53 "Business and Professions Code, sections 22757.10 to 22757.16 (SB 53, the Transparency in Frontier Artificial Intelligence Act)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22757.12." file "sources/us-ca/bpc-22757.10.txt".
+source blow "Labor Code, section 1107.1 (SB 53)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=1107.1." file "sources/us-ca/labor-1107.txt".
+
+fact ca_framework "a framework for the risks of frontier models is on the company's website and is followed" or "no framework for the risks of frontier models is on the company's website, or it is not followed" : yes or no, ask "Has the company written and published a frontier AI framework, and does it follow it? It must cover standards, thresholds for catastrophic risk, mitigations, review before release, outside evaluators, updates, security of the weights, safety incidents, internal governance and risks of internal use.".
+fact ca_report "a transparency report is published no later than the release" or "no transparency report is published by the time of the release" : yes or no, ask "Is a transparency report (or a model card with the same content) published before or together with the release? It must give the company's website, a way to contact it, the release date, languages, kinds of output, intended uses and restrictions; from a company with more than $500 million of yearly revenue, affiliates included, also its risk assessments, their results and the part of outside evaluators.".
+fact ca_summary "the State's Office of Emergency Services gets a summary of the risks of internal use every three months" or "the State's Office of Emergency Services gets no summary of the risks of internal use" : yes or no, ask "Does the company send the Office of Emergency Services a summary of its assessments of catastrophic risk from internal use, every three months or on another reasonable schedule that it told the Office in writing?".
+fact safety_staff "the company has employees who assess or manage the risk of critical safety incidents" or "the company has no employees who assess or manage the risk of critical safety incidents" : yes or no, ask "Does the company have employees whose job is to assess, manage or address the risk of critical safety incidents?".
+fact ca_rights_notice "those employees have a clear notice of their right to speak up" or "those employees have no notice of their right to speak up" : yes or no, ask "Did these employees get a clear notice of their rights to report dangers and violations: a poster at every workplace, with the same for new and remote staff, or once a year in writing with a confirmation from each?".
+fact ca_channel "those employees can report dangers inside the company without giving their name" or "those employees cannot report dangers inside the company without giving their name" : yes or no, ask "Is there an internal way for them to report anonymously, with a monthly update on what happens?".
+
+define ca_frontier_on "the California act is in force" or "the California act is not in force yet" : yes or no.
+  §22757.10 of sb53 "Effective January 1, 2026."
+    yes if on_day on_or_after 2026-01-01.
+  otherwise no.
+
+duty ca_publish_framework "the company must publish and follow a framework for the risks of its frontier models under California law" or "California asks for no framework"
+  must be done: ca_framework.
+  §22757.12(a) of sb53 "A large frontier developer shall write, implement, comply with, and clearly and conspicuously publish on its internet website a frontier AI framework"
+    yes if ca_frontier_on and large_developer.
+  otherwise no.
+
+duty ca_publish_report "the company must publish a transparency report with the release under California law" or "California asks for no transparency report"
+  must be done: ca_report.
+  §22757.12(c)(1) of sb53 "a frontier developer shall clearly and conspicuously publish on its internet website a transparency report containing all of the following"
+    yes if ca_frontier_on and frontier_developer and deploying.
+  otherwise no.
+
+duty ca_send_summary "the company must send California a summary of the risks of internal use every three months" or "California asks for no summary of internal risks"
+  must be done: ca_summary.
+  §22757.12(d) of sb53 "every three months or pursuant to another reasonable schedule specified by the large frontier developer"
+    yes if ca_frontier_on and large_developer.
+  otherwise no.
+
+fact ca_found_on "the day on which the developer discovered the incident" : date, ask "On which day did the company discover the incident?".
+define ca_report_by "the last day for the first report of the incident in California" : date.
+  §22757.13(c)(1)(day) of sb53 "within 15 days of discovering the critical safety incident"
+    is [ca_found_on + 15 days] if not imminent.
+  §22757.13(c)(2)(day) of sb53 "developer shall disclose that incident within 24 hours to an authority, including any law enforcement agency or public safety agency with jurisdiction"
+    is [ca_found_on + 1 day] if imminent.
+  otherwise silent.
+define ca_report_time "the time for the first report of the incident in California" : hours.
+  §22757.13(c)(1) of sb53 "within 15 days of discovering the critical safety incident"
+    is 360 hours always.
+  §22757.13(c)(2) of sb53 "developer shall disclose that incident within 24 hours to an authority, including any law enforcement agency or public safety agency with jurisdiction"
+    despite §22757.13(c)(1): is 24 hours if imminent.
+
+duty ca_report_incident "the company must report the incident in time under California law" or "California asks for no report"
+  must be done: report_after <= ca_report_time.
+  §22757.13(c) of sb53 "frontier developer shall report any critical safety incident pertaining to one or more of its frontier models to the Office of Emergency Services"
+    yes if ca_frontier_on and frontier_developer and incident.
+  otherwise no.
+
+duty ca_tell_staff "the company must tell its safety staff about their right to speak up" or "the act asks for no such notice"
+  must be done: ca_rights_notice.
+  §1107.1(d) of blow "A frontier developer shall provide a clear notice to all covered employees of their rights and responsibilities under this section"
+    yes if ca_frontier_on and frontier_developer and safety_staff.
+  otherwise no.
+
+duty ca_open_channel "the company must give its safety staff an anonymous way to report dangers" or "the act asks for no anonymous channel"
+  must be done: ca_channel.
+  §1107.1(e)(1) of blow "A large frontier developer shall provide a reasonable internal process through which"
+    yes if ca_frontier_on and large_developer and safety_staff.
+  otherwise no.
+
+define ca_frontier_fine "the highest civil penalty for one violation in California" : money.
+  §22757.15(a) of sb53 "in an amount dependent upon the severity of the violation that does not exceed one million dollars ($1,000,000) per violation."
+    is $1,000,000 if ca_frontier_on and large_developer.
+  otherwise is $0.
+
+claim ca_dollar "One dollar more of revenue in the group brings the framework" :
+  when on_day on_or_after 2026-01-01 and compute > 100 and group_revenue = $500,000,001, then ca_publish_framework.
+claim ca_at_line "At exactly $500 million and exactly 10^26 operations nothing is owed" :
+  when compute = 100 and group_revenue = $500,000,000, then not ca_publish_framework and not ca_publish_report and not ca_report_incident.
+claim ca_always_fined "A company that breaks the act pays a civil penalty" :
+  when breach of ca_report_incident, then ca_frontier_fine >= $1.
+
+question "Do we fall under SB 53?" answers frontier_developer, large_developer, ca_publish_framework, ca_publish_report, ca_send_summary, ca_tell_staff, ca_frontier_fine.
+question "How fast must we report a safety incident in California?" answers ca_report_by, ca_report_incident, ca_report_time.
+
+omits "What the framework and the reports must say (section 22757.12(a) and (c)); review at least once a year; 30 days to publish a material change; the ban on false statements; what may be blacked out".
+omits "The act does not say how it treats a company with no tie to California".
+omits "In an emergency two reports are due: to an authority that can act within 24 hours, and to the Office of Emergency Services. The act makes the 15 days subject to the 24 hours; this file gives the first deadline only".
+omits "Reports under a federal rule that the Office of Emergency Services designates may take the place of its own; no designation was found on December 27, 2026".
+omits "The bans on retaliation and on contracts that silence covered employees, and their civil actions (section 1107.1(a), (b) and (f))".

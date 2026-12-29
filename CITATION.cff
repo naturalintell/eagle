@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: If you use Eagle in your work, please cite it.
+title: "Eagle: a programming language for US law"
+abstract: >-
+  A programming language for US law, built on Lean 4. Statutes, regulations and court decisions become programs that AI
+  agents can run. Every answer quotes the clause that decides it and comes with a proof.
+type: software
+authors:
+  - name: Natural Intelligence
+    website: https://natural.inc/
+version: 0.1.0
+date-released: 2026-12-29
+url: https://natural.inc/eagle/
+repository-code: https://github.com/naturalintell/eagle
+keywords: [US law, rules as code, computational law, legal AI, AI agents, formal verification, Lean 4, programming language, MCP]

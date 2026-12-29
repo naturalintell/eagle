@@ -1,0 +1,26 @@
+law catch_up "Tax on the catch-up savings of workers aged 50 and over" of "United States".
+
+source s402 "26 U.S.C. § 402: taxability of beneficiary of employees' trust" url "https://uscode.house.gov/us/usc/t26/s402/" file "findings/catch-up-savings/usc-26-402.txt".
+source s414 "26 U.S.C. § 414: definitions and special rules" url "https://uscode.house.gov/us/usc/t26/s414/" file "findings/catch-up-savings/usc-26-414.txt".
+
+fact ordinary "the ordinary amount that the worker puts aside before tax in the year" : money, ask "How much does the worker put into the 401(k) before tax this year, without the catch-up?".
+fact catch_up "the additional amount that a worker aged 50 or over puts aside before tax" : money, ask "How much more does the worker put in as a catch-up contribution?".
+fact dollar_limit "the applicable dollar amount for the year" : money, ask "What is the limit on elective deferrals for the year ($15,000 in the statute, adjusted each year)?".
+fact catch_up_limit "the most that the plan may let the worker put in as a catch-up" : money, ask "What is the limit on catch-up contributions for the year ($5,000 in the statute, adjusted each year)?".
+
+given "the worker keeps to both limits": ordinary <= dollar_limit and catch_up <= catch_up_limit.
+
+define deferrals "the elective deferrals of the worker for the year" : money.
+  §414(v)(1) of s414 "the plan permits an eligible participant to make additional elective deferrals in any plan year"
+    is [ordinary + catch_up] always.
+
+define taxed "the part of the savings that is taxed as income of the year" : money.
+  §402(g)(1)(A) of s402 "the elective deferrals of any individual for any taxable year shall be included in such individual’s gross income to the extent the amount of such deferrals for the taxable year exceeds the applicable dollar amount"
+    is greater of [deferrals - dollar_limit] and $0 always.
+
+claim untaxed "A worker who keeps to both limits is not taxed on the catch-up savings" :
+  then taxed = $0.
+
+question "Is my catch-up contribution free of tax this year?" answers taxed.
+
+omits "Designated Roth contributions, which are taxed in any case; since 2026 the catch-up of a worker with high wages has to be one (section 414(v)(7))".

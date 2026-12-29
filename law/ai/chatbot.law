@@ -1,0 +1,21 @@
+law chatbot "A chatbot: the facts that California, New York and Colorado ask about" of "United States".
+uses company.
+
+fact in_ca "people in California use the chatbot" or "nobody in California uses the chatbot" : yes or no, ask "Can people in California use the chatbot?".
+fact in_ny "people in New York use the chatbot" or "nobody in New York uses the chatbot" : yes or no, ask "Can people in New York State use the chatbot?".
+fact in_co "people in Colorado use the chatbot" or "nobody in Colorado uses the chatbot" : yes or no, ask "Can people in Colorado use the chatbot?".
+fact narrow "the chatbot only serves customer service, efficiency, research or technical help, and cannot answer about anything else" or "the chatbot can answer about other things as well" : yes or no, ask "Is the chatbot only for customer service, efficiency, research or technical help, and unable to answer about anything else?".
+fact business_tool "the chatbot is designed, marketed and used only for customer service, shopping, work, research or technical help" or "the chatbot is not only for customer service, shopping, work, research or technical help" : yes or no, ask "Is the chatbot designed, marketed and used only for customer service, shopping, work, research or technical help (a general assistant is not)?".
+fact internal_only "only the staff of the company uses the chatbot, for its work" or "people outside of the company use the chatbot" : yes or no, ask "Does only the company's own staff use the chatbot, for work?".
+fact social "the chatbot can meet social needs and keep up a relationship over many conversations" or "the chatbot cannot keep up a relationship over many conversations" : yes or no, ask "Can the chatbot, with human-like answers, meet somebody's social needs and keep up a relationship over several conversations?".
+fact remembers "the chatbot uses what a user said about themself more than 12 hours ago or in an earlier conversation" or "the chatbot uses nothing personal from more than 12 hours ago or from an earlier conversation" : yes or no, ask "Does the chatbot use personal things that the user told it more than 12 hours ago or in an earlier conversation?".
+fact asks_feelings "the chatbot asks about feelings without being prompted" or "the chatbot does not ask about feelings without being prompted" : yes or no, ask "Does the chatbot ask emotional questions that nobody prompted?".
+fact age "the age of the user as the company determined it" : one of "adult" or "child" or "not determined", ask "What did your age check find for this user: an adult, a child, or was there no check that the law accepts?".
+fact protocol "the chatbot has a protocol for talk of suicide and self-harm, and refers people to a crisis line" or "the chatbot has no protocol for talk of suicide and self-harm" : yes or no, ask "Does the chatbot notice talk of suicide or self-harm and refer the person to a crisis line, by a written protocol?".
+fact reminder "the time between reminders that the user is talking with a machine" : hours, ask "What is the longest time that a user goes on talking without being told that it is not human, from the start or from one notice to the next, or to the end of the conversation? (A chatbot that never says it again in a long conversation: 1000, not 0. For one conversation that took place: its longest stretch without a notice.)".
+fact says_at_start "the chatbot says at the start that it is not human" or "the chatbot does not say at the start that it is not human" : yes or no, ask "Does the chatbot say that it is not human at the start of each user's first conversation of the day? (Once a day is enough: for one later conversation of the same user on the same day, answer yes.)".
+
+given "a chatbot that can do nothing else is a business tool": not narrow or business_tool.
+usually "people outside of the company use the chatbot": not internal_only.
+
+omits "Whether a chatbot can meet social needs, or misleads a reasonable person, is a judgement; general assistants are a borderline case".

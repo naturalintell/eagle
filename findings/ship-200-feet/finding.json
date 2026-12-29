@@ -1,0 +1,57 @@
+{
+ "rank": 33,
+ "provisions": [
+  [
+   "46 CFR § 171.105(b), (c)",
+   "https://www.ecfr.gov/current/title-46/section-171.105"
+  ]
+ ],
+ "kind": "gap",
+ "says": "Passenger ships between 165 and 200 feet need a double bottom, and so do ships longer than 200 feet; by the figures in feet, a ship of exactly 200 feet needs none.",
+ "fault": [
+  "claim longer is false"
+ ],
+ "who": "Builders of passenger ships and their passengers.",
+ "outside": "feet = 200",
+ "cases": [
+  {
+   "facts": {
+    "feet": "200"
+   },
+   "answers": {
+    "bottom": "no"
+   }
+  },
+  {
+   "facts": {
+    "feet": "199"
+   },
+   "answers": {
+    "bottom": "yes"
+   }
+  },
+  {
+   "facts": {
+    "feet": "201"
+   },
+   "answers": {
+    "bottom": "yes"
+   }
+  }
+ ],
+ "repair": "“200 feet and over” in paragraph (c).",
+ "sources": [
+  {
+   "file": "cfr-46-171.105.txt",
+   "cite": "46 CFR 171.105",
+   "url": "https://www.ecfr.gov/current/title-46/section-171.105",
+   "pieces": [
+    [
+     "(b) Each vessel over 165",
+     "(d) Each vessel 249"
+    ]
+   ]
+  }
+ ],
+ "practice": "The rule adds “(61 meters)”, and 200 feet are 60.96 meters, so by the metric figure the ship is covered. Newer ships on international voyages follow other rules."
+}

@@ -1,0 +1,90 @@
+{
+ "rank": 15,
+ "provisions": [
+  [
+   "40 CFR § 421.156(c)",
+   "https://www.ecfr.gov/current/title-40/section-421.156"
+  ],
+  [
+   "40 CFR § 421.336(j)",
+   "https://www.ecfr.gov/current/title-40/section-421.336"
+  ],
+  [
+   "40 CFR § 464.34(g)",
+   "https://www.ecfr.gov/current/title-40/section-464.34"
+  ],
+  [
+   "40 CFR § 439.14",
+   "https://www.ecfr.gov/current/title-40/section-439.14"
+  ]
+ ],
+ "kind": "number",
+ "says": "In four tables of water pollution limits the most that a plant may discharge on average over a month is higher than the most it may discharge on any day, for fluoride 569 times as high: a point is printed as a comma, a digit is lost, or, it seems, two columns are swapped.",
+ "fault": [
+  "claim ammonia is false",
+  "claim chloroform is false",
+  "claim fluoride is false",
+  "claim zinc is false"
+ ],
+ "who": "Metal refineries, foundries and drug makers, and the offices that write their permits. More than twenty rows of 40 CFR have the fault; four are encoded.",
+ "outside": null,
+ "cases": [
+  {
+   "facts": {},
+   "answers": {
+    "fluoride_day": "7,508",
+    "fluoride_month": "4,269,000",
+    "chloroform_day": "200",
+    "chloroform_month": "1,300"
+   }
+  }
+ ],
+ "repair": "4,269.000 and 2,245.000 for 4,269,000 and 2,245,000, and 0.145 for 0.0145. For chloroform the mended law swaps the two columns.",
+ "sources": [
+  {
+   "file": "cfr-40-421.156.txt",
+   "cite": "40 CFR 421.156",
+   "url": "https://www.ecfr.gov/current/title-40/section-421.156",
+   "pieces": [
+    [
+     "(c) Beryllium carbonate filtrate",
+     "Fluoride | 7,508.000 | 4,269,000"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-40-421.336.txt",
+   "cite": "40 CFR 421.336",
+   "url": "https://www.ecfr.gov/current/title-40/section-421.336",
+   "pieces": [
+    [
+     "(j) Pure chlorination",
+     "Ammonia (as N) | 5,108.000 | 2,245,000"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-40-464.34.txt",
+   "cite": "40 CFR 464.34",
+   "url": "https://www.ecfr.gov/current/title-40/section-464.34",
+   "pieces": [
+    [
+     "(g) Mold Cooling Operations",
+     "Zinc (T) | 0.0145 | 0.0546"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-40-439.14.txt",
+   "cite": "40 CFR 439.14",
+   "url": "https://www.ecfr.gov/current/title-40/section-439.14",
+   "pieces": [
+    [
+     "Chloroform | 0.02 | 0.13",
+     "Chloroform | 0.02 | 0.13"
+    ]
+   ]
+  }
+ ],
+ "practice": "The sister tables print the right numbers for fluoride, ammonia and zinc."
+}

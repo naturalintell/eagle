@@ -1,0 +1,56 @@
+law qsbs_rollover "Moving gain from one startup into another: section 1045" of "United States".
+uses qsbs.
+
+source s1045 "26 U.S.C. § 1045: rollover of gain" url "https://uscode.house.gov/us/usc/t26/s1045/" file "sources/us/startup/usc-26-1045.txt".
+
+fact proceeds "the price of the sale" : money, ask "What did the seller get for the stock: the whole price, not only the gain?".
+fact new_cost "the cost of the new qualified stock" : money, ask "How much did the seller pay for new qualified small business stock? Count only purchases from the day of the sale to the 59th day after it, not earlier or later ones, no gifts, and no cost already used for the rollover of another sale.".
+fact new_bought_on "the date on which the new stock was bought" : date, ask "On which date was the new stock bought (the last purchase that should count)?".
+fact chosen "the seller chooses the rollover in the tax return" or "the seller does not choose the rollover" : yes or no, ask "Does the seller elect the rollover in the tax return for the year of the sale?".
+fact new_active "the new company runs an active qualified business for the first six months" or "the new company does not run an active qualified business for the first six months" : yes or no, ask "Is the new company a qualified small business that is active for at least the first 6 months after the purchase?".
+fact ordinary_part "the part of the gain that counts as ordinary income" : money, ask "How much of the gain counts as ordinary income (for example, wages on a disqualifying sale)? ($0 in most cases)".
+given "The gain is part of the price": gain <= proceeds and ordinary_part <= gain.
+usually "no part of the gain counts as ordinary income": ordinary_part = $0.
+
+define last_day "the last day to buy the new stock" : date.
+  §1045(a)(1)(day) of s1045 "during the 60-day period beginning on the date of such sale"
+    is [sold + 59 days] always.
+
+define can_roll "the gain can be moved into the new stock" or "the gain cannot be moved into the new stock" : yes or no.
+  §1045(a) of s1045 "held by a taxpayer other than a corporation for more than 6 months and with respect to which such taxpayer elects the application of this section"
+    yes if qualified and not is_corporation and chosen and sold after [acquired + 6 months] and new_bought_on on_or_after sold and new_bought_on on_or_before last_day and new_active.
+  otherwise no.
+
+define not_reinvested "the part of the price that is not put into new stock" : money.
+  §1045(a)(exceeds) of s1045 "the cost of any qualified small business stock purchased by the taxpayer during the 60-day period beginning on the date of such sale"
+    is greater of [proceeds - new_cost] and $0 always.
+
+define gain_now "the gain that must be reported now" : money.
+  §1045(a)(1) of s1045 "gain from such sale shall be recognized only to the extent that the amount realized on such sale exceeds"
+    is lesser of gain and [ordinary_part + not_reinvested] if can_roll.
+  otherwise is gain.
+define gain_moved "the gain that is put off" : money.
+  §1045(a)(moved) of s1045 "gain from such sale shall be recognized only to the extent"
+    is [gain - gain_now] always.
+define new_basis "the tax basis of the new stock" : money.
+  §1045(b)(3) of s1045 "such gain shall be applied to reduce (in the order acquired) the basis for determining gain or loss of any qualified small business stock which is purchased by the taxpayer"
+    is [new_cost - gain_moved] always.
+
+claim only_the_gain "It is not enough to put the gain into new stock: after a sale for $1,200,000 with a gain of $1,000,000, a purchase for $1,000,000 leaves $200,000 to report" :
+  when can_roll and acquired = 2026-01-05 and sold = 2027-01-05 and new_cost = gain and gain = $1,000,000 and proceeds = $1,200,000 and ordinary_part = $0, then gain_now = $200,000.
+claim all_of_it "Whoever puts the whole price into new stock reports nothing now" :
+  when can_roll and new_cost >= proceeds and ordinary_part = $0, then gain_now = $0.
+claim day_sixty "A purchase 60 days after the sale is too late" :
+  when new_bought_on = [sold + 60 days], then not can_roll.
+claim early_exit "A sale after one year can already be moved, long before the three years of section 1202" :
+  when qualified and not is_corporation and chosen and new_active and acquired = 2026-01-05 and sold = 2027-01-05 and new_bought_on = 2027-02-01, then can_roll.
+
+question "I sold too early for the QSBS exclusion. Can I put off the tax?" answers can_roll, last_day.
+question "How much must I put into new stock?" answers gain_now, gain_moved.
+question "What is the basis of my new stock?" answers new_basis.
+
+omits "How the holding of the new stock is counted for a later exclusion, which adds the time of the old stock for some purposes only".
+omits "Several purchases, partnerships that sell or buy (26 CFR § 1.1045-1), and how the choice is made in the return".
+omits "Whether the new company qualifies, which has to be worked out with qsbs for its own stock".
+omits "State income tax: some States, California among them, do not follow this rule".
+omits "Another way of counting the days: the 60 days begin on the day of the sale itself, so the last day is the 59th day after it as this file reads the words".

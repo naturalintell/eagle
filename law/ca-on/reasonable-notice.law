@@ -1,0 +1,83 @@
+law reasonable_notice "Reasonable notice at common law" of "Ontario, Canada".
+uses esa.
+
+-- An employee without a valid limit in the contract is owed reasonable notice, often far more than the statute gives.
+-- No statute says how much. Judges weigh the job, the service, the age and the chance of finding similar work
+-- (Bardal), and past judgments bound the next one.
+
+case bardal "Bardal v. Globe & Mail Ltd." cited "(1960), 24 D.L.R. (2d) 140 (Ont. H.C.)" court "Ontario High Court of Justice" decided 1960-04-21 url "https://freedlaw.ca/files/AMBX545453KPG5T/documents/Bardal-v-Globe-and-Mail.pdf" file "sources/cases/on/bardal.txt".
+case machtinger "Machtinger v. HOJ Industries Ltd." cited "[1992] 1 S.C.R. 986" court "Supreme Court of Canada" decided 1992-04-30 url "https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/872/index.do" file "sources/cases/on/machtinger.txt".
+case waksdale "Waksdale v. Swegon North America Inc." cited "2020 ONCA 391" court "Court of Appeal for Ontario" decided 2020-06-17 url "https://www.ontariocourts.ca/decisions/2020/2020ONCA0391.htm" file "sources/cases/on/waksdale.txt".
+case lowndes "Lowndes v. Summit Ford Sales Ltd." cited "2006 CanLII 14 (ON CA), 206 O.A.C. 55" court "Court of Appeal for Ontario" decided 2006-01-06 url "https://www.ontariocourts.ca/decisions/2006/january/C42746.htm" file "sources/cases/on/lowndes.txt".
+case dawe "Dawe v. The Equitable Life Insurance Company of Canada" cited "2019 ONCA 512" court "Court of Appeal for Ontario" decided 2019-06-19 url "https://www.ontariocourts.ca/decisions/2019/2019ONCA0512.htm" file "sources/cases/on/dawe.txt".
+case noseworthy "Noseworthy v. Riverside Pontiac-Buick Ltd." cited "(1998), 168 D.L.R. (4th) 629 (Ont. C.A.)" court "Court of Appeal for Ontario" decided 1998-12-21 url "https://www.ontariocourts.ca/decisions/1998/december/noseworthy.htm" file "sources/cases/on/noseworthy.txt".
+case minott "Minott v. O'Shanter Development Co." cited "(1999), 42 O.R. (3d) 321 (C.A.)" court "Court of Appeal for Ontario" decided 1999-01-07 url "https://www.ontariocourts.ca/decisions/1999/january/minott.htm" file "sources/cases/on/minott.txt".
+case sommerard "Sommerard v. I.B.M. Canada Ltd." cited "(2006), 265 D.L.R. (4th) 484 (Ont. C.A.)" court "Court of Appeal for Ontario" decided 2006-03-30 url "https://www.ontariocourts.ca/decisions/2006/march/C42224.htm" file "sources/cases/on/sommerard.txt".
+case mcnevan "McNevan v. AmeriCredit Corp." cited "2008 ONCA 846" court "Court of Appeal for Ontario" decided 2008-12-15 url "https://api.a2aj.ca/fetch?doc_type=cases&citation=2008%20ONCA%20846" file "sources/cases/on/mcnevan.txt".
+case love "Love v. Acuity Investment Management Inc." cited "2011 ONCA 130" court "Court of Appeal for Ontario" decided 2011-02-16 url "https://www.ontariocourts.ca/decisions/2011/2011ONCA0130.htm" file "sources/cases/on/love.txt".
+case di_tomaso "Di Tomaso v. Crown Metal Packaging Canada LP" cited "2011 ONCA 469" court "Court of Appeal for Ontario" decided 2011-06-22 url "https://www.ontariocourts.ca/decisions/2011/2011ONCA0469.htm" file "sources/cases/on/di_tomaso.txt".
+case farwell "Farwell v. Citair, Inc. (General Coach Canada)" cited "2014 ONCA 177" court "Court of Appeal for Ontario" decided 2014-03-07 url "https://www.ontariocourts.ca/decisions/2014/2014ONCA0177.htm" file "sources/cases/on/farwell.txt".
+case arnone "Arnone v. Best Theratronics Ltd." cited "2015 ONCA 63" court "Court of Appeal for Ontario" decided 2015-02-02 url "https://www.ontariocourts.ca/decisions/2015/2015ONCA0063.htm" file "sources/cases/on/arnone.txt".
+case keenan_lawrence "Keenan v. Canac Kitchens Ltd. (Lawrence Keenan)" cited "2016 ONCA 79" court "Court of Appeal for Ontario" decided 2016-01-27 url "https://www.ontariocourts.ca/decisions/2016/2016ONCA0079.htm" file "sources/cases/on/keenan_lawrence.txt".
+case keenan_marilyn "Keenan v. Canac Kitchens Ltd. (Marilyn Keenan)" cited "2016 ONCA 79" court "Court of Appeal for Ontario" decided 2016-01-27 url "https://www.ontariocourts.ca/decisions/2016/2016ONCA0079.htm" file "sources/cases/on/keenan_marilyn.txt".
+case singer "Singer v. Nordstrong Equipment Limited" cited "2018 ONCA 364" court "Court of Appeal for Ontario" decided 2018-04-13 url "https://www.ontariocourts.ca/decisions/2018/2018ONCA0364.htm" file "sources/cases/on/singer.txt".
+case humphrey "Humphrey v. Mene Inc." cited "2022 ONCA 531" court "Court of Appeal for Ontario" decided 2022-07-15 url "https://www.ontariocourts.ca/decisions/2022/2022ONCA0531.htm" file "sources/cases/on/humphrey.txt".
+case pavlov "Pavlov v. The New Zealand and Australian Lamb Company Limited" cited "2022 ONCA 655" court "Court of Appeal for Ontario" decided 2022-09-20 url "https://www.ontariocourts.ca/decisions/2022/2022ONCA0655.htm" file "sources/cases/on/pavlov.txt".
+case pohl "Pohl v. Hudson's Bay Company (trial decision)" cited "2022 ONSC 5230" court "Ontario Superior Court of Justice (trial-level summary judgment)" decided 2022-09-15 url "https://www.minicounsel.ca/scj/2022/5230" file "sources/cases/on/pohl.txt".
+
+fact age "the age of the employee when the job ends" : years, ask "How old is the person when the job ends?".
+fact senior "the employee held a management or senior professional position" or "the employee did not hold a management or senior professional position" : yes or no, ask "Was it a management or senior professional position?".
+fact exceptional "there are exceptional circumstances" or "there are no exceptional circumstances" : yes or no, ask "Is there something exceptional, such as a whole career with one employer that ends just before retirement?".
+fact just_cause "the employer had just cause to dismiss the employee without notice" or "the employer had no just cause to dismiss the employee without notice" : yes or no, ask "Was the person dismissed for serious misconduct?".
+fact contract_limit "the contract limits the employee to the statutory minimum" or "the contract does not limit the employee to the statutory minimum" : yes or no, ask "Does the written contract say that the person gets only the minimum under the Employment Standards Act?".
+fact clause_below_minimum "some termination clause of the contract gives less than the statute requires" or "no termination clause of the contract gives less than the statute requires" : yes or no, ask "Does any termination clause in the contract, including one about dismissal for cause, give less than the Act requires?".
+usually "the employer had no just cause to dismiss without notice": not just_cause.
+
+define contract_binds "the contract validly limits the employee to the statutory minimum" or "no valid contract limits the employee to the statutory minimum" : yes or no.
+  §rebuttal of machtinger "if an employment contract fails to comply with the minimum statutory notice provisions of the Act, then the presumption of reasonable notice will not have been rebutted"
+    yes if contract_limit.
+  §whole of waksdale "they will not enforce termination provisions that are in whole or in part illegal"
+    despite §rebuttal: no if clause_below_minimum.
+  otherwise no.
+
+judge court_notice "the notice that a court would find reasonable" : months.
+  §145 of machtinger "having regard to the character of the employment, the length of service of the servant, the age of the servant and the availability of similar employment".
+  weighs service up, age up, senior up, exceptional up.
+  past noseworthy: 48 months, 60 years, yes, no; gives 10 months.
+  past minott: 132 months, 43 years, no, no; gives 13 months.
+  past lowndes: 336 months, 59 years, yes, no; gives 24 months.
+  past sommerard: 48 months, 42 years, no, no; gives 4 months.
+  past mcnevan: 13 months, 44 years, yes, no; gives 6 months.
+  past love: 30 months, 50 years, yes, no; gives 9 months.
+  past di_tomaso: 396 months, 62 years, no, no; gives 22 months.
+  past farwell: 456 months, 58 years, yes, no; gives 24 months.
+  past arnone: 372 months, 53 years, yes, no; gives 22 months.
+  past keenan_lawrence: 384 months, 63 years, yes, yes; gives 26 months.
+  past keenan_marilyn: 300 months, 61 years, yes, yes; gives 26 months.
+  past singer: 132 months, 51 years, yes, no; gives 17 months.
+  past dawe: 444 months, 62 years, yes, no; gives 24 months.
+  past humphrey: 36 months, 32 years, yes, no; gives 12 months.
+  past pavlov: 36 months, 47 years, yes, no; gives 10 months.
+  past pohl: 336 months, 53 years, yes, no; gives 24 months.
+
+define reasonable_notice "the reasonable notice owed at common law" : months.
+  §notice of machtinger "to give reasonable notice of an intention to terminate the contract if the dismissal is without cause"
+    is court_notice if not just_cause and not contract_binds.
+  §cap of dawe "There were no exceptional circumstances that warranted a longer notice period"
+    despite §notice: is lesser of court_notice and 24 months if not just_cause and not contract_binds and not exceptional.
+  otherwise is 0 months.
+
+claim cap_24 "Without exceptional circumstances, nobody is owed more than 24 months" :
+  when not exceptional, then reasonable_notice <= 24 months.
+claim cause "An employee dismissed for just cause is owed no notice at common law" :
+  when just_cause, then reasonable_notice = 0 months.
+claim illegal_clause "An illegal termination clause never costs the employee anything" :
+  when clause_below_minimum, then not contract_binds.
+
+question "How many months of severance am I entitled to?" answers reasonable_notice, court_notice.
+question "Does my contract limit what I get?" answers contract_binds.
+
+omits "Cases whose reports leave out length of service, age or position (Bardal itself, Cronk, Beatty, Strudwick, Paquette, Filice, Groves, Currie, Antchipalovskaia, Lynch, Milwid) are not used as bounds".
+omits "The fourth thing that courts weigh, how hard it is to find similar work; it can move the result within the range, or outside it".
+omits "The duty to look for other work, and money earned during the notice period; bonuses and benefits; bad-faith damages; constructive dismissal".
+omits "Whether a job was senior, and whether circumstances were exceptional, is taken as given; where a report does not call the case exceptional, it is treated as ordinary".

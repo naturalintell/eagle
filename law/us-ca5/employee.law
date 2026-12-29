@@ -1,0 +1,51 @@
+law employee_status "Employee or independent contractor" of "Fifth Circuit, United States".
+
+-- The Fair Labor Standards Act protects employees. Who is one depends on five questions that courts weigh together.
+-- Each past case below lists how the court found those five, in the order control, investment, opportunity, skill, permanency.
+
+case usery "Usery v. Pilgrim Equipment Co." cited "527 F.2d 1308 (5th Cir. 1976)" court "United States Court of Appeals for the Fifth Circuit" decided 1976-03-03 url "https://www.courtlistener.com/opinion/331985/w-j-usery-secretary-of-labor-united-states-department-of-labor/" file "sources/cases/ca5/usery.txt".
+case brock "Brock v. Mr. W Fireworks, Inc." cited "814 F.2d 1042 (5th Cir. 1987)" court "United States Court of Appeals for the Fifth Circuit" decided 1987-04-20 url "https://www.courtlistener.com/opinion/485274/william-e-brock-secretary-of-labor-united-states-department-of-labor-v/" file "sources/cases/ca5/brock.txt".
+case halferty "Halferty v. Pulse Drug Co." cited "821 F.2d 261 (5th Cir. 1987), modified on other grounds on rehearing, 826 F.2d 2 (5th Cir. 1987)" court "United States Court of Appeals for the Fifth Circuit" decided 1987-07-13 url "https://www.courtlistener.com/opinion/489985/irma-ruth-halferty-v-pulse-drug-company-inc-dba-pulse-ambulance/" file "sources/cases/ca5/halferty.txt".
+case reich "Reich v. Circle C. Investments, Inc." cited "998 F.2d 324 (5th Cir. 1993)" court "United States Court of Appeals for the Fifth Circuit" decided 1993-08-24 url "https://www.courtlistener.com/c/F.2d/998/324/" file "sources/cases/ca5/reich.txt".
+case herman "Herman v. Express Sixty-Minutes Delivery Service, Inc." cited "161 F.3d 299 (5th Cir. 1998)" court "United States Court of Appeals for the Fifth Circuit" decided 1998-12-04 url "https://www.courtlistener.com/opinion/16304/herman-v-express-sixty-minutes-delivery-service-inc/" file "sources/cases/ca5/herman.txt".
+case hopkins "Hopkins v. Cornerstone America" cited "545 F.3d 338 (5th Cir. 2008)" court "United States Court of Appeals for the Fifth Circuit" decided 2008-10-13 url "https://www.courtlistener.com/opinion/63768/hopkins-v-cornerstone-america/" file "sources/cases/ca5/hopkins.txt".
+case parrish "Parrish v. Premier Directional Drilling, L.P." cited "917 F.3d 369 (5th Cir. 2019)" court "United States Court of Appeals for the Fifth Circuit" decided 2019-02-28 url "https://www.courtlistener.com/opinion/4595267/parrish-v-premier-directional-drilling-lp/" file "sources/cases/ca5/parrish.txt".
+case hobbs "Hobbs v. Petroplex Pipe & Construction, Inc." cited "946 F.3d 824 (5th Cir. 2020)" court "United States Court of Appeals for the Fifth Circuit" decided 2020-01-10 url "https://www.courtlistener.com/opinion/4694301/joseph-hobbs-v-petroplex-pipe-and-const-i/" file "sources/cases/ca5/hobbs.txt".
+case hargrave "Hargrave v. AIM Directional Services, L.L.C." cited "No. 21-40496 (5th Cir. May 11, 2022) (per curiam) (unpublished)" court "United States Court of Appeals for the Fifth Circuit" decided 2022-05-11 url "https://www.ca5.uscourts.gov/opinions/unpub/21/21-40496.0.pdf" file "sources/cases/ca5/hargrave.txt".
+case gray "Gray v. Killick Group, L.L.C." cited "113 F.4th 543 (5th Cir. 2024)" court "United States Court of Appeals for the Fifth Circuit" decided 2024-08-28 url "https://www.courtlistener.com/opinion/10094262/gray-v-killick-group/" file "sources/cases/ca5/gray.txt".
+case badon "Badon v. Berry’s Reliable Resources, L.L.C." cited "No. 22-30547 (5th Cir. Oct. 22, 2024) (unpublished)" court "United States Court of Appeals for the Fifth Circuit" decided 2024-10-22 url "https://www.ca5.uscourts.gov/opinions/unpub/22/22-30547.0.pdf" file "sources/cases/ca5/badon.txt".
+
+fact control "the degree of control" : one of "typical of a contractor" or "neutral" or "typical of an employee", ask "Who controls the work: does it point to an employee (the company decides how, when and for what pay) or to a contractor (the worker runs a meaningful part of the business alone)? (Neutral: the facts point both ways, or do not show it.)".
+fact investment "the relative investment" : one of "typical of a contractor" or "neutral" or "typical of an employee", ask "Who invested more in the work: the company (employee) or the worker, at a comparable scale (contractor)? Compare what this one worker put in (tools, vehicle, helpers) with what the company put in. (Neutral: about even, or not known.)".
+fact opportunity "the opportunity for profit and loss" : one of "typical of a contractor" or "neutral" or "typical of an employee", ask "Who decides whether the worker makes a profit or a loss: the company, by setting pay, hours and customers (employee), or the worker, by their own bids, costs and management (contractor)? (Neutral: the facts point both ways, or do not show it.)".
+fact skill "the skill required" : one of "typical of a contractor" or "neutral" or "typical of an employee", ask "Does the work need special skill and initiative in running a business (contractor), or not (employee)? (Neutral: a skilled trade, but little initiative of the worker's own.)".
+fact permanency "the permanency of the relationship" : one of "typical of a contractor" or "neutral" or "typical of an employee", ask "Is the relationship long, steady and exclusive (employee) or by the project and for several clients (contractor)? Look at how long it lasted and whether the worker in fact worked for others. (Neutral: the facts point both ways, or do not show it.)".
+
+judge employee "the worker is an employee" or "the worker is an independent contractor" : yes or no.
+  §holding of usery "The degree of dependence by the operators upon Pilgrim in this case mandates a conclusion that the operators are employees under the FLSA.".
+  weighs control up, investment up, opportunity up, skill up, permanency up.
+  past usery: "typical of an employee", "typical of an employee", "typical of an employee", "typical of an employee", "typical of an employee"; gives yes.
+  past brock: "typical of an employee", "typical of an employee", "typical of an employee", "typical of an employee", "typical of an employee"; gives yes.
+  past halferty: "typical of an employee", "typical of an employee", "typical of an employee", "typical of an employee", "typical of an employee"; gives yes.
+  past reich: "typical of an employee", "typical of an employee", "typical of an employee", "typical of an employee", "typical of a contractor"; gives yes.
+  past herman: "typical of a contractor", "typical of an employee", "typical of a contractor", "typical of an employee", "typical of a contractor"; gives no.
+  past hopkins: "typical of an employee", "typical of an employee", "typical of an employee", "typical of an employee", "typical of an employee"; gives yes.
+  past parrish: "typical of a contractor", "typical of an employee", "typical of a contractor", "typical of a contractor", "typical of a contractor"; gives no.
+  past hobbs: "typical of an employee", "typical of an employee", "typical of an employee", "neutral", "typical of an employee"; gives yes.
+  past hargrave: "typical of a contractor", "typical of an employee", "typical of a contractor", "typical of a contractor", "typical of a contractor"; gives no.
+  past gray: "typical of a contractor", "typical of a contractor", "typical of a contractor", "typical of a contractor", "typical of a contractor"; gives no.
+  past badon: "typical of an employee", "neutral", "typical of an employee", "typical of an employee", "neutral"; gives yes.
+
+claim control_alone "If the company controls the work, the worker is an employee" :
+  when control is "typical of an employee", then employee.
+claim three_against "A worker who controls the work, decides on profit and loss, and works by the project is a contractor" :
+  when control is "typical of a contractor" and opportunity is "typical of a contractor" and permanency is "typical of a contractor", then not employee.
+
+question "Am I an employee or a contractor?" answers employee.
+question "Can we treat this worker as a contractor?" answers employee.
+
+omits "Cases in which the court did not say which way each factor pointed (Robicheaux, McLaughlin, Carrell, Cromwell, Thibault) are not used as bounds".
+omits "Other tests: the Department of Labor's rules, state law such as California's ABC test, and tax law".
+omits "The weight a court gave to a factor: several of these courts gave the investments little weight".
+omits "Other laws: this is the test under the Fair Labor Standards Act, not for taxes, unemployment insurance or state law".
+omits "Facts beyond the five factors: the court calls them neither exhaustive nor mechanical, so a court can still see it differently".

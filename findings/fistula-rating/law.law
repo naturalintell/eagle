@@ -1,0 +1,22 @@
+law fistula_rating "Disability rating of a veteran for anal fistulas" of "United States".
+source sched "38 CFR § 4.114: schedule of ratings, digestive system" url "https://www.ecfr.gov/current/title-38/section-4.114" file "findings/fistula-rating/cfr-38-4.114.txt".
+
+fact fistulas "the number of fistulas at the same time" : count, ask "How many fistulas are there at the same time?".
+fact abscess "the fistulas have abscesses" or "the fistulas have no abscesses" : yes or no, ask "Are there abscesses?".
+fact refractory "the fistulas are constant or nearly constant and resist treatment" or "the fistulas come and go or respond to treatment" : yes or no, ask "Are the fistulas constant or near-constant, and did medical and surgical treatment fail?".
+given "there is a fistula with drainage and pain": fistulas >= 1.
+
+define rating "the disability rating under diagnostic code 7335" : percent.
+  §4.114(7335)(60) of sched "More than two constant or near-constant fistulas with abscesses, drainage, and pain, which are refractory to medical and surgical treatment | 60"
+    is 60 percent if fistulas > 2 and abscess and refractory.
+  §4.114(7335)(40) of sched "One or two simultaneous fistulas, with abscess, drainage, and pain | 40"
+    is 40 percent if (fistulas = 1 or fistulas = 2) and abscess.
+  §4.114(7335)(20) of sched "Two or more simultaneous fistulas with drainage and pain, but without abscesses | 20"
+    is 20 percent if fistulas >= 2 and not abscess.
+  §4.114(7335)(10) of sched "One fistula with drainage and pain, but without abscess | 10"
+    is 10 percent if fistulas = 1 and not abscess.
+  otherwise silent.
+
+question "What is the rating?" answers rating.
+omits "The general rules on ratings between two rows in 38 CFR §§ 4.7, 4.20 and 4.21, by which a rater can still choose one".
+omits "The rule in § 4.31 that a rater gives no percentage when no row is met".

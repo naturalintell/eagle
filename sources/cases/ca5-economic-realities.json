@@ -1,0 +1,546 @@
+[
+  {
+    "id": "usery-v-pilgrim-equipment-1976",
+    "name": "Usery v. Pilgrim Equipment Co.",
+    "cite": "527 F.2d 1308 (5th Cir. 1976)",
+    "year": 1976,
+    "date": "1976-03-03",
+    "published": true,
+    "url": "https://www.courtlistener.com/opinion/331985/w-j-usery-secretary-of-labor-united-states-department-of-labor/",
+    "workers": "Operators of laundry pick-up stations",
+    "outcome": "employee",
+    "holding_quote": "The degree of dependence by the operators upon Pilgrim in this case mandates a conclusion that the operators are employees under the FLSA.",
+    "factors": {
+      "control": {
+        "finding": "employee",
+        "quote": "All meaningful aspects of this business — advertising, right to deal with other cleaning plants, price fixing, payment arrangements — are controlled by Pilgrim."
+      },
+      "investment": {
+        "finding": "employee",
+        "quote": "But for Pilgrim’s provision of all costly necessities, these operators could not operate. Their total dependency upon Pilgrim is confirmed rather than denied by these facts."
+      },
+      "opportunity": {
+        "finding": "employee",
+        "quote": "No opportunity for loss of the capital investment in the station’s operation and control by Pilgrim of major determining factors of profit indicate that the operators are dependent upon Pilgrim, and therefore, that they are employees."
+      },
+      "skill": {
+        "finding": "employee",
+        "quote": "No unique skill or initiative is required of the operators."
+      },
+      "permanency": {
+        "finding": "employee",
+        "quote": "Regardless of subjective satisfaction, the permanent nature of the relations between Pilgrim and these operators indicates dependence."
+      }
+    }
+  },
+  {
+    "id": "robicheaux-v-radcliff-material-1983",
+    "name": "Robicheaux v. Radcliff Material, Inc.",
+    "cite": "697 F.2d 662 (5th Cir. 1983)",
+    "year": 1983,
+    "date": "1983-02-07",
+    "published": true,
+    "url": "https://www.courtlistener.com/opinion/413154/billy-robicheaux-v-radcliff-material-inc-a-subsidiary-of-southern/",
+    "workers": "Five welders working full time for Radcliff, furnishing their own welding equipment",
+    "outcome": "employee",
+    "holding_quote": "We conclude, on the basis of the non-clearly erroneous factual findings of the district court, that these welders were correctly determined to be employees within the meaning of the Act.",
+    "factors": {
+      "control": {
+        "finding": "employee",
+        "quote": "Radcliff exercised substantial if not complete control over the hours worked and the jobs done by the welders."
+      },
+      "investment": {
+        "finding": null,
+        "quote": null
+      },
+      "opportunity": {
+        "finding": "employee",
+        "quote": "The district court also found that any opportunity for profit was determined solely by Radcliff’s need for their work (rather than, for instance, on the initiative and planning of the individual welders.)"
+      },
+      "skill": {
+        "finding": "employee",
+        "quote": "The skill required for welding was determined by the district court to be “moderate,” and much of the work done was less-skilled non-welding-related work."
+      },
+      "permanency": {
+        "finding": "employee",
+        "quote": "The duration of the relationship was from ten months to three years for each of them—a substantial period of time—and except for insignificant work elsewhere, was exclusively with Radcliff."
+      }
+    }
+  },
+  {
+    "id": "brock-v-mr-w-fireworks-1987",
+    "name": "Brock v. Mr. W Fireworks, Inc.",
+    "cite": "814 F.2d 1042 (5th Cir. 1987)",
+    "year": 1987,
+    "date": "1987-04-20",
+    "published": true,
+    "url": "https://www.courtlistener.com/opinion/485274/william-e-brock-secretary-of-labor-united-states-department-of-labor-v/",
+    "workers": "Operators of seasonal fireworks stands",
+    "outcome": "employee",
+    "holding_quote": "These operators are employees of Mr. W — they are not in business for themselves.",
+    "factors": {
+      "control": {
+        "finding": "employee",
+        "quote": "We, therefore, have a definite and firm conviction that Mr. W controlled the operators."
+      },
+      "investment": {
+        "finding": "employee",
+        "quote": "Thus, having reviewed the entire record, we are left with no doubt that “[b]ut for [Mr. W’s] provision of all costly necessities, these operators could not operate. Their total dependency upon [Mr. W] is confirmed rather than denied by these facts.”"
+      },
+      "opportunity": {
+        "finding": "employee",
+        "quote": "We therefore hold that the opportunity for profit and loss is controlled mainly by Mr. W, and that this factor points to economic dependence."
+      },
+      "skill": {
+        "finding": "employee",
+        "quote": "We hold that the operators did not exhibit sufficient independent skill or initiative to indicate that they were independent contractors."
+      },
+      "permanency": {
+        "finding": "employee",
+        "quote": "This factor, therefore, clearly points to a holding that the operators are “employees.”"
+      }
+    }
+  },
+  {
+    "id": "halferty-v-pulse-drug-1987",
+    "name": "Halferty v. Pulse Drug Co.",
+    "cite": "821 F.2d 261 (5th Cir. 1987), modified on other grounds on rehearing, 826 F.2d 2 (5th Cir. 1987)",
+    "year": 1987,
+    "date": "1987-07-13",
+    "published": true,
+    "url": "https://www.courtlistener.com/opinion/489985/irma-ruth-halferty-v-pulse-drug-company-inc-dba-pulse-ambulance/",
+    "workers": "Night telephone dispatcher for an ambulance service, working from home",
+    "outcome": "employee",
+    "holding_quote": "We conclude that as a matter of economic reality Halferty is an employee and not an independent contractor.",
+    "factors": {
+      "control": {
+        "finding": "employee",
+        "quote": "Finally, we do not believe that having control of how one uses phone equipment when he or she answers the phone is a significant degree of control to place that person in an independent contractor status."
+      },
+      "investment": {
+        "finding": "employee",
+        "quote": "Halferty just did not make any significant investment in any facilities to assist her in providing an answering service."
+      },
+      "opportunity": {
+        "finding": "employee",
+        "quote": "However, any employee can renegotiate his or her salary; doing so does not make that person an independent contractor."
+      },
+      "skill": {
+        "finding": "employee",
+        "quote": "In sum, Halferty’s level of skills indicate that she was an employee."
+      },
+      "permanency": {
+        "finding": "employee",
+        "quote": "Halferty clearly was a permanent worker of Pulse Ambulance."
+      }
+    }
+  },
+  {
+    "id": "mclaughlin-v-seafood-1989",
+    "name": "McLaughlin v. Seafood, Inc.",
+    "cite": "861 F.2d 450 (5th Cir. 1988), modified on rehearing, 867 F.2d 875 (5th Cir. 1989)",
+    "year": 1989,
+    "date": "1989-03-02",
+    "published": true,
+    "url": "https://www.courtlistener.com/opinion/514231/ann-mclaughlin-secretary-of-labor-us-dept-of-labor-v-seafood-inc/",
+    "workers": "Piece-rate crabmeat and crawfish backers, pickers, and peelers",
+    "outcome": "employee",
+    "holding_quote": "Therefore, focusing on “economic reality” as the Supreme Court decisions require, we conclude that the backers, pickers, and peelers are “ ‘dependent upon finding employment in the business of others,’ ” and therefore “employees” within the coverage of the FLSA.",
+    "factors": {
+      "control": {
+        "finding": "employee",
+        "quote": "Seafood certainly exercised control over the workers while they were at work."
+      },
+      "investment": {
+        "finding": "employee",
+        "quote": "It had the sole real investment in the work facilities, for the workers provided only their own garments and knives."
+      },
+      "opportunity": {
+        "finding": null,
+        "quote": null
+      },
+      "skill": {
+        "finding": "employee",
+        "quote": "While the relationship was not permanent, the work demanded little skill."
+      },
+      "permanency": {
+        "finding": "contractor",
+        "quote": "While the relationship was not permanent, the work demanded little skill."
+      }
+    }
+  },
+  {
+    "id": "reich-v-circle-c-investments-1993",
+    "name": "Reich v. Circle C. Investments, Inc.",
+    "cite": "998 F.2d 324 (5th Cir. 1993)",
+    "year": 1993,
+    "date": "1993-08-24",
+    "published": true,
+    "url": "https://www.courtlistener.com/c/F.2d/998/324/",
+    "workers": "Topless dancers at nightclubs",
+    "outcome": "employee",
+    "holding_quote": "Here, the economic reality is that the dancers are not in business for themselves but are dependent upon finding employment in the business of others.",
+    "factors": {
+      "control": {
+        "finding": "employee",
+        "quote": "Despite the defendants’ effort on appeal to downplay Circle C’s control, the record fully supports the district court’s finding of significant control."
+      },
+      "investment": {
+        "finding": "employee",
+        "quote": "A dancer’s investment in costumes and a padlock is relatively minor to the considerable investment Circle C has in operating a nightclub."
+      },
+      "opportunity": {
+        "finding": "employee",
+        "quote": "Given its control over determinants of customer volume, Circle C exercises a high degree of control over a dancer’s opportunity for “profit.”"
+      },
+      "skill": {
+        "finding": "employee",
+        "quote": "The dancers do not exhibit the skill or initiative indicative of persons in business for themselves."
+      },
+      "permanency": {
+        "finding": "contractor",
+        "quote": "Although not determinative, the impermanent relationship between the dancers and Circle C indicates non-employee status."
+      }
+    }
+  },
+  {
+    "id": "carrell-v-sunland-construction-1993",
+    "name": "Carrell v. Sunland Construction, Inc.",
+    "cite": "998 F.2d 330 (5th Cir. 1993)",
+    "year": 1993,
+    "date": "1993-08-25",
+    "published": true,
+    "url": "https://www.courtlistener.com/opinion/610947/bennis-carrell-v-sunland-construction-inc/",
+    "workers": "Pipe welders hired project by project for pipeline construction",
+    "outcome": "contractor",
+    "holding_quote": "Despite the facts indicative of an employment relationship, we are convinced that the Welders were independent contractors, not employees.",
+    "factors": {
+      "control": {
+        "finding": null,
+        "quote": null
+      },
+      "investment": {
+        "finding": "contractor",
+        "quote": "the Welders supplied their own welding equipment; and their investments in welding equipment averaged $15,000 per Welder."
+      },
+      "opportunity": {
+        "finding": null,
+        "quote": null
+      },
+      "skill": {
+        "finding": "contractor",
+        "quote": "the Welders were highly skilled; Sunland’s customers, the gas companies, tested and certified each welder before each project"
+      },
+      "permanency": {
+        "finding": "contractor",
+        "quote": "In making our determination, we rely on the following: the Welders’ relationship with Sunland was on a project-by-project basis; the Welders worked from job to job and from company to company; many of the Welders spent little time working for Sunland"
+      }
+    }
+  },
+  {
+    "id": "herman-v-express-sixty-minutes-1998",
+    "name": "Herman v. Express Sixty-Minutes Delivery Service, Inc.",
+    "cite": "161 F.3d 299 (5th Cir. 1998)",
+    "year": 1998,
+    "date": "1998-12-04",
+    "published": true,
+    "url": "https://www.courtlistener.com/opinion/16304/herman-v-express-sixty-minutes-delivery-service-inc/",
+    "workers": "Courier delivery drivers using their own vehicles",
+    "outcome": "contractor",
+    "holding_quote": "We conclude that the district court did not err in finding that the drivers were independent contractors.",
+    "factors": {
+      "control": {
+        "finding": "contractor",
+        "quote": "The degree-of-control factor points toward independent contractor status."
+      },
+      "investment": {
+        "finding": "employee",
+        "quote": "The relative investment factor weighs in favor of the Secretary and toward employee status."
+      },
+      "opportunity": {
+        "finding": "contractor",
+        "quote": "This factor points toward independent contractor status. The district court did not clearly err."
+      },
+      "skill": {
+        "finding": "employee",
+        "quote": "We agree with the Secretary that the skill and initiative factor points toward employee status."
+      },
+      "permanency": {
+        "finding": "contractor",
+        "quote": "The permanency factor points toward independent contractor status."
+      }
+    }
+  },
+  {
+    "id": "hopkins-v-cornerstone-america-2008",
+    "name": "Hopkins v. Cornerstone America",
+    "cite": "545 F.3d 338 (5th Cir. 2008)",
+    "year": 2008,
+    "date": "2008-10-13",
+    "published": true,
+    "url": "https://www.courtlistener.com/opinion/63768/hopkins-v-cornerstone-america/",
+    "workers": "Insurance sales leaders (district, regional and area), managers of sales agents",
+    "outcome": "employee",
+    "holding_quote": "Given these facts, we conclude that the Sales Leaders were employees of Cornerstone as a matter of economic reality.",
+    "factors": {
+      "control": {
+        "finding": "employee",
+        "quote": "we conclude that the control factor weighs in favor of the Sales Leaders’ employee status."
+      },
+      "investment": {
+        "finding": "employee",
+        "quote": "While this may be true, Cornerstone’s greater overall investment in the business scheme convinces us that the relative-investment factor weighs in favor of employee status."
+      },
+      "opportunity": {
+        "finding": "employee",
+        "quote": "Thus, the opportunity-for-profit factor weighs in favor of employee status."
+      },
+      "skill": {
+        "finding": "employee",
+        "quote": "Accordingly, we conclude that the skill-and-initiative factor weighs strongly in favor of employee status."
+      },
+      "permanency": {
+        "finding": "employee",
+        "quote": "As a matter of economic reality, the permanency factor weighs in favor of employee status for the Sales Leaders."
+      }
+    }
+  },
+  {
+    "id": "cromwell-v-driftwood-electrical-2009",
+    "name": "Cromwell v. Driftwood Electrical Contractors, Inc.",
+    "cite": "348 F. App’x 57 (5th Cir. 2009)",
+    "year": 2009,
+    "date": "2009-10-12",
+    "published": false,
+    "url": "https://www.courtlistener.com/opinion/69177/cromwell-v-driftwood-electrical-contractors-inc/",
+    "workers": "Two cable splicers restoring telephone lines after Hurricane Katrina, working about eleven months",
+    "outcome": "employee",
+    "holding_quote": "However, on balance, we believe that, as a matter of economic reality, Cromwell and Bankston were economically dependant upon Driftwood and BellSouth, and were not in business for themselves.",
+    "factors": {
+      "control": {
+        "finding": null,
+        "quote": null
+      },
+      "investment": {
+        "finding": "contractor",
+        "quote": "Although there are facts that clearly weigh in favor of independent contractor status, notably that Cromwell and Bankston controlled the details of how they performed their work, were not closely supervised, invested a relatively substantial amount in their trucks, equipment, and tools, and used a high level of skill in performing their work"
+      },
+      "opportunity": {
+        "finding": "employee",
+        "quote": "The permanency and extent of this relationship, coupled with Driftwood and BellSouth’s complete control over Cromwell and Bankston’s schedule and pay, had the effect of severely limiting any opportunity for profit or loss by Cromwell and Bankston."
+      },
+      "skill": {
+        "finding": null,
+        "quote": null
+      },
+      "permanency": {
+        "finding": "employee",
+        "quote": "Similar to the Robicheaux welders, Cromwell and Bankston worked on a steady and reliable basis over a substantial period of time — approximately eleven months — exclusively for their purported employers."
+      }
+    }
+  },
+  {
+    "id": "thibault-v-bellsouth-2010",
+    "name": "Thibault v. BellSouth Telecommunications, Inc.",
+    "cite": "612 F.3d 843 (5th Cir. 2010)",
+    "year": 2010,
+    "date": "2010-07-26",
+    "published": true,
+    "url": "https://www.courtlistener.com/c/F.3d/612/843/",
+    "workers": "Cable splicer restoring telephone lines after Hurricane Katrina for three months, who also owned a separate business",
+    "outcome": "contractor",
+    "holding_quote": "Because we hold that the summary judgment record does not contain sufficient evidence to support a finding that Thibault was an FLSA employee while performing splicer services, we affirm the judgment dismissing the FLSA claims.",
+    "factors": {
+      "control": {
+        "finding": null,
+        "quote": null
+      },
+      "investment": {
+        "finding": null,
+        "quote": null
+      },
+      "opportunity": {
+        "finding": null,
+        "quote": null
+      },
+      "skill": {
+        "finding": null,
+        "quote": null
+      },
+      "permanency": {
+        "finding": "contractor",
+        "quote": "Thibault worked for three months and his relationship to the defendants centered solely around the specific project."
+      }
+    }
+  },
+  {
+    "id": "parrish-v-premier-directional-drilling-2019",
+    "name": "Parrish v. Premier Directional Drilling, L.P.",
+    "cite": "917 F.3d 369 (5th Cir. 2019)",
+    "year": 2019,
+    "date": "2019-02-28",
+    "published": true,
+    "url": "https://www.courtlistener.com/opinion/4595267/parrish-v-premier-directional-drilling-lp/",
+    "workers": "Directional drillers (directional-driller consultants) at oil-drilling sites",
+    "outcome": "contractor",
+    "holding_quote": "Because, as discussed infra , plaintiffs were ICs, it is not necessary to reach the damages issue.",
+    "factors": {
+      "control": {
+        "finding": "contractor",
+        "quote": "Based on our de novo review, the control factor favors IC status."
+      },
+      "investment": {
+        "finding": "employee",
+        "quote": "The district court concluded \"this factor favors ... employee status\" in this instance. 280 F.Supp.3d at 965. We reach the same conclusion, but, in this instance accord this factor little weight, in the light of the nature of the industry and the work involved."
+      },
+      "opportunity": {
+        "finding": "contractor",
+        "quote": "In short, plaintiffs did have enough control over their profits and losses to have this factor support IC status."
+      },
+      "skill": {
+        "finding": "contractor",
+        "quote": "Plaintiffs' specialized skill weighs heavily in our analysis and persuades us to hold this factor leans in favor of IC status."
+      },
+      "permanency": {
+        "finding": "contractor",
+        "quote": "The district court concluded the \"factor weighs in favor of [IC] status\". 280 F.Supp.3d at 968. Based on our de novo review, we reach the same conclusion."
+      }
+    }
+  },
+  {
+    "id": "hobbs-v-petroplex-2020",
+    "name": "Hobbs v. Petroplex Pipe & Construction, Inc.",
+    "cite": "946 F.3d 824 (5th Cir. 2020)",
+    "year": 2020,
+    "date": "2020-01-10",
+    "published": true,
+    "url": "https://www.courtlistener.com/opinion/4694301/joseph-hobbs-v-petroplex-pipe-and-const-i/",
+    "workers": "Two pipe welders working full time for an oilfield contractor",
+    "outcome": "employee",
+    "holding_quote": "Because we can discern no clear error in those findings, we conclude that, as a matter of economic reality, Hobbs and Feeney were Petroplex employees.",
+    "factors": {
+      "control": {
+        "finding": "employee",
+        "quote": "Based on the foregoing evidence, we conclude that the district court did not clearly err when it found the degree of control factor to favor employee status."
+      },
+      "investment": {
+        "finding": "employee",
+        "quote": "Further, even though the district court did not clearly err when it found this factor to weigh in favor of employee status, it still afforded this factor little weight in its analysis."
+      },
+      "opportunity": {
+        "finding": "employee",
+        "quote": "in the light of the pipe welders’ economic reality, the opportunity for profit or loss factor weighs in favor of employee status."
+      },
+      "skill": {
+        "finding": "neutral",
+        "quote": "Thus, considering the totality of the circumstances, and respecting the district court’s findings, we affirm the district court’s finding that the skill and initiative factor is neutral."
+      },
+      "permanency": {
+        "finding": "employee",
+        "quote": "demonstrates strong and sufficient evidence that the permanency of the relationship factor weighs in favor of employee status."
+      }
+    }
+  },
+  {
+    "id": "hargrave-v-aim-directional-services-2022",
+    "name": "Hargrave v. AIM Directional Services, L.L.C.",
+    "cite": "No. 21-40496 (5th Cir. May 11, 2022) (per curiam) (unpublished)",
+    "year": 2022,
+    "date": "2022-05-11",
+    "published": false,
+    "url": "https://www.ca5.uscourts.gov/opinions/unpub/21/21-40496.0.pdf",
+    "workers": "Directional driller engaged through a staffing company",
+    "outcome": "contractor",
+    "holding_quote": "For the foregoing reasons, we agree with the district court that Hargrave “was an independent contractor” and thus not subject to the FLSA’s requirements.",
+    "factors": {
+      "control": {
+        "finding": "contractor",
+        "quote": "As in Parrish, these facts indicate that “the control factor leans in favor of [independent contractor] status.”"
+      },
+      "investment": {
+        "finding": "employee",
+        "quote": "But while this factor favors employee status here, we accord it “little weight, in the light of the nature of the industry and the work involved.”"
+      },
+      "opportunity": {
+        "finding": "contractor",
+        "quote": "This all militates in favor of finding that Hargrave had sufficient control over his profits and losses for this factor to support independent contractor status."
+      },
+      "skill": {
+        "finding": "contractor",
+        "quote": "And ultimately, Hargrave’s “specialized skill . . . persuades us to hold this factor leans in favor of [independent contractor] status.”"
+      },
+      "permanency": {
+        "finding": "contractor",
+        "quote": "All things considered, we believe this factor also leans in favor of finding that Hargrave was an independent contractor."
+      }
+    }
+  },
+  {
+    "id": "gray-v-killick-group-2024",
+    "name": "Gray v. Killick Group, L.L.C.",
+    "cite": "113 F.4th 543 (5th Cir. 2024)",
+    "year": 2024,
+    "date": "2024-08-28",
+    "published": true,
+    "url": "https://www.courtlistener.com/opinion/10094262/gray-v-killick-group/",
+    "workers": "Welding inspector working project by project through his own company",
+    "outcome": "contractor",
+    "holding_quote": "We conclude Gray is an independent contractor outside the purview of the FLSA.",
+    "factors": {
+      "control": {
+        "finding": "contractor",
+        "quote": "We conclude this first factor supports Gray’s independent contractor status because he controlled “a meaningful part of the business” and “has a viable economic status that can be traded to other . . . companies.”"
+      },
+      "investment": {
+        "finding": "contractor",
+        "quote": "Based on these analogous facts, we conclude this second factor weighs slightly in favor of independent contractor status because Gray paid for his own certifications and exams and used his own vehicle and various supplies."
+      },
+      "opportunity": {
+        "finding": "contractor",
+        "quote": "Based on the foregoing, we conclude this third factor favors independent contract status."
+      },
+      "skill": {
+        "finding": "contractor",
+        "quote": "Gray’s “specialized skill weighs heavily in our analysis and persuades us to hold this factor leans in favor of [independent contractor] status.”"
+      },
+      "permanency": {
+        "finding": "contractor",
+        "quote": "This last factor also supports independent contractor status."
+      }
+    }
+  },
+  {
+    "id": "badon-v-berrys-reliable-resources-2024",
+    "name": "Badon v. Berry’s Reliable Resources, L.L.C.",
+    "cite": "No. 22-30547 (5th Cir. Oct. 22, 2024) (unpublished)",
+    "year": 2024,
+    "date": "2024-10-22",
+    "published": false,
+    "url": "https://www.ca5.uscourts.gov/opinions/unpub/22/22-30547.0.pdf",
+    "workers": "Direct service workers (home care) for a Louisiana provider",
+    "outcome": "employee",
+    "holding_quote": "The DSWs were employees of the company.",
+    "factors": {
+      "control": {
+        "finding": "employee",
+        "quote": "The control factor strongly favors the DSWs’ employee status."
+      },
+      "investment": {
+        "finding": "neutral",
+        "quote": "The district court considered this factor neutral, or slightly favoring the DSWs, because it was unclear the extent to which the workers supplied their own equipment or materials. We reach the same conclusion."
+      },
+      "opportunity": {
+        "finding": "employee",
+        "quote": "Accordingly, we agree with the district court’s determination that this factor weighs in favor of the workers."
+      },
+      "skill": {
+        "finding": "employee",
+        "quote": "Accordingly, the fourth factor weighs in favor of the DSWs’ employee status."
+      },
+      "permanency": {
+        "finding": "neutral",
+        "quote": "The fifth factor is neutral."
+      }
+    }
+  }
+]

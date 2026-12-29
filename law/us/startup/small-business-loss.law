@@ -1,0 +1,84 @@
+law startup_loss "When a startup fails: ordinary losses under section 1244" of "United States".
+
+source s1244 "26 U.S.C. § 1244: losses on small business stock" url "https://uscode.house.gov/us/usc/t26/s1244/" file "sources/us/startup/usc-26-1244.txt".
+
+source r1244 "26 CFR § 1.1244(c)-2: small business corporation defined" url "https://www.ecfr.gov/current/title-26/section-1.1244(c)-2" file "sources/us/startup/cfr-26-1.1244(c)-2.txt".
+
+fact loss "the loss on the stock" : money, ask "How much did the person lose on the stock (what it cost less what they got; the whole cost if it is worthless)? Leave out money added later for which no shares were issued. If they gave property that was worth less than its cost for tax, take the value it had on that day in place of the cost.".
+fact other_1244 "other losses of this kind in the same year" : money, ask "How much other loss on section 1244 stock does the person report in the same year? ($0 if none)".
+fact joint "the person files a joint return with a spouse" or "the person does not file a joint return" : yes or no, ask "Does the person file a joint return for the year?".
+fact person_holder "the stock was issued to the person, or to a partnership in which they were a partner" or "the stock was bought from somebody else or belongs to a trust, an estate or a corporation" : yes or no, ask "Was the stock issued by the company directly to this person (or to a partnership of which they were a partner at that time)? Answer no for a trust, an estate or a corporation, and for stock got by gift, by inheritance or from another holder.".
+fact issued_for "the thing given for the stock" : one of "money or other property" or "work" or "other stock or securities, such as a note or a SAFE treated as a security", ask "What did the person give the company for the stock? (an invention, code or equipment is other property)".
+fact domestic "the company is a domestic corporation" or "the company is not a domestic corporation" : yes or no, ask "Is the company a corporation formed in the United States?".
+fact raised "all that the company had received for stock up to and with this issue" : money, ask "How much money and property had the company received for all its stock and as capital, from everybody, up to and including the issue of this stock? (loans do not count; property counts at what it cost for tax, less the debts that came with it)".
+fact named "the company named these shares in time as shares that count" or "the company did not name these shares as shares that count" : yes or no, ask "If the company passed $1,000,000 in the tax year of this issue: did it name these very shares as section 1244 stock in its records by the 15th day of the third month after that year (for no more than $1,000,000 less what it had received in earlier years)?".
+fact counting_rate "the part of the shares of that year that counts in hundredths of a percent" : count, ask "If the company passed $1,000,000 in the tax year of this issue and named no shares: take $1,000,000 less what it had received for stock and as capital in earlier tax years, and divide it by all that it received for stock and as capital in that tax year. What is the result in hundredths of a percent? (5000 for one half, 3333 for one third; 0 if it had already passed $1,000,000 in an earlier tax year)".
+given "A part is not more than the whole": counting_rate <= 10000.
+fact receipts_active "more than half of the receipts of the last five years came from the business" or "half or more of the receipts of the last five years came from rents, royalties, interest, dividends or securities" : yes or no, ask "In its last 5 tax years before the loss (or since it began, if it is younger), did more than half of the company's gross receipts come from its business, and not from royalties, rents, dividends, interest, annuities or sales of securities (of which only the gain counts)?".
+fact lost_money "the deductions of the company were higher than its income over that time" or "the income of the company was at least as high as its deductions over that time" : yes or no, ask "Over those years, were the company's deductions higher than its gross income? (leave out losses carried from other years and the special deduction for dividends received)".
+usually "the company did not name these shares": not named.
+usually "the person has no other loss of this kind in the same year": other_1244 = $0.
+
+define small_corporation "the company was small enough when it issued the stock" or "the company was too large when it issued the stock" : yes or no.
+  §1244(c)(3)(A) of s1244 "as a contribution to capital, and as paid-in surplus, does not exceed $1,000,000"
+    yes if raised <= $1,000,000.
+  §1.1244(c)-2(b)(2)(i) of r1244 "the corporation shall designate as section 1244 stock certain shares of post-November 1978 common stock issued for money or other property in the transitional year"
+    yes if named.
+  otherwise no.
+
+define receipts_ok "the condition on receipts is met" or "the condition on receipts is not met" : yes or no.
+  §1244(c)(1)(C) of s1244 "derived more than 50 percent of its aggregate gross receipts from sources other than royalties, rents, dividends, interests, annuities, and sales or exchanges of stocks or securities"
+    yes if receipts_active.
+  §1244(c)(2)(C) of s1244 "Paragraph (1)(C) shall not apply with respect to any corporation if"
+    yes if lost_money.
+  otherwise no.
+
+define is_1244 "the stock is section 1244 stock" or "the stock is not section 1244 stock" : yes or no.
+  §1244(c)(1) of s1244 "at the time such stock is issued, such corporation was a small business corporation"
+    yes if domestic and small_corporation and issued_for is "money or other property" and receipts_ok.
+  otherwise no.
+
+define counting_loss "the loss that counts under section 1244 before the yearly limit" : money.
+  §1244(a)(counts) of s1244 "In the case of an individual, a loss on section 1244 stock issued to such individual or to a partnership"
+    is loss if is_1244 and person_holder.
+  §1.1244(c)-2(b)(3)(iii) of r1244 "is allowed in an amount which bears the same ratio to the total loss sustained by the individual as"
+    is rounded nearest 1/10000 of [loss * counting_rate] if not is_1244 and not small_corporation and person_holder and domestic and issued_for is "money or other property" and receipts_ok.
+  otherwise is $0.
+
+define yearly_limit "the most ordinary loss for the year" : money.
+  §1244(b)(1) of s1244 "the aggregate amount treated by the taxpayer by reason of this section as an ordinary loss shall not exceed"
+    is $50,000 if not joint.
+  §1244(b)(2) of s1244 "$100,000, in the case of a husband and wife filing a joint return"
+    is $100,000 if joint.
+  otherwise silent.
+
+define limit_after_others "the limit that other losses leave" : money.
+  §1244(b)(others) of s1244 "For any taxable year the aggregate amount treated by the taxpayer by reason of this section as an ordinary loss"
+    is greater of [yearly_limit - other_1244] and $0 always.
+
+define ordinary_loss "the part that is an ordinary loss" : money.
+  §1244(a) of s1244 "In the case of an individual, a loss on section 1244 stock issued to such individual or to a partnership"
+    is lesser of counting_loss and limit_after_others always.
+define capital_loss "the part that stays a capital loss" : money.
+  §1244(a)(rest) of s1244 "be treated as a loss from the sale or exchange of a capital asset"
+    is [loss - ordinary_loss] always.
+
+claim couple "A couple that loses $100,000 of early money in a failed startup can deduct all of it from their wages" :
+  when is_1244 and person_holder and joint and loss = $100,000 and other_1244 = $0, then ordinary_loss = $100,000.
+claim seed_round "In a round that takes a new company from nothing to $2,000,000, half of a loss still counts when no shares were named" :
+  when raised = $2,000,000 and counting_rate = 5000 and not named and domestic and issued_for is "money or other property" and receipts_ok and person_holder and joint and other_1244 = $0 and loss = $100,000, then ordinary_loss = $50,000.
+claim too_large "Stock issued after the year in which the company passed $1,000,000 gives no ordinary loss" :
+  when raised > $1,000,000 and counting_rate = 0 and not named, then ordinary_loss = $0.
+claim sweat "Stock that a founder got for work counts" :
+  when issued_for is "work", then is_1244.
+claim secondary "Shares bought from a founder give an ordinary loss" :
+  when not person_holder and loss > $0, then ordinary_loss > $0.
+
+question "The round took the company over $1,000,000. Does my stock still count?" answers counting_loss, is_1244, ordinary_loss.
+question "My startup failed. How much of my loss can I deduct from my salary?" answers ordinary_loss, capital_loss.
+question "Is my stock section 1244 stock?" answers is_1244, small_corporation.
+
+omits "Shares issued early in the tax year in which a later issue took the company over $1,000,000: this file goes by what had come in up to the issue, as the statute says, while the regulation shares the $1,000,000 out among all shares of that tax year (26 CFR § 1.1244(c)-2(b)(3)(iii))".
+omits "When stock is worthless, and in which year the loss belongs".
+omits "A loss on a SAFE or a note that never became stock, and stock got in a reorganization or as a split of older stock".
+omits "The yearly limit of $3,000 for capital losses against other income, limits on business losses, and State tax".

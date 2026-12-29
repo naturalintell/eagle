@@ -1,0 +1,13 @@
+law gas_vault "Ventilating the underground vault of a gas station, mended" of "United States".
+source rule "49 CFR § 192.187: vaults, sealing, venting and ventilation" url "https://www.ecfr.gov/current/title-49/section-192.187" file "findings/gas-vault/cfr-49-192.187.txt".
+
+fact volume "the inside volume of the vault in cubic feet" : count, ask "How many cubic feet does the vault hold?".
+define ducts "the vault must be ventilated with two ducts" or "the vault may be sealed, vented or ventilated" : yes or no.
+  §192.187(a) of rule "When the internal volume exceeds 200 cubic feet (5.7 cubic meters):"
+    yes if volume > 200.
+  §192.187(b) of rule "When the internal volume is more than 75 cubic feet (2.1 cubic meters) but less than 200 cubic feet (5.7 cubic meters):"
+    no if volume > 75 and volume <= 200.
+  otherwise silent.
+given "the vault is large enough for the rule": volume > 75.
+question "Must the vault have two ducts?" answers ducts.
+omits "Vaults of 75 cubic feet or less, for which the section sets nothing, and the smaller vaults that are ventilated in the way of paragraph (c)".

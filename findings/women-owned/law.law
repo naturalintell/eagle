@@ -1,0 +1,20 @@
+law women_owned "Which businesses count as owned by women in loan data" of "United States".
+source rule "12 CFR § 1002.102: definitions" url "https://www.ecfr.gov/current/title-12/section-1002.102" file "findings/women-owned/cfr-12-1002.102.txt".
+source notes "12 CFR Part 1002, Supplement I: official interpretations" url "https://www.ecfr.gov/current/title-12/chapter-X/part-1002/appendix-Supplement%20I%20to%20Part%201002" file "findings/women-owned/cfr-12-1002-supp-1.txt".
+
+fact share "the share of the profits that goes to women" : percent, ask "What share of the net profits or losses goes to women?".
+given "women own or control more than half of the business": share >= 0 percent.
+
+define women_owned "the business is a women-owned business" or "the business is not a women-owned business" : yes or no.
+  §1002.102(s)(yes) of rule "more than 50 percent of its net profits or losses accrue to one or more women"
+    yes if share > 50 percent.
+  §1002.102(s)(no) of rule "more than 50 percent of its net profits or losses accrue to one or more women"
+    no if share <= 50 percent.
+  §comment-102(s)-1(yes) of notes "Second, 50 percent or more of the net profits or losses must accrue to one or more women."
+    yes if share >= 50 percent.
+  §comment-102(s)-1(no) of notes "If a business does not satisfy this second prong of the definition, it is not a women-owned business, regardless of whether it satisfies the first prong of the definition."
+    no if share < 50 percent.
+  otherwise silent.
+
+question "Is this a women-owned business?" answers women_owned.
+omits "The first test, on ownership or control. Businesses owned by members of minorities have the same two texts in § 1002.102(m) and comment 102(m)-1".

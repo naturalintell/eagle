@@ -1,0 +1,74 @@
+law ny_frontier "New York's law on frontier artificial intelligence (RAISE Act)" of "New York, United States".
+uses frontier_model.
+
+source raise "General Business Law, article 44-B (Laws of 2026, chapter 96)" url "https://legislation.nysenate.gov/pdf/bills/2025/S8828" file "sources/ai/new-york-raise-act.txt".
+
+fact in_new_york "a frontier model of the company is developed, offered or in use in New York" or "no frontier model of the company is developed, offered or in use in New York" : yes or no, ask "Is any of your frontier models developed, deployed or operating, in whole or in part, in New York State?".
+fact college "the work is academic research of an accredited college in New York" or "the work is not academic research of an accredited college in New York" : yes or no, ask "Is this academic research on AI models by an accredited college or university in New York State? (a company's research, or a college elsewhere, is not)".
+fact ny_framework "a framework that meets the New York act is on the company's website and is followed" or "no framework that meets the New York act is on the company's website, or it is not followed" : yes or no, ask "Has the company published a frontier AI framework, and does it follow it? It must say in detail how the company uses recognized standards, sets thresholds for catastrophic risk, limits such risk, reviews this before a release or wide internal use, uses outside assessors, updates the framework, secures unreleased model weights, handles safety incidents, enforces all this inside the company, and manages the risks of its own internal use.".
+fact ny_report "a transparency report for New York is published no later than the release" or "no transparency report for New York is published by the time of the release" : yes or no, ask "Is a transparency report published before or with the release: website, a way to contact the company, release date, languages, kinds of output, intended uses, and limits on use? (a large developer adds summaries of its assessments of catastrophic risk, their results, the part of outside evaluators, and other steps under its framework; a system card or model card may contain all this)".
+fact ny_statement "a current disclosure statement is filed with New York and the assessment is paid" or "no current disclosure statement is filed with New York, or the assessment is not paid" : yes or no, ask "Is a disclosure statement (names, addresses, owners, three contacts) on file with the office in the Department of Financial Services, renewed within two years and after any transfer of the model or material change, and the share of the office's costs paid?".
+fact ny_days_late "the number of days without a disclosure statement in New York" : count, ask "For how many days was a disclosure statement missing in New York, or false information in it not corrected?".
+usually "the work is not academic research of a New York college": not college.
+
+define ny_on "the New York act applies" or "the New York act does not apply" : yes or no.
+  §1425 of raise "This article shall only apply to frontier models that are developed, deployed, or operating in whole or in part in New York state."
+    yes if on_day on_or_after 2027-01-01 and in_new_york and frontier_developer.
+  §1426 of raise "to the extent such colleges and universities are engaging in academic research regarding artificial intelligence models"
+    despite §1425: no if college.
+  otherwise no.
+
+duty ny_publish_framework "the company must publish and follow a framework for the risks of its frontier models under New York law" or "New York asks for no framework"
+  must be done: ny_framework.
+  §1421(1) of raise "A large frontier developer shall write, implement, comply with, and clearly and conspicuously publish on its internet website a frontier AI framework"
+    yes if ny_on and large_developer.
+  otherwise no.
+
+duty ny_publish_report "the company must publish a transparency report with the release under New York law" or "New York asks for no transparency report"
+  must be done: ny_report.
+  §1421(3)(a) of raise "a frontier developer shall clearly and conspicuously publish on its internet website a transparency report"
+    yes if ny_on and deploying.
+  otherwise no.
+
+define ny_report_time "the time for the first report of the incident in New York" : hours.
+  §1422(3)(a) of raise "within seventy-two hours from a determination that a critical safety incident has occurred or within seventy-two hours of the frontier developer learning facts sufficient to establish a reasonable belief"
+    is 72 hours always.
+  §1422(3)(b) of raise "the frontier developer shall disclose that incident within twenty-four hours to an authority"
+    despite §1422(3)(a): is 24 hours if imminent.
+
+duty ny_report_incident "the company must report the incident in time under New York law" or "New York asks for no report"
+  must be done: report_after <= ny_report_time.
+  §1422(3) of raise "a frontier developer shall report any critical safety incident pertaining to one or more of its frontier models to the office"
+    yes if ny_on and incident.
+  otherwise no.
+
+duty ny_file "the company must have a disclosure statement on file in New York" or "New York asks for no disclosure statement"
+  must be done: ny_statement.
+  §1428(1) of raise "without having a current disclosure statement filed with the office and paying the required share"
+    yes if ny_on and large_developer.
+  otherwise no.
+
+define ny_frontier_fine "the highest civil penalty for one violation in New York" : money.
+  §1427(1) of raise "in an amount not to exceed one million dollars for a first violation and in an amount not to exceed three million dollars per subsequent violation"
+    is $1,000,000 if ny_on and large_developer and earlier_violations = 0.
+  §1427(1)(later) of raise "in an amount not to exceed three million dollars per subsequent violation"
+    is $3,000,000 if ny_on and large_developer and earlier_violations > 0.
+  otherwise is $0.
+
+define ny_daily "the penalty for the missing disclosure statement in New York" : money.
+  §1428(5)(a) of raise "a civil penalty of one thousand dollars for each day the entity fails to file a disclosure as required by this section"
+    is [$1,000 * ny_days_late] if breach of ny_file.
+  otherwise is $0.
+
+claim ny_year "A year without the disclosure statement costs $365,000, about a third of the highest penalty for one missed report" :
+  when breach of ny_file and ny_days_late = 365, then ny_daily = $365,000 and ny_frontier_fine >= $1,000,000.
+claim ny_new_year "Until December 31, 2026 the act asks for nothing" :
+  when on_day before 2027-01-01, then not ny_publish_framework and not ny_report_incident and not ny_file.
+
+question "Does New York's RAISE Act apply to us?" answers ny_on, ny_publish_framework, ny_publish_report, ny_file, ny_frontier_fine.
+question "How fast must we report a safety incident in New York?" answers ny_report_incident, ny_report_time.
+
+omits "What the framework, the reports and the disclosure statement must say; the review every year; 30 days to publish a material change; the ban on false statements; what may be blacked out".
+omits "The summary of the risks of internal use every three months (section 1422(2)); the renewal of the disclosure statement after a change of owner or a material change; the company's share of the office's costs".
+omits "The Empire AI consortium; reports under a federal rule that the office designates; the rules that the office may still make".
+omits "In imminent danger two reports are due: to an authority within 24 hours, and to the office within 72. Unpaid shares of the costs can be collected on top of the daily fine".

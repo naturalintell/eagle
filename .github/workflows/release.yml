@@ -1,0 +1,88 @@
+# Builds, tests and packs Eagle. On a tag such as v0.1.0 it also makes the release: that tag is the one step.
+#
+#   git tag v0.1.0 && git push origin v0.1.0
+#
+# A pull request and a push to main build on Linux, a tag on Linux and macOS. Nothing here publishes to PyPI or npm.
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.ref_type != 'tag' && github.event_name != 'workflow_dispatch' && '["ubuntu-22.04"]' || '["ubuntu-22.04", "macos-15"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The tag and the version agree
+        if: github.ref_type == 'tag'
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" lakefile.toml || { echo "lakefile.toml has another version than the tag $GITHUB_REF_NAME"; exit 1; }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/cache@v4
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', '**/*.lean', 'docs/LANGUAGE.md') }}
+
+      - run: lake build
+
+      - run: python3 tests/run.py
+
+      - name: Pack
+        run: python3 scripts/package.py
+
+      - name: The packages work in an empty folder
+        run: bash scripts/try_packages.sh
+
+      - name: The program runs on an older Linux, without anything installed
+        if: runner.os == 'Linux'
+        run: docker run --rm -v "$PWD/dist:/dist:ro" debian:11-slim sh -c 'mkdir /p && tar -xzf /dist/eagle-*-linux-x64.tar.gz -C /p && /p/eagle-*/bin/eagle-law laws cash'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eagle-${{ runner.os }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Check the checksums and make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          cat SHA256SUMS-* | sort -u > all && sha256sum -c all && rm all
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Eagle ${GITHUB_REF_NAME#v}" --notes "Information about the law, not legal advice. Have a lawyer check before you rely on an answer. How to install: docs/USE.md." ./*.tar.gz ./*.whl ./*.tgz SHA256SUMS-* install.sh

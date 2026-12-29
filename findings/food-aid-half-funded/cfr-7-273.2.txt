@@ -1,0 +1,11 @@
+7 CFR 273.2  § 273.2 Office operations and application processing.
+https://www.ecfr.gov/current/title-7/section-273.2
+Electronic Code of Federal Regulations, title 7, as amended through July 29, 2026 (bulk file of 22 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-7/ECFR-title7.xml)
+Retrieved 2026-12-27
+
+[...]
+(B) Any household (except those listed in paragraph (j)(2)(vii) of this section) in which all members receive or are authorized to receive non-cash or in-kind benefits or services from a program that is more than 50 percent funded with State money counted for MOE purposes under Title IV-A or Federal money under Title IV-A and that is designed to forward purposes one and two of the TANF block grant, as set forth in Section 401 of P.L. 104-193.
+[...]
+(ii) The State agency, at its option, may extend categorical eligibility to the following households only if doing so will further the purposes of the Food and Nutrition Act of 2008:
+(A) Any household (except those listed in paragraph (j)(2)(vii) of this section) in which all members receive or are authorized to receive non-cash or in-kind services from a program that is less than 50 percent funded with State money counted for MOE purposes under Title IV-A or Federal money under Title IV-A and that is designed to further purposes one and two of the TANF block grant, as set forth in Section 401 of P.L. 104-193. States must inform FNS of the TANF services under this paragraph that they are determining to confer categorical eligibility.
+[...]

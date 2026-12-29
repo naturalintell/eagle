@@ -1,0 +1,64 @@
+{
+ "rank": 51,
+ "provisions": [
+  [
+   "26 U.S.C. § 1202(b)(4)",
+   "https://uscode.house.gov/us/usc/t26/s1202/"
+  ]
+ ],
+ "kind": "design",
+ "says": "A founder with $10 million of gain on old shares and $10 million on new ones can keep $15 million free of tax if the old shares are sold in an earlier year, and only $10 million if the new ones are.",
+ "fault": [
+  "claim order is false"
+ ],
+ "who": "Founders, early employees and investors with shares of one company from before and after July 4, 2025, once the new ones are held for five years; $5 million of gain, about $1.2 million of federal tax. The $15 million grows with inflation from 2027.",
+ "outside": "old > $0 and new > $0 and new < $15,000,000 and [old + new] > $10,000,000",
+ "inner": [
+  "old_room"
+ ],
+ "cases": [
+  {
+   "facts": {
+    "old": "$10,000,000",
+    "new": "$10,000,000"
+   },
+   "answers": {
+    "total_old_first": "$15,000,000",
+    "total_new_first": "$10,000,000"
+   }
+  },
+  {
+   "facts": {
+    "old": "$4,000,000",
+    "new": "$5,000,000"
+   },
+   "answers": {
+    "total_old_first": "$9,000,000",
+    "total_new_first": "$9,000,000"
+   }
+  }
+ ],
+ "repair": "Measure both sales against one limit: old shares sold second up to $10,000,000 or what is left of the $15,000,000, whichever is less.",
+ "sources": [
+  {
+   "file": "usc-26-1202.txt",
+   "cite": "26 USC 1202",
+   "url": "https://uscode.house.gov/us/usc/t26/s1202/",
+   "pieces": [
+    [
+     "The term “applicable date” means",
+     "The term “applicable date” means"
+    ],
+    [
+     "(1) In general If the taxpayer has eligible gain",
+     "(B) 10 times the aggregate"
+    ],
+    [
+     "(4) Applicable dollar limit",
+     "(ii) the aggregate amount of eligible gain"
+    ]
+   ]
+  }
+ ],
+ "practice": "The order of sales is an open question among writers on tax; the arithmetic follows from the words."
+}

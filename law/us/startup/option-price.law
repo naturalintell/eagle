@@ -1,0 +1,85 @@
+law option_price "The price of options and section 409A" of "United States".
+
+source r409 "26 CFR § 1.409A-1: definitions" url "https://www.ecfr.gov/current/title-26/section-1.409A-1" file "sources/us/startup/cfr-26-1.409A-1.txt".
+source s409 "26 U.S.C. § 409A: deferred compensation" url "https://uscode.house.gov/us/usc/t26/s409A/" file "sources/us/startup/usc-26-409A.txt".
+
+fact is_iso "the option is an incentive stock option or comes from an employee stock purchase plan" or "the option is a nonstatutory option" : yes or no, ask "Is the option an incentive stock option (see the law iso), or one under an employee stock purchase plan of section 423? An option priced below the value of the share is not an incentive stock option, whatever the papers call it, unless the company tried in good faith to set the price at the value.".
+fact strike "the exercise price of one share" : money, ask "What is the exercise price per share? (if it can fall later, or if dividends are paid out on exercise, which count as a cut of the price: the lowest it can become)".
+fact fair_value "the fair market value of one share on the day of the grant" : money, ask "What was one share of this class (usually common stock) worth on the day of the grant: the value from the valuation, if that is still good? (not the price that investors paid for preferred stock, and nothing taken off because the shares are unvested)".
+fact number_fixed "the number of shares was fixed on the day of the grant" or "the number of shares was not fixed on the day of the grant" : yes or no, ask "Was the number of shares under the option fixed on the day of the grant? (vesting over time does no harm)".
+fact extra_deferral "the option lets income wait beyond the exercise" or "the option does not let income wait beyond the exercise" : yes or no, ask "Does the option have any feature that puts income off beyond the exercise, such as a right to be paid or taxed later? (getting unvested shares on an early exercise, or paying the price with old shares, is no such feature)".
+fact own_stock "the option is on common stock of the company the person works for, or of its parent" or "the option is on other stock" : yes or no, ask "Is the option on common stock of the company the person works for, or of a parent that holds at least 50 percent of it through each link of the chain (20 percent with a real business reason)? Answer no for a subsidiary or sister company, preferred stock, and stock that must be sold back at a price other than its value (unvested shares aside).".
+
+fact method "the way in which the value was found" : one of "an independent appraisal" or "a written report by a qualified person, for illiquid stock of a startup" or "a formula used for every sale of that stock" or "a guess of the board or the price of the last round", ask "How was the value found? An independent appraiser's report (a 409A valuation) is the first option. A written report by another qualified person is the second, only for stock that is not traded and has no put or call right (a right of first refusal and the buyback of unvested shares aside). A formula counts only if it is used for every sale to the company or to a holder of more than 10 percent. Everything else is the last option.".
+fact valued_on "the date of the valuation" : date, ask "As of which date is the valuation? (the valuation date that the report names, not the day on which it was signed or delivered)".
+fact option_granted_on "the date of the grant" : date, ask "On which date was the grant approved in full, with the person, the number of shares and the price? (not the date of the offer letter or the first day of work)".
+fact big_news "something that may change the value materially has happened since the valuation" or "nothing that may change the value materially has happened since the valuation" : yes or no, ask "Between the valuation and the day of the grant, did anything happen that may materially change the value: a term sheet, a new round, a large contract, a patent, a big lawsuit settled, an offer to buy the company?".
+fact old_business "the company has run a material business for ten years or more" or "the company has not run a material business for ten years" : yes or no, ask "Has the company (or a predecessor) run a material business for 10 years or more?".
+fact deal_near "a sale of the company within 90 days or an IPO within 180 days can be expected" or "no sale of the company within 90 days and no IPO within 180 days can be expected" : yes or no, ask "On the day of the grant, could one reasonably expect a change of control (also a sale of a large part of the assets) within 90 days or an IPO within 180 days?".
+fact qualified_valuer "the person who did it has about five years of experience in valuation or finance" or "the person who did it has no such experience" : yes or no, ask "Does the person who did the valuation have significant experience, generally five years or more, in valuing businesses, financial accounting, investment banking, private equity, secured lending, or the company's own line of business?".
+fact income_included "the income that must be reported because the rule was broken" : money, ask "If the rule was broken: how much is the vested part of the option worth above its price at the end of the year, less what was already taxed for it in earlier years?".
+given "The valuation comes first": valued_on on_or_before option_granted_on.
+
+define stale "the valuation is too old" or "the valuation is still good" : yes or no.
+  §1.409A-1(b)(5)(iv)(B)(1)(age) of r409 "the value was calculated with respect to a date that is more than 12 months earlier than the date for which the valuation is being used"
+    yes if option_granted_on after [valued_on + 12 months].
+  §1.409A-1(b)(5)(iv)(B)(1)(news) of r409 "fails to reflect information available after the date of the calculation that may materially affect the value of the corporation"
+    yes if big_news.
+  otherwise no.
+
+define valuation_until "the last day for a grant on this valuation if nothing material happens" : date.
+  §1.409A-1(b)(5)(iv)(B)(1)(until) of r409 "the value was calculated with respect to a date that is more than 12 months earlier than the date for which the valuation is being used"
+    is [valued_on + 12 months] always.
+
+define presumed_right "the value is presumed to be right" or "the value is not presumed to be right" : yes or no.
+  §1.409A-1(b)(5)(iv)(B)(2)(i) of r409 "A valuation of a class of stock determined by an independent appraisal"
+    yes if method is "an independent appraisal" and not stale.
+  §1.409A-1(b)(5)(iv)(B)(2)(ii) of r409 "A valuation based upon a formula"
+    yes if method is "a formula used for every sale of that stock" and not stale.
+  §1.409A-1(b)(5)(iv)(B)(2)(iii) of r409 "of illiquid stock of a start-up corporation"
+    yes if method is "a written report by a qualified person, for illiquid stock of a startup" and not stale and not old_business and not deal_near and qualified_valuer.
+  otherwise no.
+
+define strike_ok "the exercise price is at least the fair market value" or "the exercise price is below the fair market value" : yes or no.
+  §1.409A-1(b)(5)(i)(A)(1) of r409 "The exercise price may never be less than the fair market value of the underlying stock"
+    yes if strike >= fair_value.
+  otherwise no.
+
+define outside_409a "the option is outside section 409A" or "section 409A applies to the option" : yes or no.
+  §1.409A-1(b)(5)(i)(A) of r409 "An option to purchase service recipient stock does not provide for a deferral of compensation if"
+    yes if strike_ok and number_fixed and own_stock and not extra_deferral.
+  §1.409A-1(b)(5)(ii) of r409 "The grant of an incentive stock option as described in section 422"
+    yes if is_iso.
+  otherwise no.
+
+define extra_tax "the additional federal tax of the person who holds the option" : money.
+  §409A(a)(1)(B)(i)(II) of s409 "an amount equal to 20 percent of the compensation which is required to be included in gross income"
+    is rounded nearest 20 percent of income_included if not outside_409a.
+  otherwise is $0.
+
+define burden "the IRS must show that the valuation was grossly unreasonable" or "the company must show that its value was reasonable" : yes or no.
+  §1.409A-1(b)(5)(iv)(B)(2) of r409 "the Commissioner may rebut such a presumption upon a showing that either the valuation method or the application of such method was grossly unreasonable"
+    yes if presumed_right.
+  otherwise no.
+
+claim year_old "An independent valuation protects for a full year" :
+  when method is "an independent appraisal" and option_granted_on on_or_before [valued_on + 12 months], then presumed_right.
+claim fresh "An independent valuation of last week protects, even after a term sheet" :
+  when method is "an independent appraisal" and valued_on = [option_granted_on - 7 days] and big_news, then presumed_right.
+claim cent "A price one cent too low brings the whole option under section 409A" :
+  when strike = [fair_value - $0.01] and not is_iso, then not outside_409a.
+claim employee_pays "The company pays the extra tax of 20 percent" :
+  when not outside_409a, then extra_tax = $0.
+claim last_round "The price of the last round is a safe value" :
+  when method is "a guess of the board or the price of the last round", then presumed_right.
+
+question "Is our 409A valuation still good for a grant today, and until when?" answers presumed_right, stale, valuation_until.
+question "What happens if my option was priced too low?" answers outside_409a, extra_tax.
+question "Do we need an outside valuation firm?" answers presumed_right, burden.
+
+omits "When a formula can be used: not for shares that can be passed on freely, and only when the company uses it for every such sale".
+omits "The rest of the tax: the income itself, interest at the underpayment rate plus one point, and the additional tax that some States add (California does)".
+omits "Changes to an option after the grant (a lower price, a longer term), which can count as a new grant".
+omits "Plans that keep to the fixed payment times of section 409A, for which a low price does no harm; and the ways to correct a price".
+omits "The standards for an appraisal under section 401(a)(28)(C), stock with put or call rights, and stock that is traded".
+omits "Severance, bonuses, RSUs and other pay that section 409A also covers".

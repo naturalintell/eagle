@@ -1,0 +1,23 @@
+{
+  "name": "eagle-law",
+  "displayName": "Eagle: law as code",
+  "description": "Colours for .law files, and mistakes and wrong quotes shown where they are.",
+  "version": "0.1.0",
+  "publisher": "naturalintell",
+  "repository": "https://github.com/naturalintell/eagle",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages", "Linters"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:eagle-law"],
+  "capabilities": { "untrustedWorkspaces": { "supported": "limited", "description": "Colours only: checking a file starts a program." } },
+  "contributes": {
+    "languages": [{ "id": "eagle-law", "aliases": ["Eagle law"], "extensions": [".law"], "configuration": "./language.json" }],
+    "grammars": [{ "language": "eagle-law", "scopeName": "source.eagle-law", "path": "./syntaxes/law.tmLanguage.json" }],
+    "configuration": {
+      "title": "Eagle",
+      "properties": {
+        "eagle.program": { "type": "string", "default": "", "scope": "machine", "description": "The eagle program. Empty: the one built in this folder, the installed one in ~/.eagle, or eagle-law on the PATH." }
+      }
+    }
+  }
+}

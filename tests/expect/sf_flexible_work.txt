@@ -1,0 +1,4 @@
+gap  # the last day to ask for a review, where nothing was refused
+gap  # the same for the meeting
+gap  # the same for the final decision
+false inconvenient  # An employer may refuse remote work to a parent because it prefers people in the office

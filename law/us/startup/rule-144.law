@@ -1,0 +1,108 @@
+law resale "Reselling restricted stock under Rule 144" of "United States".
+
+source r144 "17 CFR § 230.144: Rule 144" url "https://www.ecfr.gov/current/title-17/section-230.144" file "sources/us/startup/cfr-17-230.144.txt".
+
+fact affiliate "the seller controls the company, or did so in the last three months" or "the seller has not controlled the company in the last three months" : yes or no, ask "Is the seller an affiliate of the company, or were they one in the last three months (a director, an executive officer or a large holder usually is)?".
+fact reporting "the company has filed SEC reports for at least ninety days" or "the company has not filed SEC reports for ninety days" : yes or no, ask "Has the company been subject to SEC reporting for at least 90 days (that is, is it public)?".
+fact reports_complete "the public information about the company is complete and current" or "the public information about the company is not complete and current" : yes or no, ask "Has the company filed all its reports of the last 12 months, with their interactive data files (Form 8-K aside)? (for a company that does not report: is the information for dealers under Rule 15c2-11 public?)".
+fact shell "the company is or once was a shell company" or "the company was never a shell company" : yes or no, ask "Is the company, or was it ever, a shell: no or nominal operations, and no or nominal assets other than cash (for example before a SPAC merger)? A startup that really runs a business is not one, however small.".
+fact shell_cured "a former shell has reported fully and its Form 10 information is a year old" or "the conditions for a former shell are not met" : yes or no, ask "If it was a shell: has it stopped being one, does it report and has it filed all reports of 12 months, and has a year passed since it filed Form 10 information?".
+
+fact how_got "the way in which the seller got the shares" : one of "bought or granted as stock" or "converted from other securities of the company with nothing added, such as a SAFE, a note or preferred stock" or "a cashless exercise of a warrant that was bought" or "an exercise of an employee option", ask "How did the seller get the shares? A warrant exercised for cash counts as the first option; shares from a stock split or dividend as the second; an employee option is the last one, also when exercised without cash.".
+fact paid_on "the date on which the shares were fully paid" : date, ask "On which date were the shares acquired from the company and fully paid (for an option: exercised and paid)? If the seller bought them from another holder: the last date on which the company or an affiliate of it (a director, an executive officer, a controlling holder) sold them; the time of outside holders since then counts.".
+fact first_paid_on "the date on which the converted security or the warrant was bought and paid" : date, ask "On which date was the original security (the note, the SAFE, the preferred stock or the warrant) bought and fully paid?".
+given "The original security came first": first_paid_on on_or_before paid_on.
+fact resale_on "the date of the planned sale" : date, ask "On which date does the seller want to sell?".
+
+fact selling "the number of shares to be sold with those sold in the last three months" : count, ask "How many shares of the class does the seller want to sell, counting those sold in the last three months? Add sales by a spouse or relatives in the same home, by trusts, estates and companies in which they hold 10 percent or more or that they manage as trustee, and by people to whom the seller gave shares in the last six months (one year if the company does not report). Leave out shares sold under a registration statement, under Regulation A, abroad under Regulation S, or privately.".
+fact outstanding "the number of shares of the class outstanding" : count, ask "How many shares of the class are outstanding, by the company's latest published report?".
+fact weekly_volume "the average number of shares traded in a week" : count, ask "How many shares of the class were traded per week on average in the four calendar weeks before Form 144 is filed, or before the order if none is needed (0 if it is not listed)?".
+fact sold_before "the shares of the class sold in the last three months" : count, ask "How many shares of the class did the seller, with the relatives, trusts, companies and recipients of gifts that count with them, already sell in the three months before the day of the sale (0 if none)?".
+fact price_of_all "the price of all those shares" : money, ask "What is the total price of those shares, those of the last three months included?".
+fact proper_manner "the sale goes through a broker or a market maker without soliciting buyers" or "the sale does not go through a broker or a market maker in the usual way" : yes or no, ask "Is the sale made in an ordinary broker's trade, with a market maker or as a riskless principal trade, without looking for buyers and without paying anybody more than the usual commission?".
+fact form_144 "Form 144 has been filed" or "Form 144 has not been filed" : yes or no, ask "Has the seller filed Form 144, at the latest when the order is placed?".
+
+define held_from "the date from which the time of holding counts" : date.
+  §144(d)(1)(iii) of r144 "the holding period shall not begin until the full purchase price or other consideration is paid or given by the person acquiring the securities"
+    is paid_on if how_got is "bought or granted as stock".
+  §144(d)(3)(ii) of r144 "the newly acquired securities shall be deemed to have been acquired at the same time as the securities surrendered for conversion or exchange"
+    is first_paid_on if how_got is "converted from other securities of the company with nothing added, such as a SAFE, a note or preferred stock".
+  §144(d)(3)(x) of r144 "solely upon cashless exercise of options or warrants issued by the issuer, the newly acquired securities shall be deemed to have been acquired at the same time as the exercised options or warrants"
+    is first_paid_on if how_got is "a cashless exercise of a warrant that was bought".
+  §144(d)(3)(x)(note) of r144 "as in the case of employee stock options, the newly acquired securities shall be deemed to have been acquired at the time the options or warrants are exercised"
+    is paid_on if how_got is "an exercise of an employee option".
+  otherwise silent.
+
+define first_day "the first day on which the time of holding is long enough" : date.
+  §144(d)(1)(i) of r144 "a minimum of six months must elapse between the later of the date of the acquisition of the securities from the issuer, or from an affiliate of the issuer, and any resale of such securities"
+    is [held_from + 6 months] if reporting.
+  §144(d)(1)(ii) of r144 "a minimum of one year must elapse between the later of the date of the acquisition of the securities from the issuer, or from an affiliate of the issuer, and any resale of such securities"
+    is [held_from + 1 year] if not reporting.
+  otherwise silent.
+
+define information_ok "the condition on public information is met" or "the condition on public information is not met" : yes or no.
+  §144(c) of r144 "Adequate current public information with respect to the issuer of the securities must be available"
+    yes if reports_complete.
+  §144(b)(1)(ii) of r144 "if the condition of paragraph (d) of this section is met"
+    yes if not affiliate and not reporting.
+  §144(b)(1)(i) of r144 "provided a period of one year has elapsed since the later of the date the securities were acquired from the issuer or from an affiliate of the issuer"
+    yes if not affiliate and resale_on on_or_after [held_from + 1 year].
+  otherwise no.
+
+define one_percent "one percent of the class" : count.
+  §144(e)(1)(i) of r144 "One percent of the shares or other units of the class outstanding as shown by the most recent report or statement published by the issuer"
+    is rounded down 1 percent of outstanding always.
+define volume_limit "the most shares that an affiliate may sell in three months" : count.
+  §144(e)(1) of r144 "together with all sales of securities of the same class sold for the account of such person within the preceding three months, shall not exceed the greatest of"
+    is greater of one_percent and weekly_volume always.
+
+define shares_left "the shares that an affiliate may still sell now" : count.
+  §144(e)(1)(rest) of r144 "together with all sales of securities of the same class sold for the account of such person within the preceding three months, shall not exceed the greatest of"
+    is greater of [volume_limit - sold_before] and 0 always.
+
+define shell_ok "the history of the company as a shell does not stop the sale" or "the history of the company as a shell stops the sale" : yes or no.
+  §144(i)(1) of r144 "This section is not available for the resale of securities initially issued by an issuer defined below"
+    no if shell.
+  §144(i)(2) of r144 "then those securities may be sold subject to the requirements of this section after one year has elapsed"
+    despite §144(i)(1): yes if shell_cured.
+  otherwise yes.
+
+define form_144_needed "Form 144 is needed" or "Form 144 is not needed" : yes or no.
+  §144(h)(1) of r144 "exceeds 5,000 shares or other units or has an aggregate sale price in excess of $50,000, a notice on Form 144 (§ 239.144 of this chapter) shall be filed"
+    yes if affiliate and (selling > 5000 or price_of_all > $50,000).
+  otherwise no.
+
+duty file_144 "the seller must file Form 144" or "the seller need not file Form 144"
+  must be done: form_144.
+  §144(h) of r144 "a notice on Form 144 (§ 239.144 of this chapter) shall be filed electronically with the Commission"
+    yes if form_144_needed.
+  otherwise no.
+
+define may_sell "Rule 144 covers the sale" or "Rule 144 does not cover the sale" : yes or no.
+  §144(b)(1) of r144 "any person who is not an affiliate of the issuer at the time of the sale, and has not been an affiliate during the preceding three months, who sells restricted securities of the issuer for his or her own account shall be deemed not to be an underwriter"
+    yes if not affiliate and resale_on on_or_after first_day and information_ok and shell_ok.
+  §144(b)(2) of r144 "shall be deemed not to be an underwriter of those securities within the meaning of section 2(a)(11) of the Act if all of the conditions of this section are met"
+    yes if affiliate and resale_on on_or_after first_day and information_ok and shell_ok and selling <= volume_limit and proper_manner and not breach of file_144.
+  otherwise no.
+
+claim safe_tacks "Shares from a SAFE count from the day the SAFE was paid, not from the priced round" :
+  when how_got is "converted from other securities of the company with nothing added, such as a SAFE, a note or preferred stock", then held_from = first_paid_on.
+claim option_wait "Time during which an employee only held the option counts" :
+  when how_got is "an exercise of an employee option" and first_paid_on before paid_on, then held_from = first_paid_on.
+claim year_enough "For somebody outside a private company, a year of holding is always enough" :
+  when not affiliate and not reporting and resale_on on_or_after [held_from + 1 year] and not shell, then may_sell.
+claim founder_sale "A founder on the board can sell everything a year after the IPO" :
+  when affiliate and reporting and reports_complete and proper_manner and form_144 and outstanding >= 1000000 and resale_on on_or_after [held_from + 1 year] and not shell, then may_sell.
+claim private_affiliate "In a private company without public information, a director can never use Rule 144" :
+  when affiliate and not reporting and not reports_complete, then not may_sell.
+
+question "When can I sell my startup shares?" answers first_day, may_sell.
+question "How many shares can a founder sell after the IPO?" answers volume_limit, form_144_needed.
+question "How many more shares can an affiliate sell now?" answers shares_left, volume_limit.
+question "Does the time I held my option or my SAFE count?" answers held_from.
+
+omits "Limits by contract: lock-up agreements, rights of first refusal, bylaws and the insider trading policy of the company, which often matter more".
+omits "Other ways to resell a private company's shares, such as sales to accredited investors under section 4(a)(7) or privately between holders".
+omits "Payment with a promissory note, gifts, trusts, estates, pledges, holding companies and mergers, for which the time of holding is counted in special ways".
+omits "Debt securities; persons who sell together; volume reported under a consolidated plan; and Rule 701 shares after an IPO, for which some conditions fall away".
+omits "State law on resales, and the sale of shares that were registered".

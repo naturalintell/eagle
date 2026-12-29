@@ -1,0 +1,91 @@
+law ca_generative_ai "Generative AI for the public in California" of "California, United States".
+uses company.
+
+-- Two acts for whoever offers a generative system to the public: the California AI Transparency Act (marks in pictures, video and
+-- sound; operative August 2, 2026, until SB 1000 of September 30, 2026 only for systems
+-- with more than a million users in a month) and AB 2013 (what the training data were).
+
+source sb942 "Business and Professions Code, sections 22757 to 22757.6 (California AI Transparency Act)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22757.3." file "sources/us-ca/bpc-22757.txt".
+source sb942_2024 "Business and Professions Code, sections 22757.1 to 22757.5, as operative from August 2 to September 29, 2026 (SB 942 and AB 853)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22757.1." file "sources/us-ca/bpc-22757-2026.txt".
+source ab2013 "Civil Code, sections 3110 and 3111 (AB 2013)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=3111." file "sources/us-ca/civ-3110.txt".
+
+fact makes_genai "the company makes, or substantially changes, a generative AI system that people in California can use" or "the company makes no generative AI system that people in California can use" : yes or no, ask "Does the company make a generative AI system that the public in California can use, for free or for money, or change one substantially (fine-tuning that changes what it can do counts)? Only using somebody else's system, or making one only for affiliated companies: no.".
+fact system_users "the number of visitors or users of the system in a month" : count, ask "How many visitors or users does the company's generative AI system have in a month (the largest one, if there are several)? This matters only for days before September 30, 2026.".
+fact makes_media "the system makes pictures, video or sound" or "the system makes only text" : yes or no, ask "Can the system make or change pictures, video or sound? Only cropping, resizing, brightness or color, sharpening, converting or removing noise: no.".
+fact only_games "the product is only a video game without content from users" or "the product is more than a video game" : yes or no, ask "Is the product only a video game without content from users?".
+fact hidden_mark "every picture, video and sound from the system carries a hidden mark with the maker, the system, the time and an identifier" or "pictures, video and sound from the system carry no such hidden mark" : yes or no, ask "Does everything that the system makes or changes in pictures, video or sound carry a hidden mark, as far as technically feasible, that is very hard to remove and tells (itself or by a link) the maker, the system and version, the time, a unique identifier, and whether the system made or changed it?".
+fact free_tool "a free public tool shows whether something was made by the system" or "no free public tool shows whether something was made by the system" : yes or no, ask "Is there a free public tool, yours or somebody else's that you lead users to, that takes an upload or a link and tells whether a picture, video or sound was made or changed by your system?".
+fact sites_users "the largest number of users in a month of the company's platform for other people's content" : count, ask "How many different users in a month did the company's public social network, file-sharing service, messaging service for more than 100 people at once, or search engine have at most in the last 12 months (0 if there is none)? Internet access and phone services do not count.".
+fact shows_origin "the platform finds and shows where content comes from" or "the platform does not find and show where content comes from" : yes or no, ask "Does the platform detect data about the origin of content, show users whether it was made by AI or by a camera, let them inspect the data, and leave the data in place?".
+fact mark_days "the number of days in violation" : count, ask "On how many days was the rule broken?".
+fact released "the day on which the system, or its latest substantial change, was released" : date, ask "On what day was the system, or its latest substantial change, released?".
+fact special_use "the system only serves security, flying aircraft or national defense" or "the system does not only serve security, flying aircraft or national defense" : yes or no, ask "Is the only purpose of the system security and integrity, the operation of aircraft in the national airspace, or national security or defense for a federal agency only?".
+fact data_page "the company's website describes the data used to train the system" or "the company's website does not describe the data used to train the system" : yes or no, ask "Does the company's website describe the training data: sources or owners, purpose, amount and types, copyrights, whether bought or licensed, personal and aggregate data, cleaning, when collected, when first used, synthetic data?".
+usually "the product is more than a video game": not only_games.
+usually "the system does not only serve security, flying aircraft or national defense": not special_use.
+
+define provider "the company is a covered provider under the AI Transparency Act" or "the company is not a covered provider under the AI Transparency Act" : yes or no.
+  §22757.1(e) of sb942 "means a person that creates, codes, or otherwise produces a generative artificial intelligence system that is publicly"
+    yes if makes_genai and on_day on_or_after 2026-09-30.
+  §22757.1(d) of sb942_2024 "a generative artificial intelligence system that has over 1,000,000 monthly visitors or users and is publicly accessible"
+    yes if makes_genai and system_users > 1000000 and on_day on_or_after 2026-08-02 and on_day before 2026-09-30.
+  §22757.5(a) of sb942 "This chapter does not apply to any product, service, internet website, or application that provides exclusively non-user-generated videogames."
+    despite §22757.1(e), §22757.1(d): no if only_games.
+  otherwise no.
+
+duty mark_content "the company must put a hidden mark into every picture, video and sound that its system makes" or "the company need not mark what its system makes"
+  must be done: hidden_mark.
+  §22757.3(a) of sb942 "a covered provider shall include a latent disclosure that meets all of the following criteria in any image, video, or audio content"
+    yes if provider and makes_media and on_day on_or_after 2026-09-30.
+  §22757.3(b) of sb942_2024 "A covered provider shall include a latent disclosure in AI-generated image, video, or audio content"
+    yes if provider and makes_media and on_day before 2026-09-30.
+  otherwise no.
+
+duty offer_tool "the company must offer a free tool that recognizes what its system made" or "the company need not offer a tool that recognizes what its system made"
+  must be done: free_tool.
+  §22757.2(a) of sb942 "A covered provider shall make available a disclosure verification tool at no cost to the user"
+    yes if provider and makes_media and on_day on_or_after 2026-09-30.
+  §22757.2(a)(2024) of sb942_2024 "A covered provider shall make available an AI detection tool at no cost to the user"
+    yes if provider and makes_media and on_day before 2026-09-30.
+  otherwise no.
+
+duty show_origin "the platform must find and show where content comes from" or "the rules for large platforms do not apply"
+  must be done: shows_origin.
+  §22757.3.1(a) of sb942 "A large online platform shall do all of the following:"
+    yes if on_day on_or_after 2027-01-01 and sites_users > 2000000 and not only_games.
+  otherwise no.
+
+define mark_fine "the civil penalty under the AI Transparency Act for one kind of violation" : money.
+  §22757.4(a)(1) of sb942 "in the amount of five thousand dollars ($5,000) per violation"
+    is [$5,000 * mark_days] if breach of mark_content or breach of offer_tool or breach of show_origin.
+  otherwise is $0.
+  
+duty describe_training "the company must publish what data trained the system" or "the company need not publish what data trained the system"
+  must be done: data_page.
+  §3111 of ab2013 "or a substantial modification to a generative artificial intelligence system or service, released on or after January 1, 2022, is made publicly available to Californians for use, regardless of whether the terms of that use include compensation"
+    yes if makes_genai and on_day on_or_after 2026-01-01 and released on_or_after 2022-01-01.
+  §3111(b) of ab2013 "A developer shall not be required to post documentation regarding the data used to train a generative artificial intelligence system or service for any of the following"
+    despite §3111: no if special_use.
+  otherwise no.
+
+claim tiny "A company must have more than a million users before it has to mark what its system makes" :
+  when mark_content and on_day on_or_after 2026-09-30, then system_users > 1000000.
+claim small_in_august "Until September 29, 2026 only the maker of a system with more than a million users in a month had to mark what it makes" :
+  when on_day on_or_before 2026-09-29 and system_users <= 1000000, then not mark_content and not offer_tool.
+claim month "A month without the hidden mark costs $150,000" :
+  when breach of mark_content and mark_days = 30, then mark_fine = $150,000.
+claim text_only "A system that only writes text needs no mark, but its training data must be described" :
+  when makes_genai and not makes_media and not special_use and on_day on_or_after 2026-08-02 and released on_or_after 2022-01-01,
+  then not mark_content and describe_training.
+
+question "Do we have to mark what our AI makes?" answers provider, mark_content, offer_tool, mark_fine.
+question "Do we have to say what data we trained on?" answers describe_training.
+question "Which of California's rules on generative AI apply to us?" answers provider, mark_content, offer_tool, show_origin, describe_training.
+
+omits "What the mark and the tool must be able to do, which is asked for only as far as technically feasible; privacy of users of the tool".
+omits "From August 2 to September 29, 2026: the duty of the largest makers to offer their users a visible mark as well, the exception for films, television and streaming besides video games, and other rules on licenses. A lawsuit begun before September 30, 2026 ends if the act of that day no longer forbids the conduct (section 22757.4(c))".
+omits "Licenses: whoever licenses a system must tell the licensee about the act and, on learning that the licensee removed the marks, end the license or give notice within 72 hours; the licensee then has 96 hours to repair and report".
+omits "Sites that offer models for download (from January 1, 2027) and makers of cameras and recorders (from January 1, 2028); assistive technology until January 1, 2029".
+omits "Each day counts as one violation; two broken duties on one day are two violations, so the ceiling can be higher. AB 2013 names no penalty of its own; whether other laws, such as the Unfair Competition Law, enforce it is not covered".
+omits "The duty of the Transparency Act to offer a tool for checking is read as reaching only systems that make pictures, video or sound".
+omits "The Transparency Act speaks of whoever creates, codes or otherwise produces a system; only the act on training data names substantial changes. This file asks one question for both".

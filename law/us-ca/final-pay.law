@@ -1,0 +1,69 @@
+law final_pay "Final pay when a job ends" of "California, United States".
+
+source labor "Labor Code, sections 201 to 203" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=201." file "sources/us-ca/labor-201-203.txt".
+source r13520 "8 CCR § 13520: what a willful failure to pay is" url "https://www.dir.ca.gov/t8/13520.html" file "sources/us-ca/regs/ccr-8-13520.txt".
+case mamika "Mamika v. Barca" cited "68 Cal.App.4th 487 (1998)" court "Court of Appeal of California, Third Appellate District" decided 1998-12-03 url "https://static.case.law/cal-app-4th/68/cases/0487-01.json" file "sources/cases/us/mamika.txt".
+
+fact dismissed "the employer ended the job" or "the employee quit" : yes or no, ask "Did the employer end the job (a layoff counts)? (no: the person quit)".
+fact ended "the day the job ended" : date, ask "On what day did the job end?".
+fact quit_notice "the notice that the employee gave before quitting" : days, ask "If the person quit, how many days before the last day did they give notice (72 hours are 3 days; 0 if none)?".
+fact paid_on "the day the final wages were paid in full" : date, ask "On what day were all final wages paid, unused vacation included, unused sick leave and repaid expenses not (or today's date, if they still are not)? If it came in parts: the day of the last part. If the person quit without notice and asked for payment by mail: the day of mailing.".
+fact wilful "the employer knowingly paid late, with no good-faith dispute that any wages were due" or "there was a good-faith dispute that any wages were due" : yes or no, ask "Did the employer simply not pay on time, without a reasonable ground, backed by some evidence, why NO wages were due at all? Yes if it never disputed that it owed the money, or was slow, forgot, or was short of money; bad intent is not needed. A dispute about one part does not excuse late payment of the rest: yes.".
+fact cut_short "the person sued for the wages, or refused or avoided the payment, before the wages were paid" or "the person neither sued for the wages nor refused or avoided the payment before they were paid" : yes or no, ask "Before the wages were paid, did the person sue for them in court, or avoid or refuse payment of the full amount, penalty so far included? (A claim to the Labor Commissioner is not a court action; refusing a part payment does not count.)".
+fact stopped "the first day of that lawsuit or refusal" : date, ask "If the person sued, or refused or avoided the payment: on what day did that first happen?".
+fact daily_wage "the daily wage" : money, ask "What are the full wages for one regular working day (for a salary: the year's pay divided by 260)? Take the whole day's pay even if only a small part was unpaid; Eagle counts the days, weekends included.".
+
+given "the final wages are paid after the job ends": ended on_or_before paid_on.
+given "a lawsuit or refusal before payment is no later than the payment": not cut_short or stopped on_or_before paid_on.
+usually "the person neither sued for the wages nor refused or avoided the payment": not cut_short.
+
+define due "the day the final wages are due" : date.
+  §201(a) of labor "If an employer discharges an employee, the wages earned and unpaid at the time of discharge are due and payable immediately"
+    is ended if dismissed.
+  §202(a) of labor "his or her wages shall become due and payable not later than 72 hours thereafter, unless the employee has given 72 hours previous notice of his or her intention to quit"
+    is [ended + 3 days] if not dismissed and quit_notice < 3 days.
+  §202(a)(notice) of labor "in which case the employee is entitled to his or her wages at the time of quitting"
+    is ended if not dismissed and quit_notice >= 3 days.
+  otherwise silent.
+
+define days_late "the days that the final wages were late" : days.
+  §203(a) of mamika "Penalties accrue not only on the days that the employee might have worked, but also on nonworkdays."
+    is greater of [paid_on - due] and 0 days always.
+
+define penalty_days "the days that the penalty counts, weekends included" : days.
+  §203(a)(count) of labor "the wages of the employee shall continue as a penalty from the due date thereof at the same rate until paid or until an action therefor is commenced; but the wages shall not continue for more than 30 days"
+    is lesser of days_late and 30 days if wilful and not cut_short.
+  §203(a)(count)(until) of labor "until paid or until an action therefor is commenced"
+    is lesser of lesser of days_late and greater of [stopped - due] and 0 days and 30 days if wilful and cut_short.
+  otherwise is 0 days.
+
+define penalty_ends "the day on which the penalty stops growing at the latest" : date.
+  §203(a)(ends) of labor "but the wages shall not continue for more than 30 days"
+    is [due + 30 days] always.
+
+define penalty "the penalty owed for paying late" : money.
+  §203(a) of labor "the wages of the employee shall continue as a penalty from the due date thereof at the same rate until paid or until an action therefor is commenced; but the wages shall not continue for more than 30 days"
+    is [daily_wage * number of days in lesser of days_late and 30 days] if wilful and not cut_short.
+  §13520 of r13520 "a good faith dispute that any wages are due will preclude imposition of waiting time penalties under Section 203"
+    is $0 if not wilful.
+  §203(a)(until) of labor "until paid or until an action therefor is commenced"
+    is [daily_wage * number of days in lesser of lesser of days_late and greater of [stopped - due] and 0 days and 30 days] if wilful and cut_short.
+  otherwise is $0.
+
+duty pay_on_time "the employer must pay all final wages by the due date" or "the employer need not pay final wages by a due date"
+  must be done: paid_on on_or_before due.
+  §201(a) of labor "If an employer discharges an employee, the wages earned and unpaid at the time of discharge are due and payable immediately"
+    yes if dismissed.
+  §202(a) of labor "his or her wages shall become due and payable not later than 72 hours thereafter, unless the employee has given 72 hours previous notice of his or her intention to quit"
+    yes if not dismissed.
+  otherwise no.
+
+claim cap_30 "The penalty is never more than 30 days of wages" :
+  then penalty <= [30 * daily_wage].
+
+question "My last pay came late: what am I owed?" answers penalty, penalty_days, days_late, due, penalty_ends.
+question "Is it illegal to pay the last wages late?" answers pay_on_time.
+
+omits "Seasonal work in canning and drying, film, oil drilling and live events; state employees; pay by mail; written contracts for a definite period".
+omits "Employees of a city, a county or another municipal corporation, to whom these sections do not apply; workers of a temporary-services agency; print shoots".
+omits "A person who refused the payment and asked for it again later: the days after that".

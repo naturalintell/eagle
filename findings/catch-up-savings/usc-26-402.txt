@@ -1,0 +1,13 @@
+26 U.S.C. 402  Taxability of beneficiary of employees’ trust
+https://uscode.house.gov/us/usc/t26/s402/
+United States Code, release point 119-162not155 (https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_uscAll@119-162not155.zip)
+Retrieved 2026-12-27
+
+[...]
+(g) Limitation on exclusion for elective deferrals
+(1) In general
+(A) Limitation
+Notwithstanding subsections (e)(3) and (h)(1)(B), the elective deferrals of any individual for any taxable year shall be included in such individual’s gross income to the extent the amount of such deferrals for the taxable year exceeds the applicable dollar amount. The preceding sentence shall not apply to the portion of such excess as does not exceed the designated Roth contributions of the individual for the taxable year.
+(B) Applicable dollar amount
+For purposes of subparagraph (A), the applicable dollar amount is $15,000.
+[...]

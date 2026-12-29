@@ -1,0 +1,100 @@
+law ca_leave "Family and medical leave in California" of "California, United States".
+uses company.
+
+-- Three laws protect a job during a leave. The federal act needs 50 employees nearby; the State's Family Rights Act five; the
+-- State's pregnancy leave five and no time on the job. Each has its own count of weeks, and a leave counts only against the
+-- laws whose reasons it falls under.
+
+source cfra "Government Code, section 12945.2 (California Family Rights Act)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=12945.2." file "sources/us-ca/gov-12945.2.txt".
+source r11087 "2 CCR § 11087(f): who is eligible (California Family Rights Act regulations)" url "https://calcivilrights.ca.gov/wp-content/uploads/sites/32/2022/01/Final-Text-of-Changes-Without-Regulatory-Effect-to-the-California-Family-Rights-Act-Regulations.pdf" file "sources/us-ca/regs/cfra-11087-f.txt".
+source pdl "Government Code, section 12945 (pregnancy)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=12945." file "sources/us-ca/gov-12945.txt".
+source s2611 "29 U.S.C. § 2611 (Family and Medical Leave Act)" url "https://www.govinfo.gov/content/pkg/USCODE-2024-title29/html/USCODE-2024-title29-chap28-subchapI-sec2611.htm" file "sources/us-ca/federal/usc-29-2611.txt".
+source s2612 "29 U.S.C. § 2612 (Family and Medical Leave Act)" url "https://www.govinfo.gov/content/pkg/USCODE-2024-title29/html/USCODE-2024-title29-chap28-subchapI-sec2612.htm" file "sources/us-ca/federal/usc-29-2612.txt".
+
+fact near_50 "the number of employees within 75 miles of the workplace" : count, ask "How many people does the employer have within 75 miles of this person's workplace, part-timers included (for remote work: of the office from which they get their work)?".
+fact hired_on "the day of the hire" : date, ask "On what day did this person start at the employer? If they left and came back, the earlier time counts too, unless the break lasted seven years or more: give a start that is earlier by that time.".
+fact leave_from "the first day of the leave" : date, ask "On what day does the leave begin?".
+fact after_pregnancy "the leave follows directly on a pregnancy leave" or "the leave does not follow directly on a pregnancy leave" : yes or no, ask "Is this leave for a new child, and does it begin directly after the same person's leave for disability from the pregnancy or the birth?".
+fact pregnancy_from "the first day of that pregnancy leave" : date, ask "If this leave follows directly on a pregnancy leave: on what day did the pregnancy leave begin?".
+fact hours_worked "the hours worked in the twelve months before the leave, or before the pregnancy leave that it follows" : count, ask "How many hours did this person really work for the employer in the 12 months before the leave? If the leave for a new child follows directly on a pregnancy leave, take the 12 months before the first day of the PREGNANCY leave, not before the leave for the child. Overtime counts; vacation, holidays, sick days and earlier leave do not.".
+fact why "the reason of the leave" : one of "a new child" or "a serious illness of the employee" or "a serious illness of a minor or dependent child, a parent or the spouse" or "a serious illness of a grown child, a parent-in-law, sibling, grandparent, grandchild, domestic partner or chosen person" or "a disability from pregnancy or childbirth", ask "What is the leave for? A new child: birth, adoption or foster placement, only within a year after it. A serious illness needs hospital care or continuing treatment; a cold does not count. A dependent child is a grown one who cannot care for themself because of a disability; a parent is one by birth or who raised the person; a chosen person is a blood relative or somebody who is like family.".
+fact used_state "the weeks already taken for reasons other than pregnancy" : weeks, ask "How many weeks of family or medical leave did this person already take in these 12 months (new child, own serious illness, care for any relative or chosen person), leaving out the weeks of disability from pregnancy or childbirth? (if some was taken in single days or hours, the law leave_left works out what is left)".
+fact used_federal "the weeks already taken that count under the federal act" : weeks, ask "How many weeks did this person already take in these 12 months for a new child, their own serious illness, pregnancy or childbirth, or the serious illness of a minor or dependent child, a parent or the spouse? Leave out care for anybody else.".
+fact used_pregnancy "the weeks already taken for this pregnancy" : weeks, ask "How many weeks did this person already take for disability from this pregnancy or birth (not the weeks for bonding with the child)?".
+fact disabled_weeks "the weeks of disability from this pregnancy in all" : weeks, ask "For how many weeks in all is this person unable to work because of pregnancy, childbirth or a related condition, as the doctor says (not the weeks for bonding)?".
+fact asked_weeks "the weeks of leave that the employee asks for" : weeks, ask "How many weeks of leave does this person ask for? (If it is more than the protected weeks, the employer must still grant those.)".
+fact leave_ok "the employer grants the leave and guarantees the same or a comparable job" or "the employer refuses the leave or the job afterwards" : yes or no, ask "Does the employer grant the leave and guarantee the same or a comparable job afterwards?".
+
+given "those nearby are among all": near_50 <= employees.
+given "the pregnancy leave comes first": not after_pregnancy or pregnancy_from before leave_from.
+
+define state_weeks "the weeks left under the Family Rights Act" : weeks.
+  §12945.2(a) of cfra "to take up to a total of 12 workweeks in any 12-month period for family care and medical leave"
+    is greater of [12 weeks - used_state] and 0 weeks if employees >= 5 and leave_from after [hired_on + 12 months] and hours_worked >= 1250 and why is not "a disability from pregnancy or childbirth".
+  otherwise is 0 weeks.
+
+define hours_until "the day before which the twelve months lie in which the 1,250 hours are counted" : date.
+  §11087(f)(1) of r11087 "for the employer at least 1,250 hours during the 12-month period immediately prior to the date the CFRA leave is to commence"
+    is leave_from if not after_pregnancy or why is not "a new child".
+  §11087(f)(1)(C) of r11087 "is that period immediately preceding the employee's first day of pregnancy disability leave, not the first day of the subsequent CFRA leave for reason of the birth of the employee's child"
+    is pregnancy_from if after_pregnancy and why is "a new child".
+  otherwise silent.
+define hours_since "the first day of the twelve months in which the 1,250 hours are counted" : date.
+  §11087(f)(1)(since) of r11087 "for the employer at least 1,250 hours during the 12-month period immediately prior to the date the CFRA leave is to commence"
+    is [hours_until - 12 months] always.
+
+define federal_weeks "the weeks left under the federal act" : weeks.
+  §2612(a)(1) of s2612 "an eligible employee shall be entitled to a total of 12 workweeks of leave during any 12-month period for one or more of the following"
+    is greater of [12 weeks - used_federal] and 0 weeks if employees >= 50 and leave_from on_or_after [hired_on + 12 months] and hours_worked >= 1250 and why is not "a serious illness of a grown child, a parent-in-law, sibling, grandparent, grandchild, domestic partner or chosen person".
+  §2612(a)(1)(D) of s2612 "Because of a serious health condition that makes the employee unable to perform the functions of the position of such employee."
+    despite §2612(a)(1): is lesser of greater of [disabled_weeks - used_pregnancy] and 0 weeks and greater of [12 weeks - used_federal] and 0 weeks if employees >= 50 and near_50 >= 50 and leave_from on_or_after [hired_on + 12 months] and hours_worked >= 1250 and why is "a disability from pregnancy or childbirth".
+  §2611(2)(B)(ii) of s2611 "if the total number of employees employed by that employer within 75 miles of that worksite is less than 50"
+    despite §2612(a)(1): is 0 weeks if near_50 < 50.
+  otherwise is 0 weeks.
+
+define pregnancy_weeks "the weeks left of pregnancy leave" : weeks.
+  §12945(a)(1) of pdl "to take a leave for a reasonable period of time not to exceed four months and thereafter return to work"
+    is greater of [lesser of 121 days and disabled_weeks - used_pregnancy] and 0 weeks if employees >= 5 and why is "a disability from pregnancy or childbirth".
+  otherwise is 0 weeks.
+
+define protected_weeks "the weeks of leave during which the job is protected" : weeks.
+  §12945.2(p) of cfra "shall run concurrently with leave taken pursuant to the FMLA"
+    is greater of state_weeks and greater of federal_weeks and pregnancy_weeks always.
+
+define leave_until "the last protected day if all of these weeks are taken in one piece" : date.
+  §12945.2(a)(until) of cfra "to take up to a total of 12 workweeks in any 12-month period for family care and medical leave"
+    is [[leave_from + protected_weeks] - 1 day] if protected_weeks > 0 weeks.
+  otherwise silent.
+
+define birth_and_child_weeks "the weeks that somebody who gives birth has in all: first the pregnancy leave, then the leave for the new child" : weeks.
+  §12945.2(p)(both) of cfra "An employee is entitled to take, in addition to the leave provided for under this section and the FMLA, the leave provided for in Section 12945"
+    is [protected_weeks + greater of [12 weeks - used_state] and 0 weeks] if why is "a disability from pregnancy or childbirth" and employees >= 5 and hours_worked >= 1250 and [leave_from + protected_weeks] after [hired_on + 12 months].
+  otherwise is protected_weeks.
+
+duty grant_leave "the employer must grant the leave and keep the job" or "the employer may refuse the part of the leave beyond the protected weeks"
+  must be done: leave_ok.
+  §12945.2(a)(duty) of cfra "It shall be an unlawful employment practice for any employer"
+    yes if asked_weeks <= protected_weeks and asked_weeks > 0 weeks.
+  otherwise no.
+
+claim startup_exempt "A startup with fewer than 50 people need not hold a job for a new parent" :
+  when employees < 50 and why is "a new child", then protected_weeks = 0 weeks.
+claim anniversary "On the first anniversary of the hire the federal act protects the job, and the State's a day later" :
+  when employees >= 50 and near_50 >= 50 and hours_worked >= 1250 and hired_on = 2026-01-05 and leave_from = 2027-01-05 and why is "a new child" and used_state = 0 weeks and used_federal = 0 weeks,
+  then federal_weeks = 12 weeks and state_weeks = 0 weeks.
+claim two_banks "Twelve weeks for a sister leave the twelve federal weeks untouched" :
+  when employees >= 50 and near_50 >= 50 and hours_worked >= 1250 and hired_on = 2024-01-01 and leave_from = 2026-10-01 and why is "a serious illness of the employee" and used_state = 12 weeks and used_federal = 0 weeks,
+  then protected_weeks = 12 weeks.
+claim day_one "Pregnancy leave needs no time on the job: whoever is disabled for 17 weeks has 17 weeks, from the first day" :
+  when employees >= 5 and why is "a disability from pregnancy or childbirth" and disabled_weeks = 17 weeks and used_pregnancy = 0 weeks, then protected_weeks = 17 weeks.
+
+question "Do I keep my job if I take leave for a baby?" answers protected_weeks, leave_until, birth_and_child_weeks, grant_leave.
+question "From when to when are the 1,250 hours counted, also for a leave right after pregnancy leave?" answers hours_since, hours_until.
+question "Must we grant this leave?" answers grant_leave, state_weeks, federal_weeks, pregnancy_weeks.
+
+omits "Pay: these laws protect the job and the health insurance, not the wage; the State's paid family leave and, in San Francisco, the employer's top-up are separate (the law sf_parental_leave)".
+omits "Four months of pregnancy leave are 17 and one third weeks under the regulations; they are counted here in whole days, as 121 days".
+omits "The State's text says that leave under both laws together may not exceed 12 weeks except for pregnancy; it cannot take away a federal right, so this file keeps two counts".
+omits "The federal count of 50 employees on each working day of 20 weeks; airline crews; care for service members (26 weeks) and leave because a relative is called to duty".
+omits "Notice, certificates, leave in parts, the one chosen person a year, key employees, and a second parent at the same employer".
+omits "Leave for the new child comes on top of the leave for the pregnancy (section 12945.2(p)). The total for both takes the hours worked in the twelve months before the pregnancy leave also for the second leave, as the State's regulation says; that the federal count does the same is taken for granted here".

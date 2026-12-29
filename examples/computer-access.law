@@ -1,0 +1,33 @@
+law computer_access "Computer Fraud and Abuse Act: exceeding authorized access" of "United States".
+
+-- For eleven years the answer depended on the circuit. The Supreme Court ended that on June 3, 2021.
+
+source cfaa "18 U.S.C. § 1030: computer fraud" url "https://uscode.house.gov/us/usc/t18/s1030/" file "examples/sources/usc-18-1030.txt".
+case john "United States v. John" cited "597 F.3d 263 (5th Cir. 2010)" court "United States Court of Appeals for the Fifth Circuit" decided 2010-02-09 url "https://www.ca5.uscourts.gov/opinions/pub/08/08-10459-CR0.wpd.pdf" file "examples/sources/john-2010.txt".
+case rodriguez "United States v. Rodriguez" cited "628 F.3d 1258 (11th Cir. 2010)" court "United States Court of Appeals for the Eleventh Circuit" decided 2010-12-27 url "https://media.ca11.uscourts.gov/opinions/pub/files/200915265.pdf" file "examples/sources/rodriguez-2010.txt".
+case nosal "United States v. Nosal" cited "676 F.3d 854 (9th Cir. 2012) (en banc)" court "United States Court of Appeals for the Ninth Circuit" decided 2012-04-10 url "https://cdn.ca9.uscourts.gov/datastore/opinions/2012/04/10/10-10038.pdf" file "examples/sources/nosal-2012.txt".
+case wec "WEC Carolina Energy Solutions LLC v. Miller" cited "687 F.3d 199 (4th Cir. 2012)" court "United States Court of Appeals for the Fourth Circuit" decided 2012-07-26 url "https://www.ca4.uscourts.gov/Opinions/Published/111201.P.pdf" file "examples/sources/wec-2012.txt".
+case van_buren "Van Buren v. United States" cited "593 U.S. 374 (2021)" court "Supreme Court of the United States" decided 2021-06-03 url "https://www.supremecourt.gov/opinions/20pdf/19-783_k53l.pdf" file "examples/sources/van-buren-2021.txt".
+
+fact off_limits "the information was in a part of the computer that was off limits to this person" or "this person was allowed to open the part of the computer that holds the information" : yes or no, ask "Was the file, folder or database off limits to this person?".
+fact forbidden_purpose "the person opened it for a purpose that the owner forbids" or "the person opened it for a purpose that the owner allows" : yes or no, ask "Did this person open it for a purpose that the owner of the computer forbids?".
+
+judge exceeds "the person exceeded authorized access" or "the person did not exceed authorized access" : yes or no.
+  §1030(e)(6) of cfaa "the term “exceeds authorized access” means to access a computer with authorization and to use such access to obtain or alter information in the computer that the accesser is not entitled so to obtain or alter".
+  weighs off_limits up, forbidden_purpose up.
+  past john: no, yes; gives yes.
+  past rodriguez: no, yes; gives yes.
+  past nosal: no, yes; gives no.
+  past wec: no, yes; gives no.
+  past van_buren: no, yes; gives no.
+
+overruled john by van_buren "It does not cover those who, like Van Buren, have improper motives for obtaining information that is otherwise available to them.".
+overruled rodriguez by van_buren "It does not cover those who, like Van Buren, have improper motives for obtaining information that is otherwise available to them.".
+
+claim purpose_is_not_enough "Whoever may open the file does not exceed authorized access, whatever the purpose" : when not off_limits, then not exceeds.
+
+question "Did this person exceed authorized access?" answers exceeds.
+
+omits "The other parts of the offense: what was obtained, intent, and access without any authorization".
+omits "John rested also on the fact that the purpose was a crime".
+omits "Whether limits on access must be technical or can be in a contract or a policy, which Van Buren left open".

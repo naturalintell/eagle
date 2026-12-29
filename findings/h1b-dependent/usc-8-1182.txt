@@ -1,0 +1,14 @@
+8 U.S.C. 1182  Inadmissible aliens
+https://uscode.house.gov/us/usc/t8/s1182/
+United States Code, release point 119-162not155 (https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_uscAll@119-162not155.zip)
+Retrieved 2026-12-27
+
+[...]
+(A) For purposes of this subsection, the term “H–1B-dependent employer” means an employer that—
+(i)
+(I) has 25 or fewer full-time equivalent employees who are employed in the United States; and (II) employs more than 7 H–1B nonimmigrants;
+(ii)
+(I) has at least 26 but not more than 50 full-time equivalent employees who are employed in the United States; and (II) employs more than 12 H–1B nonimmigrants; or
+(iii)
+(I) has at least 51 full-time equivalent employees who are employed in the United States; and (II) employs H–1B nonimmigrants in a number that is equal to at least 15 percent of the number of such full-time equivalent employees.
+[...]

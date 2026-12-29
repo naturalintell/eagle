@@ -1,0 +1,12 @@
+49 CFR 192.187  § 192.187 Vaults: Sealing, venting, and ventilation.
+https://www.ecfr.gov/current/title-49/section-192.187
+Electronic Code of Federal Regulations, title 49, as amended through Sept. 25, 2026 (bulk file of 23 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-49/ECFR-title49.xml)
+Retrieved 2026-12-27
+
+Each underground vault or closed top pit containing either a pressure regulating or reducing station, or a pressure limiting or relieving station, must be sealed, vented or ventilated as follows:
+(a) When the internal volume exceeds 200 cubic feet (5.7 cubic meters):
+(1) The vault or pit must be ventilated with two ducts, each having at least the ventilating effect of a pipe 4 inches (102 millimeters) in diameter;
+(2) The ventilation must be enough to minimize the formation of combustible atmosphere in the vault or pit; and
+(3) The ducts must be high enough above grade to disperse any gas-air mixtures that might be discharged.
+(b) When the internal volume is more than 75 cubic feet (2.1 cubic meters) but less than 200 cubic feet (5.7 cubic meters):
+[...]

@@ -1,0 +1,117 @@
+law accredited "Accredited investors under Regulation D" of "United States".
+
+source r501 "17 CFR § 230.501: definitions of Regulation D" url "https://www.ecfr.gov/current/title-17/section-230.501" file "sources/us/startup/cfr-17-230.501.txt".
+source licenses "SEC order on professional licenses, Release No. 33-10823 (2020)" url "https://www.govinfo.gov/content/pkg/FR-2020-10-09/html/2020-19188.htm" file "sources/us/startup/fr-2020-19188.txt".
+
+fact is_person "the investor is a person" or "the investor is a company, a fund or a trust" : yes or no, ask "Is the investor a person (and not a company, a fund or a trust)?".
+
+-- People: income
+fact income_last "the income of the investor in the last year" : money, ask "What did the investor alone earn in the last full year before the investment?".
+fact income_before "the income of the investor in the year before the last" : money, ask "What did the investor alone earn in the year before that?".
+fact joint_last "the income together with a spouse or partner in the last year" : money, ask "What did the investor and their spouse or partner earn together in the last full year? (the investor's own income if there is no partner)".
+fact joint_before "the income together with a spouse or partner in the year before the last" : money, ask "What did the two earn together in the year before that?".
+fact income_expected "the investor can reasonably expect the same level of income this year" or "the investor cannot reasonably expect the same level of income this year" : yes or no, ask "Can the investor reasonably expect to reach that level of income again this year?".
+given "The income of two people together is at least that of one of them": joint_last >= income_last and joint_before >= income_before.
+
+-- People: net worth
+fact assets "the value of everything the investor owns apart from the home" : money, ask "What is everything worth that the investor owns, leaving out the home they live in? (A second home or a rented-out house counts. What a spouse, or a partner who lives with them like one, owns may be added, even if nothing is owned together and only one of them invests.)".
+fact debts "the debts of the investor that are not secured by the home" : money, ask "What does the investor owe, leaving out debts secured by the home? (with the debts of a spouse or partner whose property was added)".
+fact home_value "the fair market value of the home" : money, ask "What is the home worth that the investor lives in? ($0 if they own none)".
+fact home_debt "the debt secured by the home" : money, ask "How much debt is secured by the home today (mortgage, home equity loan)?".
+fact home_debt_before "the debt secured by the home sixty days earlier" : money, ask "How much debt was secured by the home 60 days before the investment?".
+fact home_debt_to_buy "any new debt on the home was taken on to buy the home" or "new debt on the home was not taken on to buy the home" : yes or no, ask "If that debt went up in the last 60 days, was it to buy the home?".
+
+-- People: position and licenses
+fact insider "the investor is a director, executive officer or general partner of the company that sells" or "the investor is not a director, executive officer or general partner of the company that sells" : yes or no, ask "Is the investor a director, an executive officer or a general partner of the company that sells the securities, or of its general partner? (An executive officer is the president, a vice president in charge of a main unit or function, or somebody else who makes policy; a title alone is not enough.)".
+fact licensed "the investor holds a Series 7, Series 65 or Series 82 license in good standing" or "the investor holds none of the Series 7, 65 and 82 licenses" : yes or no, ask "Does the investor hold a Series 7, Series 65 or Series 82 license in good standing? (An exam that was only passed is not a license. Others, such as Series 63 or 66, a CFA or a CPA, do not count.)".
+fact fund_employee "the seller is a private fund and the investor is one of its knowledgeable employees" or "the investor is not a knowledgeable employee of a fund that sells" : yes or no, ask "Is the seller a private fund, and is the investor one of the knowledgeable employees of the fund or of its manager: an executive officer, director, trustee, general partner or advisory board member, or an employee who has taken part in its investment work for at least 12 months (not clerical or administrative work)?".
+
+-- Companies, funds and trusts
+fact entity_kind "the kind of entity" : one of "a bank, a broker-dealer, an insurer, a registered or exempt investment adviser, or a registered fund" or "a corporation, a partnership, a limited liability company or a charity" or "a trust" or "another kind of entity", ask "What kind of entity is the investor? Take the first that fits. (A small business investment company and a business development company belong to the first kind; a venture or hedge fund is a partnership or limited liability company; a business trust counts as a corporation.)".
+fact entity_assets "the value of all assets of the entity" : money, ask "What are the total assets of the entity?".
+fact entity_investments "the value of the investments that the entity owns" : money, ask "How much does the entity own in investments?".
+fact formed_to_invest "the entity was formed in order to buy these securities" or "the entity was not formed in order to buy these securities" : yes or no, ask "Was the entity set up in order to buy these very securities?".
+fact owners_accredited "every owner of the entity is accredited" or "not every owner of the entity is accredited" : yes or no, ask "Is every single equity owner of the entity an accredited investor? (If an owner is itself an entity, look through it to the people behind it. An ordinary trust has beneficiaries and no equity owners, so the answer for it is no.)".
+fact trust_directed "a person who can judge the investment directs the purchase for the trust" or "nobody who can judge the investment directs the purchase for the trust" : yes or no, ask "Does somebody with enough knowledge of finance and business to judge the investment direct the purchase for the trust?".
+
+fact believed "the company reasonably believes that the investor is accredited" or "the company has no reasonable belief that the investor is accredited" : yes or no, ask "Only for an investor whom the other facts do NOT make accredited: does the company believe by a reasonable mistake that it is (for example, after a wrong answer in a careful questionnaire)? No, if the company knows the facts as they are.".
+usually "nobody claims that the company was mistaken about the investor": not believed.
+
+define home_debt_above "the debt on the home above its value" : money.
+  §501(a)(5)(i)(C) of r501 "Indebtedness that is secured by the person's primary residence in excess of the estimated fair market value of the primary residence at the time of the sale of securities shall be included as a liability"
+    is greater of [home_debt - home_value] and $0 always.
+
+define home_debt_now_inside "the debt on the home up to its value" : money.
+  §501(a)(5)(i)(B) of r501 "Indebtedness that is secured by the person's primary residence, up to the estimated fair market value of the primary residence at the time of the sale of securities, shall not be included as a liability"
+    is lesser of home_debt and home_value always.
+
+define home_debt_before_inside "the debt on the home up to its value sixty days earlier" : money.
+  §501(a)(5)(i)(B)(before) of r501 "the amount outstanding 60 days before such time"
+    is lesser of home_debt_before and home_value always.
+
+define home_debt_new "the recent debt on the home that counts" : money.
+  §501(a)(5)(i)(B)(proviso) of r501 "if the amount of such indebtedness outstanding at the time of sale of securities exceeds the amount outstanding 60 days before such time, other than as a result of the acquisition of the primary residence, the amount of such excess shall be included as a liability"
+    is greater of [home_debt_now_inside - home_debt_before_inside] and $0 if not home_debt_to_buy.
+  otherwise is $0.
+
+define net_worth "the net worth of the investor for this rule" : money.
+  §501(a)(5)(i)(A) of r501 "The person's primary residence shall not be included as an asset"
+    is [[assets - debts] - [home_debt_above + home_debt_new]] always.
+
+define accredited "the investor is accredited" or "the investor is not accredited" : yes or no.
+  §501(a)(5) of r501 "Any natural person whose individual net worth, or joint net worth with that person's spouse or spousal equivalent, exceeds $1,000,000"
+    yes if is_person and net_worth > $1,000,000.
+  §501(a)(6)(alone) of r501 "Any natural person who had an individual income in excess of $200,000 in each of the two most recent years"
+    yes if is_person and income_last > $200,000 and income_before > $200,000 and income_expected.
+  §501(a)(6)(together) of r501 "joint income with that person's spouse or spousal equivalent in excess of $300,000 in each of those years and has a reasonable expectation of reaching the same income level in the current year"
+    yes if is_person and joint_last > $300,000 and joint_before > $300,000 and income_expected.
+  §501(a)(4) of r501 "Any director, executive officer, or general partner of the issuer of the securities being offered or sold"
+    yes if insider.
+  §501(a)(10) of licenses "shall qualify natural persons holding such licenses in good standing as accredited investors under Rule 501(a)(10)"
+    yes if is_person and licensed.
+  §501(a)(11) of r501 "of the issuer of the securities being offered or sold where the issuer would be an investment company, as defined in section 3 of such act, but for the exclusion provided by either section 3(c)(1) or section 3(c)(7) of such act"
+    yes if is_person and fund_employee.
+  §501(a)(1) of r501 "any investment adviser relying on the exemption from registering with the Commission under section 203(l) or (m) of the Investment Advisers Act of 1940"
+    yes if not is_person and entity_kind is "a bank, a broker-dealer, an insurer, a registered or exempt investment adviser, or a registered fund".
+  §501(a)(3) of r501 "partnership, or limited liability company, not formed for the specific purpose of acquiring the securities offered, with total assets in excess of $5,000,000"
+    yes if not is_person and entity_kind is "a corporation, a partnership, a limited liability company or a charity" and entity_assets > $5,000,000 and not formed_to_invest.
+  §501(a)(7) of r501 "Any trust, with total assets in excess of $5,000,000, not formed for the specific purpose of acquiring the securities offered, whose purchase is directed by a sophisticated person"
+    yes if not is_person and entity_kind is "a trust" and entity_assets > $5,000,000 and not formed_to_invest and trust_directed.
+  §501(a)(8) of r501 "Any entity in which all of the equity owners are accredited investors"
+    yes if not is_person and owners_accredited.
+  §501(a)(9) of r501 "not formed for the specific purpose of acquiring the securities offered, owning investments in excess of $5,000,000"
+    yes if not is_person and entity_kind is "another kind of entity" and entity_investments > $5,000,000 and not formed_to_invest.
+  otherwise no.
+
+define worth_missing "the net worth that is missing to the line of $1,000,000" : money.
+  §501(a)(5)(missing) of r501 "Any natural person whose individual net worth, or joint net worth with that person's spouse or spousal equivalent, exceeds $1,000,000"
+    is greater of [$1,000,000 - net_worth] and $0 always.
+
+define counts_as_accredited "the company may count the investor as accredited" or "the company may not count the investor as accredited" : yes or no.
+  §501(a) of r501 "any person who comes within any of the following categories, or who the issuer reasonably believes comes within any of the following categories, at the time of the sale of the securities to that person"
+    yes if accredited or believed.
+  otherwise no.
+
+claim house_rich "Somebody whose only wealth is their home is never accredited through net worth" :
+  when assets = $0, then net_worth <= $0.
+claim one_million "Whoever owns more than $1,000,000 beyond the home, and owes nothing but the mortgage, is accredited" :
+  when is_person and assets > $1,000,000 and debts = $0, then accredited.
+claim mortgage_ignored "An old mortgage that is not above the value of the home never lowers the net worth" :
+  when home_debt <= home_value and home_debt <= home_debt_before, then net_worth = [assets - debts].
+claim good_year "One year with an income of $1,000,000 makes a person accredited" :
+  when is_person and income_last >= $1,000,000, then accredited.
+claim founder "A founder who is a director or executive officer is accredited in their own company, whatever they own" :
+  when is_person and insider, then accredited.
+claim club "A small company set up to pool money for one deal is accredited as soon as it holds more than $5,000,000" :
+  when not is_person and entity_assets > $5,000,000, then accredited.
+
+question "Am I an accredited investor?" answers accredited.
+question "How is my net worth counted, and does my house count?" answers net_worth, home_debt_above, home_debt_new.
+question "How much net worth is missing? (The net worth must be above the line, by a cent at least.)" answers worth_missing, net_worth.
+question "May we treat this investor as accredited?" answers counts_as_accredited, accredited.
+
+omits "Purchases before December 8, 2020: the amounts were the same, but people with a professional licence, spousal equivalents, family offices and some entities did not count yet (85 FR 64234)".
+omits "Rights to buy that were held on July 20, 2010, which keep an older way of counting net worth".
+omits "Benefit plans, Indian tribes, rural business investment companies, family offices and their clients, and some other entities that § 230.501(a) also lists".
+omits "What a reasonable belief takes, and the proof of status that Rule 506(c) asks for (see private_round)".
+omits "Whether crypto assets, retirement accounts, options or unvested shares count as assets, and at what value; the rule does not say".

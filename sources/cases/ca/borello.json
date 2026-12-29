@@ -1,0 +1,744 @@
+{
+  "question": "Is the worker an employee, and not an independent contractor, under the common-law test of S. G. Borello & Sons v. Department of Industrial Relations?",
+  "factors": {
+    "control": "the hirer’s right to control the manner and means of the work",
+    "distinct": "whether the worker is engaged in a distinct occupation or business",
+    "regular": "whether the work is part of the regular business of the hirer",
+    "tools": "who supplies the tools and the place of work, and the worker’s investment",
+    "payment": "the method of payment, by time or by the job"
+  },
+  "grades": [
+    "points to a contractor",
+    "neutral",
+    "points to an employee"
+  ],
+  "legend": {
+    "strength": {
+      "law": "decided as a matter of law, or a contrary finding was reversed",
+      "weighed": "the Supreme Court weighed the factors itself after finding substantial evidence of control",
+      "permissible": "Substantial-evidence affirmance: shows that the finding was permissible, not that it was required."
+    },
+    "inferred": "factors whose grade the court did not state in so many words; the notes say how it was read",
+    "also": "further factors, graded but not used because some reports do not state them"
+  },
+  "cases": [
+    {
+      "id": "tieberg",
+      "name": "Tieberg v. Unemployment Insurance Appeals Board",
+      "cited": "2 Cal.3d 943 (1970)",
+      "court": "Supreme Court of California",
+      "decided": "1970-07-30",
+      "url": "https://static.case.law/cal-3d/2/cases/0943-01.json",
+      "file": "sources/cases/ca/borello/tieberg.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "points to a contractor",
+        "regular": "points to an employee",
+        "tools": "neutral",
+        "payment": "points to a contractor"
+      },
+      "quotes": {
+        "control": "there is ample independent evidence that the employer has the right to control the actual details of the writers’ work and that it exercises this right",
+        "distinct": "That the writers are engaged in a distinct occupation (subd. (b))",
+        "regular": "the supervision of writers in changing a story into a teleplay is a part of its regular business (subd. (h))",
+        "tools": "The question of the ownership of instrumentalities or tools (subd. (e)) is likewise of little relevance here.",
+        "payment": "that they are paid by the job rather than by the hour (subd. (g)), would appear to suggest an independent contractor relationship"
+      },
+      "inferred": [],
+      "outcome": {
+        "employee": true,
+        "quote": "the conclusion of the court that the writers were employees nevertheless must be upheld"
+      },
+      "posture": "Court trial on review of tax assessments. The Supreme Court found substantial evidence of control, said that the trial court was wrong to look at control alone, and weighed the other factors itself.",
+      "strength": "weighed",
+      "also": {
+        "skill": "points to a contractor",
+        "duration": "points to a contractor",
+        "at_will": "neutral"
+      },
+      "notes": "Unemployment insurance. Older than Borello."
+    },
+    {
+      "id": "johnson_wcab",
+      "name": "Johnson v. Workmen’s Compensation Appeals Board",
+      "cited": "41 Cal.App.3d 318 (1974)",
+      "court": "Court of Appeal of California",
+      "decided": "1974-08-23",
+      "url": "https://static.case.law/cal-app-3d/41/cases/0318-01.json",
+      "file": "sources/cases/ca/borello/johnson_wcab.txt",
+      "factors": {
+        "control": "neutral",
+        "distinct": "points to an employee",
+        "regular": "points to an employee",
+        "tools": "points to an employee",
+        "payment": "points to an employee"
+      },
+      "quotes": {
+        "control": "there was only an informal working arrangement. The parties did not discuss or reach any agreement as to which one of them had the right to control the details of the work.",
+        "distinct": "The evidence in this case shows clearly that petitioner meets none of these tests.",
+        "regular": "The evidence in this case shows clearly that petitioner meets none of these tests.",
+        "tools": "The evidence in this case shows clearly that petitioner meets none of these tests.",
+        "payment": "The evidence in this case shows clearly that petitioner meets none of these tests."
+      },
+      "inferred": [
+        "distinct",
+        "regular",
+        "tools",
+        "payment"
+      ],
+      "outcome": {
+        "employee": true,
+        "quote": "We hold that petitioner was an employee within the meaning of the Labor Code."
+      },
+      "posture": "Review of a decision of the Workmen's Compensation Appeals Board, annulled. The facts were not disputed, so the court decided a question of law.",
+      "strength": "law",
+      "also": {},
+      "notes": "Workers' compensation; older than Borello. The four secondary grades rest on one sentence: the court lists a distinct occupation, pay for the particular job, an independent business, specialized equipment and work outside the regular business, and says that the worker meets none of them. The Board had found a specific sum for a specific job, so the payment grade is open to doubt."
+    },
+    {
+      "id": "truesdale",
+      "name": "Truesdale v. Workers’ Compensation Appeals Board",
+      "cited": "190 Cal.App.3d 608 (1987)",
+      "court": "Court of Appeal of California",
+      "decided": "1987-03-23",
+      "url": "https://static.case.law/cal-app-3d/190/cases/0608-01.json",
+      "file": "sources/cases/ca/borello/truesdale.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "points to an employee",
+        "regular": "points to an employee",
+        "tools": "points to an employee",
+        "payment": "points to an employee"
+      },
+      "quotes": {
+        "control": "This agreement states the alleged employer has that control.",
+        "distinct": "Truesdale was obviously engaged in the same occupation as his principal, the dispensation of beauty services. This is a very strong indication of the existence of an employment relationship.",
+        "regular": "They are employed in the business of beautifying the clientele who pass through their stations",
+        "tools": "Truesdale’s status appears closer to the employee side of the line on this point",
+        "payment": "he resembled an industrial piece worker and a sales clerk, obviously employees"
+      },
+      "inferred": [
+        "regular"
+      ],
+      "outcome": {
+        "employee": true,
+        "quote": "the literal language of that document and the objective evidence established, as a matter of law, his status as an employee"
+      },
+      "posture": "Review of the Workers' Compensation Appeals Board, annulled; employee as a matter of law on the Board's own findings. Review denied.",
+      "strength": "law",
+      "also": {
+        "at_will": "points to an employee",
+        "duration": "points to an employee",
+        "skill": "points to an employee"
+      },
+      "notes": "Workers' compensation; older than Borello. The control grade rests on the words of a contract that misquoted the statute. Regular business is graded from the passage on occupation."
+    },
+    {
+      "id": "borello",
+      "name": "S. G. Borello & Sons, Inc. v. Department of Industrial Relations",
+      "cited": "48 Cal.3d 341 (1989)",
+      "court": "Supreme Court of California",
+      "decided": "1989-03-23",
+      "url": "https://static.case.law/cal-3d/48/cases/0341-01.json",
+      "file": "sources/cases/ca/borello/borello.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "points to an employee",
+        "regular": "points to an employee",
+        "tools": "points to an employee",
+        "payment": "points to an employee"
+      },
+      "quotes": {
+        "control": "Borello retains all necessary control over the harvest portion of its operations",
+        "distinct": "They engage in no distinct trade or calling. They do not hold themselves out in business.",
+        "regular": "The harvesters form a regular and integrated portion of Borello’s business operation.",
+        "tools": "They invest nothing but personal service and hand tools.",
+        "payment": "like employees hired on a piecework basis, they are simply paid by the size and grade of cucumbers they pick"
+      },
+      "inferred": [],
+      "outcome": {
+        "employee": true,
+        "quote": "We therefore hold as a matter of law that Borello has failed to demonstrate the cucumber sharefarmers are independent contractors excluded from coverage under the Act."
+      },
+      "posture": "Mandate on a stop order. The Supreme Court reversed the Court of Appeal and found employees as a matter of law on undisputed facts, with a dissent.",
+      "strength": "law",
+      "also": {
+        "skill": "points to an employee",
+        "duration": "points to an employee"
+      },
+      "notes": "Workers' compensation. Control is 'all necessary control' over the operation; the grower did not direct the details of the harvest."
+    },
+    {
+      "id": "berkofsky",
+      "name": "Johnson v. Berkofsky-Barret Productions, Inc.",
+      "cited": "211 Cal.App.3d 1067 (1989)",
+      "court": "Court of Appeal of California",
+      "decided": "1989-06-26",
+      "url": "https://static.case.law/cal-app-3d/211/cases/1067-01.json",
+      "file": "sources/cases/ca/borello/berkofsky.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "neutral",
+        "regular": "points to an employee",
+        "tools": "points to an employee",
+        "payment": "points to an employee"
+      },
+      "quotes": {
+        "control": "the primary right of control factor must be determined in favor of BBP",
+        "distinct": "although acting in commercials might be considered an occupation, it is universally done under the direction of another",
+        "regular": "the filming of the commercial is part of BBP’s regular business",
+        "tools": "did not supply tools, employ helpers or provide the place the work was to be performed",
+        "payment": "payment appears to have been made by time and not by the job"
+      },
+      "inferred": [],
+      "outcome": {
+        "employee": true,
+        "quote": "We therefore conclude, as a matter of law, Johnson was an employee of BBP at the time of the accident"
+      },
+      "posture": "Summary judgment affirmed; employee as a matter of law.",
+      "strength": "law",
+      "also": {
+        "at_will": "points to an employee",
+        "duration": "points to a contractor"
+      },
+      "notes": "Tort action by the worker. The hirer raised employment, on the theory of a special employee, so that workers’ compensation was the only remedy."
+    },
+    {
+      "id": "yellowcab",
+      "name": "Yellow Cab Cooperative, Inc. v. Workers’ Compensation Appeals Board",
+      "cited": "226 Cal.App.3d 1288 (1991)",
+      "court": "Court of Appeal of California",
+      "decided": "1991-01-16",
+      "url": "https://static.case.law/cal-app-3d/226/cases/1288-01.json",
+      "file": "sources/cases/ca/borello/yellowcab.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "neutral",
+        "regular": "points to an employee",
+        "tools": "neutral",
+        "payment": "neutral"
+      },
+      "quotes": {
+        "control": "Yellow exercised “all necessary control” over the work",
+        "distinct": "The evidence on this point does not tip the balance far enough to warrant a result different from that in Borello.",
+        "regular": "the drivers here are “a regular and integrated portion” of the principal’s business operation",
+        "tools": "At most, therefore, the evidence on this point was equivocal.",
+        "payment": "This is therefore at most an equivocal consideration."
+      },
+      "inferred": [
+        "distinct"
+      ],
+      "outcome": {
+        "employee": true,
+        "quote": "We are satisfied that the analysis mandated under Borello amply supports the order under review."
+      },
+      "posture": "Review of the Workers' Compensation Appeals Board; order upheld as amply supported.",
+      "strength": "permissible",
+      "also": {
+        "at_will": "points to an employee",
+        "skill": "points to an employee"
+      },
+      "notes": "Workers' compensation. The distinct-business grade is taken from the court's words on the entrepreneurial character of the work."
+    },
+    {
+      "id": "santacruz",
+      "name": "Santa Cruz Transportation, Inc. v. Unemployment Insurance Appeals Board",
+      "cited": "235 Cal.App.3d 1363 (1991)",
+      "court": "Court of Appeal of California",
+      "decided": "1991-10-11",
+      "url": "https://static.case.law/cal-app-3d/235/cases/1363-01.json",
+      "file": "sources/cases/ca/borello/santacruz.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "points to an employee",
+        "regular": "points to an employee",
+        "tools": "points to an employee",
+        "payment": "neutral"
+      },
+      "quotes": {
+        "control": "These provisions are unquestionably directives by Yellow Cab as to the manner and means of accomplishing the result desired.",
+        "distinct": "The modern tendency is to find employment when the work being done is an integral part of the regular business of the employer and the worker does not furnish an independent business or professional service relative to the employer.",
+        "regular": "the work performed by the lessees in this case is part of the regular business of Yellow Cab",
+        "tools": "It owns the taxicabs and municipal taxicab license",
+        "payment": "The fixed leased payment is simply weak evidence"
+      },
+      "inferred": [
+        "distinct",
+        "tools"
+      ],
+      "outcome": {
+        "employee": true,
+        "quote": "We conclude that the judgment is not supported by substantial evidence and reverse."
+      },
+      "posture": "Reversal of a judgment that had found a contractor: no substantial evidence for that finding, on undisputed facts.",
+      "strength": "law",
+      "also": {
+        "at_will": "points to an employee",
+        "skill": "neutral"
+      },
+      "notes": "Unemployment insurance. The court states who owned the cabs and that the driver did not advertise on his own, but grades neither as a separate factor."
+    },
+    {
+      "id": "torres",
+      "name": "Torres v. Reardon",
+      "cited": "3 Cal.App.4th 831 (1992)",
+      "court": "Court of Appeal of California",
+      "decided": "1992-02-19",
+      "url": "https://static.case.law/cal-app-4th/3/cases/0831-01.json",
+      "file": "sources/cases/ca/borello/torres.txt",
+      "factors": {
+        "control": "points to a contractor",
+        "distinct": "points to a contractor",
+        "regular": "points to a contractor",
+        "tools": "points to a contractor",
+        "payment": "points to a contractor"
+      },
+      "quotes": {
+        "control": "The means by which the result was to be produced were not discussed and were not part of the agreement.",
+        "distinct": "in the course of his independently established business",
+        "regular": "was not work ordinarily done in the course of the Reardons’ business, but was maintenance work done on their home",
+        "tools": "had a substantial investment in his gardening business, including a truck and equipment",
+        "payment": "was not hired by the day or hour, but contracted with the Reardons to produce the specified result"
+      },
+      "inferred": [],
+      "outcome": {
+        "employee": false,
+        "quote": "The evidence establishes as a matter of law that Torres was not an employee of the Reardons, but was an independent contractor at the time he was injured."
+      },
+      "posture": "Summary judgment affirmed; contractor as a matter of law.",
+      "strength": "law",
+      "also": {},
+      "notes": "Gardener for homeowners. Tort action. The court lists its factors from Labor Code section 2750.5 and Borello together."
+    },
+    {
+      "id": "brown",
+      "name": "State Compensation Insurance Fund v. Brown",
+      "cited": "32 Cal.App.4th 188 (1995)",
+      "court": "Court of Appeal of California",
+      "decided": "1995-01-27",
+      "url": "https://static.case.law/cal-app-4th/32/cases/0188-01.json",
+      "file": "sources/cases/ca/borello/brown.txt",
+      "factors": {
+        "control": "points to a contractor",
+        "distinct": "points to a contractor",
+        "regular": "neutral",
+        "tools": "points to a contractor",
+        "payment": "points to a contractor"
+      },
+      "quotes": {
+        "control": "its lack of any significant control over the independents’ job performance",
+        "distinct": "The independents are engaged in a distinct occupation, one with its own trade association.",
+        "regular": "this is consequently not a strong factor either way",
+        "tools": "The independents make the capital investment in their trucks, which is a substantial investment beyond the provision of their labor.",
+        "payment": "the work is performed and compensated on a job-by-job basis"
+      },
+      "inferred": [],
+      "outcome": {
+        "employee": false,
+        "quote": "we conclude the independents are independent contractors as a matter of law"
+      },
+      "posture": "Summary judgment affirmed on independent review; contractors as a matter of law.",
+      "strength": "law",
+      "also": {
+        "at_will": "neutral",
+        "skill": "points to a contractor",
+        "duration": "points to an employee"
+      },
+      "notes": "Workers' compensation premiums for truckers."
+    },
+    {
+      "id": "gonzalez",
+      "name": "Gonzalez v. Workers’ Compensation Appeals Board",
+      "cited": "46 Cal.App.4th 1584 (1996)",
+      "court": "Court of Appeal of California",
+      "decided": "1996-06-28",
+      "url": "https://static.case.law/cal-app-4th/46/cases/1584-01.json",
+      "file": "sources/cases/ca/borello/gonzalez.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "points to an employee",
+        "regular": "points to an employee",
+        "tools": "points to an employee",
+        "payment": "points to an employee"
+      },
+      "quotes": {
+        "control": "petitioner had very little control over the mode and manner in which he performed his service",
+        "distinct": "There is a quantum leap between these truckers and the individuals who deliver newspapers.",
+        "regular": "newspaper carriers form a regular, integrated portion of IBD’s business operation",
+        "tools": "The carriers made no capital investment aside from their vehicles, which in Los Angeles are generally necessary for any employment. No other tools were required.",
+        "payment": "Petitioner was simply paid by the number of routes he completed per day."
+      },
+      "inferred": [
+        "distinct"
+      ],
+      "outcome": {
+        "employee": true,
+        "quote": "we hold as a matter of law that IBD failed to demonstrate that petitioner was an independent contractor excluded from coverage under the Workers’ Compensation Act"
+      },
+      "posture": "Review of the Workers' Compensation Appeals Board, which had found a contractor; reversed as a matter of law on undisputed evidence.",
+      "strength": "law",
+      "also": {
+        "at_will": "points to an employee",
+        "skill": "points to an employee",
+        "duration": "points to an employee"
+      },
+      "notes": "Workers' compensation. Distinct occupation is graded from the contrast with the truckers of Brown. Pay by the route is treated as piecework, following Borello."
+    },
+    {
+      "id": "southwest",
+      "name": "Southwest Research Institute v. Unemployment Insurance Appeals Board",
+      "cited": "81 Cal.App.4th 705 (2000)",
+      "court": "Court of Appeal of California",
+      "decided": "2000-06-01",
+      "url": "https://static.case.law/cal-app-4th/81/cases/0705-01.json",
+      "file": "sources/cases/ca/borello/southwest.txt",
+      "factors": {
+        "control": "points to a contractor",
+        "distinct": "points to a contractor",
+        "regular": "points to an employee",
+        "tools": "neutral",
+        "payment": "points to a contractor"
+      },
+      "quotes": {
+        "control": "we do not find sufficient evidence in the record from which it is reasonable to infer a finding that Southwest controlled the manner and means",
+        "distinct": "Other employment suggests the existence of an independent contractor relationship.",
+        "regular": "that was part of its regular business",
+        "tools": "these items were federally mandated and not indicia of an employment relationship",
+        "payment": "was paid by the job, and not by the hour, favors Southwest’s position"
+      },
+      "inferred": [
+        "distinct"
+      ],
+      "outcome": {
+        "employee": false,
+        "quote": "The facts and inferences compel the contrary conclusion that he was an independent contractor."
+      },
+      "posture": "Reversal of a judgment that had found an employee: no substantial evidence, and the undisputed facts compel the contrary conclusion.",
+      "strength": "law",
+      "also": {
+        "duration": "points to a contractor",
+        "skill": "points to a contractor"
+      },
+      "notes": "Unemployment insurance. The court calls regular business 'The single factor favoring the state's position'. Distinct occupation is graded from the worker's other employment."
+    },
+    {
+      "id": "jkh",
+      "name": "JKH Enterprises, Inc. v. Department of Industrial Relations",
+      "cited": "142 Cal.App.4th 1046 (2006)",
+      "court": "Court of Appeal of California",
+      "decided": "2006-08-22",
+      "url": "https://static.case.law/cal-app-4th/142/cases/1046-01.json",
+      "file": "sources/cases/ca/borello/jkh.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "points to an employee",
+        "regular": "points to an employee",
+        "tools": "points to a contractor",
+        "payment": "points to an employee"
+      },
+      "quotes": {
+        "control": "JKH retained all necessary control over the operation as a whole",
+        "distinct": "the persons performing the work are not engaged in occupations or businesses distinct from that of [JKH]",
+        "regular": "the functions constituted the integral heart of JKH’s courier service business",
+        "tools": "the drivers’ use of their own cars",
+        "payment": "the route drivers are paid on an hourly basis, all the drivers receive their pay on regularly scheduled paydays"
+      },
+      "inferred": [],
+      "outcome": {
+        "employee": true,
+        "quote": "there is substantial evidence in light of the whole record to support the Department’s determination that 15 of 16 of JKH’s drivers were functioning as its employees rather than as true independent contractors"
+      },
+      "posture": "Administrative mandate on a stop order; affirmed for substantial evidence, with deference to the agency. Review denied.",
+      "strength": "permissible",
+      "also": {
+        "skill": "points to an employee",
+        "duration": "points to an employee"
+      },
+      "notes": "Workers' compensation. Control was found 'even in the absence of JKH exercising control over the details of the work'. The distinct-business finding is the hearing officer's, which the court quotes and upholds. Some drivers were paid by commission."
+    },
+    {
+      "id": "aircouriers",
+      "name": "Air Couriers International v. Employment Development Department",
+      "cited": "150 Cal.App.4th 923 (2007)",
+      "court": "Court of Appeal of California",
+      "decided": "2007-04-12",
+      "url": "https://static.case.law/cal-app-4th/150/cases/0923-01.json",
+      "file": "sources/cases/ca/borello/aircouriers.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "points to an employee",
+        "regular": "points to an employee",
+        "tools": "points to an employee",
+        "payment": "points to an employee"
+      },
+      "quotes": {
+        "control": "Sonic retained all necessary control over the overall delivery operation",
+        "distinct": "the drivers were not engaged in a separate profession or operating an independent business",
+        "regular": "reveal the drivers’ deliveries were part of Sonic’s regular business",
+        "tools": "drivers did not make any major investments in equipment or materials",
+        "payment": "The drivers were paid on a regular schedule."
+      },
+      "inferred": [],
+      "outcome": {
+        "employee": true,
+        "quote": "The evidence presented at trial supports the trial court’s conclusion that the drivers operated as Sonic’s employees in delivering packages."
+      },
+      "posture": "Court trial; affirmed for substantial evidence.",
+      "strength": "permissible",
+      "also": {
+        "skill": "points to an employee",
+        "duration": "points to an employee"
+      },
+      "notes": "Employment taxes. Many drivers were paid by the delivery; the court relied on the regular schedule, so the payment grade is weak."
+    },
+    {
+      "id": "estrada",
+      "name": "Estrada v. FedEx Ground Package System, Inc.",
+      "cited": "154 Cal.App.4th 1 (2007)",
+      "court": "Court of Appeal of California",
+      "decided": "2007-08-13",
+      "url": "https://static.case.law/cal-app-4th/154/cases/0001-01.json",
+      "file": "sources/cases/ca/borello/estrada.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "points to an employee",
+        "regular": "points to an employee",
+        "tools": "points to an employee",
+        "payment": "points to an employee"
+      },
+      "quotes": {
+        "control": "FedEx’s control over every exquisite detail of the drivers’ performance",
+        "distinct": "The drivers are not engaged in a separate profession or business",
+        "regular": "they perform work essential to FedEx’s core business",
+        "tools": "The larger items—trucks and scanners—are obtained from FedEx-approved providers, usually financed through FedEx",
+        "payment": "they are paid weekly, not by the job"
+      },
+      "inferred": [],
+      "outcome": {
+        "employee": true,
+        "quote": "substantial evidence supports the trial court’s finding that the drivers are employees, not independent contractors, for purposes of section 2802"
+      },
+      "posture": "Court trial; finding of status affirmed for substantial evidence, other parts of the judgment reversed. Review denied.",
+      "strength": "permissible",
+      "also": {
+        "at_will": "points to an employee",
+        "skill": "points to an employee",
+        "duration": "points to an employee"
+      },
+      "notes": "Expenses under Labor Code section 2802. The drivers owned the trucks; the court still counted the way they were obtained for the employees."
+    },
+    {
+      "id": "antelope",
+      "name": "Antelope Valley Press v. Poizner",
+      "cited": "162 Cal.App.4th 839 (2008)",
+      "court": "Court of Appeal of California",
+      "decided": "2008-04-30",
+      "url": "https://static.case.law/cal-app-4th/162/cases/0839-01.json",
+      "file": "sources/cases/ca/borello/antelope.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "points to an employee",
+        "regular": "points to an employee",
+        "tools": "points to an employee",
+        "payment": "points to an employee"
+      },
+      "quotes": {
+        "control": "enable AVP to maintain significant supervision over the carriers",
+        "distinct": "the evidence does not show that in making deliveries for AVP, the carriers are engaged in a distinct occupation or business of their own",
+        "regular": "delivery of AVP’s publications to homes, retail stores, and newspaper vending machines is part and parcel of the newspaper business",
+        "tools": "AVP does not cite evidence showing that the carriers have a substantial investment in their AVP delivery duties other than their time and the vehicles they use",
+        "payment": "payment for the carriers is essentially in a piecework fashion"
+      },
+      "inferred": [],
+      "outcome": {
+        "employee": true,
+        "quote": "substantial evidence supports the administrative findings and decision that they are employees of AVP"
+      },
+      "posture": "Administrative mandate; affirmed for substantial evidence. Review denied.",
+      "strength": "permissible",
+      "also": {
+        "at_will": "points to an employee",
+        "skill": "points to an employee",
+        "duration": "points to an employee"
+      },
+      "notes": "Workers' compensation premiums."
+    },
+    {
+      "id": "varisco",
+      "name": "Varisco v. Gateway Science & Engineering, Inc.",
+      "cited": "166 Cal.App.4th 1099 (2008)",
+      "court": "Court of Appeal of California",
+      "decided": "2008-09-15",
+      "url": "https://static.case.law/cal-app-4th/166/cases/1099-01.json",
+      "file": "sources/cases/ca/borello/varisco.txt",
+      "factors": {
+        "control": "points to a contractor",
+        "distinct": "points to a contractor",
+        "regular": "points to an employee",
+        "tools": "points to a contractor",
+        "payment": "neutral"
+      },
+      "quotes": {
+        "control": "The principal issue is control, and Gateway had none.",
+        "distinct": "Varisco engaged in skilled work, in a distinct occupation.",
+        "regular": "construction inspection was part of Gateway’s regular business",
+        "tools": "He supplied his own clothes and equipment.",
+        "payment": "independent contractors are now commonly paid on that basis"
+      },
+      "inferred": [],
+      "outcome": {
+        "employee": false,
+        "quote": "The undisputed facts establish that Varisco was an independent contractor, and not an employee."
+      },
+      "posture": "Summary judgment affirmed on independent review; contractor on undisputed facts.",
+      "strength": "law",
+      "also": {
+        "at_will": "neutral",
+        "skill": "points to a contractor"
+      },
+      "notes": "Wrongful termination. The court took it for granted, for argument's sake, that inspection was part of the hirer's regular business."
+    },
+    {
+      "id": "jackson",
+      "name": "Jackson v. AEG Live, LLC",
+      "cited": "233 Cal.App.4th 1156 (2015)",
+      "court": "Court of Appeal of California",
+      "decided": "2015-01-30",
+      "url": "https://static.case.law/cal-app-4th/233/cases/1156-01.json",
+      "file": "sources/cases/ca/borello/jackson.txt",
+      "factors": {
+        "control": "points to a contractor",
+        "distinct": "points to a contractor",
+        "regular": "points to a contractor",
+        "tools": "points to a contractor",
+        "payment": "neutral"
+      },
+      "quotes": {
+        "control": "AEG’s lack of right to control the manner and means of his treatment",
+        "distinct": "was engaged in a distinct occupation requiring a medical license and a high degree of skill acquired by years of specialized training",
+        "regular": "was not something that was a part of the regular course of AEG’s business of concert production and promotion",
+        "tools": "was using his own medical equipment while treating",
+        "payment": "$150,000 a month for the duration of the This Is It tour"
+      },
+      "inferred": [
+        "payment"
+      ],
+      "outcome": {
+        "employee": false,
+        "quote": "was an independent contractor as a matter of law"
+      },
+      "posture": "Summary adjudication affirmed; contractor as a matter of law. Review denied.",
+      "strength": "law",
+      "also": {
+        "at_will": "points to a contractor",
+        "skill": "points to a contractor"
+      },
+      "notes": "Respondeat superior. The court states the monthly fee without saying which way it points; none of the further factors, it says, supports a contrary result."
+    },
+    {
+      "id": "seacon",
+      "name": "Garcia v. Seacon Logix, Inc.",
+      "cited": "238 Cal.App.4th 1476 (2015)",
+      "court": "Court of Appeal of California",
+      "decided": "2015-07-16",
+      "url": "https://static.case.law/cal-app-4th/238/cases/1476-01.json",
+      "file": "sources/cases/ca/borello/seacon.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "points to an employee",
+        "regular": "points to an employee",
+        "tools": "points to an employee",
+        "payment": "points to a contractor"
+      },
+      "quotes": {
+        "control": "clearly proved that Seacon controlled the manner and means of their work",
+        "distinct": "respondents’ work transporting that cargo did not constitute a distinct occupation or business",
+        "regular": "respondents’ work is part of Seacon’s regular business",
+        "tools": "Seacon provided the trucks and required respondents to report to work at its yard and park the trucks there.",
+        "payment": "The trial court found that this factor supported a finding that respondents were independent contractors."
+      },
+      "inferred": [],
+      "outcome": {
+        "employee": true,
+        "quote": "substantial evidence proves that the balance of the secondary factors, like the primary factor of control, supports the finding that respondents were employees, not independent contractors"
+      },
+      "posture": "Court trial after Labor Commissioner awards; affirmed for substantial evidence.",
+      "strength": "permissible",
+      "also": {
+        "at_will": "points to an employee",
+        "skill": "neutral"
+      },
+      "notes": "Reimbursement of paycheck deductions under Labor Code section 2802."
+    },
+    {
+      "id": "espejo",
+      "name": "Espejo v. The Copley Press, Inc.",
+      "cited": "13 Cal.App.5th 329 (2017)",
+      "court": "Court of Appeal of California",
+      "decided": "2017-07-07",
+      "url": "https://www.courts.ca.gov/opinions/archive/D065397.PDF",
+      "file": "sources/cases/ca/borello/espejo.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "points to an employee",
+        "regular": "points to an employee",
+        "tools": "points to an employee",
+        "payment": "points to an employee"
+      },
+      "quotes": {
+        "control": "the evidence showing UT's right to control the carriers' manner and means of performing their work",
+        "distinct": "they were not independent newspaper delivery businesses",
+        "regular": "newspaper delivery is an integral part of UT's business",
+        "tools": "there was no evidence that the carriers had a substantial investment in their work other than their vehicles",
+        "payment": "Each of these factors is also present in this case."
+      },
+      "inferred": [
+        "payment"
+      ],
+      "outcome": {
+        "employee": true,
+        "quote": "The evidence discussed above sufficiently supports the court's finding that the carriers were employees of UT rather than independent contractors."
+      },
+      "posture": "Court trial of a class action; finding of status affirmed for substantial evidence, part of the award reversed.",
+      "strength": "permissible",
+      "also": {},
+      "notes": "Business expenses. Payment is graded from the sentence that each factor of Antelope Valley, one of them payment 'essentially in a piecework fashion', is present here as well."
+    },
+    {
+      "id": "vendor",
+      "name": "Vendor Surveillance Corp. v. Henning",
+      "cited": "62 Cal.App.5th 59 (2021)",
+      "court": "Court of Appeal of California",
+      "decided": "2021-03-18",
+      "url": "https://www4.courts.ca.gov/opinions/archive/D076079.DOC",
+      "file": "sources/cases/ca/borello/vendor.txt",
+      "factors": {
+        "control": "points to an employee",
+        "distinct": "points to an employee",
+        "regular": "points to an employee",
+        "tools": "neutral",
+        "payment": "points to an employee"
+      },
+      "quotes": {
+        "control": "Substantial evidence supports the court’s finding that VSC had the requisite right to control.",
+        "distinct": "It concluded that this factor “slightly favors EDD”",
+        "regular": "is at the core of what the Verify group of companies provides to its aerospace customers",
+        "tools": "Accordingly, this factor does not apply here.",
+        "payment": "the court did not err in considering this factor as tilting towards employee status"
+      },
+      "inferred": [],
+      "outcome": {
+        "employee": true,
+        "quote": "VSC failed to carry its burden to establish that the employee classification was erroneous"
+      },
+      "posture": "Court trial; affirmed for substantial evidence, with one harmless error on tools.",
+      "strength": "permissible",
+      "also": {
+        "at_will": "points to an employee",
+        "skill": "points to a contractor",
+        "duration": "points to an employee"
+      },
+      "notes": "Unemployment insurance, for years before the ABC test. The hirer argued that attorneys too bill by the hour; the court called the argument not unreasonable."
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+false options  # An employee with only options can ask to see the books
+false emails  # A stockholder of record with a proper purpose can always get the emails
+false five_days  # On the fifth business day without an answer the holder can already sue

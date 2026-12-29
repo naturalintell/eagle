@@ -1,0 +1,62 @@
+{
+ "n": 50,
+ "times": 3,
+ "model": "Claude Haiku 5.5",
+ "all": {
+  "search": 0.2933,
+  "python": 0.32,
+  "eagle": 0.9067
+ },
+ "seconds": {
+  "search": 54,
+  "python": 44,
+  "eagle": 15
+ },
+ "calls": {
+  "search": 26.6,
+  "python": 28.8,
+  "eagle": 5.0
+ },
+ "kinds": [
+  {
+   "key": "trace",
+   "name": "Trace a federal law",
+   "what": "every federal provision that points to a chapter",
+   "search": 0.1,
+   "python": 0.2667,
+   "eagle": 1.0
+  },
+  {
+   "key": "nation",
+   "name": "Trace it through 50 states",
+   "what": "every state statute that points to a federal act",
+   "search": 0.1,
+   "python": 0.0333,
+   "eagle": 0.8
+  },
+  {
+   "key": "state",
+   "name": "Trace a state law",
+   "what": "every section of a state's code that points to a chapter",
+   "search": 0.4333,
+   "python": 0.2333,
+   "eagle": 0.9667
+  },
+  {
+   "key": "pay",
+   "name": "Audit pay",
+   "what": "overtime, breaks, minimum wage, exempt staff",
+   "search": 0.4667,
+   "python": 0.5,
+   "eagle": 0.9667
+  },
+  {
+   "key": "firm",
+   "name": "Audit leave, stock and deals",
+   "what": "family leave, health care, layoffs, options, merger filings",
+   "search": 0.3667,
+   "python": 0.5667,
+   "eagle": 0.8
+  }
+ ]
+}

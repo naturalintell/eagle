@@ -1,0 +1,17 @@
+26 U.S.C. 401  Qualified pension, profit-sharing, and stock bonus plans
+https://uscode.house.gov/us/usc/t26/s401/
+United States Code, release point 119-162not155 (https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_uscAll@119-162not155.zip)
+Retrieved 2026-12-27
+
+[...]
+(C) Required beginning date.— For purposes of this paragraph—
+(i) In general.— The term “required beginning date” means April 1 of the calendar year following the later of—
+(I) the calendar year in which the employee attains the applicable age, or
+(II) the calendar year in which the employee retires.
+(ii) Exception.— Subclause (II) of clause (i) shall not apply—
+(I) except as provided in section 409(d), in the case of an employee who is a 5-percent owner (as defined in section 416) with respect to the plan year ending in the calendar year in which the employee attains the applicable age, or
+[...]
+(v) Applicable age.—
+(I) In the case of an individual who attains age 72 after December 31, 2022, and age 73 before January 1, 2033, the applicable age is 73.
+(II) In the case of an individual who attains age 74 after December 31, 2032, the applicable age is 75.
+[...]

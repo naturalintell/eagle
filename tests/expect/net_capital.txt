@@ -1,0 +1,2 @@
+gap                          # a risk weight of exactly 50%: the rule says "less than 50%" and "greater than 50%"
+false riskier_costs_more

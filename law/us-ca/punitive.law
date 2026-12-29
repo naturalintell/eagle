@@ -1,0 +1,82 @@
+law ca_punitive "The most punitive damages that survive review" of "California, United States".
+
+-- The Due Process Clause limits punitive damages. California courts look at five things that make conduct worse (State Farm v.
+-- Campbell) and at the size of the harm: a small economic loss can bear a higher ratio than a large award. Each case below states
+-- all five and either fixes the highest ratio allowed (an exact value) or only approves the ratio of the jury (a floor).
+
+case pd_romo "Romo v. Ford Motor Co." cited "113 Cal.App.4th 738 (2003)" court "Court of Appeal of California" decided 2003-11-25 url "https://static.case.law/cal-app-4th/113/cases/0738-01.json" file "sources/cases/ca/punitive/romo.txt".
+case pd_bardis "Bardis v. Oates" cited "119 Cal.App.4th 1 (2004)" court "Court of Appeal of California" decided 2004-05-28 url "https://static.case.law/cal-app-4th/119/cases/0001-01.json" file "sources/cases/ca/punitive/bardis.txt".
+case pd_boeken "Boeken v. Philip Morris Inc." cited "127 Cal.App.4th 1640 (2005)" court "Court of Appeal of California" decided 2005-04-01 url "https://static.case.law/cal-app-4th/127/cases/1640-01.json" file "sources/cases/ca/punitive/boeken.txt".
+case pd_simon "Simon v. San Paolo U.S. Holding Co." cited "35 Cal.4th 1159 (2005)" court "Supreme Court of California" decided 2005-06-16 url "https://static.case.law/cal-4th/35/cases/1159-01.json" file "sources/cases/ca/punitive/simon.txt".
+case pd_gober "Gober v. Ralphs Grocery Co." cited "137 Cal.App.4th 204 (2006)" court "Court of Appeal of California" decided 2006-03-01 url "https://static.case.law/cal-app-4th/137/cases/0204-01.json" file "sources/cases/ca/punitive/gober.txt".
+case pd_polisso "Century Surety Co. v. Polisso" cited "139 Cal.App.4th 922 (2006)" court "Court of Appeal of California" decided 2006-05-22 url "https://static.case.law/cal-app-4th/139/cases/0922-01.json" file "sources/cases/ca/punitive/polisso.txt".
+case pd_walker "Walker v. Farmers Insurance Exchange" cited "153 Cal.App.4th 965 (2007)" court "Court of Appeal of California" decided 2007-06-27 url "https://static.case.law/cal-app-4th/153/cases/0965-01.json" file "sources/cases/ca/punitive/walker.txt".
+case pd_major "Major v. Western Home Insurance Co." cited "169 Cal.App.4th 1197 (2009)" court "Court of Appeal of California" decided 2009-01-06 url "https://static.case.law/cal-app-4th/169/cases/1197-01.json" file "sources/cases/ca/punitive/major.txt".
+case pd_roby "Roby v. McKesson Corp." cited "47 Cal.4th 686 (2009)" court "Supreme Court of California" decided 2009-11-30 url "https://static.case.law/cal-4th/47/cases/0686-01.json" file "sources/cases/ca/punitive/roby.txt".
+case pd_bullock "Bullock v. Philip Morris USA, Inc." cited "198 Cal.App.4th 543 (2011)" court "Court of Appeal of California" decided 2011-08-17 url "https://static.case.law/cal-app-4th/198/cases/0543-01.json" file "sources/cases/ca/punitive/bullock-2011.txt".
+case pd_bankhead "Bankhead v. ArvinMeritor, Inc." cited "205 Cal.App.4th 68 (2012)" court "Court of Appeal of California" decided 2012-04-19 url "https://static.case.law/cal-app-4th/205/cases/0068-01.json" file "sources/cases/ca/punitive/bankhead.txt".
+case pd_izell "Izell v. Union Carbide Corp." cited "231 Cal.App.4th 962 (2014)" court "Court of Appeal of California" decided 2014-11-21 url "https://static.case.law/cal-app-4th/231/cases/0962-01.json" file "sources/cases/ca/punitive/izell.txt".
+case pd_nickerson "Nickerson v. Stonebridge Life Insurance Co." cited "5 Cal.App.5th 1 (2016)" court "Court of Appeal of California" decided 2016-11-03 url "https://static.case.law/cal-app-5th/5/cases/0001-01.json" file "sources/cases/ca/punitive/nickerson-2016.txt".
+case pd_mazik "Mazik v. Geico General Insurance Co." cited "35 Cal.App.5th 455 (2019)" court "Court of Appeal of California" decided 2019-05-17 url "https://www4.courts.ca.gov/opinions/archive/B281372.PDF" file "sources/cases/ca/punitive/mazik.txt".
+case pd_colucci "Colucci v. T-Mobile USA, Inc." cited "48 Cal.App.5th 442 (2020)" court "Court of Appeal of California" decided 2020-04-29 url "https://www4.courts.ca.gov/opinions/archive/D075932.PDF" file "sources/cases/ca/punitive/colucci.txt".
+case pd_king "King v. U.S. Bank National Association" cited "53 Cal.App.5th 675 (2020)" court "Court of Appeal of California" decided 2020-07-28 url "https://www4.courts.ca.gov/opinions/archive/C085276.PDF" file "sources/cases/ca/punitive/king.txt".
+case pd_contreras_velazquez "Contreras-Velazquez v. Family Health Centers of San Diego, Inc." cited "62 Cal.App.5th 88 (2021)" court "Court of Appeal of California" decided 2021-03-18 url "https://www4.courts.ca.gov/opinions/archive/D075577M.PDF" file "sources/cases/ca/punitive/contreras-velazquez.txt".
+case pd_rubio "Rubio v. CIA Wheel Group" cited "63 Cal.App.5th 82 (2021)" court "Court of Appeal of California" decided 2021-04-15 url "https://www4.courts.ca.gov/opinions/archive/B300021.PDF" file "sources/cases/ca/punitive/rubio.txt".
+
+fact pd_physical "the harm was physical" or "the harm was only economic" : yes or no, ask "Was the harm physical, and not only economic? Serious harm to emotional or mental health counts (Roby, Rubio); distress that only goes with a loss of money does not (Nickerson).".
+fact pd_safety "the conduct showed indifference to the health or safety of others" or "the conduct did not touch the health or safety of others" : yes or no, ask "Did the conduct show indifference to, or reckless disregard of, the health or safety of others?".
+fact pd_vulnerable "the victim was financially vulnerable" or "the victim was not financially vulnerable" : yes or no, ask "Was the victim financially vulnerable (or, as some courts put it, otherwise dependent)?".
+fact pd_repeated "the conduct was repeated" or "the conduct was an isolated incident" : yes or no, ask "Did the conduct involve repeated actions, and not one isolated incident?".
+fact pd_deceit "the harm came from intentional malice, trickery or deceit" or "the harm was not the result of malice, trickery or deceit" : yes or no, ask "Was the harm the result of intentional malice, trickery or deceit, and not of accident?".
+fact pd_compensatory "the compensatory damages" : money, ask "How much did the jury award in compensatory damages?".
+fact pd_award "the punitive damages of the jury" : money, ask "How much did the jury award in punitive damages?".
+
+judge pd_ratio "the highest ratio of punitive to compensatory damages" : percent.
+  §holding of pd_simon "we conclude the maximum here lies at $50,000, or 10 times the compensatory award".
+  weighs pd_physical up, pd_safety up, pd_vulnerable up, pd_repeated up, pd_deceit up, pd_compensatory down.
+  past pd_romo: yes, yes, yes, yes, yes, $4,584,429; gives floor 517 percent.
+  past pd_bardis: no, no, no, yes, yes, $165,527.63; gives 906 percent.
+  past pd_boeken: yes, yes, yes, yes, yes, $5,539,127; gives 903 percent.
+  past pd_simon: no, no, no, no, yes, $5,000; gives 1000 percent.
+  past pd_gober: yes, yes, yes, no, no, $62,500; gives 600 percent.
+  past pd_polisso: yes, yes, yes, yes, yes, $622,911; gives floor 323 percent.
+  past pd_walker: no, no, yes, no, no, $1,551,931.80; gives 100 percent.
+  past pd_major: no, no, yes, no, yes, $639,000; gives floor 101 percent.
+  past pd_roby: yes, yes, yes, no, no, $1,905,000; gives 100 percent.
+  past pd_bullock: yes, yes, yes, yes, yes, $850,000; gives floor 1623 percent.
+  past pd_bankhead: yes, yes, yes, yes, yes, $1,845,000; gives floor 243 percent.
+  past pd_izell: yes, yes, no, yes, yes, $3,900,000; gives floor 461 percent.
+  past pd_nickerson: no, yes, yes, yes, yes, $47,500; gives 1000 percent.
+  past pd_mazik: no, no, yes, yes, yes, $313,508; gives floor 318 percent.
+  past pd_colucci: yes, yes, no, no, yes, $1,020,042; gives 150 percent.
+  past pd_king: yes, yes, yes, no, yes, $8,489,696; gives 100 percent.
+  past pd_contreras_velazquez: yes, yes, yes, no, yes, $915,645; gives 200 percent.
+  past pd_rubio: yes, yes, yes, no, yes, $140,057; gives floor 357 percent.
+
+define pd_most "the most punitive damages that would survive review" : money.
+  §holding(amount) of pd_simon "we conclude the maximum here lies at $50,000, or 10 times the compensatory award"
+    is rounded nearest [pd_compensatory * pd_ratio] always.
+
+define pd_cut "the punitive damages would be cut" or "the punitive damages would stand" : yes or no.
+  §holding(cut) of pd_simon "we conclude the maximum here lies at $50,000, or 10 times the compensatory award"
+    yes if pd_award > pd_most.
+  otherwise no.
+
+claim ten_to_one "When only money was lost, and more than $47,500 of it, punitive damages end at ten times the loss" :
+  when not pd_physical and pd_compensatory >= $47,500, then pd_ratio <= 1000 percent.
+claim never_more "Punitive damages of more than ten times the loss never survive" :
+  then pd_ratio <= 1000 percent.
+claim small_loss "A lie that cost somebody $5,000 or less can bear punitive damages of at least ten times the loss" :
+  when pd_deceit and pd_compensatory <= $5,000, then pd_ratio >= 1000 percent.
+claim big_loss "Above $1,905,000 a case with bodily harm to a vulnerable victim but no repetition and no deceit cannot bear more than one to one" :
+  when not pd_repeated and not pd_deceit and pd_compensatory >= $1,905,000, then pd_ratio <= 100 percent.
+
+question "How high can punitive damages go?" answers pd_most, pd_ratio.
+question "Will the court cut this award?" answers pd_cut, pd_most.
+
+omits "This is a range drawn from 18 published decisions of 2003 to 2021, not a formula: the courts say that there is none. The order of the cases supports the direction of each factor, but only a few pairs could have contradicted it".
+omits "Ratios are in whole percent: a floor is rounded down, an exact ratio to the nearest percent".
+omits "How strong each factor is, the wealth of the defendant, punishment elsewhere for the same conduct, and a punitive element in awards for distress: courts weigh them, and this file does not".
+omits "Tilkey (2020), where the court did not say outright that the second factor was present: read as present, it would contradict Izell; Textron (2004) and Diamond Woodworks (2003), whose four-to-one rule the Supreme Court rejected; Amerigraphics (2010), whose way of counting the harm it later disapproved".
+omits "Whether punitive damages are allowed at all (Civil Code section 3294: oppression, fraud or malice by clear and convincing evidence), and the state-law limit of passion and prejudice".
+omits "Some of these courts count emotional distress as physical harm, and add lawyers' fees for winning insurance benefits to the damages; read the cases before you sort yours".

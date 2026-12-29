@@ -1,0 +1,10 @@
+14 CFR 250.5  § 250.5 Amount of denied boarding compensation for passengers denied boarding involuntarily.
+https://www.ecfr.gov/current/title-14/section-250.5
+Electronic Code of Federal Regulations, title 14, as amended through Nov. 23, 2026 (bulk file of 14 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-14/ECFR-title14.xml)
+Retrieved 2026-12-27
+
+(a) Subject to the exceptions provided in § 250.6, a carrier to whom this part applies as described in § 250.2 shall pay compensation in interstate air transportation to passengers who are denied boarding involuntarily from an oversold flight as follows:
+(1) No compensation is required if the carrier offers alternate transportation that, at the time the arrangement is made, is planned to arrive at the airport of the passenger's first stopover, or if none, the airport of the passenger's final destination not later than one hour after the planned arrival time of the passenger's original flight;
+(2) Compensation shall be at least 200 percent of the fare to the passenger's destination or first stopover, or $1,075, whichever is lower, if the carrier offers alternate transportation that, at the time the arrangement is made, is planned to arrive at the airport of the passenger's first stopover, or if none, the airport of the passenger's final destination more than one hour but less than two hours after the planned arrival time of the passenger's original flight; and
+(3) Compensation shall be at least 400 percent of the fare to the passenger's destination or first stopover, or $2,150, whichever is lower, if the carrier does not offer alternate transportation that, at the time the arrangement is made, is planned to arrive at the airport of the passenger's first stopover, or if none, the airport of the passenger's final destination less than two hours after the planned arrival time of the passenger's original flight.
+[...]

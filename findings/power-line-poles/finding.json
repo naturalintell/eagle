@@ -1,0 +1,59 @@
+{
+ "rank": 30,
+ "provisions": [
+  [
+   "29 CFR § 1910.268(n)(11)",
+   "https://www.ecfr.gov/current/title-29/section-1910.268"
+  ]
+ ],
+ "kind": "gap",
+ "says": "A wet telephone pole must be insulated near power lines above 750 volts and below 34.5 kV, and may not be handled at all above 34.5 kV; at exactly 34.5 kV, a standard voltage, it may be handled without insulating the pole.",
+ "fault": [
+  "claim highest is false"
+ ],
+ "who": "Line crews who share poles with a 34.5 kV line. Insulating gloves and a distance of three feet are still required.",
+ "outside": "volts = 34500",
+ "cases": [
+  {
+   "facts": {
+    "volts": "34500"
+   },
+   "answers": {
+    "allowed": "yes",
+    "insulated": "no"
+   }
+  },
+  {
+   "facts": {
+    "volts": "34499"
+   },
+   "answers": {
+    "allowed": "yes",
+    "insulated": "yes"
+   }
+  },
+  {
+   "facts": {
+    "volts": "34501"
+   },
+   "answers": {
+    "allowed": "no"
+   }
+  }
+ ],
+ "repair": "“34.5kV or less” in (n)(11)(iii)(A) and (B).",
+ "sources": [
+  {
+   "file": "cfr-29-1910.268.txt",
+   "cite": "29 CFR 1910.268",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.268",
+   "pieces": [
+    [
+     "(11) Handling poles near",
+     "(B) In joint lines"
+    ]
+   ]
+  }
+ ],
+ "practice": "The rule adds “(20 kV to ground)”; a line of 34.5 kV has 19.9 kV to ground, so one can argue that it is below."
+}

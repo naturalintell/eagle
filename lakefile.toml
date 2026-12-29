@@ -1,0 +1,10 @@
+name = "eagle"
+version = "0.1.0"
+defaultTargets = ["Eagle", "eagle"]
+
+[[lean_lib]]
+name = "Eagle"
+
+[[lean_exe]]
+name = "eagle"
+root = "Main"

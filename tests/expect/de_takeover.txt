@@ -1,0 +1,3 @@
+false too_late  # Approval by the board after the holder has reached 15 percent is enough
+false consents  # Consents signed by all the other holders are enough
+false one_share  # A holder whom a buyback lifted over 15 percent can still be free of the rule after buying more

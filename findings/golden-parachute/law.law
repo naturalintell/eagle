@@ -1,0 +1,26 @@
+law golden_parachute "Tax on a payment to an executive when the company is sold" of "United States".
+source s280 "26 U.S.C. § 280G: golden parachute payments" url "https://uscode.house.gov/us/usc/t26/s280G/" file "findings/golden-parachute/usc-26-280G.txt".
+source s4999 "26 U.S.C. § 4999: golden parachute payments" url "https://uscode.house.gov/us/usc/t26/s4999/" file "findings/golden-parachute/usc-26-4999.txt".
+
+fact base "the average yearly pay of the executive in the five years before" : money, ask "What was the average yearly taxable pay in the five years before the sale?".
+fact payment "the payment because of the sale" : money, ask "How much does the executive receive because of the sale?".
+given "the executive was paid": base >= $1,000.
+
+define parachute "the payment is a parachute payment" or "the payment is not a parachute payment" : yes or no.
+  §280G(b)(2)(A)(ii) of s280 "equals or exceeds an amount equal to 3 times the base amount"
+    yes if payment >= [3 * base].
+  otherwise no.
+define tax "the extra tax on the payment" : money.
+  §4999(a) of s4999 "a tax equal to 20 percent of the amount of such payment"
+    is rounded nearest 20 percent of [payment - base] if parachute.
+  otherwise is $0.
+define kept "what the executive keeps before income tax" : money.
+  §4999(a)(kept) of s4999 "There is hereby imposed on any person who receives an excess parachute payment a tax"
+    is [payment - tax] always.
+
+claim just_below "Whoever receives three times the base amount keeps at least what is left of a payment one dollar smaller" :
+  when payment = [3 * base], then kept >= [payment - $1].
+
+question "How much of the payment do I keep?" answers tax, kept.
+omits "The deduction that the company loses under § 280G(a), income tax, reasonable compensation, and small companies whose shareholders approve the payment, § 280G(b)(4) and (5)".
+omits "Payments that were agreed more than a year before the sale and are not made because of it".

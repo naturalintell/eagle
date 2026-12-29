@@ -1,0 +1,5 @@
+false hundred  # A fund with 101 investors always has to register, unless each of them is a qualified purchaser
+false angel_group  # A syndicate of 250 angels fits into one SPV of $5,000,000
+false fund_behind_fund  # One fund as an investor counts as one owner
+false gift  # An investor who gives parts of an interest to three children adds three owners
+false accredited_enough  # Whoever is accredited is a qualified purchaser

@@ -1,0 +1,119 @@
+{
+ "rank": 3,
+ "provisions": [
+  [
+   "28 CFR § 85.5, row 21 U.S.C. § 856(d)",
+   "https://www.ecfr.gov/current/title-28/section-85.5"
+  ]
+ ],
+ "kind": "number",
+ "says": "In 2020 a fine was printed as $374,763 where the formula gives $347,763, apparently with two digits swapped, and every yearly increase since then was worked out from the wrong number: the highest fine is now $459,687, and the formula gives $426,570.",
+ "fault": [
+  "claim in_2020 is false",
+  "claim today is false"
+ ],
+ "who": "Anybody who is sued for letting a place be used for drugs: the ceiling is $33,117 too high, unless twice the gross receipts is more.",
+ "outside": null,
+ "cases": [
+  {
+   "facts": {},
+   "answers": {
+    "printed_2020": "374,763",
+    "due_2020": "347,763",
+    "printed_now": "459,687",
+    "due_2025": "426,570"
+   }
+  }
+ ],
+ "repair": "Print $347,763 for 2020 and $426,570 for 2025.",
+ "sources": [
+  {
+   "file": "fr-2020-10905.txt",
+   "cite": "85 FR 37004",
+   "fr": "2020-10905",
+   "url": "https://www.federalregister.gov/documents/2020/06/19/2020-10905/civil-monetary-penalties-inflation-adjustment",
+   "pieces": [
+    [
+     "Departments and Agencies M-20-05",
+     "1.02522."
+    ],
+    [
+     "21 U.S.C. 856(d).....",
+     "374,763."
+    ]
+   ]
+  },
+  {
+   "file": "fr-2021-26817.txt",
+   "cite": "86 FR 70740",
+   "fr": "2021-26817",
+   "url": "https://www.federalregister.gov/documents/2021/12/13/2021-26817/civil-monetary-penalties-inflation-adjustment-for-2021",
+   "pieces": [
+    [
+     "factor for this adjustment is 1.01182",
+     "factor for this adjustment is 1.01182"
+    ]
+   ]
+  },
+  {
+   "file": "fr-2022-09928.txt",
+   "cite": "87 FR 27513",
+   "fr": "2022-09928",
+   "url": "https://www.federalregister.gov/documents/2022/05/09/2022-09928/civil-monetary-penalties-inflation-adjustments-for-2022",
+   "pieces": [
+    [
+     "inflation factor for this adjustment is 1.06222",
+     "inflation factor for this adjustment is 1.06222"
+    ]
+   ]
+  },
+  {
+   "file": "fr-2023-01704.txt",
+   "cite": "88 FR 5776",
+   "fr": "2023-01704",
+   "url": "https://www.federalregister.gov/documents/2023/01/30/2023-01704/civil-monetary-penalties-inflation-adjustments-for-2023",
+   "pieces": [
+    [
+     "applicable inflation factor for this adjustment is 1.07745",
+     "applicable inflation factor for this adjustment is 1.07745"
+    ]
+   ]
+  },
+  {
+   "file": "fr-2024-02829.txt",
+   "cite": "89 FR 9764",
+   "fr": "2024-02829",
+   "url": "https://www.federalregister.gov/documents/2024/02/12/2024-02829/civil-monetary-penalties-inflation-adjustments-for-2024",
+   "pieces": [
+    [
+     "factor for this adjustment is 1.03241",
+     "factor for this adjustment is 1.03241"
+    ]
+   ]
+  },
+  {
+   "file": "fr-2025-12494.txt",
+   "cite": "90 FR 29445",
+   "fr": "2025-12494",
+   "url": "https://www.federalregister.gov/documents/2025/07/03/2025-12494/civil-monetary-penalties-inflation-adjustments-for-2025",
+   "pieces": [
+    [
+     "inflation factor for this adjustment is 1.02598",
+     "inflation factor for this adjustment is 1.02598"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-28-85.5.txt",
+   "cite": "28 CFR 85.5",
+   "url": "https://www.ecfr.gov/current/title-28/section-85.5",
+   "pieces": [
+    [
+     "21 U.S.C. 856(d) | Illicit",
+     "21 U.S.C. 856(d) | Illicit"
+    ]
+   ]
+  }
+ ],
+ "practice": "None of the six notices of the Department of Justice since then mentions it."
+}

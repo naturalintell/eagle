@@ -1,0 +1,2 @@
+false large  # Every purchase of voting stock for more than $535,500,000 needs a filing
+false thirty_days  # Closing on the thirtieth day after the filing is in time

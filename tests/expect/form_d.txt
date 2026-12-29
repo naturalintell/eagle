@@ -1,0 +1,1 @@
+false late_is_fatal  # Filing Form D late takes the exemption away

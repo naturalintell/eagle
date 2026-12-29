@@ -1,0 +1,8 @@
+URL: https://www.ca5.uscourts.gov/opinions/pub/08/08-10459-CR0.wpd.pdf
+Case: United States v. John, 597 F.3d 263 (5th Cir. 2010), filed February 9, 2010
+Retrieved: 2026-12-27
+Note: extracts from the official text; words that were divided at the end of a line are joined.
+
+The question before us is whether “authorized access” or “authorization” may encompass limits placed on the use of information obtained by permitted access to a computer system and data available on that system.
+
+She was not authorized to access that information for any and all purposes but for limited purposes.

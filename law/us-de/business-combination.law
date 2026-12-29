@@ -1,0 +1,110 @@
+law de_takeover "Deals with a large stockholder: section 203" of "Delaware".
+
+source s203 "8 Del. C. § 203: business combinations with interested stockholders" url "https://delcode.delaware.gov/title8/c001/sc06/#203" file "sources/us-de/del-8-203.txt".
+
+fact listed "the voting stock is listed on a national securities exchange" or "the voting stock is not listed on a national securities exchange" : yes or no, ask "Is any voting stock of the company listed on a national securities exchange?".
+fact record_holders "the number of holders of record" : count, ask "How many holders of record does the voting stock have? (shares held through brokers count by the names in the company's stock ledger, not by the customers behind them)".
+fact caused_by_holder "the company is not listed or not widely held only because of what the large holder did" or "the size of the market does not come from what the large holder did" : yes or no, ask "Did the company stop being listed, or fall to 2,000 holders or fewer, through steps of the large stockholder itself?".
+fact opted_out "the company has validly chosen not to be under the rule" or "the company has not chosen to leave the rule" : yes or no, ask "Does the original certificate of incorporation say that section 203 does not apply (or have the stockholders later voted so, and has that taken effect)?".
+fact opted_in "the certificate of incorporation says that the rule applies" or "the certificate of incorporation does not say that the rule applies" : yes or no, ask "Does the certificate of incorporation expressly choose to be governed by section 203?".
+fact share "the share of the votes that the holder owns" : percent, ask "What percentage of the voting stock does the holder own, with affiliates and associates, and counting stock that it has a right to buy or an agreement to vote?".
+fact crossed_on "the date on which the holder reached fifteen percent" : date, ask "On which date did the holder first own 15 percent or more through a purchase of its own? (If a step of the company alone lifted it over 15 percent, such as a buyback, that day does not count: give the first day after it on which the holder bought more shares, however few.)".
+fact lifted "only the company's own act put the holder over fifteen percent, and the holder has bought no share since" or "the holder is over fifteen percent through a purchase of its own" : yes or no, ask "Is the holder over 15 percent only because of what the company did alone, such as a buyback, and has it bought no share since? (One more share bought: no.)".
+fact accident "the holder crossed the line by accident and sold down as soon as it could" or "the holder did not cross the line by accident" : yes or no, ask "Did the holder pass 15 percent inadvertently and sell enough shares as soon as practicable?".
+fact board_before "the board approved the deal or the purchase before the holder reached fifteen percent" or "the board did not approve the deal or the purchase before the holder reached fifteen percent" : yes or no, ask "Before the holder reached 15 percent, had the board approved the deal, or the purchase that brought the holder there?".
+fact share_at_close "the share of the votes that the holder owned when that purchase was complete" : percent, ask "When the purchase that took the holder over 15 percent was complete: what percentage of the voting stock did it own (leave out stock of directors who are officers, and of some employee plans)?".
+fact kind "the kind of the deal" : one of "a merger with the holder" or "a sale of at least ten percent of the assets to the holder" or "new shares, loans or other benefits for the holder" or "a deal in which the holder is treated like everybody else", ask "What does the company, or a subsidiary that it owns by majority, do with the holder? (the ten percent are measured against the market value of all assets of the group or of all outstanding stock; either is enough)".
+fact deal_on "the date of the deal" : date, ask "On which date does the deal happen?".
+fact board_now "the board approved the deal" or "the board did not approve the deal" : yes or no, ask "Has the board approved the deal at or after that time?".
+fact at_meeting "the stockholders voted at a meeting" or "the stockholders signed consents or did not vote" : yes or no, ask "Did the stockholders vote at a meeting (written consents do not count)?".
+fact votes_for "the votes of the other holders for the deal" : count, ask "How many votes of the other stockholders were cast for the deal? (leave out all shares of the holder)".
+fact votes_others "all votes of the other holders" : count, ask "How many votes do all the other stockholders have together, whether they voted or not?".
+given "The other holders cannot cast more votes than they have": votes_for <= votes_others and votes_others >= 1.
+given "The deal comes after the holder reached fifteen percent": deal_on on_or_after crossed_on.
+usually "the size of the market does not come from what the large holder did": not caused_by_holder.
+usually "the holder did not cross the line by accident": not accident.
+usually "the holder is over fifteen percent through a purchase of its own": not lifted.
+fact shares_held "the voting shares that the holder owns now" : count, ask "How many votes does the holder own now, with affiliates and associates, and with stock that it has a right to buy or an agreement to vote?".
+fact shares_voting "all outstanding voting shares" : count, ask "How many votes does all outstanding voting stock have together?".
+
+define applies "the rule applies to the company" or "the rule does not apply to the company" : yes or no.
+  §203(a) of s203 "a corporation shall not engage in any business combination with any interested stockholder"
+    yes always.
+  §203(b)(1) of s203 "expressly electing not to be governed by this section"
+    despite §203(a): no if opted_out.
+  §203(b)(4) of s203 "The corporation does not have a class of voting stock that is: (i) Listed on a national securities exchange; or (ii) held of record by more than 2,000 stockholders"
+    despite §203(a): no if not listed and record_holders <= 2000 and not caused_by_holder.
+  §203(b)(last) of s203 "a corporation may elect by a provision of its original certificate of incorporation or any amendment thereto to be governed by this section"
+    despite §203(b)(1), §203(b)(4): yes if opted_in.
+
+define interested "the holder is an interested stockholder" or "the holder is not an interested stockholder" : yes or no.
+  §203(c)(5) of s203 "is the owner of 15% or more of the outstanding voting stock of the corporation"
+    yes if share >= 15 percent.
+  §203(b)(5) of s203 "A stockholder becomes an interested stockholder inadvertently"
+    despite §203(c)(5): no if accident.
+  §203(c)(5)(y) of s203 "any person whose ownership of shares in excess of the 15% limitation set forth herein is the result of action taken solely by the corporation"
+    despite §203(c)(5): no if lifted.
+  otherwise no.
+
+define combination "the deal is a business combination" or "the deal is not a business combination" : yes or no.
+  §203(c)(3)(i) of s203 "Any merger or consolidation of the corporation or any direct or indirect majority-owned subsidiary of the corporation with"
+    yes if kind is "a merger with the holder".
+  §203(c)(3)(ii) of s203 "have an aggregate market value equal to 10% or more"
+    yes if kind is "a sale of at least ten percent of the assets to the holder".
+  §203(c)(3)(iii) of s203 "Any transaction which results in the issuance or transfer by the corporation"
+    yes if kind is "new shares, loans or other benefits for the holder".
+  otherwise no.
+
+define free_on "the day on which the three years are over" : date.
+  §203(a)(years) of s203 "for a period of 3 years following the time that such stockholder became an interested stockholder"
+    is [crossed_on + 3 years] always.
+
+define two_thirds "the board and two thirds of the other holders approved, and the holders did so at a meeting" or "the board and two thirds of the other holders did not approve in the way the law asks" : yes or no.
+  §203(a)(3) of s203 "authorized at an annual or special meeting of stockholders, and not by written consent, by the affirmative vote of at least"
+    yes if at_meeting and board_now and [3 * votes_for] >= [2 * votes_others].
+  otherwise no.
+
+define votes_needed "the votes of the other holders that a deal needs within the three years" : count.
+  §203(a)(3)(share) of s203 "of the outstanding voting stock which is not owned by the interested stockholder"
+    is rounded up 2/3 of votes_others always.
+
+define shares_free_to_buy "the voting shares that the holder can still get and stay below fifteen percent" : count.
+  §203(c)(5) of s203 "is the owner of 15% or more of the outstanding voting stock of the corporation"
+    is greater of [[rounded up 15 percent of shares_voting - 1] - shares_held] and 0 always.
+
+duty stay_apart "the company must not make this deal with the holder" or "the company may make this deal with the holder"
+  must not be done: deal_on before free_on.
+  §203(a)(duty) of s203 "a corporation shall not engage in any business combination with any interested stockholder for a period of 3 years"
+    yes if applies and interested and combination.
+  §203(a)(1) of s203 "Prior to such time the board of directors of the corporation approved either the business combination or the transaction which resulted in the stockholder becoming an interested stockholder"
+    despite §203(a)(duty): no if board_before.
+  §203(a)(2) of s203 "the interested stockholder owned at least 85% of the voting stock of the corporation outstanding at the time the transaction commenced"
+    despite §203(a)(duty): no if share_at_close >= 85 percent.
+  §203(a)(3)(vote) of s203 "of the outstanding voting stock which is not owned by the interested stockholder"
+    despite §203(a)(duty): no if two_thirds.
+  otherwise no.
+
+claim startup "A startup with 300 holders and no listing is outside the rule" :
+  when not listed and record_holders = 300 and not caused_by_holder and not opted_in, then not stay_apart.
+claim too_late "Approval by the board after the holder has reached 15 percent is enough" :
+  when applies and interested and combination and board_now and not board_before, then not stay_apart.
+claim consents "Consents signed by all the other holders are enough" :
+  when applies and interested and combination and not at_meeting and votes_for = votes_others, then not stay_apart.
+claim one_share "A holder whom a buyback lifted over 15 percent can still be free of the rule after buying more" :
+  when share >= 15 percent and not lifted and not accident, then not interested.
+claim three_years "After three years the deal is free" :
+  when deal_on = [crossed_on + 3 years], then not breach of stay_apart.
+claim under_fifteen "A holder below 15 percent is not held up" :
+  when share < 15 percent, then not stay_apart.
+
+question "Can the company merge with a holder who owns 15 percent?" answers stay_apart, applies, interested.
+question "How many more shares can a holder buy before the rule applies to it?" answers shares_free_to_buy.
+question "When is the holder free to propose a merger?" answers free_on.
+question "How many votes of the other holders does the deal need, if nobody wants to wait?" answers votes_needed, two_thirds.
+question "Does this rule matter for a private startup?" answers applies.
+
+omits "Holders close to the company who fell below 15 percent within the last three years, who can still count".
+omits "Who counts as the owner of stock and as an affiliate or associate, and holders who were large before the rule applied to the company".
+omits "Competing deals that the old directors do not oppose (section 203(b)(6)), and when a later choice to leave the rule takes effect, which can be 12 months".
+omits "The duties of directors in a sale, poison pills, the vote that every merger needs, and appraisal rights".
+omits "Two thirds is written in the statute as 66 2/3 percent; this file counts it exactly".

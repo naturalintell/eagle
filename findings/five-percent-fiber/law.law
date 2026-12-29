@@ -1,0 +1,22 @@
+law five_percent_fiber "Naming a fiber on a clothing label" of "United States".
+source act "15 U.S.C. § 70b: misbranded and falsely advertised textile fiber products" url "https://uscode.house.gov/us/usc/t15/s70b/" file "findings/five-percent-fiber/usc-15-70b.txt".
+source rule "16 CFR § 303.3: fibers present in amounts of less than 5 percent" url "https://www.ecfr.gov/current/title-16/section-303.3" file "findings/five-percent-fiber/cfr-16-303.3.txt".
+
+fact share "the share of the fiber in the weight of the garment" : percent, ask "What percentage of the garment's weight is this fiber?".
+fact works "the fiber has a clearly established and definite functional significance" or "the fiber has no definite functional significance" : yes or no, ask "Does the fiber have a definite function, as elastic yarn has?".
+
+define named "the label must name the fiber" or "the label must not name the fiber but call it other fiber" : yes or no.
+  §70b(b)(1) of act "designating with equal prominence each natural or manufactured fiber in the textile fiber product by its generic name in the order of predominance by the weight thereof if the weight of such fiber is 5 per centum or more of the total fiber weight of the product"
+    yes if share >= 5 percent.
+  §70b(b)(1)(proviso) of act "any fiber or group of fibers present in an amount of 5 per centum or less by weight of the total fiber content shall not be designated by the generic name or the trademark of such fiber or fibers, but shall be designated only as “other fiber”"
+    no if share <= 5 percent and not works.
+  otherwise silent.
+define named_by_rule "the regulation lets the label name the fiber" or "the regulation forbids the label to name the fiber" : yes or no.
+  §303.3(a) of rule "no fiber present in the amount of less than 5 percent of the total fiber weight shall be designated by its generic name or fiber trademark"
+    no if share < 5 percent and not works.
+  otherwise yes.
+given "the question is about a fiber without a function or with 5 percent or more": not works or share >= 5 percent.
+
+question "Must the label name this fiber?" answers named, named_by_rule.
+omits "Wool, which has its own statute, ornamentation, and several small fibers that are added up".
+omits "The reading under which the proviso wins over the words before it, which would forbid what § 303.3 allows".

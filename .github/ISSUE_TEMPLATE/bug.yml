@@ -1,0 +1,11 @@
+name: Bug
+description: Eagle crashes, is slow, or does not build
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: The command and its output, render: bash }
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes: { label: Version and system, placeholder: "0.1.0, macOS 15" }

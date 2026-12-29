@@ -1,0 +1,69 @@
+law sf_schedules "Schedules in chain stores" of "San Francisco, California, United States".
+
+source fr "San Francisco Labor and Employment Code, Articles 41 and 42" url "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_laboremployment/0-0-0-1311" file "sources/us-ca-sf/formula-retail.txt".
+
+fact stores "the number of stores of the chain worldwide" : count, ask "How many retail stores does the chain have worldwide, this one included (restaurants and bars count)?".
+fact standard_look "the store has the standard features of a chain under the Planning Code" or "the store does not have the standard features of a chain" : yes or no, ask "Does the store share at least two standard features with the others (goods, storefront, decor and colors, uniforms, signs, name or trademark), so that the Planning Code calls it formula retail?".
+fact city_staff "the number of employees of the chain in the City" : count, ask "How many people work for this employer in its stores of that name in San Francisco, part-timers and temps included (not only in this store, and not those of other owners)?".
+fact shift_event "what happened to the shift" : one of "nothing" or "moved, cancelled or added" or "on call and not called in", ask "What happened to the shift: did the employer move it, cancel it or add it, or was the person on call and in the end not called in? (On call and called in, or a change that the person asked for: nothing. On call and told at some time that nobody is needed: on call and not called in, with the hours of notice.)".
+fact shift_notice "the notice before the change" : hours, ask "How many hours before the start of the shift was the person told of the change, or told that the on-call shift is off (seven days are 168 hours; on call and told nothing: 0)?".
+fact shift_length "the length of the shift" : hours, ask "How long was the shift, as it was planned?".
+fact shift_excuse "one of the seven exceptions applies" or "none of the seven exceptions applies" : yes or no, ask "Was the reason one of these: a threat to staff or property, or advice of the authorities; a failure of power, water, gas or sewers; a natural disaster or another cause outside the employer's control that stopped the work; a colleague on that shift who was ill, on vacation or off on less than seven days' notice, came late or not at all, or was fired, sent home or told to stay home as discipline; mandatory overtime; a swap between two employees, or a wish of the employee? Few customers, little work, a late delivery or no reason: no.".
+fact shift_rate "the regular hourly pay" : money, ask "What is the person's regular hourly pay?".
+fact shift_paid "the extra pay received for the change" : money, ask "How much extra was paid for the change, apart from the pay for hours really worked?".
+
+define chain "the store is a chain store under the ordinance" or "the store is not a chain store under the ordinance" : yes or no.
+  §42.3 of fr "except that the business must have at least 40 retail sales establishments located worldwide"
+    yes if standard_look and stores >= 40 and city_staff >= 20.
+  otherwise no.
+
+define extra_hours "the hours of extra pay for the change" : count.
+  §42.4(c)(2)(A) of fr "With less than seven days’ notice but 24 hours or more notice to the Employee, one hour of pay at the Employee’s regular hourly rate"
+    is 1 if chain and shift_event is "moved, cancelled or added" and shift_notice < 168 hours and shift_notice >= 24 hours.
+  §42.4(c)(2)(on-call) of fr "This subsection (c)(2) shall apply to On-Call Shifts."
+    is 1 if chain and shift_event is "on call and not called in" and shift_notice < 168 hours and shift_notice >= 24 hours.
+  §42.4(c)(2)(B) of fr "With less than 24 hours’ notice to the Employee, two hours of pay at the Employee’s regular hourly rate for each shift of four hours or less"
+    is 2 if chain and shift_event is "moved, cancelled or added" and shift_notice < 24 hours and shift_length <= 4 hours.
+  §42.4(c)(2)(C) of fr "With less than 24 hours’ notice to the Employee, four hours of pay at the Employee’s regular hourly rate for each shift of more than four hours."
+    is 4 if chain and shift_event is "moved, cancelled or added" and shift_notice < 24 hours and shift_length > 4 hours.
+  §42.4(d)(1) of fr "Two hours of pay at the Employee’s regular hourly rate for each On-Call Shift of four hours or less"
+    is 2 if chain and shift_event is "on call and not called in" and shift_notice < 24 hours and shift_length <= 4 hours.
+  §42.4(d)(2) of fr "Four hours of pay at the Employee’s regular hourly rate for each On-Call Shift of more than four hours."
+    is 4 if chain and shift_event is "on call and not called in" and shift_notice < 24 hours and shift_length > 4 hours.
+  §42.4(e) of fr "The requirements in subsections (c) and (d) of this Section 42.4 shall not apply under any of the following circumstances"
+    despite §42.4(c)(2)(A), §42.4(c)(2)(on-call), §42.4(c)(2)(B), §42.4(c)(2)(C), §42.4(d)(1), §42.4(d)(2): is 0 if shift_excuse.
+  otherwise is 0.
+
+define extra_pay "the extra pay for the change" : money.
+  §42.4(c)(2) of fr "an Employer shall provide an Employee with the following compensation per shift for each previously scheduled shift that the Employer moves to another date or time or cancels"
+    is [shift_rate * extra_hours] always.
+
+define extra_short "the extra pay still owed for the change" : money.
+  §42.4(c)(2)(short) of fr "an Employer shall provide an Employee with the following compensation per shift for each previously scheduled shift that the Employer moves to another date or time or cancels"
+    is greater of [extra_pay - shift_paid] and $0 always.
+
+duty pay_change "the employer must pay for the change of the schedule" or "the employer owes nothing for the change of the schedule"
+  must be done: shift_paid >= extra_pay.
+  §42.4(c)(2)(duty) of fr "Subject to the exceptions in subsection (e) of this Section 42.4, an Employer shall provide an Employee with the following compensation per shift"
+    yes if extra_hours > 0.
+  otherwise no.
+
+claim one_minute "A shift of four hours and one minute that is cancelled on the same day brings twice the pay of a shift of four hours" :
+  when chain and shift_event is "moved, cancelled or added" and shift_notice < 24 hours and not shift_excuse and shift_length >= 4 hours and shift_length <= 241 minutes,
+  then (shift_length = 4 hours and extra_hours = 2) or (shift_length > 4 hours and extra_hours = 4).
+claim a_week_is_free "A change with a full week's notice costs the employer nothing" :
+  when shift_event is "moved, cancelled or added" and shift_notice >= 168 hours, then extra_pay = $0.
+claim called_off_early "An on-call shift that is called off a day ahead costs one hour, and with a full week's notice nothing" :
+  when chain and not shift_excuse and shift_event is "on call and not called in" and shift_notice >= 24 hours,
+  then (shift_notice < 168 hours and extra_hours = 1) or (shift_notice >= 168 hours and extra_hours = 0).
+claim startup_free "A startup with three stores is outside the ordinance" :
+  when stores = 3, then not chain.
+
+question "My shift was cancelled this morning: what am I owed?" answers extra_pay, extra_hours.
+question "Do the city's rules on schedules apply to our store?" answers chain.
+question "Did we pay enough for the change?" answers pay_change, extra_short.
+
+omits "What makes a store formula retail under the Planning Code (section 303.1); here it is a fact".
+omits "The estimate of hours at the hire, two weeks' notice of schedules, equal treatment of part-timers, the offer of extra hours to part-timers first (72 hours to accept), and the 90 days of kept jobs when a chain store is sold".
+omits "Janitors and guards of contractors at chain stores; notices, records, fines and lawsuits; union contracts".
+omits "Nonprofit corporations are not employers under Article 42 (section 42.3)".

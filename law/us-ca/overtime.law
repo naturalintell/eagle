@@ -1,0 +1,173 @@
+law ca_overtime "Overtime in a California workweek" of "California, United States".
+
+-- The seven days are the days of the employer's workweek in order, not of the calendar week. Every hour of the week falls
+-- into exactly one of three groups: straight time, time and a half, double time. No hour is counted twice (section 510(a)).
+
+source labor "Labor Code, sections 510 to 558" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=510." file "sources/us-ca/labor-500.txt".
+source s207 "29 U.S.C. § 207: maximum hours" url "https://uscode.house.gov/us/usc/t29/s207/" file "sources/us/usc-29-207a.txt".
+case alvarado "Alvarado v. Dart Container Corp. of California" cited "4 Cal.5th 542 (2018)" court "Supreme Court of California" decided 2018-03-05 url "https://www4.courts.ca.gov/opinions/archive/S232607.PDF" file "sources/cases/ca/alvarado.txt".
+
+fact day_1 "the time worked on the first day of the workweek" : hours, ask "How many hours were worked on day 1 of the employer's own workweek (often Sunday or Monday; not any seven days in a row)? Work on a holiday, short paid rest breaks and meals worked through count; unpaid meal breaks and days off, paid or not, do not. A shift past midnight is split where the employer's workday begins. 0 if none.".
+fact day_2 "the time worked on the second day of the workweek" : hours, ask "How many hours were worked on day 2 of the workweek? (0 if none; time off is not work, paid or not)".
+fact day_3 "the time worked on the third day of the workweek" : hours, ask "How many hours were worked on day 3 of the workweek? (0 if none; time off is not work, paid or not)".
+fact day_4 "the time worked on the fourth day of the workweek" : hours, ask "How many hours were worked on day 4 of the workweek? (0 if none; time off is not work, paid or not)".
+fact day_5 "the time worked on the fifth day of the workweek" : hours, ask "How many hours were worked on day 5 of the workweek? (0 if none; time off is not work, paid or not)".
+fact day_6 "the time worked on the sixth day of the workweek" : hours, ask "How many hours were worked on day 6 of the workweek? (0 if none; time off is not work, paid or not)".
+fact day_7 "the time worked on the seventh day of the workweek" : hours, ask "How many hours were worked on day 7 of the workweek? (0 if none; time off is not work, paid or not)".
+fact pay_rate "the regular rate of pay for one hour" : money, ask "What is the regular rate of pay per hour (commissions, shift premiums and bonuses for output spread over the hours included; two rates in one week: all pay at the two rates divided by all hours)? Leave out a bonus of a fixed amount, which has a question of its own. For somebody on a salary who is owed overtime: the weekly salary divided by 40, however many hours were worked.".
+fact flat_bonus "the flat bonus for the week" : money, ask "Was there a bonus of a fixed amount for this week that does not grow with the hours or the output, such as $100 for attendance or for a weekend shift? How much ($0 if none; gifts, bonuses at the employer's free choice, and tips do not count)?".
+fact week_paid "the pay received for the week" : money, ask "How much was paid for the work of this week in all, before deductions (without repaid expenses, tips, a flat bonus, pay for time off and the extra hour for a missed break)?".
+
+given "day 1 has at most 24 hours": day_1 <= 24 hours.
+given "day 2 has at most 24 hours": day_2 <= 24 hours.
+given "day 3 has at most 24 hours": day_3 <= 24 hours.
+given "day 4 has at most 24 hours": day_4 <= 24 hours.
+given "day 5 has at most 24 hours": day_5 <= 24 hours.
+given "day 6 has at most 24 hours": day_6 <= 24 hours.
+given "day 7 has at most 24 hours": day_7 <= 24 hours.
+usually "there was no flat bonus for the week": flat_bonus = $0.
+
+define every_day "the employee worked on all seven days of the workweek" or "the employee had a day off in the workweek" : yes or no.
+  §510(a)(seventh) of labor "the first eight hours worked on the seventh day of work in any one workweek"
+    yes if day_1 > 0 hours and day_2 > 0 hours and day_3 > 0 hours and day_4 > 0 hours and day_5 > 0 hours and day_6 > 0 hours and day_7 > 0 hours.
+  otherwise no.
+
+define seventh_day_hours "the time worked on a seventh day of work" : hours.
+  §510(a)(seventh) of labor "the first eight hours worked on the seventh day of work in any one workweek"
+    is day_7 if every_day.
+  otherwise is 0 hours.
+
+define ordinary_7 "the time worked on the last day when it is not a seventh day of work" : hours.
+  §510(a)(seventh) of labor "the first eight hours worked on the seventh day of work in any one workweek"
+    is day_7 if not every_day.
+  otherwise is 0 hours.
+
+define within_8_1 "the first eight hours of day 1" : hours.
+  §510(a)(day) of labor "Eight hours of labor constitutes a day’s work."
+    is lesser of day_1 and 8 hours always.
+define beyond_12_1 "the time beyond twelve hours on day 1" : hours.
+  §510(a)(double) of labor "Any work in excess of 12 hours in one day shall be compensated at the rate of no less than twice the regular rate of pay"
+    is greater of [day_1 - 12 hours] and 0 hours always.
+
+define within_8_2 "the first eight hours of day 2" : hours.
+  §510(a)(day) of labor "Eight hours of labor constitutes a day’s work."
+    is lesser of day_2 and 8 hours always.
+define beyond_12_2 "the time beyond twelve hours on day 2" : hours.
+  §510(a)(double) of labor "Any work in excess of 12 hours in one day shall be compensated at the rate of no less than twice the regular rate of pay"
+    is greater of [day_2 - 12 hours] and 0 hours always.
+
+define within_8_3 "the first eight hours of day 3" : hours.
+  §510(a)(day) of labor "Eight hours of labor constitutes a day’s work."
+    is lesser of day_3 and 8 hours always.
+define beyond_12_3 "the time beyond twelve hours on day 3" : hours.
+  §510(a)(double) of labor "Any work in excess of 12 hours in one day shall be compensated at the rate of no less than twice the regular rate of pay"
+    is greater of [day_3 - 12 hours] and 0 hours always.
+
+define within_8_4 "the first eight hours of day 4" : hours.
+  §510(a)(day) of labor "Eight hours of labor constitutes a day’s work."
+    is lesser of day_4 and 8 hours always.
+define beyond_12_4 "the time beyond twelve hours on day 4" : hours.
+  §510(a)(double) of labor "Any work in excess of 12 hours in one day shall be compensated at the rate of no less than twice the regular rate of pay"
+    is greater of [day_4 - 12 hours] and 0 hours always.
+
+define within_8_5 "the first eight hours of day 5" : hours.
+  §510(a)(day) of labor "Eight hours of labor constitutes a day’s work."
+    is lesser of day_5 and 8 hours always.
+define beyond_12_5 "the time beyond twelve hours on day 5" : hours.
+  §510(a)(double) of labor "Any work in excess of 12 hours in one day shall be compensated at the rate of no less than twice the regular rate of pay"
+    is greater of [day_5 - 12 hours] and 0 hours always.
+
+define within_8_6 "the first eight hours of day 6" : hours.
+  §510(a)(day) of labor "Eight hours of labor constitutes a day’s work."
+    is lesser of day_6 and 8 hours always.
+define beyond_12_6 "the time beyond twelve hours on day 6" : hours.
+  §510(a)(double) of labor "Any work in excess of 12 hours in one day shall be compensated at the rate of no less than twice the regular rate of pay"
+    is greater of [day_6 - 12 hours] and 0 hours always.
+
+define within_8_7 "the first eight hours of day 7" : hours.
+  §510(a)(day) of labor "Eight hours of labor constitutes a day’s work."
+    is lesser of ordinary_7 and 8 hours always.
+define beyond_12_7 "the time beyond twelve hours on day 7" : hours.
+  §510(a)(double) of labor "Any work in excess of 12 hours in one day shall be compensated at the rate of no less than twice the regular rate of pay"
+    is greater of [ordinary_7 - 12 hours] and 0 hours always.
+
+define week_hours "the time worked in the week" : hours.
+  §510(a)(week) of labor "any work in excess of 40 hours in any one workweek"
+    is [[[[[[day_1 + day_2] + day_3] + day_4] + day_5] + day_6] + day_7] always.
+
+define within_daily "the time within eight hours a day and not on a seventh day" : hours.
+  §510(a)(day) of labor "Eight hours of labor constitutes a day’s work."
+    is [[[[[[within_8_1 + within_8_2] + within_8_3] + within_8_4] + within_8_5] + within_8_6] + within_8_7] always.
+
+define straight_hours "the time at the ordinary rate" : hours.
+  §510(a)(week) of labor "any work in excess of 40 hours in any one workweek"
+    is lesser of within_daily and 40 hours always.
+
+define double_hours "the time at twice the regular rate" : hours.
+  §510(a)(double) of labor "any work in excess of eight hours on any seventh day of a workweek shall be compensated at the rate of no less than twice the regular rate of pay of an employee"
+    is [[[[[[[beyond_12_1 + beyond_12_2] + beyond_12_3] + beyond_12_4] + beyond_12_5] + beyond_12_6] + beyond_12_7] + greater of [seventh_day_hours - 8 hours] and 0 hours] always.
+
+define half_hours "the time at one and one-half times the regular rate" : hours.
+  §510(a)(once) of labor "Nothing in this section requires an employer to combine more than one rate of overtime compensation in order to calculate the amount to be paid to an employee for any hour of overtime work."
+    is [[week_hours - straight_hours] - double_hours] always.
+
+define federal_overtime_hours "the time that federal law counts as overtime" : hours.
+  §207(a)(1) of s207 "for a workweek longer than forty hours unless such employee receives compensation for his employment in excess of the hours above specified"
+    is greater of [week_hours - 40 hours] and 0 hours always.
+
+define week_due "the pay due for the week" : money.
+  §510(a)(rates) of labor "shall be compensated at the rate of no less than one and one-half times the regular rate of pay for an employee"
+    is rounded nearest [[pay_rate * number of hours in straight_hours] + [3/2 of [pay_rate * number of hours in half_hours] + [[2 * pay_rate] * number of hours in double_hours]]] always.
+
+define overtime_due "the part of the pay due that is for overtime hours" : money.
+  §510(a)(part) of labor "shall be compensated at the rate of no less than one and one-half times the regular rate of pay for an employee"
+    is [week_due - rounded nearest [pay_rate * number of hours in straight_hours]] always.
+
+define overtime_owed "the pay still owed for the week, without the overtime on the flat bonus" : money.
+  §510(a)(owed) of labor "shall be compensated at the rate of no less than one and one-half times the regular rate of pay for an employee"
+    is greater of [week_due - week_paid] and $0 always.
+
+define bonus_overtime "the overtime on the flat bonus, on top of the pay due for the week" : money.
+  §510(a)(none) of labor "shall be compensated at the rate of no less than one and one-half times the regular rate of pay for an employee"
+    is $0 if flat_bonus = $0 or [half_hours + double_hours] = 0 hours.
+  §510(a)(bonus)(40) of alvarado "the flat sum bonus at issue here should be factored into an employee’s regular rate of pay by dividing the amount of the bonus by the total number of nonovertime hours actually worked during the relevant pay period and using 1.5, not 0.5, as the multiplier"
+    is rounded nearest 1/40 of [3/2 of [flat_bonus * number of hours in half_hours] + [[2 * flat_bonus] * number of hours in double_hours]] if flat_bonus > $0 and [half_hours + double_hours] > 0 hours and straight_hours = 40 hours.
+  §510(a)(bonus)(32) of alvarado "the flat sum bonus at issue here should be factored into an employee’s regular rate of pay by dividing the amount of the bonus by the total number of nonovertime hours actually worked during the relevant pay period and using 1.5, not 0.5, as the multiplier"
+    is rounded nearest 1/32 of [3/2 of [flat_bonus * number of hours in half_hours] + [[2 * flat_bonus] * number of hours in double_hours]] if flat_bonus > $0 and [half_hours + double_hours] > 0 hours and straight_hours = 32 hours.
+  §510(a)(bonus)(24) of alvarado "the flat sum bonus at issue here should be factored into an employee’s regular rate of pay by dividing the amount of the bonus by the total number of nonovertime hours actually worked during the relevant pay period and using 1.5, not 0.5, as the multiplier"
+    is rounded nearest 1/24 of [3/2 of [flat_bonus * number of hours in half_hours] + [[2 * flat_bonus] * number of hours in double_hours]] if flat_bonus > $0 and [half_hours + double_hours] > 0 hours and straight_hours = 24 hours.
+  §510(a)(bonus)(16) of alvarado "the flat sum bonus at issue here should be factored into an employee’s regular rate of pay by dividing the amount of the bonus by the total number of nonovertime hours actually worked during the relevant pay period and using 1.5, not 0.5, as the multiplier"
+    is rounded nearest 1/16 of [3/2 of [flat_bonus * number of hours in half_hours] + [[2 * flat_bonus] * number of hours in double_hours]] if flat_bonus > $0 and [half_hours + double_hours] > 0 hours and straight_hours = 16 hours.
+  §510(a)(bonus)(8) of alvarado "the flat sum bonus at issue here should be factored into an employee’s regular rate of pay by dividing the amount of the bonus by the total number of nonovertime hours actually worked during the relevant pay period and using 1.5, not 0.5, as the multiplier"
+    is rounded nearest 1/8 of [3/2 of [flat_bonus * number of hours in half_hours] + [[2 * flat_bonus] * number of hours in double_hours]] if flat_bonus > $0 and [half_hours + double_hours] > 0 hours and straight_hours = 8 hours.
+  otherwise silent.
+
+define owed_in_all "all that is still owed for the week, with the overtime on the flat bonus" : money.
+  §510(a)(all) of labor "shall be compensated at the rate of no less than one and one-half times the regular rate of pay for an employee"
+    is greater of [[week_due + bonus_overtime] - week_paid] and $0 always.
+
+duty pay_overtime "the employer must pay the week with overtime" or "the overtime rules do not apply"
+  must be done: week_paid >= week_due.
+  §510(a)(rates) of labor "shall be compensated at the rate of no less than one and one-half times the regular rate of pay for an employee"
+    yes always.
+
+claim never_less_than_federal "California counts at least as much overtime as federal law, in every week" :
+  then federal_overtime_hours <= [half_hours + double_hours].
+claim forty_is_enough "Nobody who works 40 hours or less in the week is owed overtime" :
+  when week_hours <= 40 hours, then [half_hours + double_hours] <= 0 hours.
+claim seventh_day "Somebody who works seven days of six hours is owed six hours of overtime though no day is long" :
+  when day_1 = 6 hours and day_2 = 6 hours and day_3 = 6 hours and day_4 = 6 hours and day_5 = 6 hours and day_6 = 6 hours and day_7 = 6 hours,
+  then half_hours = 6 hours and double_hours = 0 hours and federal_overtime_hours = 2 hours.
+
+claim weekend_bonus "Forty-eight hours at $20 with a flat bonus of $100 for the weekend shift bring $30 of overtime on the bonus" :
+  when day_1 = 8 hours and day_2 = 8 hours and day_3 = 8 hours and day_4 = 8 hours and day_5 = 8 hours and day_6 = 8 hours and day_7 = 0 hours and flat_bonus = $100, then bonus_overtime = $30.
+
+question "I worked these hours last week: what am I owed?" answers owed_in_all, week_due, half_hours, double_hours, overtime_due.
+question "We pay a flat bonus: how much overtime does it add?" answers bonus_overtime, owed_in_all.
+question "I worked 11 hours yesterday: is that overtime?" answers half_hours, double_hours.
+question "Did my employer pay the overtime?" answers pay_overtime, week_due, owed_in_all.
+
+omits "Who is exempt: executives, administrators, professionals and computer professionals with a high enough salary (the law ca_exempt), outside sales, and employees under a union contract that meets section 514".
+omits "Alternative workweeks of up to ten hours a day that two thirds of a work unit chose by secret ballot, and make-up time at the employee's own request (sections 511 and 513)".
+omits "How the regular rate is worked out from commissions, piece rates and bonuses for output; here it is a fact. The overtime on a flat bonus is worked out for weeks with 8, 16, 24, 32 or 40 hours at the ordinary rate; for others divide the bonus by those hours, and pay 1.5 times (or twice) the result for each hour of overtime. A bonus for a longer pay period is divided by the ordinary hours of the whole period".
+omits "Interest, penalties and waiting time for overtime paid late, and special rules for farm, domestic and health care work".

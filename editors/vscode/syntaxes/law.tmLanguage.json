@@ -1,0 +1,20 @@
+{
+  "scopeName": "source.eagle-law",
+  "patterns": [
+    { "name": "comment.line.double-dash", "match": "--.*$" },
+    { "name": "string.quoted.double", "begin": "\"", "end": "\"" },
+    { "name": "entity.name.section", "match": "§[^\\s\"]*[^\\s\".,;:]" },
+    {
+      "match": "^\\s*(law|source|case|fact|define|duty|right|power|permission|exemption|penalty|effect|procedure|meaning|judge|claim|past)\\s+([A-Za-z_]\\w*)",
+      "captures": { "1": { "name": "keyword.declaration" }, "2": { "name": "entity.name.function" } }
+    },
+    { "name": "keyword.declaration", "match": "^\\s*(given|usually|question|omits|uses|weighs)\\b" },
+    { "name": "support.type", "match": "\\b(yes or no|one of|count|money|date|percent)\\b(?=[^\"]*[,.]|\\s+within)" },
+    { "name": "constant.numeric", "match": "\\$\\d[\\d,]*(\\.\\d\\d)?|\\b\\d{4}-\\d\\d-\\d\\d\\b|\\b\\d+(/\\d+)?\\b" },
+    { "name": "support.type.unit", "match": "\\b(days?|weeks?|months?|years?|hours?|minutes?|percent)\\b" },
+    { "name": "keyword.control", "match": "\\b(if|always|otherwise|despite|when|then|and|or|not|must not be done|must be done|may be done|held by)\\b" },
+    { "name": "constant.language", "match": "\\b(yes|no|nothing|silent)\\b" },
+    { "name": "keyword.operator.word", "match": "\\b(is|of|in|for|against|toward|from|to|with|within any|by|url|file|cited|court|decided|ask|answers|gives|floor|ceiling|up|down|lesser of|greater of|number of|rounded|nearest|breach of|before|after|on_or_before|on_or_after)\\b" },
+    { "name": "keyword.operator", "match": "<=|>=|!=|[<>=+*-]" }
+  ]
+}

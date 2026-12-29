@@ -1,0 +1,3 @@
+false only_the_top  # The tax is only on the part above three times the average pay
+false no_venture  # A startup with venture funds among its owners can use the exemption for small business corporations
+false three_quarters  # A vote of exactly 75 percent is enough

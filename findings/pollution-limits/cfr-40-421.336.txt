@@ -1,0 +1,16 @@
+40 CFR 421.336  § 421.336 Pretreatment standards for new sources.
+https://www.ecfr.gov/current/title-40/section-421.336
+Electronic Code of Federal Regulations, title 40, as amended through Aug. 22, 2025 (fm) (bulk file of 22 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-40/ECFR-title40.xml)
+Retrieved 2026-12-27
+
+[...]
+(j) Pure chlorination wet air pollution control.
+PSNS for the Primary Zirconium and Hafnium Subcategory
+Pollutant or pollutant property | Maximum for any 1 day | Maximum for monthly average
+mg/kg (pounds per million pounds) of zirconium and hafnium produced
+Chromium (total) | 14.180 | 5.748
+Cyanide (total) | 7.663 | 3.065
+Lead | 10.730 | 4.981
+Nickel | 21.007 | 14.180
+Ammonia (as N) | 5,108.000 | 2,245,000
+[...]

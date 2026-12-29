@@ -1,0 +1,78 @@
+law owner_reports "Reports of beneficial owners to FinCEN" of "United States".
+
+source r380 "31 CFR § 1010.380: beneficial ownership information" url "https://www.ecfr.gov/current/title-31/section-1010.380" file "sources/us/startup/cfr-31-1010.380.txt".
+
+fact formed_abroad "the company was formed under the law of a foreign country" or "the company was formed in the United States" : yes or no, ask "Under which law was the company formed: that of a foreign country, or of a State such as Delaware?".
+fact registered "the company is registered to do business in a State" or "the company is not registered to do business in any State" : yes or no, ask "Has it registered to do business in a State, a U.S. territory or on tribal land by filing a document with the secretary of state or a similar office? (Customers, a bank account or a tax number there are not a registration.)".
+fact known_on "the date on which the registration became known" : date, ask "On which date did the company get notice that it was registered, or the State first publish it (the earlier of the two)?".
+fact staff "the number of full-time employees in the United States" : count, ask "How many full-time employees does the company itself have in the United States? (At least 30 hours a week on average; leave out contractors and the staff of affiliated companies.)".
+fact us_office "the company has an operating office in the United States" or "the company has no operating office in the United States" : yes or no, ask "Does it regularly do business at an office in the United States that it owns or rents and that is its own (not a mailbox, and not the place of an unrelated company)?".
+fact us_receipts "the U.S. receipts in the last tax return" : money, ask "What U.S. gross receipts did its federal tax return for the last year show? ($0 if it filed none; with a consolidated return, the amount for the whole group)".
+fact other_exemption "another exemption of the list fits" or "no other exemption of the list fits" : yes or no, ask "Is it one of these: a company that reports to the SEC or is registered with it (broker-dealer, exchange, clearing agency, investment company or adviser); a venture capital fund adviser that files Form ADV; a bank, a credit union or a holding company of banks; a money services business registered with FinCEN; an insurance company, or a licensed insurance agency with a U.S. office; a firm registered with the CFTC; an accounting firm registered with the PCAOB; a public utility; a government body; a tax-exempt body; or a company whose ownership interests are all owned or controlled by one of these (not by a money services business) or by a large operating company (more than 20 full-time U.S. staff, a U.S. office and over $5,000,000 of U.S. receipts)? (A foreign investment fund run by a bank, broker or adviser: say no, it still has to report.)".
+fact today "the date of the question" : date, ask "What is the date today?".
+fact report_filed "the first report has been filed" or "the first report has not been filed" : yes or no, ask "Has the company filed its first report?".
+fact report_filed_on "the date of the first report" : date, ask "On which date?".
+
+fact owner_us "the owner is a United States person" or "the owner is not a United States person" : yes or no, ask "About one owner (a person, also behind other companies): is this owner a U.S. citizen or a U.S. resident for tax purposes, for example with a green card?".
+fact owner_share "the share of the owner" : percent, ask "What percentage of the ownership interests does this owner own or control, directly or through others? (With shares: the larger of the share of the votes and the share of the value. Count the owner's options, warrants, SAFEs and convertible notes as exercised. Leave out what is held only on behalf of somebody else, a right to inherit, and plain loans.)".
+fact owner_control "the owner has substantial control" or "the owner has no substantial control" : yes or no, ask "Does this owner exercise substantial control: as a senior officer (president, chief executive, financial or operating officer, general counsel or the like), with the power to appoint or remove one or most of the board, or with substantial influence on important decisions (budget, large contracts, financing, sale, line of business)? (Not somebody who is only an employee below that level or only a lender.)".
+
+define large_exempt "the exemption for large operating companies fits" or "the exemption for large operating companies does not fit" : yes or no.
+  §1010.380(c)(2)(xxi) of r380 "Employs more than 20 full time employees in the United States"
+    yes if staff > 20 and us_office and us_receipts > $5,000,000.
+  otherwise no.
+
+define reporting "the company is a reporting company" or "the company is not a reporting company" : yes or no.
+  §1010.380(c)(1)(ii) of r380 "Formed under the law of a foreign country"
+    yes if formed_abroad and registered.
+  §1010.380(c)(2)(large) of r380 "demonstrating more than $5,000,000 in gross receipts or sales"
+    despite §1010.380(c)(1)(ii): no if large_exempt.
+  §1010.380(c)(2) of r380 "Notwithstanding paragraph (c)(1) of this section"
+    despite §1010.380(c)(1)(ii): no if other_exemption.
+  otherwise no.
+
+define report_due "the last day for the first report" : date.
+  §1010.380(a)(1)(i) of r380 "shall file a report within 30 calendar days of the earlier of the date on which it receives actual notice"
+    is [known_on + 30 days] if known_on on_or_after 2025-03-26.
+  §1010.380(a)(1)(ii) of r380 "shall file a report no later than April 25, 2025"
+    is 2025-04-25 if known_on before 2025-03-26.
+  otherwise silent.
+
+duty file_report "the company must report its owners to FinCEN" or "the company need not report its owners to FinCEN"
+  must be done: (report_filed and report_filed_on on_or_before report_due) or (not report_filed and today on_or_before report_due).
+  §1010.380(a)(1) of r380 "Each reporting company shall file an initial report in the form and manner specified in paragraph (b) of this section"
+    yes if reporting.
+  otherwise no.
+
+define beneficial_owner "the owner is a beneficial owner" or "the owner is not a beneficial owner" : yes or no.
+  §1010.380(d) of r380 "either exercises substantial control over such reporting company or owns or controls at least 25 percent of the ownership interests of such reporting company"
+    yes if owner_control or owner_share >= 25 percent.
+  otherwise no.
+
+define owner_named "this owner has to be named in the report" or "this owner need not be named in the report" : yes or no.
+  §1010.380(b)(1)(ii) of r380 "For every individual who is a beneficial owner of such reporting company"
+    yes if reporting and beneficial_owner.
+  §1010.380(b)(5)(i) of r380 "Reporting companies are exempt from any requirement under 31 U.S.C. 5336 and this section to report the beneficial ownership information of any United States persons who are beneficial owners"
+    despite §1010.380(b)(1)(ii): no if owner_us.
+  otherwise no.
+
+claim delaware_free "A Delaware company never files, whoever owns it" :
+  when not formed_abroad, then not reporting and not owner_named.
+claim foreign_parent "A Cayman company that registers in California must file" :
+  when formed_abroad and registered and staff = 3 and not other_exemption, then reporting.
+claim twenty "A foreign company with 20 employees and $6,000,000 of U.S. receipts is large enough to be exempt" :
+  when staff = 20 and us_receipts = $6,000,000 and us_office, then large_exempt.
+claim us_founder "A founder who is a U.S. citizen has to be named" :
+  when owner_us and owner_share = 60 percent, then owner_named.
+
+question "Do we have to file a beneficial ownership report?" answers reporting, file_report.
+question "By when?" answers report_due.
+question "Who has to be named?" answers owner_named, beneficial_owner.
+
+omits "Companies that registered shortly before March 26, 2025 and got notice of it later: the split of the rule goes by the day on which a company becomes a reporting company, and this file by the day of the notice".
+omits "Updates and corrections, each within 30 days, and the content of the reports".
+omits "Companies that lose an exemption, and those that qualify for one later".
+omits "Foreign investment funds run by a bank, broker or adviser: they report, but only the person who has the most control and is not a United States person, whatever the shares of the investors are".
+omits "A few rare exemptions (financial market utilities, bodies that only assist a tax-exempt body, inactive companies), and who counts as an owner through trusts, funds, options and family".
+omits "Company applicants: the persons who made the registration".
+omits "State laws of the same kind, such as the one of New York for limited liability companies; penalties; and the statute itself (31 U.S.C. § 5336), which still speaks of domestic companies that this rule leaves out".

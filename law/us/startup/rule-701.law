@@ -1,0 +1,104 @@
+law team_equity "Stock and options for the team under Rule 701" of "United States".
+
+source r701 "17 CFR § 230.701: exemption for compensatory plans" url "https://www.ecfr.gov/current/title-17/section-230.701" file "sources/us/startup/cfr-17-230.701.txt".
+
+fact public_reporting "the company files reports with the SEC" or "the company does not file reports with the SEC" : yes or no, ask "Does the company have to file reports with the SEC under the Exchange Act (is it public)?".
+fact offered_before "the securities were offered to these people before the company began to report" or "the securities were offered after the company began to report" : yes or no, ask "If the company reports to the SEC: were these grants offered before it began to?".
+fact company_is_fund "the company is an investment company" or "the company is not an investment company" : yes or no, ask "Is the company registered as an investment company, or does it have to register as one? (a fund that uses section 3(c)(1) or 3(c)(7) does not)".
+fact written_plan "the grants are made under a written plan or contract" or "the grants are not made under a written plan or contract" : yes or no, ask "Are the grants made under a written equity plan or a written contract about pay?".
+fact receiver "the person who gets the grant" : one of "an employee, an officer or a director" or "a consultant or an adviser who is a person" or "a company that gives advice or services" or "an investor or somebody else", ask "Who gets the grant? Employees, officers, directors and general partners of a parent, of a majority-owned subsidiary, or of another such subsidiary of the parent count like those of the company; so do insurance agents who work only for it, family who get the grant from such a person by gift or divorce, and former staff if the offer was made while they still worked there.".
+fact raises_capital "the services help to sell securities or to keep up a market for them" or "the services have nothing to do with selling securities" : yes or no, ask "Are the consultant's services about raising money or promoting the company's stock?".
+fact plan_copy "the person got a copy of the plan or contract" or "the person did not get a copy of the plan or contract" : yes or no, ask "Did the person get a copy of the plan or the contract?".
+
+fact price_12 "the price of all securities sold under the rule in twelve months" : money within any 365 days, ask "Add up all grants of any 12 months in a row, taking the 12 months with the highest sum: options at exercise price times number of shares, on the day of the grant, vested or not; stock at the price paid, and stock and RSUs given for work at the value of the shares. Leave out grants made under another exemption, such as Rule 506. What is the total?".
+fact shares_12 "the number of shares sold or put under option under the rule in twelve months" : count within any 365 days, ask "How many shares of the class do those grants of 12 months cover, vested or not?".
+fact balance_assets "the assets in the latest balance sheet" : money, ask "What are the total assets in the company's latest balance sheet (not older than the end of its last fiscal year)?".
+fact class_outstanding "the outstanding shares of the class in the latest balance sheet" : count, ask "How many shares of the class are outstanding on the date of that balance sheet (with convertible preferred and exercisable warrants counted as converted, but not options granted under Rule 701)?".
+
+fact full_disclosure "the full disclosure was given in time" or "the full disclosure was not given in time" : yes or no, ask "Did everybody get the plan summary, the risk factors and financial statements not older than 180 days, a reasonable time before the sale (for options: before the exercise)?".
+
+usually "the company is private": not public_reporting.
+usually "the company is no investment company": not company_is_fund.
+usually "the services have nothing to do with selling securities": not raises_capital.
+
+define company_can "the company may use Rule 701" or "the company may not use Rule 701" : yes or no.
+  §701(b)(1) of r701 "This section is available to any issuer that is not subject to the reporting requirements of section 13 or 15(d) of the Securities Exchange Act of 1934"
+    yes if not public_reporting and not company_is_fund.
+  §701(b)(2) of r701 "the issuer may nevertheless rely on this section to sell the securities previously offered to the persons to whom those offers were made"
+    yes if public_reporting and offered_before and not company_is_fund.
+  otherwise no.
+
+define person_can "the person may get securities under Rule 701" or "the person may not get securities under Rule 701" : yes or no.
+  §701(c) of r701 "for the participation of their employees, directors, general partners, trustees (where the issuer is a business trust), officers, or consultants and advisors"
+    yes if receiver is "an employee, an officer or a director".
+  §701(c)(1) of r701 "The services are not in connection with the offer or sale of securities in a capital-raising transaction, and do not directly or indirectly promote or maintain a market for the issuer's securities"
+    yes if receiver is "a consultant or an adviser who is a person" and not raises_capital.
+  §701(c)(1)(i) of r701 "They are natural persons"
+    no if receiver is "a company that gives advice or services".
+  otherwise no.
+
+define asset_limit "fifteen percent of the assets" : money.
+  §701(d)(2)(ii) of r701 "15% of the total assets of the issuer"
+    is rounded down 15 percent of balance_assets always.
+define price_limit "the limit in dollars" : money.
+  §701(d)(2)(i) of r701 "must not exceed the greatest of the following"
+    is greater of $1,000,000 and asset_limit always.
+define share_limit "the limit in shares" : count.
+  §701(d)(2)(iii) of r701 "15% of the outstanding amount of the class of securities being offered and sold in reliance on this section"
+    is rounded down 15 percent of class_outstanding always.
+
+define within_limits "the grants are within the greatest of the three limits of Rule 701" or "the grants are above all three limits of Rule 701" : yes or no.
+  §701(d)(2) of r701 "The aggregate sales price or amount of securities sold in reliance on this section during any consecutive 12-month period must not exceed the greatest of the following"
+    yes if price_12 <= price_limit or shares_12 <= share_limit.
+  otherwise no.
+
+define room_shares "the number of shares that can still be granted under the limit in shares whatever they are worth" : count.
+  §701(d)(2)(iii)(rest) of r701 "15% of the outstanding amount of the class of securities being offered and sold in reliance on this section"
+    is greater of [share_limit - shares_12] and 0 always.
+define room_money "the worth of the grants that can still be made under the limits in dollars" : money.
+  §701(d)(2)(rest) of r701 "The aggregate sales price or amount of securities sold in reliance on this section during any consecutive 12-month period must not exceed the greatest of the following"
+    is greater of [price_limit - price_12] and $0 always.
+
+define room_plain "the worth of the grants that can still be made before the full disclosure is due" : money.
+  §701(e)(rest) of r701 "if the aggregate sales price or amount of securities sold during any consecutive 12-month period exceeds $10 million"
+    is greater of [$10,000,000 - price_12] and $0 always.
+
+duty disclose_fully "the company must give the full disclosure, financial statements included" or "a copy of the plan is enough"
+  must be done: full_disclosure.
+  §701(e) of r701 "if the aggregate sales price or amount of securities sold during any consecutive 12-month period exceeds $10 million, the issuer must deliver the following disclosure to investors a reasonable period of time before the date of sale"
+    yes if price_12 > $10,000,000.
+  otherwise no.
+
+define exempt_701 "the grants are exempt under Rule 701" or "the grants are not exempt under Rule 701" : yes or no.
+  §701(a) of r701 "Offers and sales made in compliance with all of the conditions of this section are exempt from section 5 of the Act"
+    yes if company_can and person_can and written_plan and plan_copy and within_limits and not breach of disclose_fully.
+  otherwise no.
+
+claim ten_million_stop "Rule 701 does not allow more than $10,000,000 of grants in twelve months" :
+  when price_12 > $10,000,000, then not exempt_701.
+claim first_million "Grants of up to $1,000,000 in twelve months always fit, however small the company is" :
+  when price_12 <= $1,000,000, then within_limits.
+claim one_is_enough "Grants within 15 percent of the class are fine, also when they are worth more than both limits in dollars" :
+  when shares_12 <= share_limit and price_12 > price_limit, then within_limits.
+claim cheap_options "Options on 10 percent of the stock always fit, whatever the price" :
+  when shares_12 <= rounded down 10 percent of class_outstanding, then within_limits.
+claim agency "A design agency paid in stock falls outside the rule" :
+  when receiver is "a company that gives advice or services", then not exempt_701.
+claim one_dollar_over "One dollar above $10,000,000 without financial statements costs the exemption" :
+  when price_12 = $10,000,001 and not full_disclosure, then not exempt_701.
+claim same_grants_before "One dollar less, with the same papers, and the grants are exempt" :
+  when price_12 = $10,000,000 and not full_disclosure and company_can and person_can and written_plan and plan_copy and within_limits, then exempt_701.
+
+question "We granted a lot of options this year. Are we still within Rule 701?" answers within_limits, exempt_701.
+question "How much may we grant in twelve months?" answers price_limit, share_limit.
+question "How many more shares can we grant now? (the limit that leaves the most room counts)" answers room_shares, room_money, within_limits.
+question "Do we have to show employees our financial statements?" answers disclose_fully.
+question "How much more can we grant before we must hand out our financial statements?" answers room_plain.
+question "Can we pay an adviser or an agency in stock?" answers person_can.
+
+omits "Plans whose real purpose is to raise money, for which the rule is not meant".
+omits "State law on grants, such as section 25102(o) of the California Corporations Code with its own limits and notice".
+omits "Options as derivative securities in the count of outstanding shares, plans of a parent, and deferred compensation".
+omits "Other exemptions that remain when Rule 701 fails, such as Rule 506 for accredited executives; and the right of buyers to get their money back when none applies".
+omits "Resale of the shares (see resale) and what grants do to taxes (see iso, option_price and election_83b)".
+omits "Whether the greatest of the three limits can be compared at all when two are in dollars and one is in shares: this file reads the rule as met when any one of them is met".

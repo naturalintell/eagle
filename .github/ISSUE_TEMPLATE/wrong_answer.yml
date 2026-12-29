@@ -1,0 +1,19 @@
+name: Wrong answer
+description: Eagle says something that the law does not
+labels: [wrong answer]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out names and anything private. Invented facts that show the same result are ideal.
+  - type: input
+    id: law
+    attributes: { label: Law or citation, placeholder: "final_pay, or Cal. Lab. Code 203" }
+    validations: { required: true }
+  - type: textarea
+    id: ask
+    attributes: { label: What you asked, description: The command and its output, render: bash }
+    validations: { required: true }
+  - type: textarea
+    id: right
+    attributes: { label: What the law says, description: The provision and its words, with a link to the official text if you have one }
+    validations: { required: true }

@@ -1,0 +1,23 @@
+URL: https://uscode.house.gov/us/usc/t26/s3306/
+Current to: Public Law 119-162 (December 17, 2026), except for Public Law 119-155
+Retrieved: 2026-12-27
+
+§3306. Definitions
+(a) Employer
+For purposes of this chapter⁠—
+(1) In general
+The term “employer” means, with respect to any calendar year, any person who⁠—
+(A) during any calendar quarter in the calendar year or the preceding calendar year paid wages of $1,500 or more, or
+(B) on each of some 20 days during the calendar year or during the preceding calendar year, each day being in a different calendar week, employed at least one individual in employment for some portion of the day.
+For purposes of this paragraph, there shall not be taken into account any wages paid to, or employment of, an employee performing domestic services referred to in paragraph (3).
+(2) Agricultural labor
+In the case of agricultural labor, the term “employer” means, with respect to any calendar year, any person who⁠—
+(A) during any calendar quarter in the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or
+(B) on each of some 20 days during the calendar year or during the preceding calendar year, each day being in a different calendar week, employed at least 10 individuals in employment in agricultural labor for some portion of the day.
+(3) Domestic service
+In the case of domestic service in a private home, local college club, or local chapter of a college fraternity or sorority, the term “employer” means, with respect to any calendar year, any person who during any calendar quarter in the calendar year or the preceding calendar year paid wages in cash of $1,000 or more for such service.
+(4) Special rule
+A person treated as an employer under paragraph (3) shall not be treated as an employer with respect to wages paid for any service other than domestic service referred to in paragraph (3) unless such person is treated as an employer under paragraph (1) or (2) with respect to such other service.
+(b) Wages
+For purposes of this chapter, the term “wages” means all remuneration for employment, including the cash value of all remuneration (including benefits) paid in any medium other than cash; except that such term shall not include⁠—
+(1) that part of the remuneration which, after remuneration (other than remuneration referred to in the succeeding paragraphs of this subsection) equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year, is paid to such individual by such employer during such calendar year. If an employer (hereinafter referred to as successor employer) during any calendar year acquires substantially all the property used in a trade or business of another employer (hereinafter referred to as a predecessor), or used in a separate unit of a trade or business of a predecessor, and immediately after the acquisition employs in his trade or business an individual who immediately prior to the acquisition was employed in the trade or business of such predecessor, then, for the purpose of determining whether the successor employer has paid remuneration (other than remuneration referred to in the succeeding paragraphs of this subsection) with respect to employment equal to $7,000 to such individual during such calendar year, any remuneration (other than remuneration referred to in the succeeding paragraphs of this subsection) with respect to employment paid (or considered under this paragraph as having been paid) to such individual by such predecessor during such calendar year and prior to such acquisition shall be considered as having been paid by such successor employer;

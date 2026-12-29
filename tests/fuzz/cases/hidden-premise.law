@@ -1,0 +1,19 @@
+law t "Test" of "Nowhere".
+source act "Act" url "https://example.org" file "none".
+fact f0 "the size of f0" : date, ask "What is f0?".
+fact f1 "the size of f1" : date, ask "What is f1?".
+fact f2 "the size of f2" : days, ask "What is f2?".
+define r0 "the amount of r0" : days.
+  §1 of act "words"
+    is rounded up f2 if f1 before lesser of f0 and f1 and 2023-12-29 != f0 and [f0 + rounded down 1 month] before greater of f1 and 2024-02-04.
+  §2 of act "words"
+    is rounded nearest greater of f2 and 7 days if f2 <= rounded down f2.
+  §3 of act "words"
+    despite §1, §2: is rounded down f2 if f1 after f0.
+  §4 of act "words"
+    despite §2: nothing if (f1 after 2024-02-29 or f1 on_or_after [f0 - rounded down 1 month]) or ([f1 - 2024-01-29] != f2 and f2 != [f2 + f2]).
+  otherwise silent.
+define r1 "r1 is so" or "it is false that r1 is so" : yes or no.
+  §1 of act "words"
+    yes if greater of 2024-02-28 and f0 on_or_before f0 and (7 days != f2 and [f1 - rounded down 1 month] before [f1 + rounded up f2] and [0 * 6 days] > r0) and [f2 - r0] > r0.
+  otherwise no.

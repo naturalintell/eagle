@@ -1,0 +1,42 @@
+{
+ "rank": 57,
+ "provisions": [
+  [
+   "20 U.S.C. § 1087e(q)(4)(B)(iv)",
+   "https://uscode.house.gov/us/usc/t20/s1087e/"
+  ]
+ ],
+ "kind": "design",
+ "says": "Under the new repayment plan for student loans, going from $100,000 to $100,001 of income raises the yearly payment by $1,000.",
+ "fault": [
+  "claim one_dollar is false"
+ ],
+ "who": "Borrowers on the Repayment Assistance Plan; there is a step at every $10,000 from $20,000 to $100,000.",
+ "outside": null,
+ "cases": [
+  {
+   "facts": {
+    "income": "$100,000"
+   },
+   "answers": {
+    "payment": "$9,000",
+    "payment_after": "$10,000.10"
+   }
+  }
+ ],
+ "repair": null,
+ "sources": [
+  {
+   "file": "usc-20-1087e.txt",
+   "cite": "20 USC 1087e",
+   "url": "https://uscode.house.gov/us/usc/t20/s1087e/",
+   "pieces": [
+    [
+     "(VIII) more than $70,000",
+     "(XI) more than $100,000"
+    ]
+   ]
+  }
+ ],
+ "practice": "A step that Congress chose; its critics have pointed to it."
+}

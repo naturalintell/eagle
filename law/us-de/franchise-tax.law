@@ -1,0 +1,156 @@
+law de_franchise_tax "The yearly franchise tax of a Delaware corporation" of "Delaware".
+
+source s503 "8 Del. C. § 503: rates and computation of franchise tax" url "https://delcode.delaware.gov/title8/c005/" file "sources/us-de/del-8-503.txt".
+source s502 "8 Del. C. § 502: annual franchise tax report" url "https://delcode.delaware.gov/title8/c005/" file "sources/us-de/del-8-502.txt".
+source s504 "8 Del. C. § 504: when the tax is due; interest" url "https://delcode.delaware.gov/title8/c005/" file "sources/us-de/del-8-504.txt".
+source s510 "8 Del. C. § 510: failure to pay for a year" url "https://delcode.delaware.gov/title8/c005/" file "sources/us-de/del-8-510.txt".
+source page "Delaware Division of Corporations: how to calculate franchise taxes" url "https://corp.delaware.gov/frtaxcalc/" file "sources/us-de/franchise-tax-page.txt".
+source fees "Delaware Division of Corporations: annual report and tax instructions" url "https://corp.delaware.gov/paytaxes/" file "sources/us-de/annual-report-page.txt".
+
+fact authorized "the number of authorized shares" : count, ask "How many shares does the certificate of incorporation authorize, all classes together, common and preferred? (If the number changed during the year, or the company was formed in it, ask for each period by itself with the figures of that period, and add up the tax for the period.)".
+fact issued "the number of issued shares" : count, ask "How many shares has the company issued (all classes, unvested founder stock and treasury shares included, not counting options and SAFEs)?".
+fact assets "the total gross assets" : money, ask "What were the total assets on Schedule L of Form 1120 for the fiscal year that ended in the tax year (cash included, after depreciation, without taking off debts)?".
+fact par_total "the par value of all authorized shares together" : money, ask "What is the par value per share times the number of authorized shares? (10,000,000 shares of $0.0001 make $1,000. If common and preferred stock have different par values: only the common stock here, and the preferred stock in second_shares and second_par.)".
+fact second_shares "the authorized shares of a second class with another par value" : count, ask "How many of the authorized shares belong to a second class with another par value per share, such as preferred stock? (0 if all shares have the same par value)".
+fact second_par "the par value of all authorized shares of that second class together" : money, ask "What is the par value per share of that second class times its authorized shares? ($0 without such a class)".
+usually "all shares have the same par value": second_shares = 0.
+usually "there is no second par value to add": second_par = $0.
+given "The second class is a part of the authorized shares": second_shares <= authorized and (second_shares >= 1 or second_par = $0).
+fact gives_figures "the report gives the issued shares and the assets" or "the report does not give the issued shares and the assets" : yes or no, ask "Does the annual report state the number of issued shares and the total gross assets? (a report filed or corrected later can still give them)".
+fact large_filer "the company is a large corporate filer" or "the company is not a large corporate filer" : yes or no, ask "On December 1 of the tax year, was a class of the company's stock listed on a national stock exchange, and did its latest annual report to the SEC (or a similar foreign agency) show revenue or assets of at least $750,000,000, and the other of at least $250,000,000?".
+fact report_late "the annual report was not filed by March 1" or "the annual report was filed by March 1" : yes or no, ask "Was the complete annual report filed after March 1, or not at all?".
+fact months_late "the number of months for which the tax is late" : count, ask "How many months, counting each part of a month as a whole one, has the tax been unpaid after March 1? (Paid by March 1: 0. Paid on March 2 or April 1: 1. Paid on April 2: 2.)".
+fact millions "the assumed value of the authorized shares in millions and rounded up" : count, ask "Give the issued shares, the total assets and the par value instead, and leave this out: it follows from them. (It is the total assets divided by the issued shares, or the par value if that is higher, times the authorized shares, class by class, in millions, rounded up.)".
+given "The company has shares, and does not issue more than it may": issued >= 1 and authorized >= issued.
+-- The assumed value of a class is the assets per issued share, or its par value where that is higher, times its authorized shares; the two classes are added.
+given "The number of millions is large enough": [[millions * issued] * $1,000,000] >= [authorized * assets] and [[millions * issued] * $1,000,000] >= [[[authorized - second_shares] * assets] + [issued * second_par]] and [[millions * issued] * $1,000,000] >= [[second_shares * assets] + [issued * par_total]] and [[millions * issued] * $1,000,000] >= [[issued * par_total] + [issued * second_par]].
+given "The number of millions is not too large": millions = 0 or [[[millions - 1] * issued] * $1,000,000] < [authorized * assets] or [[[millions - 1] * issued] * $1,000,000] < [[[authorized - second_shares] * assets] + [issued * second_par]] or [[[millions - 1] * issued] * $1,000,000] < [[second_shares * assets] + [issued * par_total]] or [[[millions - 1] * issued] * $1,000,000] < [[issued * par_total] + [issued * second_par]].
+
+fact days_in_force "the days of the tax year in which these shares were authorized" : count, ask "Only if the company was formed or changed its authorized shares during the tax year: on how many days of that year were these figures in force, the first and the last day counted? (If the tax for the period comes out as a range: ask for the franchise tax of the year first, then give it as tax together with these days.)".
+fact leap_year "the tax year has 366 days" or "the tax year has 365 days" : yes or no, ask "Is the tax year a leap year (2024 and 2028 are)?".
+fact tax_before "the franchise tax of the year before" : money, ask "How much was the franchise tax for the year before the current one? (The parts that are paid during the current year are worked out from it.)".
+usually "the tax year has 365 days": not leap_year.
+
+define extra_blocks "the number of further blocks of 10,000 shares" : count.
+  §503(a)(1)(blocks) of s503 "the further sum of $85 on each 10,000 shares or part thereof"
+    is rounded up 1/10000 of [authorized - 10000] if authorized > 10000.
+  otherwise is 0.
+define shares_uncapped "the tax by authorized shares before the limit" : money.
+  §503(a)(1)(5000) of s503 "where the authorized capital stock does not exceed 5,000 shares, $175"
+    is $175 if authorized <= 5000.
+  §503(a)(1)(10000) of s503 "where the authorized capital stock exceeds 5,000 shares, but is not more than 10,000 shares, $250"
+    is $250 if authorized > 5000 and authorized <= 10000.
+  §503(a)(1)(more) of s503 "and the further sum of $85 on each 10,000 shares or part thereof"
+    is [$250 + [$85 * extra_blocks]] if authorized > 10000.
+  otherwise silent.
+define shares_tax "the tax by authorized shares" : money.
+  §503(c)(shares) of s503 "computed by paragraph (a)(1) of this section be more than $200,000 nor less than $175"
+    is lesser of shares_uncapped and $200,000 always.
+
+define capital_uncapped "the tax by assumed par value before the limits" : money.
+  §503(a)(2)(rate) of page "Figure your tax by dividing the assumed par value capital, rounded up to the next million if it is over $1,000,000, by 1,000,000 and then multiply by $400.00"
+    is [$400 * millions] always.
+define capital_floor "the tax by assumed par value with its minimum" : money.
+  §503(c)(minimum) of s503 "computed by paragraph (a)(2) of this section be more than $200,000 nor less than $400"
+    is greater of capital_uncapped and $400 always.
+define capital_tax "the tax by assumed par value" : money.
+  §503(c)(maximum) of s503 "computed by paragraph (a)(2) of this section be more than $200,000 nor less than $400"
+    is lesser of capital_floor and $200,000 always.
+
+define lesser_tax "the lesser of the two" : money.
+  §503(a) of s503 "shall pay to the Secretary of State as an annual franchise tax whichever of the applicable amounts prescribed by paragraphs (a)(1) and (a)(2) of this section is the lesser"
+    is lesser of shares_tax and capital_tax always.
+define tax "the franchise tax for the year" : money.
+  §503(b) of s503 "it shall pay a franchise tax for such year computed in the manner prescribed by paragraph (a)(1) of this section"
+    is shares_tax if not gives_figures.
+  §503(a)(both) of s503 "whichever of the applicable amounts prescribed by paragraphs (a)(1) and (a)(2) of this section is the lesser"
+    is lesser_tax if gives_figures.
+  §503(c)(4) of s503 "the Secretary of State shall fix the annual franchise tax for such taxable year at $250,000"
+    despite §503(b), §503(a)(both): is $250,000 if large_filer and ((gives_figures and lesser_tax = $200,000) or (not gives_figures and shares_tax = $200,000)).
+  otherwise silent.
+
+define saved "the amount that the figures in the report save" : money.
+  §503(b)(saved) of s503 "Unless a corporation shall submit to the Secretary of State, at the time of filing its annual franchise tax report, a statement setting forth the number of shares of each class of stock actually issued"
+    is [shares_tax - lesser_tax] always.
+
+define late_fee "the penalty for a late report" : money.
+  §502(c) of s502 "the corporation shall pay the sum of $200 to be recovered by adding that amount to the franchise tax"
+    is $200 if report_late.
+  otherwise is $0.
+define tax_and_fee "the tax with that penalty" : money.
+  §502(c)(added) of s502 "such additional sum shall become a part of the franchise tax as so determined and fixed"
+    is [tax + late_fee] always.
+define interest "the interest" : money.
+  §504(c) of s504 "percent for each month or portion thereof until fully paid"
+    is rounded nearest 15/1000 of [tax_and_fee * months_late] always.
+define owed "the amount to pay" : money.
+  §504(c)(sum) of s504 "the tax shall bear interest"
+    is [tax_and_fee + interest] always.
+
+define in_parts "the tax for the current year must be paid in parts during the year" or "the tax for the current year is due on March 1 of the next year" : yes or no.
+  §504(a) of s504 "estimated to be $5,000 or more, a tentative return and tax shall be due and payable"
+    yes if tax >= $5,000.
+  otherwise no.
+define void "the charter becomes void" or "the charter does not become void for this reason" : yes or no.
+  §510 of s510 "neglects or refuses for 1 year to pay the State any franchise tax or taxes"
+    yes if months_late > 12.
+  otherwise no.
+
+define period_tax "the tax for a part of the year" : money.
+  §503(d) of s503 "the amount of tax due, at the foregoing rates and as above provided, shall be prorated for the portion of the year during which the corporation was in existence"
+    is rounded nearest 1/365 of [tax * days_in_force] if not leap_year.
+  §503(e) of page "dividing the number of days the stock/par value was in effect by 365 days (366 leap year), then multiplying this result by the tax calculated for that portion of the year"
+    is rounded nearest 1/366 of [tax * days_in_force] if leap_year.
+  otherwise silent.
+
+define report_fee "the fee for filing the annual report" : money.
+  §502(fee) of fees "Non-Exempt Domestic Corporations – $50.00."
+    is $50 always.
+define bill "the amount to pay with the fee for the annual report" : money.
+  §502(bill) of fees "Failure to file the report and pay the required franchise taxes will result in a penalty of $200.00 plus 1.5% interest per month on tax and penalty."
+    is [owed + report_fee] always.
+
+define june_part "the part of the current tax due on June 1" : money.
+  §504(a)(1) of s504 "Forty percent of the estimated tax on June 1 of the current year"
+    is rounded nearest 40 percent of tax_before if tax_before >= $5,000.
+  otherwise is $0.
+define autumn_part "the part of the current tax due on September 1 and again on December 1" : money.
+  §504(a)(2) of s504 "Twenty percent of the estimated tax on September 1 of the current year"
+    is rounded nearest 20 percent of tax_before if tax_before >= $5,000.
+  otherwise is $0.
+define march_part "the rest of the tax due on March 1 of the next year" : money.
+  §504(a)(4) of s504 "The remainder of the tax as finally determined together with the annual franchise tax report on March 1 following the close of the calendar year"
+    is greater of [[tax - june_part] - [2 * autumn_part]] and $0 always.
+
+claim the_bill "A startup with 10,000,000 authorized shares gets a bill for $85,165 when its report leaves out the figures" :
+  when authorized = 10000000 and not gives_figures and not large_filer, then tax = $85,165.
+claim the_cure "The same startup with 8,000,000 issued shares and $1,000,000 of assets owes $800 when it gives them" :
+  when authorized = 10000000 and issued = 8000000 and assets = $1,000,000 and par_total = $1,000 and second_shares = 0 and gives_figures, then tax = $800.
+claim empty_startup "With almost no assets, the tax is $400" :
+  when authorized = 10000000 and issued = 8000000 and assets = $1,000 and par_total = $1,000 and second_shares = 0 and gives_figures, then tax = $400.
+claim after_round "After a round of $20,000,000 the same startup owes $10,000" :
+  when authorized = 10000000 and issued = 8000000 and assets = $20,000,000 and par_total = $1,000 and second_shares = 0 and gives_figures, then tax = $10,000.
+claim dear_preferred "500,000 shares of preferred stock with a par value of $2 add another $400 when the shares are worth less than that" :
+  when authorized = 2500000 and second_shares = 500000 and issued = 1600000 and assets = $1,280,000 and par_total = $2,000 and second_par = $1,000,000 and gives_figures, then tax = $1,200.
+claim never_more "Giving the figures never makes the tax higher" :
+  when gives_figures and not large_filer, then tax <= shares_tax.
+claim first_bill "A small startup pays $450 with its report" :
+  when tax = $400 and not report_late and months_late = 0, then bill = $450.
+claim half_year "Formed on July 2, 2026, it owes $200.55 of $400 for that year" :
+  when tax = $400 and days_in_force = 183 and not leap_year, then period_tax = $200.55.
+claim small_company "With 5,000 shares or fewer the tax is $175" :
+  when authorized <= 5000 and not large_filer, then tax = $175.
+
+question "Delaware sent us a bill for $85,165. Is that right?" answers tax, saved, shares_tax, capital_tax.
+question "What do we owe if we are late?" answers owed, late_fee, interest, void.
+question "Do we have to pay during the year?" answers in_parts, june_part, autumn_part, march_part.
+question "What do we pay with the annual report?" answers bill, tax, report_fee.
+question "The authorized shares changed during the year, or the company is new. What do we owe?" answers period_tax.
+
+omits "An annual report that is not filed for a year, which makes the charter void too".
+omits "Shares without par value, and more than two classes with different par values".
+omits "The half rate for a company that did no business; how the lowest amounts of $175 and $400 are applied to a part of a year (this file takes the part of the whole tax)".
+omits "The tax of a limited liability company or a limited partnership, which is one fixed amount a year and not this tax".
+omits "Assets that change the result: the shares are taken as issued on the date to which the assets belong".
+omits "How the first $1,000,000 is counted: the statute speaks of $400 for each million above it, and this file follows the calculation that the Division publishes, which charges every million".
+omits "Tax in other States: a startup that works in California owes that State at least its minimum franchise tax too".

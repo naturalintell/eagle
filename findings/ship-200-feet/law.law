@@ -1,0 +1,15 @@
+law ship_200_feet "The double bottom of a passenger ship" of "United States".
+source rule "46 CFR § 171.105: double bottoms" url "https://www.ecfr.gov/current/title-46/section-171.105" file "findings/ship-200-feet/cfr-46-171.105.txt".
+
+fact feet "the length of the ship in feet" : count, ask "How many feet long is the ship between perpendiculars?".
+define bottom "the ship must have a double bottom" or "the ship need not have a double bottom" : yes or no.
+  §171.105(b) of rule "Each vessel over 165 feet (50 meters) and under 200 feet (61 meters) in LBP must have a double bottom"
+    yes if feet > 165 and feet < 200.
+  §171.105(c) of rule "Each vessel over 200 feet (61 meters) and under 249 feet (76 meters) in LBP must have a double bottom"
+    yes if feet > 200 and feet < 249.
+  §171.105(d) of rule "Each vessel 249 feet (76 meters) in LBP and upward must have a double bottom"
+    yes if feet >= 249.
+  otherwise no.
+claim longer "Every ship longer than 165 feet needs a double bottom" : when feet > 165, then bottom.
+question "Does the ship need a double bottom?" answers bottom.
+omits "How far the double bottom reaches and how deep it is, and the ships to which the section applies".

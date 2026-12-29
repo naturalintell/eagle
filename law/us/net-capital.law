@@ -1,0 +1,33 @@
+law net_capital "Concentration charge by counterparty" of "United States".
+
+source app_e "17 CFR § 240.15c3-1e, Appendix E" url "https://www.ecfr.gov/current/title-17/section-240.15c3-1e" file "sources/us/cfr-17-240.15c3-1e.txt".
+
+fact risk_weight "the credit risk weight of the counterparty" : percent, ask "What is the credit risk weight of the counterparty, in percent (the weight under the rule, such as 20 or 50, not the probability of default)?".
+fact exposure "the current exposure to the counterparty" : money, ask "What is the current exposure to the counterparty? (The replacement value today of all its positions with the firm together, after the netting agreements and the collateral that the rule accepts.)".
+fact capital "the tentative net capital of the broker or dealer" : money, ask "What is the firm's tentative net capital? (The net capital before the deductions for market risk and credit risk, not after them.)".
+
+define excess "the exposure over five percent of tentative net capital" : money.
+  §(c)(2) of app_e "in excess of 5% of the tentative net capital of the broker or dealer"
+    is greater of [exposure - rounded nearest 5 percent of capital] and $0 always.
+
+define charge "the concentration charge for the counterparty" : money.
+  §(c)(2)(i) of app_e "For each counterparty with a credit risk weight of 20% or less, 5% of the amount of the current exposure to the counterparty"
+    is rounded nearest 5 percent of excess if risk_weight <= 20 percent.
+  §(c)(2)(ii) of app_e "For each counterparty with a credit risk weight of greater than 20% but less than 50%, 20% of the amount of the current exposure to the counterparty"
+    is rounded nearest 20 percent of excess if risk_weight > 20 percent and risk_weight < 50 percent.
+  §(c)(2)(iii) of app_e "For each counterparty with a credit risk weight of greater than 50%, 50% of the amount of the current exposure to the counterparty"
+    is rounded nearest 50 percent of excess if risk_weight > 50 percent.
+  otherwise silent.
+
+define exposure_left "the exposure that can still be added without a charge" : money.
+  §(c)(2)(room) of app_e "in excess of 5% of the tentative net capital of the broker or dealer"
+    is greater of [rounded nearest 5 percent of capital - exposure] and $0 always.
+
+claim riskier_costs_more "Whenever the exposure is above the limit, there is a charge" :
+  when excess >= $1, then charge > $0.
+
+question "What is the concentration charge for this counterparty?" answers charge, excess.
+question "How much more exposure can we take on without a charge?" answers exposure_left.
+
+omits "The other parts of the credit risk deduction, and the portfolio concentration charge in paragraph (c)(3)".
+omits "Whether this applies at all: only a broker or dealer that the SEC has approved under paragraph (a), and only for derivatives; how the exposure is netted against collateral".

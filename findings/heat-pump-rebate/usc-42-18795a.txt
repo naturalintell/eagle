@@ -1,0 +1,17 @@
+42 U.S.C. 18795a  High-efficiency electric home rebate program
+https://uscode.house.gov/us/usc/t42/s18795a/
+United States Code, release point 119-162not155 (https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_uscAll@119-162not155.zip)
+Retrieved 2026-12-27
+
+[...]
+(4) Limitations A rebate provided using funding under this section shall not exceed—
+(A) in the case of an eligible entity described in subsection (d)(1)(A)—
+(i) 50 percent of the cost of the qualified electrification project for a household the annual income of which is not less than 80 percent and not greater than 150 percent of the area median income; and
+(ii) 100 percent of the cost of the qualified electrification project for a household the annual income of which is less than 80 percent of the area median income;
+[...]
+(1) Eligible entity The term “eligible entity” means—
+(A) a low- or moderate-income household;
+[...]
+(4) Low- or moderate-income household
+The term “low- or moderate-income household” means an individual or family the total annual income of which is less than 150 percent of the median income of the area in which the individual or family resides, as reported by the Department of Housing and Urban Development, including an individual or family that has demonstrated eligibility for another Federal program with income restrictions equal to or below 150 percent of area median income.
+[...]

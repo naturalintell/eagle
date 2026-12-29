@@ -1,0 +1,137 @@
+law private_round "Raising a private round under Rule 506" of "United States".
+uses form_d.
+
+source r506 "17 CFR § 230.506: Rule 506 of Regulation D" url "https://www.ecfr.gov/current/title-17/section-230.506" file "sources/us/startup/cfr-17-230.506.txt".
+source r502 "17 CFR § 230.502: general conditions of Regulation D" url "https://www.ecfr.gov/current/title-17/section-230.502" file "sources/us/startup/cfr-17-230.502.txt".
+source r148 "17 CFR § 230.148: demo days" url "https://www.ecfr.gov/current/title-17/section-230.148" file "sources/us/startup/cfr-17-230.148.txt".
+source r508 "17 CFR § 230.508: insignificant deviations" url "https://www.ecfr.gov/current/title-17/section-230.508" file "sources/us/startup/cfr-17-230.508.txt".
+source s18 "15 U.S.C. § 77r: securities that the States may not regulate" url "https://uscode.house.gov/us/usc/t15/s77r/" file "sources/us/startup/usc-15-77r.txt".
+
+fact route "the road that the company has chosen" : one of "Rule 506(b), the quiet round" or "Rule 506(c), the public round", ask "Which exemption has the company chosen: Rule 506(b) (no public offer) or Rule 506(c) (public offer allowed, accredited investors only)?".
+
+-- Public offers
+fact public_offer "the round has been offered to the public" or "the round has not been offered to the public" : yes or no, ask "Has anybody offered the round to the public for the company: a post on X or LinkedIn, an open web page, an advertisement, the press, a podcast, a newsletter, an open event? (messages only to investors whom the company already knew well enough to judge are not public, and neither is filing Form D)".
+fact demo_day "the public offer was made only at a demo day of a university, a nonprofit, an angel group, an incubator or an accelerator, with more than one company" or "the public offer was made outside such a demo day" : yes or no, ask "Was the offer made only at a demo day with several companies, run by a college or university, a State or local government, a nonprofit, an angel group, an incubator or an accelerator? (an angel group is accredited investors who meet regularly and have set ways to decide, without ties to brokers or advisers; an event of a fund, a law firm or the company itself does not count)".
+fact demo_day_rules "the demo day kept its limits" or "the demo day did not keep its limits" : yes or no, ask "Did the event keep the limits: no advertising that names the offering; no advice, negotiation, finder pay or fees beyond reasonable costs for the host; only the fact, amount, type, purpose and unsold part of the offering mentioned; and online guests limited to people of the host, accredited investors, and people invited for their experience in investing or the industry?".
+
+-- Buyers
+fact unaccredited_90 "the number of buyers without accreditation in all quiet rounds under Rule 506" : count within any 90 days, ask "How many investors who are not accredited have bought from the company under Rule 506(b) in the last 90 days, this round included? (a husband and wife count once, and so do relatives in the same home; a company or trust in which they hold more than half does not count again; an entity formed to invest here counts by its owners)".
+fact unaccredited "the number of buyers in this round without accreditation" : count, ask "How many investors in this round are not accredited? (the law accredited settles it for each; directors and executive officers of the company are accredited whatever they earn)".
+fact can_judge "every buyer without accreditation can judge the risks, alone or with an adviser" or "some buyer without accreditation cannot judge the risks" : yes or no, ask "Can every investor who is not accredited judge the merits and the risks, alone or with an adviser named in writing who discloses all ties and is no officer, director, employee, affiliate or 10 percent holder of the company?".
+fact papers_given "every buyer without accreditation got the required information before buying" or "some buyer without accreditation did not get the required information before buying" : yes or no, ask "Did each investor who is not accredited get the disclosure that Rule 502(b) asks for before buying (a document like a Regulation A offering circular, with financial statements)?".
+fact verified "the company took reasonable steps to verify that every buyer is accredited" or "the company did not take reasonable steps to verify that every buyer is accredited" : yes or no, ask "Did the company take reasonable steps to verify that every investor is accredited, and not only have them tick a box? Enough are tax forms of the last two years; bank statements and a credit report of the last three months; a letter of the last three months from a broker-dealer, an SEC-registered adviser, a lawyer or a CPA; or an earlier check within five years with a new written confirmation.".
+fact resale_care "the company took reasonable care that the buyers do not buy in order to resell" or "the company did not take care that the buyers do not buy in order to resell" : yes or no, ask "Did the company ask the investors whether they buy for themselves, tell them in writing that resale is restricted, and put a legend on the securities?".
+fact bad_actor_present "somebody in the round is disqualified for a past conviction or order" or "nobody in the round is disqualified for a past conviction or order" : yes or no, ask "Is anybody who counts disqualified for a past securities conviction or order? Count the company, predecessors and affiliated issuers, directors, executive officers and other officers who take part, general partners and managing members, holders of 20 percent of the votes, promoters, paid finders, and a fund's manager. (work it out with the law bad_actor)".
+
+define solicits "this is general solicitation" or "this is not general solicitation" : yes or no.
+  §502(c) of r502 "offer or sell the securities by any form of general solicitation or general advertising"
+    yes if public_offer.
+  §148(a) of r148 "A communication will not be deemed to constitute general solicitation or general advertising if made in connection with a seminar or meeting in which more than one issuer participates"
+    despite §502(c): no if demo_day and demo_day_rules.
+  otherwise no.
+
+define buyers_fit_b "the buyers fit the quiet road" or "the buyers do not fit the quiet road" : yes or no.
+  §506(b)(2) of r506 "35 purchasers of securities from the issuer in offerings under this section in any 90-calendar-day period"
+    yes if unaccredited_90 <= 35 and (unaccredited = 0 or can_judge).
+  otherwise no.
+
+define b_open "the exemption for quiet rounds is open" or "the exemption for quiet rounds is closed" : yes or no.
+  §506(b)(1) of r506 "offers and sales must satisfy all the terms and conditions of §§ 230.501 and 230.502"
+    yes if not solicits and buyers_fit_b and resale_care and (unaccredited = 0 or papers_given).
+  §506(d)(b) of r506 "No exemption under this section shall be available for a sale of securities"
+    despite §506(b)(1): no if bad_actor_present.
+  §507(a)(b) of r507 "No exemption under § 230.504 or § 230.506 shall be available for an issuer"
+    despite §506(b)(1): no if barred_for_filing.
+  otherwise no.
+
+define c_open "the exemption for public rounds is open" or "the exemption for public rounds is closed" : yes or no.
+  §506(c)(1) of r506 "sales must satisfy all the terms and conditions of §§ 230.501 and 230.502(a) and (d)"
+    yes if unaccredited = 0 and verified and resale_care.
+  §506(d)(c) of r506 "No exemption under this section shall be available for a sale of securities"
+    despite §506(c)(1): no if bad_actor_present.
+  §507(a)(c) of r507 "No exemption under § 230.504 or § 230.506 shall be available for an issuer"
+    despite §506(c)(1): no if barred_for_filing.
+  otherwise no.
+
+define exempt_round "the round is exempt from registration under Rule 506" or "the round is not exempt from registration under Rule 506" : yes or no.
+  §506(a) of r506 "Offers and sales of securities by an issuer that satisfy the conditions in paragraph (b) or (c) of this section shall be deemed to be transactions not involving any public offering"
+    yes if b_open or c_open.
+  otherwise no.
+
+define states_kept_out "no State may ask for the registration of this round" or "the States may ask for the registration of this round" : yes or no.
+  §18(b)(4)(F) of s18 "Commission rules or regulations issued under section 77d(2) of this title"
+    yes if exempt_round.
+  otherwise no.
+
+duty stay_quiet "the company must not offer the round to the public" or "the company may offer the round to the public"
+  must not be done: solicits.
+  §502(c)(duty) of r502 "neither the issuer nor any person acting on its behalf shall offer or sell the securities by any form of general solicitation or general advertising"
+    yes if route is "Rule 506(b), the quiet round".
+  otherwise no.
+
+define plain_buyers_left "the buyers without accreditation that can still be added now" : count.
+  §506(b)(2)(i)(rest) of r506 "35 purchasers of securities from the issuer in offerings under this section in any 90-calendar-day period"
+    is greater of [35 - unaccredited_90] and 0 if route is "Rule 506(b), the quiet round".
+  otherwise is 0.
+
+duty keep_to_35 "the company must stay at 35 buyers without accreditation in any 90 days" or "the limit of 35 buyers does not matter here"
+  must be done: unaccredited_90 <= 35.
+  §506(b)(2)(i) of r506 "There are no more than, or the issuer reasonably believes that there are no more than, 35 purchasers of securities from the issuer in offerings under this section in any 90-calendar-day period"
+    yes if route is "Rule 506(b), the quiet round".
+  otherwise no.
+
+duty inform "the company must give buyers without accreditation the required information first" or "the company need not give buyers a disclosure document under Regulation D"
+  must be done: papers_given.
+  §502(b)(1) of r502 "If the issuer sells securities under § 230.506(b) to any purchaser that is not an accredited investor, the issuer shall furnish the information specified in paragraph (b)(2) of this section to such purchaser a reasonable time prior to sale"
+    yes if route is "Rule 506(b), the quiet round" and unaccredited >= 1.
+  otherwise no.
+
+duty only_accredited "the company must sell to accredited investors only" or "the company may sell to some investors without accreditation"
+  must be done: unaccredited = 0.
+  §506(c)(2)(i) of r506 "All purchasers of securities sold in any offering under paragraph (c) of this section are accredited investors"
+    yes if route is "Rule 506(c), the public round".
+  otherwise no.
+
+duty verify "the company must verify that its investors are accredited" or "the company need not verify that its investors are accredited"
+  must be done: verified.
+  §506(c)(2)(ii) of r506 "The issuer shall take reasonable steps to verify that purchasers of securities sold in any offering under paragraph (c) of this section are accredited investors"
+    yes if route is "Rule 506(c), the public round".
+  otherwise no.
+
+define small_slip "a slip like this may be forgiven for buyers it did not concern" or "a slip like this is never forgiven" : yes or no.
+  §508(a) of r508 "The failure to comply was insignificant with respect to the offering as a whole"
+    yes always.
+  §508(a)(2) of r508 "any failure to comply with paragraph (c) of § 230.502, paragraph (b)(2) of § 230.504 and paragraph (b)(2)(i) of § 230.506 shall be deemed to be significant to the offering as a whole"
+    despite §508(a): no if breach of stay_quiet or breach of keep_to_35.
+
+claim one_friend "Once the round has been offered to the public, a single buyer without accreditation closes both roads" :
+  when public_offer and not demo_day and unaccredited >= 1, then not exempt_round.
+claim post_kills "A post about the round on X takes the exemption away" :
+  when public_offer and not demo_day, then not exempt_round.
+claim rescue "After a public post, a round sold only to accredited investors whose status was verified is still exempt" :
+  when public_offer and unaccredited = 0 and verified and resale_care and not bad_actor_present and not barred_for_filing, then exempt_round.
+claim ticked_box "A public round sold only to accredited investors is exempt, even if they only ticked a box" :
+  when public_offer and not demo_day and unaccredited = 0 and resale_care and not bad_actor_present and not barred_for_filing, then exempt_round.
+claim limit_per_round "A quiet round with at most 35 informed and able buyers without accreditation is always within the limit" :
+  when not public_offer and unaccredited <= 35 and can_judge and papers_given and resale_care and not bad_actor_present and not barred_for_filing, then exempt_round.
+claim long_round "A quiet round that stays open for months can take more than 35 buyers without accreditation in all, if no 90 days hold more than 35" :
+  when unaccredited = 50 and unaccredited_90 = 35 and not public_offer and can_judge and papers_given and resale_care and not bad_actor_present and not barred_for_filing, then exempt_round.
+claim late_form_d "Rule 506 is still open when Form D is late" :
+  when breach of file_form_d and not public_offer and unaccredited = 0 and unaccredited_90 = 0 and resale_care and not bad_actor_present and not enjoined, then exempt_round.
+
+question "Can I post about my round on X?" answers stay_quiet, c_open, exempt_round.
+question "Is our round exempt from registration?" answers exempt_round, b_open, c_open.
+question "Can friends and family who are not accredited invest?" answers b_open, keep_to_35, inform.
+question "How many more investors without accreditation can we take?" answers plain_buyers_left, keep_to_35.
+question "Can I pitch at a demo day?" answers solicits.
+question "Do I have to check that investors are accredited?" answers verify.
+question "Do the States have a say?" answers states_kept_out.
+question "What must I file after the round, and by when?" answers file_form_d, form_due.
+
+omits "Section 4(a)(2) without Rule 506, and the other exemptions: Rule 504 (small_offering) and Regulation Crowdfunding (crowdfunding)".
+omits "Whether rounds close in time count as one offering (see two_rounds)".
+omits "The reasonable belief of the company that a buyer is accredited, able to judge or within the limit of 35, which can also be enough".
+omits "Who is disqualified for the past, which bad_actor works out".
+omits "The content of the disclosure for buyers without accreditation, and the ways of verifying that Rule 506(c) accepts in every case".
+omits "State notice filings and fees; the rules against fraud, which apply to every exempt round; and who may be paid for finding investors".
+omits "What counts as an offer to the public: whether an earlier relationship with the reader makes a message private is a question of fact".

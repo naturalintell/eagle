@@ -1,0 +1,57 @@
+{
+ "rank": 28,
+ "provisions": [
+  [
+   "50 U.S.C. § 3304(a)",
+   "https://uscode.house.gov/us/usc/t50/s3304/"
+  ]
+ ],
+ "kind": "gap",
+ "says": "Congress must approve a new building of the intelligence agencies above $9 million and must be told of one between $4 million and $9 million; for exactly $9 million this law asks for neither.",
+ "fault": [
+  "claim above is false"
+ ],
+ "who": "The two intelligence committees of Congress. Buildings of military agencies fall under a second law, 10 U.S.C. 2805, which does ask for a notice.",
+ "outside": "cost = $9,000,000",
+ "cases": [
+  {
+   "facts": {
+    "cost": "$9,000,000"
+   },
+   "answers": {
+    "hears": "no"
+   }
+  },
+  {
+   "facts": {
+    "cost": "$8,999,999"
+   },
+   "answers": {
+    "hears": "yes"
+   }
+  },
+  {
+   "facts": {
+    "cost": "$9,000,001"
+   },
+   "answers": {
+    "hears": "yes"
+   }
+  }
+ ],
+ "repair": "“But not more than $9,000,000” for “but less than $9,000,000” in subsection (a)(2).",
+ "sources": [
+  {
+   "file": "usc-50-3304.txt",
+   "cite": "50 USC 3304",
+   "url": "https://uscode.house.gov/us/usc/t50/s3304/",
+   "pieces": [
+    [
+     "(1) In general",
+     "In the case of a project for the construction"
+    ]
+   ]
+  }
+ ],
+ "practice": ""
+}

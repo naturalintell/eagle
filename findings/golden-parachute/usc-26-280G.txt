@@ -1,0 +1,16 @@
+26 U.S.C. 280G  Golden parachute payments
+https://uscode.house.gov/us/usc/t26/s280G/
+United States Code, release point 119-162not155 (https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_uscAll@119-162not155.zip)
+Retrieved 2026-12-27
+
+[...]
+(b) Excess parachute payment For purposes of this section—
+(1) In general
+The term “excess parachute payment” means an amount equal to the excess of any parachute payment over the portion of the base amount allocated to such payment.
+(2) Parachute payment defined
+(A) In general The term “parachute payment” means any payment in the nature of compensation to (or for the benefit of) a disqualified individual if—
+(i) such payment is contingent on a change—
+(I) in the ownership or effective control of the corporation, or
+(II) in the ownership of a substantial portion of the assets of the corporation, and
+(ii) the aggregate present value of the payments in the nature of compensation to (or for the benefit of) such individual which are contingent on such change equals or exceeds an amount equal to 3 times the base amount.
+[...]

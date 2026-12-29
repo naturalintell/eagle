@@ -1,0 +1,4 @@
+false year_old  # An independent valuation protects for a full year
+false fresh  # An independent valuation of last week protects, even after a term sheet
+false employee_pays  # The company pays the extra tax of 20 percent
+false last_round  # The price of the last round is a safe value

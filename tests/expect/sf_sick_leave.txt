@@ -1,0 +1,2 @@
+false forty_a_year  # An employer in the City may stop at 40 hours of sick leave a year, as state law allows
+false city_is_more  # The City always gives at least as much sick leave as the State

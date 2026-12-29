@@ -1,0 +1,64 @@
+{
+ "rank": 26,
+ "provisions": [
+  [
+   "18 U.S.C. § 2319(b)(1), (c)(1)",
+   "https://uscode.house.gov/us/usc/t18/s2319/"
+  ]
+ ],
+ "kind": "oddity",
+ "says": "Copying ten or more works worth exactly $2,500 carries up to three years in prison under the clause that ignores profit, and one year under the clause for copying for profit.",
+ "fault": [
+  "claim graver is false"
+ ],
+ "who": "Few people, since a seller can be charged under either clause; it shows that “more than” and “or more” were mixed in one section.",
+ "outside": "copies >= 10 and worth = $2,500",
+ "cases": [
+  {
+   "facts": {
+    "copies": "10",
+    "worth": "$2,500"
+   },
+   "answers": {
+    "for_profit": "1 year",
+    "without_profit": "3 years"
+   }
+  },
+  {
+   "facts": {
+    "copies": "10",
+    "worth": "$2,501"
+   },
+   "answers": {
+    "for_profit": "5 years",
+    "without_profit": "3 years"
+   }
+  }
+ ],
+ "repair": "In subsection (b)(1), “$2,500 or more”.",
+ "sources": [
+  {
+   "file": "usc-18-2319.txt",
+   "cite": "18 USC 2319",
+   "url": "https://uscode.house.gov/us/usc/t18/s2319/",
+   "pieces": [
+    [
+     "(b) Any person who commits an offense under section 506(a)(1)(A)",
+     "of more than $1,000."
+    ]
+   ]
+  },
+  {
+   "file": "usc-17-506.txt",
+   "cite": "17 USC 506",
+   "url": "https://uscode.house.gov/us/usc/t17/s506/",
+   "pieces": [
+    [
+     "(1) In general",
+     "(C) by the distribution"
+    ]
+   ]
+  }
+ ],
+ "practice": ""
+}

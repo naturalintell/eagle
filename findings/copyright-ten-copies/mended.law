@@ -1,0 +1,23 @@
+law copyright_ten_copies "Prison for criminal copyright infringement, mended" of "United States".
+source t18 "18 U.S.C. § 2319: criminal infringement of a copyright" url "https://uscode.house.gov/us/usc/t18/s2319/" file "findings/copyright-ten-copies/usc-18-2319.txt".
+source t17 "17 U.S.C. § 506: criminal offenses" url "https://uscode.house.gov/us/usc/t17/s506/" file "findings/copyright-ten-copies/usc-17-506.txt".
+
+fact copies "the number of copies made or distributed within 180 days" : count, ask "How many copies were made or distributed within 180 days?".
+fact worth "the total retail value of the copies" : money, ask "What is the total retail value of the copies?".
+given "the infringement is a crime with or without a profit": worth > $1,000 and copies >= 1.
+
+define for_profit "the longest prison term for a first offense that is committed for profit" : years.
+  §2319(b)(1) of t18 "of at least 10 copies or phonorecords, of 1 or more copyrighted works, which have a total retail value of more than $2,500"
+    is 5 years if copies >= 10 and worth >= $2,500.
+  otherwise is 1 year.
+define without_profit "the longest prison term for a first offense that is charged without regard to profit" : years.
+  §2319(c)(1) of t18 "of 10 or more copies or phonorecords of 1 or more copyrighted works, which have a total retail value of $2,500 or more"
+    is 3 years if copies >= 10 and worth >= $2,500.
+  otherwise is 1 year.
+
+claim graver "Infringement for profit is never punished more lightly than the same infringement without it" : then for_profit >= without_profit.
+
+question "How long can somebody go to prison for copying?" answers for_profit, without_profit.
+
+omits "Second offenses, works that are not yet published, fines, and the definition of the offense in 17 U.S.C. § 506(a) except its $1,000 threshold".
+omits "The choice of the prosecutor, who may charge a seller under § 506(a)(1)(B) as well, because that offense does not ask about profit".

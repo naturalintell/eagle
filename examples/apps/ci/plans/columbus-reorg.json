@@ -1,0 +1,13 @@
+{
+  "law": "warn",
+  "why": "Reorganisation of the Columbus site, in three rounds",
+  "facts": {
+    "workforce": 640, "aggregate_hours": true, "site_staff": 150, "shutdown": false,
+    "separate_causes": false, "natural_disaster": false, "unforeseeable": false, "notice_days": 0
+  },
+  "plan": [
+    { "on": "2027-01-11", "what": "First round", "add": { "losses_30": 28, "losses_90": 28 } },
+    { "on": "2027-02-22", "what": "Second round", "add": { "losses_30": 15, "losses_90": 15 } },
+    { "on": "2027-03-29", "what": "Third round", "add": { "losses_30": 12, "losses_90": 12 } }
+  ]
+}

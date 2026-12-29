@@ -1,0 +1,7 @@
+26 U.S.C. 61  Gross income defined
+https://uscode.house.gov/us/usc/t26/s61/
+United States Code, release point 119-162not155 (https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_uscAll@119-162not155.zip)
+Retrieved 2026-12-27
+
+(a) General definition Except as otherwise provided in this subtitle, gross income means all income from whatever source derived, including (but not limited to) the following items:
+[...]

@@ -1,0 +1,16 @@
+law contractor_form "When a business must report what it paid a contractor" of "United States".
+source act "26 U.S.C. § 6041: information at source" url "https://uscode.house.gov/us/usc/t26/s6041/" file "findings/contractor-form/usc-26-6041.txt".
+source reg "26 CFR § 1.6041-1: return of information as to payments of $600 or more" url "https://www.ecfr.gov/current/title-26/section-1.6041-1" file "findings/contractor-form/cfr-26-1.6041-1.txt".
+
+fact paid "the total paid to the contractor in 2026" : money, ask "How much did the business pay the contractor in 2026?".
+
+define report "the business must file an information return" or "the business need not file an information return" : yes or no.
+  §6041(a) of act "of $2,000 or more in any calendar year"
+    yes if paid >= $2,000.
+  §6041(a)(below) of act "of $2,000 or more in any calendar year"
+    no if paid < $2,000.
+  §1.6041-1(a)(1)(i)(A) of reg "Salaries, wages, commissions, fees, and other forms of compensation for services rendered aggregating $600 or more."
+    yes if paid >= $600.
+  otherwise no.
+question "Must I send my contractor a 1099?" answers report.
+omits "Payments made before 2026, payments by card or through a payment app, payments to most corporations, and backup withholding".

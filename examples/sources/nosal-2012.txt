@@ -1,0 +1,8 @@
+URL: https://cdn.ca9.uscourts.gov/datastore/opinions/2012/04/10/10-10038.pdf
+Case: United States v. Nosal, 676 F.3d 854 (9th Cir. 2012) (en banc), filed April 10, 2012
+Retrieved: 2026-12-27
+Note: extracts from the official text; words that were divided at the end of a line are joined.
+
+Instead, we hold that the phrase “exceeds authorized access” in the CFAA does not extend to violations of use restrictions.
+
+Therefore, we hold that “exceeds authorized access” in the CFAA is limited to violations of restrictions on access to information, and not restrictions on its use.

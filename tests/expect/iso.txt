@@ -1,0 +1,4 @@
+false early_exercise  # A grant of $400,000 that can be exercised at once is an ISO for its full amount
+false ninety_days  # Somebody who exercises 100 days after leaving still has an ISO
+false year_and_two  # Holding the shares for a year after the exercise is enough
+false founder_trap  # A founder with a third of the votes can get ISOs at fair market value

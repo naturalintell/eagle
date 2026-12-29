@@ -1,0 +1,2 @@
+false sweat  # Stock that a founder got for work counts
+false secondary  # Shares bought from a founder give an ordinary loss

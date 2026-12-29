@@ -1,0 +1,12 @@
+36 CFR [3.0.9.1.12.0.5.2.21] Appendix to Part 1195—Standards for Accessible Medical Diagnostic Equipment  Appendix to Part 1195—Standards for Accessible Medical Diagnostic Equipment
+https://www.ecfr.gov/current/title-36/chapter-XI/part-1195/appendix-Appendix%20to%20Part%201195
+Electronic Code of Federal Regulations, title 36, as amended through Dec. 21, 2026 (bulk file of 22 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-36/ECFR-title36.xml)
+Retrieved 2026-12-27
+
+[...]
+M101.7 Units of Measurement. Measurements are stated in U.S. customary and metric units. The values stated in each system (U.S. customary and metric units) may not be exact equivalents, and each system shall be used independently of the other.
+[...]
+M302.2.3 Size. Transfer surfaces shall be 21 inches (610 mm) wide minimum and 17 inches (430 mm) deep minimum. The size of transfer surfaces shall be measured from center points of their opposing sides.
+[...]
+2. Where the width of an imaging bed is more than 24 inches (533 mm), transfer supports shall be permitted to be 12 inches (305 mm) long minimum.
+[...]

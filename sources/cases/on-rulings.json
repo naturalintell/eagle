@@ -1,0 +1,52 @@
+[
+  {
+    "id": "machtinger-1992",
+    "name": "Machtinger v. HOJ Industries Ltd.",
+    "cite": "[1992] 1 S.C.R. 986",
+    "court": "Supreme Court of Canada",
+    "date": "1992-04-30",
+    "url": "https://api.a2aj.ca/fetch?doc_type=cases&citation=%5B1992%5D%201%20SCR%20986",
+    "quote": "if an employment contract fails to comply with the minimum statutory notice provisions of the Act, then the presumption of reasonable notice will not have been rebutted",
+    "rule": "A termination clause below the statutory minimum is void, and common-law reasonable notice is owed instead of the statutory minimum."
+  },
+  {
+    "id": "waksdale-2020",
+    "name": "Waksdale v. Swegon North America Inc.",
+    "cite": "2020 ONCA 391",
+    "court": "Court of Appeal for Ontario",
+    "date": "2020-06-17",
+    "url": "https://www.ontariocourts.ca/decisions/2020/2020ONCA0391.htm",
+    "quote": "While courts will permit an employer to enforce a rights-restricting contract, they will not enforce termination provisions that are in whole or in part illegal.",
+    "rule": "If any termination provision in the contract, including a for-cause clause, violates the ESA, all of the termination provisions are unenforceable, even if the employer does not rely on the illegal one."
+  },
+  {
+    "id": "hawkes-2021",
+    "name": "Hawkes v. Max Aicher (North America) Limited",
+    "cite": "2021 ONSC 4290",
+    "court": "Ontario Superior Court of Justice (Divisional Court)",
+    "date": "2021-06-15",
+    "url": "https://www.minicounsel.ca/odc/2021/4290",
+    "quote": "The calculation of payroll under s. 64 of the ESA is not restricted to Ontario employment; employment outside of Ontario, including employment outside of Canada, must be included.",
+    "rule": "The $2.5 million payroll threshold for severance pay counts the employer's global payroll."
+  },
+  {
+    "id": "lowndes-2006",
+    "name": "Lowndes v. Summit Ford Sales Ltd.",
+    "cite": "2006 CanLII 14 (ON CA), 206 O.A.C. 55",
+    "court": "Court of Appeal for Ontario",
+    "date": "2006-01-06",
+    "url": "https://www.ontariocourts.ca/decisions/2006/january/C42746.htm",
+    "quote": "generally only exceptional circumstances will support a base notice period in excess of 24 months",
+    "rule": "There is no absolute cap on reasonable notice, but a base period over 24 months generally requires exceptional circumstances."
+  },
+  {
+    "id": "dawe-2019",
+    "name": "Dawe v. The Equitable Life Insurance Company of Canada",
+    "cite": "2019 ONCA 512",
+    "court": "Court of Appeal for Ontario",
+    "date": "2019-06-19",
+    "url": "https://www.ontariocourts.ca/decisions/2019/2019ONCA0512.htm",
+    "quote": "I would allow the appeal on the issue of notice, reducing it to 24 months. There were no exceptional circumstances that warranted a longer notice period.",
+    "rule": "Without exceptional circumstances, reasonable notice does not exceed 24 months, even for a senior employee with career-long service."
+  }
+]

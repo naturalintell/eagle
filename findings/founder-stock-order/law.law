@@ -1,0 +1,35 @@
+law founder_stock_order "Tax-free gain on startup stock bought before and after July 4, 2025" of "United States".
+source act "26 U.S.C. § 1202: partial exclusion for gain from certain small business stock" url "https://uscode.house.gov/us/usc/t26/s1202/" file "findings/founder-stock-order/usc-26-1202.txt".
+
+fact old "the gain on the stock acquired on or before July 4, 2025" : money, ask "What is the gain on the shares of this company that you acquired on or before July 4, 2025?".
+fact new "the gain on the stock acquired after July 4, 2025" : money, ask "What is the gain on the shares of this company that you acquired later?".
+
+-- The two blocks are sold in different years. In each year the limit is reduced by the gain of earlier years.
+define old_first "the gain that counts for the exclusion if the old stock is sold first" : money.
+  §1202(b)(4)(A) of act "if such stock was acquired by the taxpayer on or before the applicable date, $10,000,000"
+    is lesser of old and $10,000,000 always.
+define new_second "the gain on the new stock that counts if it is sold second" : money.
+  §1202(b)(4)(B)(i) of act "the aggregate amount of eligible gain taken into account by the taxpayer under subsection (a) for prior taxable years and attributable to dispositions of stock issued by such corporation and acquired by the taxpayer before, on, or after the applicable date"
+    is lesser of new and [$15,000,000 - old_first] always.
+define new_first "the gain that counts for the exclusion if the new stock is sold first" : money.
+  §1202(b)(4)(B) of act "if such stock was acquired by the taxpayer after the applicable date, $15,000,000"
+    is lesser of new and $15,000,000 always.
+define old_room "the limit that is left for the old stock if it is sold second" : money.
+  §1202(b)(4)(A)(reduced) of act "$10,000,000, reduced by the aggregate amount of eligible gain taken into account by the taxpayer under subsection (a) for prior taxable years and attributable to dispositions of stock issued by such corporation and acquired by the taxpayer before, on, or after the applicable date"
+    is greater of [$10,000,000 - new_first] and $0 always.
+define old_second "the gain on the old stock that counts if it is sold second" : money.
+  §1202(b)(1)(old-second) of act "the aggregate amount of such gain from dispositions of stock issued by such corporation which may be taken into account under subsection (a) for the taxable year shall not exceed the greater of"
+    is lesser of old and old_room always.
+
+define total_old_first "the gain free of tax if the old stock is sold first" : money.
+  §1202(b)(1)(old-first) of act "the applicable dollar limit for the taxable year"
+    is [old_first + new_second] always.
+define total_new_first "the gain free of tax if the new stock is sold first" : money.
+  §1202(b)(1)(new-first) of act "the applicable dollar limit for the taxable year"
+    is [new_first + old_second] always.
+
+claim order "The order of the two sales does not change how much gain is free of tax" : then total_old_first = total_new_first.
+
+question "Which shares should I sell first?" answers total_old_first, total_new_first.
+omits "The other limit in § 1202(b)(1)(B), ten times what was paid for the stock, which is higher for people who paid more than $1,000,000".
+omits "The holding period, the lower share that is free of tax for stock held three or four years, state tax, and the adjustment for inflation of the $15,000,000 from 2027".

@@ -1,0 +1,2 @@
+gap  #  the law does not say what the base amount is in this situation
+false five_million  # A startup with exactly $5,000,000 of receipts can still use it

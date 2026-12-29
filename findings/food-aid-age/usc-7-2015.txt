@@ -1,0 +1,9 @@
+7 U.S.C. 2015  Eligibility disqualifications
+https://uscode.house.gov/us/usc/t7/s2015/
+United States Code, release point 119-162not155 (https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_uscAll@119-162not155.zip)
+Retrieved 2026-12-27
+
+[...]
+(3) Exceptions Paragraph (2) shall not apply to an individual if the individual is—
+(A) under 18, or over 65, years of age;
+[...]

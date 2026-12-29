@@ -1,0 +1,192 @@
+law warn "Worker Adjustment and Retraining Notification Act" of "United States".
+
+source s2101 "29 U.S.C. § 2101: definitions" url "https://uscode.house.gov/us/usc/t29/s2101/" file "sources/us/usc-29-2101.txt".
+source s2102 "29 U.S.C. § 2102: notice required before plant closings and mass layoffs" url "https://uscode.house.gov/us/usc/t29/s2102/" file "sources/us/usc-29-2102.txt".
+source s2104 "29 U.S.C. § 2104: enforcement" url "https://uscode.house.gov/us/usc/t29/s2104/" file "sources/us/usc-29-2104.txt".
+source r639 "20 CFR Part 639" url "https://www.ecfr.gov/current/title-20/part-639" file "sources/us/cfr-20-639.txt".
+case easom "Easom v. US Well Services, Inc." cited "37 F.4th 238 (5th Cir. 2022)" court "United States Court of Appeals for the Fifth Circuit" decided 2022-06-15 url "https://www.ca5.uscourts.gov/opinions/pub/21/21-20202-CV0.pdf" file "sources/cases/us/easom.txt".
+case northstar "United Steelworkers of America v. North Star Steel Co." cited "5 F.3d 39 (3d Cir. 1993)" court "United States Court of Appeals for the Third Circuit" decided 1993-09-14 url "https://static.case.law/f3d/5/cases/0039-01.json" file "sources/cases/us/north-star.txt".
+case dillard "Carpenters District Council of New Orleans & Vicinity v. Dillard Department Stores, Inc." cited "15 F.3d 1275 (5th Cir. 1994)" court "United States Court of Appeals for the Fifth Circuit" decided 1994-02-22 url "https://static.case.law/f3d/15/cases/1275-01.json" file "sources/cases/us/dillard.txt".
+case frymire "Frymire v. Ampex Corp." cited "61 F.3d 757 (10th Cir. 1995)" court "United States Court of Appeals for the Tenth Circuit" decided 1995-07-19 url "https://static.case.law/f3d/61/cases/0757-01.json" file "sources/cases/us/frymire.txt".
+case saxion "Saxion v. Titan-C-Manufacturing, Inc." cited "86 F.3d 553 (6th Cir. 1996)" court "United States Court of Appeals for the Sixth Circuit" decided 1996-06-07 url "https://static.case.law/f3d/86/cases/0553-01.json" file "sources/cases/us/saxion.txt".
+case breedlove "Breedlove v. Earthgrains Baking Companies, Inc." cited "140 F.3d 797 (8th Cir. 1998)" court "United States Court of Appeals for the Eighth Circuit" decided 1998-04-09 url "https://static.case.law/f3d/140/cases/0797-01.json" file "sources/cases/us/breedlove.txt".
+case burns "Burns v. Stone Forest Industries, Inc." cited "147 F.3d 1182 (9th Cir. 1998)" court "United States Court of Appeals for the Ninth Circuit" decided 1998-07-14 url "https://static.case.law/f3d/147/cases/1182-01.json" file "sources/cases/us/burns.txt".
+
+fact workforce "the number of employees of the business, without part-time employees" : count, ask "How many people does the company employ, at all its sites together, on the day on which the notice is due, not counting part-timers? (Leave out anybody who averages under 20 hours a week or was employed for fewer than 6 of the last 12 months, even full-time. Count people on leave, and those on a temporary layoff who expect to be called back.)".
+fact aggregate_hours "the employees, part-timers included, number at least 100 and work at least 4,000 hours a week together" or "the employees, part-timers included, do not number 100 or do not work 4,000 hours a week together" : yes or no, ask "Counting part-timers, are there at least 100 people who together work at least 4,000 hours a week, without overtime?".
+fact site_staff "the number of employees at the single site, without part-time employees" : count, ask "How many people work at the site on the day on which the notice is due, not counting part-timers? (A site is one place or neighboring buildings; places apart are one site only if they share staff, equipment and purpose. Leave out anybody who averages under 20 hours a week or was employed for fewer than 6 of the last 12 months, even full-time. Remote and travelling staff count at the site to which they report.)".
+fact losses_30 "the number of employees at the site who lose their employment within 30 days" : count within any 30 days, ask "How many people at the site (no part-timers) lose their jobs within any 30 days? (Leave out anybody who averages under 20 hours a week or was employed for fewer than 6 of the last 12 months, even full-time. Count dismissals, layoffs of more than 6 months, and hours cut by more than half in each of 6 months; not people who quit, retired or were dismissed for cause, staff of another firm, or, when work is moved or merged, people who were offered a transfer within commuting distance or accepted one farther away, with a break of at most 6 months.)".
+fact losses_90 "the number of employees at the site who lose their employment within 90 days, all rounds together" : count within any 90 days, ask "How many people at the site (no part-timers) lose their jobs within any 90 days, all rounds together? (Leave out anybody who averages under 20 hours a week or was employed for fewer than 6 of the last 12 months, even full-time. Count dismissals, layoffs of more than 6 months, and hours cut by more than half in each of 6 months; not people who quit, retired or were dismissed for cause, staff of another firm, or, when work is moved or merged, people who were offered a transfer within commuting distance or accepted one farther away, with a break of at most 6 months.)".
+fact shutdown "the job losses result from shutting down the site or a unit of it" or "the job losses do not result from shutting down the site or a unit of it" : yes or no, ask "Do these job losses come from shutting down the site, or a separate building or unit within it (a product, an operation or a function of its own), for good or for a time? (It is a shutdown even if a few people stay on; cuts spread over units that go on are not.)".
+fact separate_causes "the employer shows that the rounds have separate and distinct causes" or "the rounds do not have separate and distinct causes" : yes or no, ask "Can the employer show that the rounds of job losses have separate and distinct causes, and were not split up to get around the law?".
+fact natural_disaster "a natural disaster is the direct cause" or "no natural disaster is the direct cause" : yes or no, ask "Is a natural disaster, such as a flood, an earthquake, a drought or a storm, the direct cause? (A pandemic is not one, and an indirect effect, such as lost customers after a storm elsewhere, does not count.)".
+fact unforeseeable "business circumstances that nobody could reasonably foresee are the cause" or "no unforeseeable business circumstances are the cause" : yes or no, ask "Was it caused by business circumstances that could not reasonably be foreseen 60 days before: something sudden and outside the employer's control, such as the loss of a main contract, a strike at a main supplier, a sudden slump or a closing ordered by the government? (Not a decline that could be seen coming.)".
+fact notice_days "the written notice given before the job loss" : days, ask "How many calendar days of written notice were given before the job ended, to the employee or to the union that represents them (for an employer: the shortest notice that anybody got)? (Pay in place of notice is not notice.)".
+fact notice_practicable "as much notice was given as was practicable, with a brief statement of the reason" or "not as much notice was given as was practicable, or no reason was stated" : yes or no, ask "Was as much notice given as was practicable, with a short statement of the reason for giving less?".
+fact days_employed "the time that this employee was employed" : days, ask "For how many calendar days had this employee been employed, from the first day to the last?".
+fact site_state "the State of the site" : one of "Delaware, New Jersey or Pennsylvania" or "Louisiana, Mississippi or Texas" or "Kentucky, Michigan, Ohio or Tennessee" or "Arkansas, Iowa, Minnesota, Missouri, Nebraska, North Dakota or South Dakota" or "Alaska, Arizona, California, Hawaii, Idaho, Montana, Nevada, Oregon or Washington" or "Colorado, Kansas, New Mexico, Oklahoma, Utah or Wyoming" or "another State", ask "In which State is the site? (The federal courts there decide whether back pay counts working days or calendar days.)".
+fact own_last_day "the last day of work of this employee" : date, ask "On what day did this employee work last?".
+fact workdays "the working days in the time of missing notice" : days, ask "On how many days of the stretch of missing notice would this employee have worked? The stretch begins on the day AFTER the last day of work and has as many days as notice is missing: at most 60, and at most half of the days of employment (pay_from and pay_until give it). In a table, for no notice at all: workdays(last_day + 1, last_day + 60). At five days a week that is 42 after a Friday and up to 44 after another day.".
+fact daily_pay "the pay of this employee for one day" : money, ask "What was this employee's regular pay for one day (the higher of the last rate and the average over the last three years)?".
+
+fact notice_given_on "the day on which the written notice is given" : date, ask "On what day does the written notice reach the employees, or the union that represents them? (For a plan: the day on which you want to give it.)".
+fact first_loss_on "the last day of work of the first person to lose the job" : date, ask "On what day is the last day of employment of the first person of this round? (Each later round needs its own full notice: ask again with its first day.)".
+fact paid_in_time "every employee got the full back pay within three weeks of the order" or "not every employee got the full back pay within three weeks of the order" : yes or no, ask "Did the employer pay everybody the full back pay and benefits within three weeks of ordering the layoff?".
+
+given "whoever is lost within 30 days is also lost within 90 days": losses_30 <= losses_90.
+given "nobody is lost who is not there": losses_90 <= site_staff.
+given "the site is part of the business": site_staff <= workforce.
+usually "no natural disaster is the direct cause": not natural_disaster.
+
+-- Two questions that the text leaves open. No past case is given for them, so an answer that turns on one is a range for a
+-- court. The language asks for a factor to weigh; without past cases it has no effect.
+
+judge disaster_notice "a natural disaster still leaves a duty to give as much notice as is practicable" or "a natural disaster takes every duty to give notice away" : yes or no.
+  §2102(b)(3) of s2102 "An employer relying on this subsection shall give as much notice as is practicable".
+  weighs natural_disaster up.
+
+define covered "the employer is covered" or "the employer is not covered" : yes or no.
+  §2101(a)(1)(A) of s2101 "100 or more employees, excluding part-time employees"
+    yes if workforce >= 100.
+  §2101(a)(1)(B) of s2101 "100 or more employees who in the aggregate work at least 4,000 hours per week (exclusive of hours of overtime)"
+    yes if aggregate_hours.
+  otherwise no.
+
+-- Rounds of job losses are added up over 90 days. The statute counts them when together they "exceed" the minimum of 50;
+-- the regulation counts them when they "reach" it. At exactly 50 the two differ, and this file follows both.
+
+define closing "there is a plant closing" or "there is no plant closing" : yes or no.
+  §2101(a)(2) of s2101 "if the shutdown results in an employment loss at the single site of employment during any 30-day period for 50 or more employees excluding any part-time employees"
+    yes if shutdown and losses_30 >= 50.
+  §2102(d) of s2102 "which in the aggregate exceed that minimum number, and which occur within any 90-day period shall be considered to be a plant closing or mass layoff unless the employer demonstrates that the employment losses are the result of separate and distinct actions and causes and are not an attempt by the employer to evade the requirements of this chapter"
+    yes if shutdown and losses_90 > 50 and not separate_causes.
+  §639.5(a)(1)(ii) of r639 "in the aggregate for any 90-day period, reach the minimum numbers for a plant closing or a mass layoff and thus trigger the notice requirement"
+    yes if shutdown and losses_90 >= 50 and not separate_causes.
+  otherwise no.
+
+define mass_layoff "there is a mass layoff" or "there is no mass layoff" : yes or no.
+  §2101(a)(3)(B)(i) of s2101 "at least 33 percent of the employees (excluding any part-time employees); and"
+    yes if losses_30 >= 50 and losses_30 >= 33 percent of site_staff and not closing.
+  §2101(a)(3)(B)(ii) of s2101 "at least 500 employees (excluding any part-time employees)"
+    yes if losses_30 >= 500 and not closing.
+  §2102(d) of s2102 "which in the aggregate exceed that minimum number, and which occur within any 90-day period shall be considered to be a plant closing or mass layoff unless the employer demonstrates that the employment losses are the result of separate and distinct actions and causes"
+    yes if (losses_90 > 500 or (losses_90 > 50 and losses_90 >= 33 percent of site_staff)) and not closing and not separate_causes.
+  §639.5(a)(1)(ii) of r639 "in the aggregate for any 90-day period, reach the minimum numbers for a plant closing or a mass layoff and thus trigger the notice requirement"
+    yes if (losses_90 >= 500 or (losses_90 >= 50 and losses_90 >= 33 percent of site_staff)) and not closing and not separate_causes.
+  otherwise no.
+
+define notice_required "the notice that must be given" : days.
+  §2102(a) of s2102 "An employer shall not order a plant closing or mass layoff until the end of a 60-day period after the employer serves written notice of such an order"
+    is 60 days if covered and (closing or mass_layoff).
+  §2102(b)(2)(A) of s2102 "business circumstances that were not reasonably foreseeable as of the time that notice would have been required"
+    despite §2102(a): is lesser of notice_days and 60 days if covered and (closing or mass_layoff) and unforeseeable and notice_practicable.
+  §2102(b)(2)(B) of s2102 "No notice under this chapter shall be required if the plant closing or mass layoff is due to any form of natural disaster"
+    despite §2102(a), §2102(b)(2)(A): is 0 days if natural_disaster and (notice_practicable or not disaster_notice).
+  otherwise is 0 days.
+
+duty give_notice "the employer must give 60 days of written notice" or "the employer need not give notice under this law"
+  must be done: notice_days >= notice_required.
+  §2102(a) of s2102 "An employer shall not order a plant closing or mass layoff until the end of a 60-day period after the employer serves written notice of such an order"
+    yes if covered and (closing or mass_layoff).
+  §2102(b)(2)(B) of s2102 "No notice under this chapter shall be required if the plant closing or mass layoff is due to any form of natural disaster"
+    despite §2102(a): no if natural_disaster and (notice_practicable or not disaster_notice).
+  otherwise no.
+
+define violation_days "the days of notice that are missing" : days.
+  §2104(a)(1) of s2104 "Such liability shall be calculated for the period of the violation, up to a maximum of 60 days"
+    is greater of [notice_required - notice_days] and 0 days always.
+
+judge undecided_days "where no court of appeals has decided it, back pay counts every calendar day" or "where no court of appeals has decided it, back pay counts only working days" : yes or no.
+  §2104(a)(1)(A) of s2104 "back pay for each day of violation".
+  weighs workdays up.
+
+define calendar_days "back pay counts every calendar day of missing notice" or "back pay counts only working days" : yes or no.
+  §2104(a)(1)(A)(3d) of northstar "for each of the calendar days of the violation"
+    yes if site_state is "Delaware, New Jersey or Pennsylvania".
+  §2104(a)(1)(A)(5th) of dillard "damages in lieu of the WARN Act notice are to be calculated using on the number of work days within the violation period"
+    no if site_state is "Louisiana, Mississippi or Texas".
+  §2104(a)(1)(A)(6th) of saxion "damages should be based on workdays rather than calendar days"
+    no if site_state is "Kentucky, Michigan, Ohio or Tennessee".
+  §2104(a)(1)(A)(8th) of breedlove "is calculated based on working days"
+    no if site_state is "Arkansas, Iowa, Minnesota, Missouri, Nebraska, North Dakota or South Dakota".
+  §2104(a)(1)(A)(9th) of burns "to mean work days"
+    no if site_state is "Alaska, Arizona, California, Hawaii, Idaho, Montana, Nevada, Oregon or Washington".
+  §2104(a)(1)(A)(10th) of frymire "we adopt the views of the Fifth Circuit in Dillard and agree for the reasons stated therein"
+    no if site_state is "Colorado, Kansas, New Mexico, Oklahoma, Utah or Wyoming".
+  §2104(a)(1)(A) of s2104 "back pay for each day of violation"
+    yes if site_state is "another State" and undecided_days.
+  otherwise no.
+
+define pay_from "the first day of the stretch for which back pay is due" : date.
+  §2104(a)(1)(from) of s2104 "Such liability shall be calculated for the period of the violation, up to a maximum of 60 days"
+    is [own_last_day + 1 day] if violation_days > 0 days.
+  otherwise silent.
+define pay_until "the last day of the stretch for which back pay is due" : date.
+  §2104(a)(1)(until) of s2104 "in no event for more than one-half the number of days the employee was employed by the employer"
+    is [own_last_day + lesser of violation_days and rounded down 1/2 of days_employed] if violation_days > 0 days.
+  otherwise silent.
+
+define back_pay "the back pay owed to this employee" : money.
+  §2104(a)(1) of s2104 "in no event for more than one-half the number of days the employee was employed by the employer"
+    is rounded nearest [daily_pay * number of days in lesser of violation_days and 1/2 of days_employed] if calendar_days.
+  §2104(a)(1)(A)(working) of s2104 "back pay for each day of violation at a rate of compensation not less than the higher of"
+    is rounded nearest [daily_pay * number of days in lesser of workdays and lesser of violation_days and 1/2 of days_employed] if not calendar_days.
+  otherwise silent.
+
+define losses_counted "the job losses that are added up" : count.
+  §2102(d)(count) of s2102 "unless the employer demonstrates that the employment losses are the result of separate and distinct actions and causes"
+    is losses_90 if not separate_causes.
+  §2101(a)(3) of s2101 "at least 33 percent of the employees (excluding any part-time employees); and"
+    is losses_30 if separate_causes.
+  otherwise silent.
+
+define losses_trigger "the number of job losses from which notice is due" : count.
+  §2101(a)(2)(number) of s2101 "if the shutdown results in an employment loss at the single site of employment during any 30-day period for 50 or more employees excluding any part-time employees"
+    is 50 if shutdown.
+  §639.5(a)(1)(ii)(number) of r639 "reach the minimum numbers for a plant closing or a mass layoff and thus trigger the notice requirement"
+    is lesser of 500 and greater of 50 and rounded up 33 percent of site_staff if not shutdown.
+  otherwise silent.
+
+define losses_left "the job losses that are still possible before notice is due" : count.
+  §2102(d)(room) of s2102 "each of which is less than the minimum number of employees specified in section 2101(a)(2) or (3) of this title but which in the aggregate exceed that minimum number"
+    is greater of [lesser of [losses_trigger - 1] and site_staff - losses_counted] and 0 if covered.
+  otherwise is greater of [site_staff - losses_counted] and 0.
+
+define first_end_day "the first day on which a job may end if notice is due" : date.
+  §639.5(a)(1) of r639 "notice must be given at least 60 calendar days prior to any planned plant closing or mass layoff"
+    is [notice_given_on + 60 days] always.
+
+define last_notice_day "the last day for the notice if notice is due" : date.
+  §639.5(a)(1)(back) of r639 "the date of the first individual termination within the statutory 30-day or 90-day period triggers the 60-day notice requirement"
+    is [first_loss_on - 60 days] always.
+
+define civil_penalty "the most that the local government can claim for missing notice" : money.
+  §2104(a)(3) of s2104 "shall be subject to a civil penalty of not more than $500 for each day of such violation"
+    is [$500 * number of days in violation_days] if not paid_in_time.
+  otherwise is $0.
+
+claim still_free "As long as one more job loss is possible, no notice is due yet" :
+  when covered and losses_left >= 1, then notice_required = 0 days.
+claim full "From that number on, notice is due" :
+  when covered and losses_counted >= losses_trigger and not natural_disaster and not unforeseeable, then notice_required = 60 days.
+claim small_employer "An employer with fewer than 100 employees, part-timers included, owes no notice" :
+  when workforce < 100 and not aggregate_hours, then notice_required = 0 days.
+claim splitting "Splitting a layoff into rounds within 90 days does not avoid the law" :
+  when covered and losses_90 >= 50 and losses_90 >= 33 percent of site_staff and not separate_causes and not natural_disaster and not unforeseeable, then notice_required = 60 days.
+claim cap_60 "Nobody is owed back pay for more than 60 days" :
+  then violation_days <= 60 days.
+
+question "Do we have to give notice of this layoff?" answers give_notice, notice_required.
+question "How many more people can we let go before notice is due?" answers losses_left, losses_trigger, losses_counted.
+question "From which day may the jobs end, and by when must the notice go out?" answers first_end_day, last_notice_day.
+question "What can the local government claim from us?" answers civil_penalty.
+question "Is this layoff illegal?" answers give_notice.
+question "What am I owed because there was no notice?" answers back_pay, violation_days, calendar_days.
+question "For which days is back pay due?" answers pay_from, pay_until, calendar_days.
+
+omits "The faltering-company exception (section 2102(b)(1)), strikes and lockouts, sales of a business, temporary projects, layoffs that turn out longer than six months".
+omits "Benefits owed besides back pay, and payments that reduce what is owed (section 2104(a)(1)(B) and (a)(2))".
+omits "Which of the two ways of counting days a court follows in the States of the First, Second, Fourth, Seventh, Eleventh and D.C. Circuits, whose courts of appeals are not known here to have decided it: most courts count working days, which gives the lower end of the range".
+omits "To whom the notice must go besides the employees (the state and the chief local official), and what it must say".
+omits "Government employers, who are not covered; a court's power to reduce the amount if the employer acted in good faith (section 2104(a)(4))".
+omits "Rounds that together come to exactly the minimum number: the statute says exceed, the regulation says reach, and this file follows the regulation".

@@ -1,0 +1,122 @@
+law sf_parental_leave "Paid parental leave in San Francisco" of "San Francisco, California, United States".
+uses company.
+
+-- The State pays 70 or 90 percent of the wage while a parent bonds with a new child (60 or 70 percent until the end of 2024), up to
+-- a maximum. In the City the employer pays the rest, up to a cap. Until the end of 2026 or 2027, depending on its size, the parent
+-- must have worked there for 180 days, not 90.
+
+source city "San Francisco Labor and Employment Code, Article 14" url "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_laboremployment/0-0-0-508" file "sources/us-ca-sf/paid-parental-leave.txt".
+source state "Unemployment Insurance Code, sections 3301 to 3303.1" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=UIC&sectionNum=3301." file "sources/us-ca/uic-3301.txt".
+source uic2655 "Unemployment Insurance Code, section 2655" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=UIC&sectionNum=2655." file "sources/us-ca/uic-2655.txt".
+source highest_benefit "Employment Development Department and Division of Workers' Compensation, highest weekly benefits" url "https://edd.ca.gov/siteassets/files/about_edd/quick-stats/max-weekly-benefit-amount-2026.pdf" file "sources/us-ca/state-benefit-maximum.txt".
+source office "San Francisco Office of Labor Standards Enforcement, paid parental leave: questions, answers and caps" url "https://www.sf.gov/information--paid-parental-leave-ordinance" file "sources/us-ca-sf/paid-parental-leave-rates.txt".
+
+fact bonding "the employee gets the State's paid family leave to bond with a new child" or "the employee does not get the State's paid family leave to bond with a new child" : yes or no, ask "Does the State pay this person paid family leave to bond with a new child (birth, adoption or foster placement, within the first year)? Benefits for disability from pregnancy or for care of a sick relative: no.".
+fact tenure "the time worked for the employer before the leave" : days, ask "How many calendar days lie between the first day of work for this employer and the first day of the leave (not only the days worked)?".
+fact leave_starts "the day the leave starts" : date, ask "On what day does the leave start: the first day for which the State pays family leave for the child (after a birth, the time off for disability comes before it and does not count)?".
+fact week_in_city "the time worked in the City in a week" : hours, ask "How many hours a week does this person work in San Francisco (if it varies: the average of the last three months before the leave, without weeks on leave)?".
+fact week_in_all "the time worked for the employer in a week" : hours, ask "How many hours a week does this person work for the employer in all (averaged in the same way)?".
+fact weekly_pay "the normal gross pay for a week" : money, ask "What is this person's normal gross pay for one week (if it varies: the average of the last three months before the leave, without weeks on leave)?".
+fact state_benefit "the weekly benefit that the State pays" : money, ask "How much does the State itself pay this person a week for the leave (see the Notice of Computation; not what the employer adds)?".
+fact state_maximum "the highest weekly benefit that the State pays anybody" : money, ask "What is the State's maximum weekly benefit for the year in which the leave starts? 2023 and 2024: $1,620; 2025: $1,681; 2026: $1,765; 2027: $1,848.".
+fact own_policy "the employer's own policy gives fully paid parental leave for as many weeks" or "the employer's own policy does not give fully paid parental leave for as many weeks" : yes or no, ask "Does the employer's own policy already give fully paid parental leave for at least as many weeks as the State pays?".
+fact agreed "the employee signed the form and agreed to use vacation and to repay after an early exit" or "the employee did not sign the form" : yes or no, ask "Did this person sign the City's form (it lets the employer use up to two weeks of vacation, and asks for repayment if they quit within 90 days after the leave)?".
+fact topped_up "the pay that the employer adds in a week" : money, ask "How much does the employer add each week during the leave?".
+fact quits_after "the days between the end of the leave and the day the employee quits" : days, ask "How many days after the end of the leave does this person quit?".
+
+given "the State pays for eight weeks since July 1, 2020": leave_starts on_or_after 2020-07-01.
+given "hours in the City are part of all hours": week_in_city <= week_in_all.
+given "the State does not pay more than its maximum": state_benefit <= state_maximum.
+
+define needed_tenure "the time that the employee must have worked there" : days.
+  §14.3(1) of city "who commenced employment with the Covered Employer at least 90 days prior to the start of the leave period"
+    is 90 days always.
+  §14.3(1)(2016) of office "The employee commenced work for a covered employer(s) at least 180 days before the start of the employee's CA PFL payment period"
+    despite §14.3(1): is 180 days if leave_starts before 2026-09-07.
+  §14.3(1)(a) of city "through December 31, 2026, where the Covered Employer regularly employs 100 or more employees, regardless of location"
+    despite §14.3(1): is 180 days if employees >= 100 and leave_starts on_or_after 2026-09-07 and leave_starts on_or_before 2026-12-31.
+  §14.3(1)(b) of city "through December 31, 2027, where the Covered Employer regularly employs 20 to 99 employees, regardless of location"
+    despite §14.3(1): is 180 days if employees >= 20 and employees <= 99 and leave_starts on_or_after 2026-09-07 and leave_starts on_or_before 2027-12-31.
+
+define top_up_due "the employer must top up the State's parental leave" or "the employer need not top up the State's parental leave" : yes or no.
+  §14.3 of city "who regularly employs 20 or more employees, regardless of location"
+    yes if employees >= 20 and bonding and tenure >= needed_tenure and week_in_city >= 8 hours and week_in_city >= 40 percent of week_in_all.
+  §14.4(d) of city "if the employer’s existing policy provides the employee with fully paid parental leave for at least the number of weeks paid leave is required"
+    despite §14.3: no if own_policy.
+  §14.4(e) of city "As a precondition of receiving Supplemental Compensation, a Covered Employee must agree, by signing a form prescribed by the Agency"
+    despite §14.3: no if not agreed.
+  otherwise no.
+
+define published_maximum "the highest weekly benefit that the State publishes for the year in which the leave starts" : money.
+  §2023 of highest_benefit "CY 2023 $1,620"
+    is $1,620 if leave_starts on_or_after 2023-01-01 and leave_starts before 2024-01-01.
+  §2024 of highest_benefit "CY 2024 $1,620"
+    is $1,620 if leave_starts on_or_after 2024-01-01 and leave_starts before 2025-01-01.
+  §2025 of highest_benefit "CY 2025 $1,681"
+    is $1,681 if leave_starts on_or_after 2025-01-01 and leave_starts before 2026-01-01.
+  §2026 of highest_benefit "CY 2026 $1,765"
+    is $1,765 if leave_starts on_or_after 2026-01-01 and leave_starts before 2027-01-01.
+  §2655(f)(2) of uic2655 "it shall be computed to the next higher multiple of one dollar ($1)"
+    is $1,848 if leave_starts on_or_after 2027-01-01 and leave_starts before 2028-01-01.
+  otherwise silent.
+
+define pay_cap "the weekly pay up to which the two payments together reach the full wage" : money.
+  §14.4(b)(2)(cap) of city "the gross wage that is derived from dividing the State’s maximum weekly benefit amount by the percentage rate of wage replacement"
+    is rounded nearest 10/7 of state_maximum if leave_starts on_or_after 2025-01-01.
+  §2655(e)(3)(cap) of uic2655 "60 percent of the amount of wages paid"
+    is rounded nearest 5/3 of state_maximum if leave_starts before 2025-01-01.
+  §2025(cap) of office "(the 2025 Maximum PPLO Benefit Amount)? If yes, then use $2,402"
+    despite §14.4(b)(2)(cap): is $2,402 if leave_starts on_or_after 2025-01-01 and leave_starts before 2026-01-01 and state_maximum = $1,681.
+  §2026(cap) of office "in 2026, the cap is $2,522"
+    despite §14.4(b)(2)(cap): is $2,522 if leave_starts on_or_after 2026-01-01 and leave_starts before 2027-01-01 and state_maximum = $1,765.
+  §2027(cap) of office "in 2027 the cap is $2,640"
+    despite §14.4(b)(2)(cap): is $2,640 if leave_starts on_or_after 2027-01-01 and leave_starts before 2028-01-01 and state_maximum = $1,848.
+  otherwise silent.
+
+define top_up "the pay that the employer must add in a week" : money.
+  §14.4(b)(1)(A) of city "in an amount such that the total of the California Paid Family Leave compensation the employee receives and the Supplemental Compensation provides, but does not exceed, 100% of the employee’s current normal gross weekly wage"
+    is greater of [weekly_pay - state_benefit] and $0 if top_up_due.
+  §14.4(b)(2) of city "the amount of Supplemental Compensation shall be calculated based on the gross wage that is derived from dividing the State’s maximum weekly benefit amount by the percentage rate of wage replacement"
+    despite §14.4(b)(1)(A): is lesser of greater of [pay_cap - state_benefit] and $0 and greater of [weekly_pay - state_benefit] and $0 if top_up_due and state_benefit = state_maximum and leave_starts on_or_after 2025-01-01.
+  §2655(e)(3) of uic2655 "60 percent of the amount of wages paid"
+    despite §14.4(b)(1)(A): is lesser of greater of [pay_cap - state_benefit] and $0 and greater of [weekly_pay - state_benefit] and $0 if top_up_due and state_benefit = state_maximum and leave_starts before 2025-01-01.
+  otherwise is $0.
+
+define top_up_eight_weeks "the pay that the employer adds if the State pays for all eight weeks" : money.
+  §3301(a)(1) of state "Family temporary disability insurance shall provide up to eight weeks of wage replacement benefits"
+    is [8 * top_up] always.
+
+duty add_pay "the employer must add this pay during the leave" or "the employer need not add any pay during the leave"
+  must be done: topped_up >= top_up.
+  §14.4(b)(1)(A)(duty) of city "a Covered Employer shall supplement the California Paid Family Leave weekly benefit amount that the employee receives"
+    yes if top_up_due.
+  otherwise no.
+
+define repay "the employee must repay the added pay if the employer asks" or "the employee keeps the added pay" : yes or no.
+  §14.4(e)(repay) of city "if the employee voluntarily separates from employment with the Covered Employer(s) within 90 days of the end of the Employee’s leave period and if the Employer requests such reimbursement in writing"
+    yes if top_up_due and quits_after <= 90 days.
+  otherwise no.
+
+claim size_reversed "On January 15, 2027, after 100 days on the job, a parent gets the top-up from an employer of 100 but not from an employer of 99" :
+  when leave_starts = 2027-01-15 and tenure = 100 days and bonding and agreed and not own_policy and week_in_city = 40 hours and week_in_all = 40 hours and employees >= 99 and employees <= 100,
+  then (employees = 100 and top_up_due) or (employees = 99 and not top_up_due).
+claim everybody_full "A parent who earns $3,000 a week gets the full wage when the State pays its maximum of $1,765" :
+  when top_up_due and weekly_pay = $3,000 and state_maximum = $1,765 and state_benefit = $1,765 and leave_starts on_or_after 2026-01-01, then [state_benefit + top_up] = weekly_pay.
+claim most "In 2026 the employer never adds more than $757 a week when the State pays its maximum" :
+  when state_benefit = state_maximum and state_maximum = $1,765 and leave_starts on_or_after 2026-01-01 and leave_starts before 2027-01-01, then top_up <= $757.
+
+claim earlier_cap "Until the end of 2024 the employer had to add more at the State's maximum than in 2026: up to $1,080 a week, not $757" :
+  when top_up_due and leave_starts = 2024-05-01 and state_maximum = $1,620 and state_benefit = $1,620 and weekly_pay = $3,000, then top_up = $1,080.
+
+question "How much of my pay do I get during parental leave in San Francisco?" answers top_up, top_up_due, pay_cap, top_up_eight_weeks, published_maximum.
+question "Must we top up parental leave?" answers add_pay, top_up_due, needed_tenure.
+question "Do I have to pay it back if I quit?" answers repay.
+
+omits "The rate that the State uses at its maximum benefit is built in: 70 percent, 60 percent for a leave that starts before 2025. A lower earner at the higher rate never reaches the maximum. The ordinance names no rounding; for 2025 to 2027 this file takes the cap that the City's office publishes, which is the result of the division rounded up to the next dollar".
+omits "The State had not published its maximum for 2027 when this file was written; $1,848 is the maximum of workers' compensation for 2027 ($1,847.93) rounded up to the next dollar, as section 2655(f)(2) says".
+omits "Several employers, wages that go up and down, a State benefit based on a past job, and voluntary plans".
+omits "An employer that cuts pay or dismisses within 90 days after hearing of the leave is presumed to do so to avoid paying (section 14.4(b)(1)(C) and (4)); the obligation goes on if the employer dismisses during the leave".
+omits "How long the State pays (eight weeks at most in twelve months), leave from work itself under the Family Rights Act, and pregnancy disability".
+omits "A leave that starts before the end of the 180-day rule and goes on after it: this file looks at the first day of the leave".
+omits "The employer may use up to two weeks of the employee's saved vacation for this pay (section 14.4(b)(5)); the employee must hand over the State's notice of the benefit or let the State share it (section 14.4(c))".
+omits "A waiver by a union contract (section 14.9); the penalty of three times the pay withheld or $250 (section 14.8)".

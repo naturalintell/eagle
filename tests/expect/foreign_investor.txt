@@ -1,0 +1,3 @@
+false ten_percent  # Below 10 percent there is never a mandatory filing
+false data_only  # A company that only holds sensitive data never needs a mandatory filing
+false sign_and_close  # Signing and closing on the same day works when a filing is mandatory

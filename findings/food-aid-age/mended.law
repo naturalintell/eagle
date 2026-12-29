@@ -1,0 +1,18 @@
+law food_aid_age "Up to what age the work rule for food aid applies, mended" of "United States".
+source act "7 U.S.C. § 2015: eligibility disqualifications" url "https://uscode.house.gov/us/usc/t7/s2015/" file "findings/food-aid-age/usc-7-2015.txt".
+source rule "7 CFR § 273.24: time limit for able-bodied adults" url "https://www.ecfr.gov/current/title-7/section-273.24" file "findings/food-aid-age/cfr-7-273.24.txt".
+
+fact age "the age of the person in completed years" : count, ask "How old is the person?".
+
+-- The Department reads "over 65" as 65 or older, just as its rule turned the earlier words "over 50" into "50 years of age or older".
+define limited "the person must work 80 hours a month to keep food aid for more than three months" or "the age of the person takes the person out of the work rule" : yes or no.
+  §2015(o)(3)(A)(exempt) of act "under 18, or over 65, years of age;"
+    no if age < 18 or age >= 65.
+  §2015(o)(3)(A)(others) of act "Paragraph (2) shall not apply to an individual if the individual is—"
+    yes if age >= 18 and age < 65.
+  §273.24(c)(1) of rule "Under 18 or 55 years of age or older;"
+    no if age < 18 or age >= 65.
+  otherwise silent.
+question "Does the work rule apply at my age?" answers limited.
+omits "The other reading of the words over 65, under which a person of 65 must work as well".
+omits "Every other exemption, such as for people who are unfit for work, pregnant or responsible for a child under 14, and the waivers for areas with high unemployment".

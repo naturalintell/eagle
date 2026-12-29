@@ -1,0 +1,54 @@
+law ca_privacy_audits "Cybersecurity audits and risk assessments under California's privacy rules" of "California, United States".
+uses ca_privacy.
+
+source regs "California Code of Regulations, title 11, sections 7120 to 7157" url "https://cppa.ca.gov/regulations/" file "sources/us-ca/regs/ccpa-regs.txt".
+
+fact processed "the number of people and households whose data the company processed in the year before" : count, ask "Of how many people or households in California did the company process personal data in the last calendar year? Everybody whose data it collected, stored or used counts, staff included, not only those whose data it sold.".
+fact sensitive "the number of people whose sensitive data the company processed in the year before" : count, ask "Of how many people in California did it process sensitive data in the last calendar year (Social Security, license, ID or passport numbers; accounts or cards with their passwords; exact location; race, ethnic origin, citizenship or immigration status, religion or beliefs, union membership; mail, email or texts sent to others; genetic or neural data; biometrics to identify people; health, sex life or orientation; anybody known to be under 16)?".
+fact revenue_2026 "the gross revenue for 2026" : money, ask "What was, or will be, the company's gross revenue for 2026?".
+fact revenue_2027 "the gross revenue for 2027" : money, ask "What will be the company's gross revenue for 2027?".
+fact revenue_2028 "the gross revenue for 2028" : money, ask "What will be the company's gross revenue for 2028?".
+fact risky_use "the company does one of the things with personal data that need a risk assessment" or "the company does none of the things that need a risk assessment" : yes or no, ask "Does the company do one of these: sell or share personal data; process sensitive data (government ID numbers, passwords, exact location, origin, citizenship, religion, union, private messages, genetic, neural or biometric data, health, sex life, children under 16), except those of its own staff only for pay, benefits, work permits, accommodation or wage reports; let software decide in place of people about loans or accounts, housing, education, jobs or pay, or health care; infer how staff, applicants or students perform or behave by watching them systematically, or something about people from their presence at a clinic, school, shelter, union office, place of worship or the like; use personal data to train software for such decisions or to recognize faces, feelings or identities?".
+fact use_began "the day on which that use began" : date, ask "On what day did that use begin?".
+fact assessed "a written risk assessment exists" or "no written risk assessment exists" : yes or no, ask "Is there a written risk assessment for that use?".
+
+given "the rules on audits and risk assessments are in force since January 1, 2026": on_day on_or_after 2026-01-01.
+
+define audit_needed "the company needs a cybersecurity audit" or "the company needs no cybersecurity audit" : yes or no.
+  §7120(b)(1) of regs "The business meets the threshold set forth in Civil Code section 1798.140, subdivision (d)(1)(C), in the preceding calendar year"
+    yes if in_business and trade_percent >= 50.
+  §7120(b)(2)(A) of regs "Processed the personal information of 250,000 or more consumers or households in the preceding calendar year"
+    yes if in_business and revenue > ccpa_line and processed >= 250000.
+  §7120(b)(2)(B) of regs "Processed the sensitive personal information of 50,000 or more consumers in the preceding calendar year."
+    yes if in_business and revenue > ccpa_line and sensitive >= 50000.
+  otherwise no.
+
+-- Section 7121(a) sorts companies by the revenue of three different years. Whoever crosses a line in between is in none of the groups.
+define first_audit "the last day for the first audit report, if the company needs an audit" : date.
+  §7121(a)(1) of regs "April 1, 2028, if the business’s annual gross revenue for 2026 was more than one hundred million dollars ($100,000,000) as of January 1, 2027."
+    is 2028-04-01 if revenue_2026 > $100,000,000.
+  §7121(a)(2) of regs "April 1, 2029, if the business’s annual gross revenue for 2027 was between fifty million dollars ($50,000,000) and one hundred million dollars ($100,000,000) as of January 1, 2028."
+    is 2029-04-01 if revenue_2026 <= $100,000,000 and revenue_2027 >= $50,000,000 and revenue_2027 <= $100,000,000.
+  §7121(a)(3) of regs "April 1, 2030, if the business’s annual gross revenue for 2028 was less than fifty million dollars ($50,000,000)."
+    is 2030-04-01 if revenue_2026 <= $100,000,000 and (revenue_2027 < $50,000,000 or revenue_2027 > $100,000,000) and revenue_2028 < $50,000,000.
+  otherwise silent.
+
+duty assess_risk "the company must have a written risk assessment" or "the company needs no written risk assessment yet"
+  must be done: assessed.
+  §7155(a)(1) of regs "A business must conduct and document a risk assessment in accordance with the requirements of this Article before initiating any processing activity"
+    yes if ccpa_business and risky_use and use_began on_or_after 2026-01-01 and on_day on_or_after use_began.
+  §7155(b) of regs "a risk assessment in accordance with the requirements of this Article no later than December 31, 2027"
+    yes if ccpa_business and risky_use and use_began before 2026-01-01 and on_day on_or_after 2027-12-31.
+  otherwise no.
+
+claim steady "A company with a steady $60 million is audited by April 1, 2029" :
+  when revenue_2026 = $60,000,000 and revenue_2027 = $60,000,000 and revenue_2028 = $60,000,000, then first_audit = 2029-04-01.
+claim no_grace "Whoever begins such a use today needs the assessment today; whoever began before 2026 has until the end of 2027" :
+  when ccpa_business and risky_use and on_day = 2027-06-01 and (use_began = 2027-06-01 or use_began = 2025-06-01), then (assess_risk and use_began = 2027-06-01) or (not assess_risk and use_began = 2025-06-01).
+
+question "By when do we need a cybersecurity audit in California?" answers audit_needed, first_audit.
+question "Do we need a privacy risk assessment?" answers assess_risk.
+
+omits "A GAP IN THE RULE: section 7121(a) names no date for a company whose revenue grew over a line between the years it looks at, for example $90 million in 2026, $120 million in 2027 and $150 million in 2028. Section 7121(b) catches it only by its yearly rule after April 1, 2030: on January 1, 2031 for a report by April 1, 2032. The agency may read the rule differently".
+omits "Companies in more than one group are put in the first that fits. The test of who needs an audit is made for the day in question; it has to be made again each year".
+omits "What an audit and a risk assessment must contain; who may be the auditor; the yearly certificate and the submission of risk assessments by April 1, 2028 and every April 1 after that; review every three years, and within 45 days after a material change".

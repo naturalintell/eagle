@@ -1,0 +1,22 @@
+law small_business_half "Supplying the goods of others under a contract set aside for small business" of "United States".
+source size "13 CFR § 121.406: how a small business qualifies to provide manufactured products" url "https://www.ecfr.gov/current/title-13/section-121.406" file "findings/small-business-half/cfr-13-121.406.txt".
+source limits "13 CFR § 125.6: limitations on subcontracting" url "https://www.ecfr.gov/current/title-13/section-125.6" file "findings/small-business-half/cfr-13-125.6.txt".
+
+fact small "the share of the contract value that small manufacturers make" : percent, ask "What share of the contract value is made by small manufacturers?".
+
+define waiver "the purchase needs a waiver from the SBA" or "the purchase needs no waiver from the SBA" : yes or no.
+  §121.406(d)(1) of size "If at least 50% of the estimated contract value is composed of items that are manufactured by small business concerns, then a waiver of the nonmanufacturer rule is not required."
+    no if small >= 50 percent.
+  §121.406(d)(2) of size "If more than 50% of the estimated contract value is composed of items manufactured by other than small concerns, then a waiver is required."
+    yes if small < 50 percent.
+  otherwise silent.
+define kept "the supplier keeps the limit without a waiver" or "the supplier breaks the limit without a waiver" : yes or no.
+  §125.6(a)(2)(ii)(A) of limits "more than 50% of the value of the products to be supplied by the nonmanufacturer must be the products of one or more domestic small business manufacturers or processors"
+    yes if small > 50 percent.
+  otherwise no.
+
+claim lawful "A purchase that needs no waiver can be supplied lawfully without one" : when not waiver, then kept.
+
+question "Does the supplier need a waiver?" answers waiver, kept.
+omits "Contracts for one item, purchases below the simplified acquisition threshold, and purchases where a waiver was granted, for which § 125.6 says at least 50%".
+omits "That the first rule looks at the estimated value of the contract and the second at the value of the products supplied".

@@ -1,0 +1,49 @@
+law ca_inventions "Side projects and inventions of employees" of "California, United States".
+
+source l2870 "Labor Code, sections 2870 to 2872" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=2870." file "sources/us-ca/labor-2870.txt".
+
+fact clause "the employment agreement assigns inventions to the employer" or "the employment agreement does not assign inventions to the employer" : yes or no, ask "Does the employment agreement say that inventions belong, or must be assigned, to the employer?".
+fact own_time "all of it was developed on the employee's own time" or "some of it was developed on work time" : yes or no, ask "Was every part of it done on the employee's own time?".
+fact own_means "none of the employer's equipment, supplies, facilities or trade secrets were used" or "the employer's equipment, supplies, facilities or trade secrets were used" : yes or no, ask "Was it done without the employer's laptop, accounts, tools, offices and confidential information, at every step?".
+fact related "when it was conceived or first worked, it related to the employer's business or to research that the employer was doing or demonstrably planned" or "it did not relate to the employer's business or research, or to research that it demonstrably planned" : yes or no, ask "When the idea came up or first worked, was it related to what the employer does, or to research or development it was doing or could show it was planning?".
+fact from_work "it resulted from work that the employee did for the employer" or "it did not result from work that the employee did for the employer" : yes or no, ask "Did it come out of any work that the employee did for the employer?".
+fact told_in_writing "the employer said in writing, when the agreement was made, that protected inventions are not covered" or "the employer did not say in writing that protected inventions are not covered" : yes or no, ask "When the agreement was signed, did the employer say in writing that it does not cover inventions protected by section 2870?".
+fact signed_on "the day on which the agreement was made" : date, ask "On what day was the agreement signed?".
+
+define protected "the invention is protected by section 2870" or "the invention is not protected by section 2870" : yes or no.
+  §2870(a) of l2870 "shall not apply to an invention that the employee developed entirely on his or her own time without using the employer’s equipment, supplies, facilities, or trade secret information"
+    yes if own_time and own_means.
+  §2870(a)(1) of l2870 "Relate at the time of conception or reduction to practice of the invention to the employer’s business, or actual or demonstrably anticipated research or development of the employer"
+    despite §2870(a): no if related.
+  §2870(a)(2) of l2870 "Result from any work performed by the employee for the employer."
+    despite §2870(a): no if from_work.
+  otherwise no.
+
+define clause_reaches "the assignment clause can reach the invention" or "the assignment clause cannot reach the invention" : yes or no.
+  §2870(a) of l2870 "Any provision in an employment agreement which provides that an employee shall assign, or offer to assign, any of his or her rights in an invention to his or her employer"
+    yes if clause.
+  §2870(b) of l2870 "the provision is against the public policy of this state and is unenforceable"
+    despite §2870(a): no if protected.
+  otherwise no.
+
+duty notify "the employer must say in writing that protected inventions are not covered" or "the employer need not say anything about protected inventions"
+  must be done: told_in_writing.
+  §2872 of l2870 "provide a written notification to the employee that the agreement does not apply to an invention which qualifies fully under the provisions of Section 2870"
+    yes if clause and signed_on after 1980-01-01.
+  otherwise no.
+
+claim laptop "Using the employer's laptop is enough to lose the protection, even for a project that has nothing to do with the job" :
+  when clause and not own_means and not related and not from_work, then clause_reaches.
+claim weekend "Working only on weekends and on your own machine keeps a project yours" :
+  when own_time and own_means, then not clause_reaches.
+claim unrelated "A project on own time and own means that has nothing to do with the job or the business stays with the employee, whatever was signed" :
+  when own_time and own_means and not related and not from_work, then not clause_reaches.
+
+question "Does my employer own my side project?" answers clause_reaches, protected.
+question "What must our invention assignment agreement say?" answers notify.
+
+omits "What the agreement itself says: this file only gives the furthest that such a clause can reach".
+omits "Rights without a clause: work made for hire under federal copyright law, a duty to invent for which the employee was hired, and an employer's right to use (shop right)".
+omits "Trade secrets and duties of loyalty; inventions made after the job ended; the employer's right to ask for disclosure (section 2871); contracts with the United States".
+omits "Whether section 2870 covers works that are not inventions, such as text: software is usually treated as covered, but the statute only speaks of an invention".
+omits "In a dispute the employee has to prove that the invention is protected (section 2872)".

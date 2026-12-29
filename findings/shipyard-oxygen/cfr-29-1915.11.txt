@@ -1,0 +1,10 @@
+29 CFR 1915.11  § 1915.11 Scope, application and definitions applicable to this subpart.
+https://www.ecfr.gov/current/title-29/section-1915.11
+Electronic Code of Federal Regulations, title 29, as amended through Dec. 9, 2026 (bulk file of 14 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-29/ECFR-title29.xml)
+Retrieved 2026-12-27
+
+[...]
+Oxygen-enriched atmosphere means an atmosphere that contains 22.0 percent or more oxygen by volume.
+Safe for Hot Work denotes a space that meets all of the following criteria:
+(1) The oxygen content of the atmosphere does not exceed 22.0 percent by volume;
+[...]

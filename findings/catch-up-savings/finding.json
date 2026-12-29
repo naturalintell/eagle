@@ -1,0 +1,86 @@
+{
+ "rank": 10,
+ "provisions": [
+  [
+   "26 U.S.C. § 402(g)(1)",
+   "https://uscode.house.gov/us/usc/t26/s402/"
+  ],
+  [
+   "26 U.S.C. § 414(v)",
+   "https://uscode.house.gov/us/usc/t26/s414/"
+  ]
+ ],
+ "kind": "promise",
+ "says": "In 2022 Congress struck out the sentence that keeps the catch-up savings of people aged 50 and over free of tax, so by its words the law lets them put the extra money aside before tax and then taxes it in the same year.",
+ "fault": [
+  "claim untaxed is false"
+ ],
+ "who": "Workers aged 50 and over who save more than the ordinary limit in a 401(k) before tax, since 2024.",
+ "outside": "catch_up > $0 and [ordinary + catch_up] > dollar_limit",
+ "cases": [
+  {
+   "facts": {
+    "ordinary": "$15,000",
+    "catch_up": "$5,000",
+    "dollar_limit": "$15,000",
+    "catch_up_limit": "$5,000"
+   },
+   "answers": {
+    "taxed": "$5,000"
+   }
+  },
+  {
+   "facts": {
+    "ordinary": "$15,000",
+    "catch_up": "$0",
+    "dollar_limit": "$15,000",
+    "catch_up_limit": "$5,000"
+   },
+   "answers": {
+    "taxed": "$0"
+   }
+  }
+ ],
+ "repair": "Put the struck subparagraph (C) of section 402(g)(1) back.",
+ "sources": [
+  {
+   "file": "usc-26-402.txt",
+   "cite": "26 USC 402",
+   "url": "https://uscode.house.gov/us/usc/t26/s402/",
+   "pieces": [
+    [
+     "(g) Limitation on exclusion for elective deferrals",
+     "the applicable dollar amount is $15,000."
+    ]
+   ]
+  },
+  {
+   "file": "usc-26-414.txt",
+   "cite": "26 USC 414",
+   "url": "https://uscode.house.gov/us/usc/t26/s414/",
+   "pieces": [
+    [
+     "(v) Catch-up contributions for individuals age 50 or over",
+     "(B) Applicable dollar amount"
+    ],
+    [
+     "(3) Treatment of contributions In the case of any contribution to a plan under paragraph (1)",
+     "by reason of the making of"
+    ]
+   ]
+  },
+  {
+   "file": "usc-26-402-notes.txt",
+   "cite": "26 USC 402",
+   "from": "note",
+   "url": "https://uscode.house.gov/us/usc/t26/s402/",
+   "pieces": [
+    [
+     "Subsec. (g)(1)(C). Pub. L. 117–328",
+     "Subsec. (g)(1)(C). Pub. L. 117–328"
+    ]
+   ]
+  }
+ ],
+ "practice": "The IRS said in Notice 2023-62 that the deletion does not change the result, and 26 CFR 1.402(g)-2 still raises the limit, citing the subparagraph that is gone. The statute is unchanged."
+}

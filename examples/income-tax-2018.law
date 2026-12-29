@@ -1,0 +1,47 @@
+law income_tax_2018 "Federal income tax rates for 2018, for two people alone or married" of "United States".
+
+-- The tables of section 1(j)(2) as Congress wrote them. They applied without adjustment in 2018 only; for later years the Treasury publishes others.
+
+source irc "26 U.S.C. § 1: tax imposed" url "https://uscode.house.gov/us/usc/t26/s1/" file "examples/sources/usc-26-1-j.txt".
+
+fact first_income "the taxable income of the first person" : money, ask "What is the taxable income of the first person for 2018?".
+fact second_income "the taxable income of the second person" : money, ask "What is the taxable income of the second person for 2018?".
+
+define joint_income "the taxable income of both together" : money.
+  §1(j)(2)(A) of irc "Married individuals filing joint returns and surviving spouses"
+    is [first_income + second_income] always.
+
+schedule first_tax "the tax of the first person if unmarried" on first_income, rounded nearest.
+  over $0: 10 percent of excess, §1(j)(2)(C) of irc "Not over $9,525 10% of taxable income.".
+  over $9,525: $952.50 plus 12 percent of excess, §1(j)(2)(C) of irc "Over $9,525 but not over $38,700 $952.50, plus 12% of the excess over $9,525.".
+  over $38,700: $4,453.50 plus 22 percent of excess, §1(j)(2)(C) of irc "Over $38,700 but not over $82,500 $4,453.50, plus 22% of the excess over $38,700.".
+  over $82,500: $14,089.50 plus 24 percent of excess, §1(j)(2)(C) of irc "Over $82,500 but not over $157,500 $14,089.50, plus 24% of the excess over $82,500.".
+  over $157,500: $32,089.50 plus 32 percent of excess, §1(j)(2)(C) of irc "Over $157,500 but not over $200,000 $32,089.50, plus 32% of the excess over $157,500.".
+  over $200,000: $45,689.50 plus 35 percent of excess, §1(j)(2)(C) of irc "Over $200,000 but not over $500,000 $45,689.50, plus 35% of the excess over $200,000.".
+  over $500,000: $150,689.50 plus 37 percent of excess, §1(j)(2)(C) of irc "Over $500,000 $150,689.50, plus 37% of the excess over $500,000.".
+
+schedule second_tax "the tax of the second person if unmarried" on second_income, rounded nearest.
+  over $0: 10 percent of excess, §1(j)(2)(C) of irc "Not over $9,525 10% of taxable income.".
+  over $9,525: $952.50 plus 12 percent of excess, §1(j)(2)(C) of irc "Over $9,525 but not over $38,700 $952.50, plus 12% of the excess over $9,525.".
+  over $38,700: $4,453.50 plus 22 percent of excess, §1(j)(2)(C) of irc "Over $38,700 but not over $82,500 $4,453.50, plus 22% of the excess over $38,700.".
+  over $82,500: $14,089.50 plus 24 percent of excess, §1(j)(2)(C) of irc "Over $82,500 but not over $157,500 $14,089.50, plus 24% of the excess over $82,500.".
+  over $157,500: $32,089.50 plus 32 percent of excess, §1(j)(2)(C) of irc "Over $157,500 but not over $200,000 $32,089.50, plus 32% of the excess over $157,500.".
+  over $200,000: $45,689.50 plus 35 percent of excess, §1(j)(2)(C) of irc "Over $200,000 but not over $500,000 $45,689.50, plus 35% of the excess over $200,000.".
+  over $500,000: $150,689.50 plus 37 percent of excess, §1(j)(2)(C) of irc "Over $500,000 $150,689.50, plus 37% of the excess over $500,000.".
+
+schedule joint_tax "the tax on a joint return" on joint_income, rounded nearest.
+  over $0: 10 percent of excess, §1(j)(2)(A) of irc "Not over $19,050 10% of taxable income.".
+  over $19,050: $1,905 plus 12 percent of excess, §1(j)(2)(A) of irc "Over $19,050 but not over $77,400 $1,905, plus 12% of the excess over $19,050.".
+  over $77,400: $8,907 plus 22 percent of excess, §1(j)(2)(A) of irc "Over $77,400 but not over $165,000 $8,907, plus 22% of the excess over $77,400.".
+  over $165,000: $28,179 plus 24 percent of excess, §1(j)(2)(A) of irc "Over $165,000 but not over $315,000 $28,179, plus 24% of the excess over $165,000.".
+  over $315,000: $64,179 plus 32 percent of excess, §1(j)(2)(A) of irc "Over $315,000 but not over $400,000 $64,179, plus 32% of the excess over $315,000.".
+  over $400,000: $91,379 plus 35 percent of excess, §1(j)(2)(A) of irc "Over $400,000 but not over $600,000 $91,379, plus 35% of the excess over $400,000.".
+  over $600,000: $161,379 plus 37 percent of excess, §1(j)(2)(A) of irc "Over $600,000 $161,379, plus 37% of the excess over $600,000.".
+
+question "What do two people pay in 2018, unmarried and married?" answers first_tax, second_tax, joint_tax.
+
+claim no_marriage_penalty "two people never pay more because they are married": then joint_tax <= [first_tax + second_tax].
+claim none_to_600000 "up to $600,000 together, two people never pay more because they are married, but for a cent of rounding": when joint_income <= $600,000, then joint_tax <= [first_tax + second_tax + $0.01].
+
+omits "Credits, deductions, the rates on capital gains and every year after 2018.".
+omits "Two people who are heads of a household, or married and filing separate returns, have other tables.".

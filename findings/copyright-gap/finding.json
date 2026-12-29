@@ -1,0 +1,86 @@
+{
+ "rank": 8,
+ "provisions": [
+  [
+   "17 U.S.C. § 203(a)",
+   "https://uscode.house.gov/us/usc/t17/s203/"
+  ],
+  [
+   "17 U.S.C. § 304(c)",
+   "https://uscode.house.gov/us/usc/t17/s304/"
+  ]
+ ],
+ "kind": "gap",
+ "says": "An author can take back a copyright that was signed away, but not if the contract was signed before 1978 and the work was made in 1978 or later: neither of the two sections covers that contract.",
+ "fault": [
+  "claim every_author is false"
+ ],
+ "who": "Musicians, writers and film makers who signed a long contract before 1978 and made the work afterwards, and their heirs.",
+ "outside": "signed before 1978-01-01 and created on_or_after 1978-01-01",
+ "cases": [
+  {
+   "facts": {
+    "signed": "1977-06-01",
+    "created": "1979-03-01",
+    "protected": "no"
+   },
+   "answers": {
+    "may_end": "no"
+   }
+  },
+  {
+   "facts": {
+    "signed": "1978-06-01",
+    "created": "1979-03-01",
+    "protected": "no"
+   },
+   "answers": {
+    "may_end": "yes"
+   }
+  },
+  {
+   "facts": {
+    "signed": "1970-06-01",
+    "created": "1971-03-01",
+    "protected": "yes"
+   },
+   "answers": {
+    "may_end": "yes"
+   }
+  }
+ ],
+ "repair": "In section 203(a), add grants of works that are created on or after January 1, 1978, with the 35 years counted from the creation.",
+ "sources": [
+  {
+   "file": "usc-17-203.txt",
+   "cite": "17 USC 203",
+   "url": "https://uscode.house.gov/us/usc/t17/s203/",
+   "pieces": [
+    [
+     "(a) Conditions for Termination.",
+     "(a) Conditions for Termination."
+    ],
+    [
+     "(3) Termination of the grant may be effected at any time",
+     "whichever term ends earlier."
+    ]
+   ]
+  },
+  {
+   "file": "usc-17-304.txt",
+   "cite": "17 USC 304",
+   "url": "https://uscode.house.gov/us/usc/t17/s304/",
+   "pieces": [
+    [
+     "(c) Termination of Transfers and Licenses Covering Extended Renewal Term.",
+     "(c) Termination of Transfers and Licenses Covering Extended Renewal Term."
+    ],
+    [
+     "(3) Termination of the grant may be effected at any time",
+     "whichever is later."
+    ]
+   ]
+  }
+ ],
+ "practice": "Known as the “gap grants”. The Copyright Office records notices for them under section 203, on the view that a grant takes effect only when the work exists, and leaves the question to the courts ([76 FR 32316](https://www.federalregister.gov/documents/2011/06/06/2011-13845/gap-in-termination-provisions))."
+}

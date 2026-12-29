@@ -1,0 +1,9 @@
+16 CFR 303.3  § 303.3 Fibers present in amounts of less than 5 percent.
+https://www.ecfr.gov/current/title-16/section-303.3
+Electronic Code of Federal Regulations, title 16, as amended through Oct. 1, 2026 (bulk file of 19 Nov 2026, https://www.govinfo.gov/bulkdata/ECFR/title-16/ECFR-title16.xml)
+Retrieved 2026-12-27
+
+(a) Except as permitted in sections 4(b)(1) and 4(b)(2) of the Act, as amended, no fiber present in the amount of less than 5 percent of the total fiber weight shall be designated by its generic name or fiber trademark in disclosing the constituent fibers in required information, but shall be designated as “other fiber.” When more than one of such fibers are present in a product, they shall be designated in the aggregate as “other fibers.” Provided, however, that nothing in this section shall be construed as prohibiting the disclosure of any fiber present in a textile fiber product which has a clearly established and definite functional significance when present in the amount contained in such product, as for example:
+96 percent Acetate
+4 percent Spandex.
+[...]

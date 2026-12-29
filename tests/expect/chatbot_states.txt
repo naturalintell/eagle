@@ -1,0 +1,1 @@
+false california_enough  # A chatbot that meets California's rules meets New York's

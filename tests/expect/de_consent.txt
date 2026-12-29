@@ -1,0 +1,2 @@
+false surprise  # The others need not be told
+false new_board  # A majority can always elect the board by consent

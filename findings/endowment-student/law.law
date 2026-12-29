@@ -1,0 +1,36 @@
+law endowment_student "Tax on the endowment of a university" of "United States".
+source act "26 U.S.C. § 4968: excise tax on investment income of private colleges and universities" url "https://uscode.house.gov/us/usc/t26/s4968/" file "findings/endowment-student/usc-26-4968.txt".
+
+fact assets "the value of the endowment" : money, ask "What are the assets worth that are not used for teaching and research?".
+fact students "the number of students" : count, ask "How many students does the university have?".
+fact income "the net investment income of the year" : money, ask "What is the net investment income of the year?".
+given "the university is one that the tax can reach": students >= 3001.
+given "the endowment is at least $500,000 for each student": [$500,000 * students] <= assets.
+
+define rate "the tax rate with all students, in tenths of a percent" : count.
+  §4968(b)(1) of act "1.4 percent in the case of an institution with a student adjusted endowment of at least $500,000, and not in excess of $750,000,"
+    is 14 if assets <= [$750,000 * students].
+  §4968(b)(2) of act "4 percent in the case of an institution with a student adjusted endowment in excess of $750,000, and not in excess of $2,000,000, and"
+    is 40 if assets > [$750,000 * students] and assets <= [$2,000,000 * students].
+  §4968(b)(3) of act "8 percent in the case of an institution with a student adjusted endowment in excess of $2,000,000."
+    is 80 if assets > [$2,000,000 * students].
+  otherwise silent.
+define rate_after "the tax rate with one student fewer, in tenths of a percent" : count.
+  §4968(b)(1)(one-fewer) of act "1.4 percent in the case of an institution with a student adjusted endowment of at least $500,000, and not in excess of $750,000,"
+    is 14 if assets <= [$750,000 * [students - 1]].
+  §4968(b)(2)(one-fewer) of act "4 percent in the case of an institution with a student adjusted endowment in excess of $750,000, and not in excess of $2,000,000, and"
+    is 40 if assets > [$750,000 * [students - 1]] and assets <= [$2,000,000 * [students - 1]].
+  §4968(b)(3)(one-fewer) of act "8 percent in the case of an institution with a student adjusted endowment in excess of $2,000,000."
+    is 80 if assets > [$2,000,000 * [students - 1]].
+  otherwise silent.
+define tax "the tax with all students" : money.
+  §4968(a) of act "a tax equal to the applicable percentage of the net investment income of such institution for the taxable year"
+    is rounded nearest 1/1000 of [income * rate] always.
+define tax_after "the tax with one student fewer" : money.
+  §4968(a)(one-fewer) of act "a tax equal to the applicable percentage of the net investment income of such institution for the taxable year"
+    is rounded nearest 1/1000 of [income * rate_after] always.
+
+claim small_step "One student fewer never doubles the tax rate" : then rate_after < [2 * rate].
+
+question "What is the tax, and what if one student leaves?" answers rate, tax, rate_after, tax_after.
+omits "How students are counted (the daily average of full-time students, with part-time students in fractions), and assets held by related organizations".

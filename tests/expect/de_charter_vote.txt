@@ -1,0 +1,2 @@
+false investors_alone  # Investors with most of the votes can add common stock for the option pool without the vote of the common holders
+false late_split  # After the first preferred round it still can

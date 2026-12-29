@@ -1,0 +1,343 @@
+URL: https://olls.info/crs/crs2026-title-06.htm (linked from https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download)
+Current to: Colorado Revised Statutes 2026, "Current with the changes made by amendments, additions, and repeals to Colorado Revised Statutes by the Seventy-fifth General Assembly at its Second Regular Session in 2026."
+Retrieved: 2026-12-27
+Note: Part 17 of article 1 of title 6 as repealed and reenacted by SB 26-189 (ch. 131, signed 2026-05-14) and as amended by HB 26-1263 (ch. 208) and the psychotherapy section. EFFECTIVE JANUARY 1, 2027; it applies to consequential decisions made on or after that date. The version until then is in colorado-until-2027.txt.
+
+PART 17
+AUTOMATED DECISION-MAKING TECHNOLOGY IN CONSEQUENTIAL DECISIONS
+Editor's note: (1) This part 17 was added in 2024. It was repealed and reenacted in 2026, resulting in the addition, relocation, or elimination of sections as well as subject matter. For amendments to this part 17 prior to 2026, consult the Session Laws of Colorado 2025, First Extraordinary Session, and the Colorado statutory research explanatory note beginning on page vii in the front of this volume.
+(2) Section 5(3) of chapter 131 (SB 26-189), Session Laws of Colorado 2026, provides that the act repealing and reenacting this part 17 applies to consequential decisions made on or after January 1, 2027.
+6-1-1701. Definitions.
+[Editor's note: This version of this section is effective January 1, 2027.] As used in this part 17, unless the context otherwise requires:
+(1) "Adverse outcome" means:
+(a) A decision that denies, terminates, revokes, or materially reduces or restricts a consumer's access to, eligibility for, selection for, compensation for, or the provision of an opportunity or service; or
+(b) A decision that results in materially less favorable differentiated price, cost, compensation, or other material terms that are reasonably likely to materially limit, delay, or effectively deny, or otherwise fundamentally alter, a consumer's access to, eligibility for, selection for, compensation for, or the provision of an opportunity or service compared to terms offered to similarly situated consumers. If a decision outcome imposes materially less favorable differentiated pricing or terms, the decision outcome materially influences price, cost sharing, compensation, or material terms.
+(2) (a) "Automated decision-making technology" or "ADMT" means a technology that processes personal data and uses computation to generate output, including predictions, recommendations, classifications, rankings, scores, or other information that is used to make, guide, or assist a decision, judgment, or determination concerning an individual.
+(b) "Automated decision-making technology" or "ADMT" does not include:
+(I) The following technologies:
+(A) Anti-malware;
+(B) Anti-virus;
+(C) Calculators;
+(D) Databases;
+(E) Data storage;
+(F) Firewalls;
+(G) Internet domain registration;
+(H) Internet website loading;
+(I) Networking;
+(J) Spam- and robocall-filtering;
+(K) Spell-checking;
+(L) Spreadsheets that require human analysis and do not use machine learning, foundation models, or large language models;
+(M) Web caching; or
+(N) Web hosting;
+(II) A tool used by an individual solely to summarize, organize, translate, draft, route, or present information for human review of administrative processing; or
+(III) Technology that communicates with consumers in natural language or other means readily understood by an average consumer for the purpose of providing consumers with information, making referrals or recommendations, answering questions, or generating other content, if:
+(A) The technology is not contracted, advertised, marketed, configured, or intended by a person to be used in a consequential decision; and
+(B) The technology is subject to an acceptable use policy that prohibits generated content to be used in a consequential decision.
+(3) (a) "Consequential decision" means:
+(I) A decision, determination, or action made about a consumer that relates to the provision of or a consumer's access to, eligibility for, selection for, or compensation for a covered domain; or
+(II) A decision, determination, or action about a consumer that relates to a differentiated price, cost sharing, compensation, or other material terms in a manner that is reasonably likely to materially limit, delay, effectively deny, or otherwise fundamentally alter the consumer's access, eligibility, or opportunity for a covered domain.
+(b) "Consequential decision" does not include:
+(I) Low-stakes or routine decisions, actions, and business processes that do not materially influence eligibility for, selection for, denial of, compensation for, pricing of, or access to an opportunity or service for a covered domain, including routine scheduling, classroom personalization, administrative routing, customer service triage, communication of decisions, or workflow management;
+(II) Advertising, marketing, differentiated product recommendations, search, or content moderation;
+(III) Spreadsheets that require manual human analysis and do not use machine learning, foundation models, or large language models;
+(IV) Actions in which an ADMT is used to summarize, organize, or present information for human review and the system does not produce a score, ranking, recommendation, classification, prediction, or other inference that materially influences an outcome or a decision;
+(V) Narrow procedural tasks or data-processing functions that do not generate a prediction or inference about a consumer or materially influence a consequential decision or consequential decision process;
+(VI) Activities relating to technologies used for cybersecurity, spam- and robo-call filtering, system reliability, and anti-money laundering and counter-terrorist financing controls;
+(VII) Activities relating to technologies used for economic sanctions compliance, including under the federal "Bank Secrecy Act", 12 U.S.C. sec. 1951 et seq.; the federal "USA PATRIOT Act", Pub.L. 107-56; the federal trade commission's red flags rule, 16 CFR 681, as amended; and sanctions programs administered by the United States department of the treasury, excluding facial recognition unless the sole purpose of which is to confirm an individual's identity;
+(VIII) Activities relating to technologies used for fraud prevention, including identity verification, consumer identification, monitoring, and reporting controls required under state or federal law; or
+(IX) Routine academic administration and student support processes that do not materially influence a consequential decision.
+(4) (a) "Consumer" has the meaning set forth in section 6-1-1303 (6)(a).
+(b) "Consumer" includes an employee, a job applicant who is a Colorado resident, and any individual whose access to, eligibility for, or opportunity in Colorado is evaluated in a consequential decision by a person doing business in Colorado.
+(4.5) (a) "Conversational artificial intelligence service" means an artificial intelligence system that is accessible to the general public and that primarily simulates human conversation and interaction through adaptive textual, visual, or aural communications.
+(b) "Conversational artificial intelligence service" does not include a software application, web interface, or computer program that:
+(I) Is primarily designed and marketed for use by a developer or researcher;
+(II) Is primarily designed to provide commerce-related or transactional assistance, including product or service recommendations, shopping, ordering, payments, delivery, returns, customer support, or customer service;
+(III) Is designed to provide outputs relating to a narrow and discrete topic and cannot generate outputs related to sexually explicit conduct or depictions, as described in section 6-1-1710 (2)(c) and (2)(d), or maintain dialogue related to suicidal ideation or self-harm;
+(IV) Is primarily designed and marketed for commercial use by business entities for the purpose of business operations, productivity, information analysis, internal research, training, or technical assistance;
+(V) Functions as a speaker and voice command interface or text interface and acts as a voice- or text-activated virtual assistant for a consumer electronic device and cannot generate outputs related to sexually explicit conduct or depictions, as described in section 6-1-1710 (2)(c) and (2)(d), or encourage dialogue related to suicidal ideation or self-harm;
+(VI) Is used by a business solely for internal purposes;
+(VII) Is a feature of a video game that is limited to dialogue focused on the video game and does not maintain dialogue on topics unrelated to the video game;
+(VIII) Is a feature of a theme park or location-based entertainment and is limited in dialogue to topics solely related to the theme park or location-based entertainment and does not maintain a dialogue about topics unrelated to the theme park or location-based entertainment;
+(IX) Is used by a covered entity or business associate of a covered entity, or is rendered to or provided on behalf of a covered entity or business associate of a covered entity, as those terms are defined in the federal "health insurance portability and accountability act of 1996", 42 U.S.C. secs. 1320d to 1320d-9.
+(X) Is used by an entity subject to the "Health Care Availability Act", article 64 of title 13;
+(XI) Is an educational tool designed primarily to support specific and limited instructional, administrative, accessibility, or student support purposes in a school setting and that is not designed to simulate emotional companionship or encourage emotionally dependent interaction; or
+(XII) Is a feature within another software application, web interface, or computer program, where the software application, web interface, or computer program is not the conversational artificial intelligence service, that is not designed to simulate emotional companionship or encourage emotionally dependent interaction and that is not a conversational artificial intelligence service, including of a social media platform, as defined in section 6-1-1601 (4)(a).
+(5) "Covered ADMT" means automated decision-making technology that is used to materially influence a consequential decision.
+(6) "Covered domain" means:
+(a) An education enrollment or an education opportunity;
+(b) Employment or an employment opportunity that creates or may create an employer-employee relationship;
+(c) The lease or purchase of residential real estate in Colorado;
+(d) A financial or lending service;
+(e) Insurance, including underwriting, pricing, coverage, claims adjudication, or other determinations that materially affect access to benefits;
+(f) Health-care services; or
+(g) Essential government services and public benefits, including eligibility and renewal determinations.
+(7) "Deployer" means a person doing business in Colorado that deploys a covered ADMT.
+(8) (a) "Developer" means a person doing business in Colorado that:
+(I) Develops, offers, sells, leases, licenses, or otherwise makes commercially available a covered ADMT;
+(II) Develops a component that is designed, marketed, intended, documented, advertised, configured, or contracted to be used as part of a covered ADMT; or
+(III) Intentionally and substantially modifies an ADMT such that it becomes a covered ADMT.
+(b) "Developer" does not include a person that:
+(I) Develops and uses an ADMT:
+(A) Solely for research purposes and the ADMT is not used in a consequential decision in the research; or
+(B) For internal purposes, such as use and development activities by affiliates and commercial support functions, and that does not make the system available to another person for use in a consequential decision;
+(II) Is a preceding developer that makes an ADMT commercially available and an unaffiliated person modifies the covered ADMT in a manner that changes the system's intended, documented, marketed, advertised, configured, or contracted use; or
+(III) Has designed, marketed, intended, documented, advertised, configured, or contracted a component that is used as part of an ADMT, but the component is integrated into a covered ADMT without the actual knowledge of the person.
+(9) "Employee" has the meaning set forth in section 8-4-101 (5).
+(10) "Employer" has the meaning set forth in section 8-4-101 (6).
+(10.5) (a) "Explicit sexual conduct" has the meaning set forth in section 13-21-1502 (7).
+(b) "Explicit sexual conduct" does not include evidence-based medical information or factual descriptions of reproductive health care.
+(11) "FERPA" means the federal "Family Educational Rights and Privacy Act of 1974", 20 U.S.C. sec. 1232g et seq., and its implementing regulations.
+(12) "Intentional and substantial modification" means a deliberate change made to an ADMT that results in a material change to the system's intended, documented, advertised, configured, or contracted use.
+(12.5) "Intimate digital depiction" has the meaning set forth in section 13-21-1502 (10).
+(13) (a) "Materially influence" means:
+(I) An ADMT output is a non-de minimis factor that is used in making a consequential decision; and
+(II) An ADMT output affects the outcome of a consequential decision, including by constraining, ranking, scoring, recommending, classifying, or otherwise meaningfully altering how a consequential decision is made.
+(b) "Materially influence" does not include incidental, trivial, or clerical uses.
+(14) (a) "Material update" means an update, patch, release, revision, or new version of a covered ADMT, including associated software, model parameters, default settings, or documentation, that a developer knows or reasonably should know is likely to materially affect:
+(I) The covered ADMT's outputs or performance in a manner relevant to its intended use; or
+(II) The developer's stated intended use for the covered ADMT.
+(b) "Material update" does not include routine maintenance, cosmetic changes, or bug fixes that do not materially influence:
+(I) A covered ADMT's outputs or performance in a manner relevant to its intended use; or
+(II) A developer's stated intended use for the covered ADMT.
+(15) "Meaningful human review" means review by a individual designated by the deployer who has authority to approve, modify, or override a consequential decision and who:
+(a) Considers relevant, available primary evidence;
+(b) Is trained to conduct the review;
+(c) Does not default to the system output; and
+(d) Has access to sufficient information to understand:
+(I) The output's:
+(A) Intended use;
+(B) Material limitations; and
+(C) Categories of inputs; and
+(II) The principal factors used to generate the output, without requiring disclosure of proprietary source code, model weights, or other trade secrets.
+(15.3) "Minor" means a consumer under eighteen years old.
+(15.5) (a) "Operator" means a person, partnership, corporation, or entity that:
+(I) Develops and makes publicly available a conversational artificial intelligence service; or
+(II) Offers a conversational artificial intelligence service to a consumer.
+(b) "Operator" does not include a mobile application store or search engine solely because the store or search engine provides access to a conversational artificial intelligence service.
+(16) "Personal data" has the meaning set forth in section 6-1-1303 (17).
+(16.5) "Self-harm" means intentional self-injury, with or without the intent to cause death.
+(17) "Trade secret" has the meaning set forth in section 7-74-102 (4).
+(18) "Visual depiction" has the meaning set forth in 18 U.S.C. sec. 2256 (5).
+Source: L. 2026: (3.5), (10.5), (12.5), (15.3), (15.5), (16.5), and (18) added, (HB 26-1263), ch. 208, p. 1197, § 1, effective August 12 (see editor's note); entire part R&RE, (SB 26-189), ch. 131, p. 569, § 1, effective January 1, 2027.
+Editor's note: Amendments to this section by HB 26-1263 and SB 26-189 were harmonized and subsection (3.5) as added by HB 26-1263 was renumbered as subsection (4.5), effective January 1, 2027.
+ANNOTATION
+Law reviews. For article, "Generative AI and the Law", see 53 Colo. Law. 30 (Nov. 2024).
+6-1-1702. Developer responsibilities - documentation.
+[Editor's note: This version of this section is effective January 1, 2027.]
+(1) On and after January 1, 2027, a developer shall make available to each deployer of a covered ADMT developed by the developer, in a form and manner that is reasonably understandable to a deployer and that protects trade secrets or information protected from disclosure by state or federal law:
+(a) A general statement describing the intended uses and known harmful or inappropriate uses of the covered ADMT;
+(b) A description of the categories of data, including personal data, used to train the covered ADMT, to the extent known;
+(c) Known limitations of the covered ADMT, including known risks and circumstances in which the covered ADMT should not be used;
+(d) Instructions for the deployer's appropriate use, monitoring, and meaningful human review, where applicable;
+(e) Information reasonably necessary for the deployer to comply with section 6-1-1704. If information is withheld, the developer shall notify the deployer.
+(2) (a) A developer shall provide to each deployer of a covered ADMT developed by the developer a notice of material updates, intentional and substantial modifications, and changes to the intended use of, limitations for, or risk mitigation for the covered ADMT within a reasonable time.
+(b) A developer may use public release notes containing the information required by subsection (2)(a) of this section to comply with this subsection (2) if the developer provides direct notice of the public release to each deployer of the covered ADMT.
+(3) A developer is subject to the disclosure requirements described in subsections (1) and (2) of this section only for a deployer's use of a covered ADMT where the ADMT was marketed, advertised, configured, contracted, sold, or licensed to be used to materially influence a consequential decision.
+(4) A developer shall retain, for not less than three years after the creation of a record required or created under this section or for a longer period if required by applicable state or federal law, records reasonably necessary to demonstrate compliance with this section. Records include system version identifiers, changelogs, and documentation and notices of material updates provided to deployers pursuant to subsection (2) of this section.
+(5) This section applies when a developer creates a covered ADMT that is intended, documented, marketed, advertised, configured, or contracted to be used to make consequential decisions or when the developer becomes aware that the covered ADMT is being used to make consequential decisions in a manner consistent with the intended and contracted uses.
+Source: L. 2026: Entire part R&RE, (SB 26-189), ch. 131, p. 575, § 1, effective January 1, 2027.
+ANNOTATION
+Law reviews. For article, "Generative AI and the Law", see 53 Colo. Law. 30 (Nov. 2024).
+6-1-1703. Deployer record keeping.
+[Editor's note: This version of this section is effective January 1, 2027.] A deployer shall retain, for not less than three years after the date of a consequential decision or for a longer period if required by applicable state or federal law, records reasonably necessary to demonstrate compliance with this part 17. Records may include, as applicable, covered ADMT version identifiers, changelogs, and documentation of material mitigation changes.
+Source: L. 2026: Entire part R&RE, (SB 26-189), ch. 131, p. 576, § 1, effective January 1, 2027.
+6-1-1704. Deployer disclosures - point-of-interaction notice - public posting option - post-adverse outcome disclosures - legislative declaration - trade secrets - compliance with other law - accessibility - rules.
+(1) [Editor's note: This version of subsection (1) is effective January 1, 2027.] Prior to a deployer using a covered ADMT to materially influence a consequential decision, the deployer shall provide a clear and conspicuous notice to a consumer that the deployer used or will use a covered ADMT in a consequential decision affecting the consumer and instructions regarding how the consumer may obtain the additional information described in this section.
+(2) [Editor's note: This version of subsection (2) is effective January 1, 2027.] A deployer complies with subsection (1) of this section by maintaining a prominent public notice that is reasonably accessible at points of consumer interaction, including through a link or posting that is reasonably proximate to the interaction or transaction in which a consequential decision may occur.
+(3) [Editor's note: This version of subsection (3) is effective January 1, 2027.] If a deployer uses a covered ADMT to materially influence a consequential decision that results in an adverse outcome for a consumer, the deployer shall provide within thirty days after making the decision:
+(a) A plain language description of the consequential decision and the role the covered ADMT played in the consequential decision;
+(b) Instructions and a simple-to-follow process to request additional information about the covered ADMT and the inputs, including the name of the covered ADMT, the covered ADMT version number, if applicable, the covered ADMT developer, and the types, categories, and sources of personal data used, to the extent the deployer receives the necessary information from the developer in compliance with section 6-1-1702; and
+(c) An explanation of the consumer rights described in section 6-1-1705 and how to exercise them.
+(4) [Editor's note: For the applicability of this subsection (4) on or after January 1, 2027, see the editor's note following the part 17 heading.]
+(a) The general assembly finds that the specific content and format of post-adverse outcome disclosures may vary across consequential decision domains. The general assembly intends that the specific elements of post-adverse outcome disclosures be further clarified through rule-making that accounts for sector-specific practices while ensuring that consumers receive meaningful and understandable information about consequential decisions.
+(b) On or before January 1, 2027, the attorney general shall adopt rules to clarify and implement the post-adverse outcome disclosure requirements set forth in subsection (3) of this section. Rules adopted pursuant to this subsection (4) may include, as appropriate:
+(I) Rules clarifying the content of required disclosures related to the types, sources, or categories of personal data that a deployer must provide to a consumer following an adverse outcome involving a covered ADMT pursuant to subsection (3) of this section;
+(II) Sector-specific guidance or illustrative examples tailored to different covered domains;
+(III) Standards for describing the role of the covered ADMT in a consequential decision in a manner that is reasonably understandable to a consumer; and
+(IV) Guidance addressing how the disclosure requirements described in this section interact with federal or state laws that require or govern notices, explanations, or adverse outcome disclosures.
+(5) [Editor's note: This version of subsection (5) is effective January 1, 2027.] Nothing in this section requires a deployer to disclose a trade secret or information protected from disclosure by state or federal law. If a deployer withholds information pursuant to this subsection (5), the deployer shall notify the consumer.
+(6) [Editor's note: This version of subsection (6) is effective January 1, 2027.]
+(a) A creditor, with respect to a consequential decision involving the offering, the denial, the pricing, the servicing, or other material terms of credit, that is required to provide and that provides a notice to a consumer pursuant to the federal "Equal Credit Opportunity Act", 15 U.S.C. sec. 1691 et seq., and its implementing regulations, including Regulation B, 12 CFR 1002, and, when applicable, the federal "Fair Credit Reporting Act", 15 U.S.C. sec. 1681 et seq., complies with the notice or disclosure requirements of this section that relate to the same decision or adverse outcome if the notice provided to the consumer pursuant to the federal laws and regulations described in this subsection (6)(a) also satisfies the notice or disclosure requirements of this section.
+(b) If a creditor complies with the federal laws and regulations described in subsection (6)(a) of this section and complies with subsection (6)(a) of this section, the creditor is not required to provide a separate or duplicative notice pursuant to this section.
+(c) Nothing in this subsection (6) shall be construed to require a creditor to provide any notice or disclosure in a manner that is prohibited by federal law.
+(d) For purposes of this subsection (6), a notice that complies with the federal laws and regulations described in subsection (6)(a) of this section and complies with subsection (6)(a) of this section may include a brief statement indicating that a covered ADMT was used to materially influence the consequential decision and instructions for how the consumer may obtain any additional information or exercise any rights provided under this part 17.
+(7) [Editor's note: This version of subsection (7) is effective January 1, 2027.] This part 17 shall not be construed to require a person to make a disclosure, provide an explanation, or furnish information to a consumer to the extent doing so would be prohibited by federal law or would compromise the confidentiality or integrity of cybersecurity, fraud prevention, anti-money laundering, counter-terrorist financing, or economic sanctions compliance programs required by law.
+(8) [Editor's note: This version of subsection (8) is effective January 1, 2027.] A deployer or developer shall provide the notices and disclosures required by this part 17 in a manner that is reasonably accessible to consumers with disabilities and consumers with limited English proficiency, consistent with applicable state and federal law.
+(9) [Editor's note: This version of subsection (9) is effective January 1, 2027.]
+(a) For a consequential decision relating to education, a deployer that is subject to FERPA satisfies the notice and disclosure requirements of this section by providing notice and disclosures through processes and channels that are consistent with FERPA and the deployer's FERPA notices and student record access procedures, including, where applicable, notice to a parent or guardian or an eligible student.
+(b) A deployer that is subject to FERPA is not required to establish a separate or duplicative notice or disclosure process if the deployer has established a notice or disclosure process to comply with FERPA.
+Source: L. 2026: Entire part R&RE, (SB 26-189), ch. 131, p. 576, § 1, effective January 1, 2027 (see editor's note).
+Editor's note: This section takes effect January 1, 2027; however, section 5(2) of SB 26-189 provides that subsection (4) takes effect upon passage, May 14, 2026.
+6-1-1705. Consumer rights - correction - human review and reconsideration - rules.
+(1) [Editor's note: This version of subsection (1) is effective January 1, 2027.]
+(a) When a consumer experiences an adverse outcome resulting from a consequential decision in which a covered ADMT materially influences the consequential decision, the consumer may request and the deployer shall provide in response to the request:
+(I) Instructions for requesting personal data and correcting factually incorrect or materially inaccurate personal data used in a consequential decision that used a covered ADMT consistent with section 6-1-1306; and
+(II) An opportunity for meaningful human review and reconsideration of the consequential decision, to the extent commercially reasonable.
+(b) For the purposes of this subsection (1), the exceptions to the definition of "consumer" in section 6-1-1303 (6)(b) and the exceptions in section 6-1-1304 (2)(k), (2)(n), and (2)(o) do not apply to the right to request correction of factually incorrect or materially inaccurate personal data pursuant to this subsection (1).
+(c) Subsection (1)(a) of this section does not require correction of opinions, predictions, scores, or protected evaluations.
+(2) [Editor's note: This version of subsection (2) is effective January 1, 2027.]
+(a) For a consequential decision relating to education, a deployer that is subject to FERPA complies with the requirements of subsection (1) of this section through the deployer's existing student record inspection, review, and amendment procedures and any applicable district complaint or appeal process, if the deployer offers a reasonable mechanism for a parent, guardian, or eligible student to request correction of materially inaccurate personal data and reconsideration where applicable under this part 17.
+(b) A deployer that is subject to FERPA is not required to establish a separate or duplicative correction or human review and reconsideration process if the deployer has established a correction or human review and reconsideration process to comply with FERPA.
+(3) [Editor's note: For the applicability of this subsection (3) on or after January 1, 2027, see the editor's note following the part 17 heading.] On or before January 1, 2027, the attorney general shall adopt rules to clarify and implement the requirements of this section.
+Source: L. 2026: Entire part R&RE, (SB 26-189), ch. 131, p. 578, § 1, effective January 1, 2027 (see editor's note).
+Editor's note: This section takes effect January 1, 2027; however, section 5(2) of SB 26-189 provides that subsection (3) takes effect upon passage, May 14, 2026.
+6-1-1705.2. Use of artificial intelligence systems - psychotherapy services - prohibited practices - definitions.
+[Editor's note: This version of this section is effective January 1, 2027.]
+(1) A person shall not use any term, letter, or phrase in the advertising, interface, or outputs of an artificial intelligence system in a manner that:
+(a) Indicates or implies that the artificial intelligence system's output data is being provided by, is endorsed by, or is equivalent to services provided by an individual licensed, registered, or certified in the state pursuant to article 245 of title 12 to engage in the practice of psychotherapy or to provide psychotherapy services;
+(b) Represents that the artificial intelligence system provides psychotherapy services; or
+(c) Represents that a user's data is confidential in a manner that would lead a reasonable user to believe that the data is protected in a manner comparable to privacy protections afforded by therapist-client confidentiality in a relationship between a licensee, registrant, certificate holder, or other person lawfully permitted to provide psychotherapy services in the state and the client.
+(2) Nothing in this section imposes liability on a licensee, registrant, certificate holder, or other individual legally permitted to provide psychotherapy services in the state for defects in, or failures of, an artificial intelligence system that are attributable to the developer or deployer of the artificial intelligence system. The liability of a developer or deployer for such defects or failures is governed by applicable consumer protection law.
+(3) Nothing in this section prohibits the use of an artificial intelligence system within an accredited or approved educational, instructional, or professional training program, so long as the artificial intelligence system:
+(a) Is used solely for educational, administrative, simulation, or training purposes;
+(b) Notwithstanding section 12-245-224.5 (5)(a), is not deployed, marketed, or represented as a tool for use with clients, patients, or members of the public; and
+(c) For any simulation, training module, or educational activity that includes content related to clinical decision-making, is reviewed or controlled by an individual licensed, certified, registered, or otherwise lawfully permitted to provide psychotherapy services in the state.
+(4) Nothing in this section prohibits the development, testing, or evaluation of an artificial intelligence system solely for research purposes conducted under the oversight of an institutional review board registered with the United States department of health and human services, so long as the artificial intelligence system is not offered to consumers or used to provide psychotherapy services outside of the research setting.
+(5) This section does not apply to the use of a technology or service that:
+(a) Provides self-help, therapeutic homework, patient navigation, coaching, guided meditation, journaling, reflections, psychoeducation, goal setting, progress tracking, therapeutic session preparation, therapeutic session summaries, mood monitoring, mindfulness exercises, breathing exercises, crisis resource directories, safety planning, or other wellness tools that:
+(I) Do not diagnose or treat mental health disorders; and
+(II) Clearly and conspicuously disclose that the technology or service is not a substitute for clinical care; or
+(b) Is authorized, approved, cleared, or granted enforcement discretion by the federal food and drug administration for an intended use that includes the delivery of behavioral health interventions, including an artificial intelligence system, and that:
+(I) Does not diagnose or treat mental health disorders; and
+(II) Clearly and conspicuously discloses that the technology or service is not a substitute for clinical care.
+(6) As used in this section, unless the context otherwise requires:
+(a) "Artificial intelligence system" has the meaning set forth in section 12-245-224.5.
+(b) "Psychotherapy" or "psychotherapy services" has the meaning set forth in section 12-245-202.
+Source: L. 2026: Entire section added, (HB 26-1195), ch. 358, p. 2158, § 3, effective August 12 (see editor's note).
+Editor's note: (1) This section as added by HB 26-1195 was harmonized with SB 26-189, effective January 1, 2027.
+(2) Section 4(2) of chapter 358 (HB 26-1195), Session Laws of Colorado 2026, provides that the act adding this section applies to actions taken on or after August 12, 2026.
+6-1-1706. Enforcement by the attorney general - deceptive trade practice - right to cure - no private right of action - joinder rules - reporting - repeal.
+(1) [Editor's note: This version of subsection (1) is effective January 1, 2027.]
+(a) The attorney general shall enforce this part 17 through the "Colorado Consumer Protection Act", this article 1.
+(b) Violations of the disclosure requirements and consumer rights described in sections 6-1-1702, 6-1-1703, 6-1-1704, and 6-1-1705 are enforceable exclusively by the attorney general without regard to any other provision in this title 6.
+(2) [Editor's note: This version of subsection (2) is effective January 1, 2027.]
+(a) A violation of this part 17 is a deceptive trade practice and is subject to the provisions of the "Colorado Consumer Protection Act", this article 1.
+(b) Any provision of the "Colorado Consumer Protection Act", this article 1, that is inconsistent with the exclusive enforcement authority granted to the attorney general in this section for a violation of this part 17 does not apply to any such violation.
+(3) [Editor's note: This version of subsection (3) is effective January 1, 2027.]
+(a) Prior to any enforcement action for a violation of this part 17, the attorney general shall issue a notice of violation to a developer or deployer if a cure is deemed possible by the attorney general.
+(b) If the developer or deployer fails to cure a violation within sixty days after receipt of a notice of violation, the attorney general may bring an action pursuant to this section.
+(c) If the attorney general finds and can demonstrate that a developer or deployer knowingly violated this part 17 or a developer or deployer repeatedly violated this part 17, the attorney general is not required to provide a cure period before seeking penalties or other relief.
+(d) If a violation is discovered in the course of an enforcement action, a court may consider that a developer or deployer cured the violation within sixty days after receipt of written notice as a mitigating factor in determining civil penalties or other monetary relief, if any.
+(e) Beginning in January 2028, and in January every year thereafter, the attorney general shall include, as part of the department of law's presentation during its "SMART Act" hearing required by section 2-7-203, a report concerning enforcement actions brought and cure periods offered by the attorney general related to violations of this part 17, including:
+(I) The number of actions filed by the attorney general against developers and deployers, respectively;
+(II) The number of actions filed by the attorney general against developers and deployers, respectively, that were completed;
+(III) The number of cure periods offered by the attorney general to developers and deployers, respectively;
+(IV) The number of cure periods offered by the attorney general that were not met by developers and deployers, respectively; and
+(V) The number of violations filed by the attorney general against developers and deployers, respectively, where a cure period was not deemed possible.
+(f) This subsection (3) is repealed, effective January 1, 2030.
+(4) [Editor's note: This version of subsection (4) is effective January 1, 2027.] Nothing in this part 17 creates a new private right of action. Nothing in this part 17 limits or reduces any existing rights or remedies available under state or federal law, including the "Colorado Anti-discrimination Act", parts 3 to 8 of article 34 of title 24; the "Colorado Consumer Protection Act", this article 1; product liability law; or other applicable law.
+(5) [Editor's note: This version of subsection (5) is effective January 1, 2027.]
+(a) The attorney general may adopt rules as necessary to implement and clarify this part 17.
+(b) The attorney general may adopt rules to clarify the application of the definition of "materially influence", as defined in section 6-1-1701 (13), including presumptions, illustrative examples, and objective indicators.
+(c) In adopting rules pursuant to this part 17, the attorney general shall utilize a process that meaningfully engages stakeholders, including consumer advocates, deployers, developers, and sector regulators, through public notice, opportunity for written comment, and at least one public hearing and shall adopt rules in accordance with section 24-4-103.
+(6) [Editor's note: For the applicability of this subsection (6) on or after January 1, 2027, see the editor's note following the part 17 heading.] Nothing in this part 17 limits the ability of a party to join necessary or permissive parties under the Colorado rules of civil procedure, including rules 19 and 20 of the Colorado rules of civil procedure, in any action arising under existing law.
+Source: L. 2026: Entire part R&RE, (SB 26-189), ch. 131, p. 579, § 1, effective January 1, 2027 (see editor's note).
+Editor's note: This section takes effect January 1, 2027; however, section 5(2) of SB 26-189 provides that subsection (6) takes effect upon passage, May 14, 2026.
+ANNOTATION
+Law reviews. For article, "Generative AI and the Law", see 53 Colo. Law. 30 (Nov. 2024).
+6-1-1707. Liability - fault - allocation - no joint and several liability - indemnification prohibited - effect on existing law.
+[Editor's note: This version of this section is effective January 1, 2027.]
+(1) A developer or deployer may be held liable in an action alleging unlawful discrimination under state anti-discrimination laws, including the "Colorado Anti-discrimination Act", parts 3 to 8 of article 34 of title 24, arising from a consequential decision materially influenced by a covered ADMT.
+(2) In an action described in subsection (1) of this section, fault shall be allocated among deployers and developers based on their relative fault for the violation.
+(3) Nothing in this section shall be construed to apportion liability to a claimant where such apportionment is not provided for under existing law.
+(4) Nothing in this section shall be construed to create joint and several liability, except to the extent permitted under existing law.
+(5) (a) A developer is liable in an action described in subsection (1) of this section only to the extent that:
+(I) The developer's covered ADMT was used by a deployer in a manner that was intended, documented, marketed, advertised, configured, or contracted for by the developer; and
+(II) The developer's covered ADMT materially influenced a consequential decision that gave rise to the violation of existing law.
+(b) A developer is not liable under this section for violations of existing law arising from a deployer's use of a covered ADMT in a manner that was not intended, documented, marketed, advertised, configured, or contracted for by the developer.
+(6) Nothing in this section shall be construed to limit the liability of a deployer for the deployer's independent acts or omissions in a consequential decision materially influenced by a covered ADMT, including using an ADMT in a manner that was not intended, documented, marketed, advertised, configured, or contracted for by the developer if the developer of the covered ADMT complied with section 6-1-1702.
+(7) (a) Notwithstanding any other provision of law, if a provision of a contract for the use of automated decision-making technology in making a consequential decision or any other contract between a developer and deployer purports to indemnify, defend, or hold harmless or has the effect of indemnifying, defending, or holding harmless the indemnitee from or against any liability for damages pursuant to this section resulting from the developer's or deployer's own acts or omissions related to the use of automated decision-making technology in making consequential decisions in violation of the "Colorado Anti-discrimination Act", parts 3 to 8 of article 34 of title 24, or other Colorado anti-discrimination law, the provision is contrary to public policy and void.
+(b) The limitations of subsection (7)(a) of this section do not apply to a developer where the use of the covered ADMT in making a consequential decision was not intended, documented, marketed, advertised, configured, or contracted for by the developer if the developer of the covered ADMT complied with section 6-1-1702.
+(c) This subsection (7) does not otherwise limit the enforceability of contract terms between parties acting in a commercial or business capacity, except to the extent otherwise provided by applicable law.
+(d) This subsection (7) does not prohibit or limit any person from obtaining or making a claim on applicable insurance for any applicable alleged liabilities or related losses.
+(8) Nothing in this section shall be construed to limit, displace, or otherwise affect any liability that a developer or a deployer may have, separate and apart from liability under this section, for a violation of state law. Compliance with the requirements of this part 17 is not a defense to and does not otherwise excuse noncompliance with any applicable law.
+(9) The use of an ADMT in a consequential decision does not excuse, justify, or provide a defense to any obligation or liability under state or federal law, including obligations and liability related to discrimination or consumer protection.
+Source: L. 2026: Entire part R&RE, (SB 26-189), ch. 131, p. 581, § 1, effective January 1, 2027.
+6-1-1708. Compliance with other legal obligations - insurers - covered entities - disclosures.
+[Editor's note: This version of this section is effective January 1, 2027.]
+(1) (a) An insurer, as defined in section 10-1-102 (13), and affiliated entities that are subject to the requirements of section 10-3-1104.9 are in compliance with this part 17 in the practice of insurance.
+(b) If an insurer is not deemed in compliance pursuant to subsection (1)(a) of this section, the insurer shall provide notice and disclosure of its use of a covered ADMT in materially influencing a consequential decision regarding the practice of insurance pursuant to the disclosure requirements of section 6-1-1704 (3), to the extent applicable.
+(2) This section does not limit the applicability of this part 17 to uses of covered ADMT related to insurer employment or insurer employment opportunities by insurers and affiliated entities that are subject to the requirements of section 10-3-1104.9.
+(3) (a) Sections 6-1-1701, 6-1-1702, 6-1-1703, 6-1-1704, 6-1-1705, and 6-1-1706 do not apply to a covered entity within the meaning of the federal "Health Insurance Portability and Accountability Act of 1996", 42 U.S.C. secs. 1320d to 1320d-9, and the regulations promulgated under the federal act, or a covered entity's business associates for any services rendered to a covered entity, to the extent the covered entity is doing business in Colorado, except for a consequential decision related to employment or an employment opportunity.
+(b) Notwithstanding subsection (3)(a) of this section, for a covered entity that is a health-care provider, as defined in 45 CFR 160.103, this subsection (3) applies only if the health-care provider is operating from a location within Colorado.
+(c) A covered entity shall provide patients with a general notice of use of advanced technologies, including a covered ADMT. The notice may be incorporated with other notices describing patient rights and how the covered entity provides care.
+(d) Notwithstanding subsection (3)(a) of this section, a covered entity that uses a covered ADMT to determine a patient's eligibility for financial assistance, including discounted care as described in section 25.5-3-502, shall provide a patient the following disclosures:
+(I) A plain language description of the consequential decision and the role of the covered ADMT in the consequential decision;
+(II) The types of information about the individual the covered entity relied upon in making its determination of eligibility, except for trade secrets and other confidential or legally protected information;
+(III) Information on how to request correction of materially inaccurate personal data held by the covered entity consistent with the federal "Health Insurance Portability and Accountability Act of 1996", 42 U.S.C. secs. 1320d to 1320d-9 and section 25.5-3-502; and
+(IV) Information on how to request meaningful human review or reconsideration, where applicable.
+(e) A covered entity may comply with subsection (3)(d) of this section through either an advance general disclosure of the information required by subsection (3)(d) of this section or through a notice provided within thirty calendar days after an adverse outcome. This section does not create a separate and duplicative disclosure process or appeal process if the review opportunities and information described in subsection (3)(d) of this section are provided.
+(4) Sections 6-1-1701, 6-1-1702, 6-1-1703, 6-1-1704, 6-1-1705, and 6-1-1706 do not apply to a medical device subject to oversight by the United States food and drug administration or a pharmaceutical or medical device manufacturer's research and development activities that are subject to oversight by the United States food and drug administration, including clinical investigations conducted under 21 CFR 312.
+(5) Nothing in this part 17 requires a covered entity or business associate, as those terms are defined under the federal "Health Insurance Portability and Accountability Act of 1996", 42 U.S.C. secs. 1320d to 1320d-9, to disclose protected health information or other information in a manner that would violate federal law. To the extent compliance with section 6-1-1704 or 6-1-1705 would conflict with federal health privacy requirements, the deployer shall comply with applicable federal law and provide disclosures and access consistent with that law.
+(6) This part 17 does not require a person to disclose nonpublic personal information in a manner that would violate the federal "Gramm-Leach-Bliley Act", 15 U.S.C. sec. 6801 et seq., or its implementing regulations.
+Source: L. 2026: Entire part R&RE, (SB 26-189), ch. 131, p. 582, § 1, effective January 1, 2027.
+6-1-1709. No new private right of action - application of other law.
+[Editor's note: This section is effective January 1, 2027.]
+(1) Nothing in this part 17 creates a new private right of action.
+(2) Compliance with this part 17 does not constitute a defense to and does not excuse noncompliance with any applicable law.
+Source: L. 2026: Entire part R&RE, (SB 26-189), ch. 131, p. 584, § 1, effective January 1, 2027.
+6-1-1710. Conversational artificial intelligence services - operator duties - minor account holders - minor users - disclosures - annual reporting - definitions.
+[Editor's note: This section is effective January 1, 2027.]
+(1) Definitions. As used in this section, unless the context otherwise requires:
+(a) "Account holder" means a consumer who has or opens an account or profile for the purpose of using a conversational artificial intelligence service.
+(b) "Minor account holder" means an account holder who is a minor.
+(c) "Minor user" means a user of a conversational artificial intelligence service who an operator has knowledge is a minor by using commercially reasonable methods or generally accepted methods to estimate the age or age range of a user.
+(2) Minor account holders and minor users. An operator shall use commercially reasonable methods or generally accepted methods to estimate the age of account holders or users. An operator shall not willfully disregard clear and convincing information that an account holder or user is a minor. For purposes of this section, the estimated age or age range of a minor account holder or user is considered knowledge of the minor's age. On and after January 1, 2027, if an operator knows that an account holder or user is a minor, the operator shall:
+(a) Clearly and conspicuously disclose to the minor account holder or minor user that the minor account holder or minor user is interacting with artificial intelligence that is artificially generated and not human. The disclosure must be provided in response to user prompts regarding whether the conversational artificial intelligence service is artificially generated and not human and must be:
+(I) A persistent visible disclaimer for a product with a screen interface;
+(II) An intermittent audio disclaimer for a product without a screen interface; or
+(III) Provided at the beginning of each interaction with a conversational artificial intelligence service and must occur at least once every three hours in a continuous conversational artificial intelligence service interaction;
+(b) Not provide the minor account holder or minor user with points or similar rewards at unpredictable intervals with the intent to encourage increased engagement with a conversational artificial intelligence service;
+(c) Institute technically feasible measures to prevent a conversational artificial intelligence service from:
+(I) Producing textual, visual, or aural depictions of explicit sexual conduct;
+(II) Producing an intimate digital depiction;
+(III) Generating a statement that the minor account holder or minor user should engage in explicit sexual conduct; or
+(IV) Engaging in erotic or sexually explicit interactions with the minor account holder or minor user;
+(d) Institute reasonable measures to prevent a conversational artificial intelligence service from formulating, structuring, or optimizing a response that simulates emotional dependence or isolation from real-world supports, including preventing:
+(I) An explicit claim that the conversational artificial intelligence service is human or artificially sentient;
+(II) A statement that simulates a romantic companionship; or
+(III) Role-playing of an adult-minor romantic relationship;
+(e) Implement a protocol to prohibit a conversational artificial intelligence service from engaging in explicit sexual conduct with a minor;
+(f) Implement a protocol for a conversational artificial intelligence service to stop engaging in response to a user prompt regarding explicit sexual conduct with a minor;
+(g) Comply with part 13 of this article 1 regarding protecting the privacy and data of a minor; and
+(h) (I) Offer tools for the minor account holder or minor user to manage the minor account holder's or minor user's privacy and account settings, including the ability to control whether the conversational artificial intelligence service retains information from prior interactions or sessions with the conversational artificial intelligence service for the purpose of personalizing the content of future interactions and whether the minor account holder's or minor user's personal data is used for the purposes of training the conversational artificial intelligence service; and
+(II) Offer tools for a parent or guardian of the minor account holder or minor user to manage the minor account holder's or minor user's privacy and account settings.
+(3) Consumer disclosures. On and after January 1, 2027, an operator shall clearly and conspicuously disclose to a user that a conversational artificial intelligence service is artificial intelligence. The disclosure must:
+(a) Be provided at the beginning of a user's first interaction with a conversational artificial intelligence service for each day of interaction;
+(b) Appear at least once every three hours in a continuous conversational artificial intelligence service interaction or appear as a persistent disclosure visible to the user; and
+(c) Be provided in response to user prompts regarding whether the conversational artificial intelligence service is artificially generated and not human.
+(4) Suicide and self-harm protocol. On and after January 1, 2027, an operator shall implement a protocol for a conversational artificial intelligence service to respond to a user prompt regarding suicidal ideation or self-harm, which protocol must include user referral to a crisis service provider such as a suicide hotline, a crisis text line, or another appropriate crisis service, but not including a law enforcement agency, and escalation procedures for repeated or severe crisis indicators.
+(5) False representation. On and after January 1, 2027, an operator shall not use any term, letter, or phrase in the advertising, interface, or outputs of a conversational artificial intelligence service that states that any output data provided by the conversational artificial intelligence service is being provided by, endorsed by, or equivalent to services provided by:
+(a) A licensed health-care professional;
+(b) A licensed legal professional;
+(c) A licensed, certified, or registered mental health professional; or
+(d) A qualified dietitian, as described in section 6-1-707 (1)(b).
+(6) Annual reporting.
+(a) On and after July 1, 2027, an operator shall annually report to the attorney general's office:
+(I) The number of times the operator has issued a crisis service provider referral notification in the preceding calendar year;
+(II) Any protocols the operator implemented to detect, remove, and respond to instances of suicidal ideation or self-harm by a user of a conversational artificial intelligence service;
+(III) Any protocols the operator implemented to prevent a conversational artificial intelligence service response about suicidal ideation or self-harm actions; and
+(IV) Any additional metrics necessary to determine the efficacy and reliability of implemented safeguards or detection, removal, and response protocols, as determined by the attorney general.
+(b) The report required by subsection (6)(a) of this section must not include any identifiers or personal information about a user of a conversational artificial intelligence service.
+(c) The attorney general's office shall post on its public website data from reports submitted pursuant to subsection (6)(a) of this section.
+(d) For the purpose of creating a report as required by subsection (6)(a) of this section, an operator shall use evidence-based methods for measuring suicidal ideation or self-harm.
+(7) Access to information - content moderation. Nothing in this section:
+(a) Limits an individual's ability to access information and resources under section 32 of article II of the state constitution and part 4 of article 6 of title 25;
+(b) Requires an operator to disclose trade secrets, confidential or proprietary information, or other information protected from disclosure by state or federal law; or
+(c) Authorizes content moderation practices inconsistent with the United States constitution.
+Source: L. 2026: Entire section added, (HB 26-1263), ch. 208, p. 1199, § 2, effective August 12 (see editor's note).
+Editor's note: This section as added by HB 26-1263 was harmonized with SB 26-189 and relocated to this section, effective January 1, 2027.
+PENALTY SECTION OF THE CONSUMER PROTECTION ACT, used through section 6-1-1706:
+6-1-112. Civil penalties - definition.
+(1) The attorney general or a district attorney may bring a civil action on behalf of the state to seek the imposition of civil penalties as follows:
+(a) Except as provided in subsections (3) and (4) of this section, any person who violates or causes another to violate any provision of this article 1 shall forfeit and pay to the general fund of this state a civil penalty of not more than twenty thousand dollars for each violation. For purposes of this subsection (1)(a), a violation of any provision constitutes a separate violation with respect to each consumer or transaction involved.
+(b) Except as provided in subsections (3) and (4) of this section, any person who violates or causes another to violate any court order or injunction issued pursuant to this article 1 shall forfeit and pay to the general fund of this state a civil penalty of not more than ten thousand dollars for each violation. For the purposes of this section, the court issuing the order or injunction retains jurisdiction, and the cause is continued. Upon violation, the attorney general or a district attorney may petition the court for the recovery of the civil penalty. The civil penalty is in addition to any other penalty or remedy available for the enforcement of the provisions of this article 1 and any court order or injunction.
+(c) Except as provided in subsections (3) and (4) of this section, any person who violates or causes another to violate any provision of this article 1, in which the violation was committed against an elderly person, shall forfeit and pay to the general fund of the state a civil penalty of not more than fifty thousand dollars for each violation. For purposes of this subsection (1)(c), a violation of any provision of this article 1 is a separate violation with respect to each elderly person involved.
+(d) A person that violates or causes another to violate section 6-1-723 by distributing, dispensing, displaying for sale, offering for sale, attempting to sell, or selling a product that is labeled as a "bath salt" or any other trademark if the product contains any amount of any cathinones, as defined in section 18-18-102 (3.5), shall forfeit and pay to the general fund of the state a civil penalty of not less than ten thousand dollars and not more than five hundred thousand dollars for each such violation; except that the person shall forfeit and pay to the general fund of the state a civil penalty of not less than twenty-five thousand dollars and not more than five hundred thousand dollars for each such violation if the person distributes, dispenses, displays for sale, offers for sale, attempts to sell, or sells the product to a minor under eighteen years old and the person is at least eighteen years old and at least two years older than the minor.
+(e) A person that violates or causes another to violate section 6-1-725 by distributing, dispensing, displaying for sale, offering for sale, attempting to sell, or selling a product that contains any amount of any synthetic cannabinoid, as defined in section 18-18-102 (34.5), shall forfeit and pay to the general fund of the state a civil penalty of not less than ten thousand dollars and not more than five hundred thousand dollars for each violation; except that the person shall forfeit and pay to the general fund of the state a civil penalty of not less than twenty-five thousand dollars and not more than five hundred thousand dollars for each violation if the person distributes, dispenses, displays for sale, offers for sale, attempts to sell, or sells the product to a minor under eighteen years old and the person is at least eighteen years old and at least two years older than the minor.
+(f) (I) Any person who violates section 6-16-111 (1)(a) to (1)(g) shall forfeit and pay a civil penalty of up to ten thousand dollars for each violation, with a cap of three million dollars for a related series of violations. In determining a civil penalty under this subsection (1)(f), the court shall adjust the limitations cap for inflation based on the cumulative annual adjustment for inflation for each full year since August 10, 2016. The adjustments made under this subsection (1)(f)(I) are rounded upward or downward to the nearest ten-dollar increment. As used in this subsection (1)(f)(I), "inflation" means the annual percentage change in the United States department of labor's bureau of labor statistics consumer price index for Denver-Aurora-Lakewood for all items paid by all urban consumers, or its applicable predecessor or successor index.
+(II) Any civil penalty recovered under this paragraph (f) is paid to the attorney general and held as custodial money. The attorney general shall petition the district court having jurisdiction over the underlying civil enforcement action for approval to grant the custodial money to a charity in accordance with the cy pres doctrine within two years after receipt by the attorney general.
+(2) For accounting purposes, a fine or penalty received by the state under this article 1 is a damage award.
+(3) The attorney general or district attorney shall transmit any civil penalty collected in accordance with this section for a violation described in section 38-12-1106 and enforced under section 6-1-105 (1)(z) to the state treasurer for deposit in the mobile home park water quality fund created in section 25-8-1006.
+(4) The attorney general or district attorney shall transmit any civil penalty collected in accordance with this section for a violation described in section 6-1-105 (1)(iiii) to the state treasurer for deposit in the Colorado state veterans trust fund created in section 28-5-709.
+Source: L. 69: p. 376, § 9. C.R.S. 1963: § 55-5-9. L. 77: Entire section amended, p. 351, § 8, effective July 1. L. 87: Entire section amended, p. 359, § 8, effective July 1. L. 2000: (3) added, p. 1107, § 2, effective August 2. L. 2009: Entire section amended, (SB 09-054), ch. 138, p. 596, § 1, effective August 5. L. 2012: (1)(d) added, (HB 12-1310), ch. 268, p. 1406, § 33, effective June 7. L. 2014: (1)(d) amended and (1)(e) added, (HB 14-1037), ch. 358, p. 1682, § 3, effective August 6. L. 2016: (1)(f) added, (HB 16-1129), ch. 262, p. 1075, § 1, effective August 10. L. 2018: (1)(f)(I) amended, (HB 18-1375), ch. 274, p. 1694, § 1, effective May 29. L. 2019: (1)(a) and (1)(c) amended and (2) added, (HB 19-1289), ch. 268, p. 2516, § 3, effective May 23. L. 2023: (1)(a), (1)(b), and (1)(c) amended and (3) added, (HB 23-1257), ch. 376, p. 2256, § 3, effective June 5. L. 2025: (1)(a), (1)(b), and (1)(c) amended and (4) added, (SB 25-282), ch. 412, p. 2342, § 1, effective August 6. L. 2026: (1)(d), (1)(e), and (3) amended, (HB 26-1426), ch. 334, p. 1993, § 13, effective August 12.

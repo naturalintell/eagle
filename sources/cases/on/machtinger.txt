@@ -1,0 +1,16 @@
+Machtinger v. HOJ Industries Ltd.
+[1992] 1 S.C.R. 986
+Supreme Court of Canada
+Decided 1992-04-30
+https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/872/index.do
+
+Passages of the decision that Eagle relies on, word for word.
+
+[rule]
+if an employment contract fails to comply with the minimum statutory notice provisions of the Act, then the presumption of reasonable notice will not have been rebutted
+
+[cause]
+employment contracts for an indefinite period require the employer, absent express contractual language to the contrary, to give reasonable notice of an intention to terminate the contract if the dismissal is without cause
+
+[factors, quoting Bardal at p. 145]
+The reasonableness of the notice must be decided with reference to each particular case, having regard to the character of the employment, the length of service of the servant, the age of the servant and the availability of similar employment, having regard to the experience, training and qualifications of the servant.

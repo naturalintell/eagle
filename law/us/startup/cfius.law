@@ -1,0 +1,118 @@
+law foreign_investor "Foreign investors: when a filing with CFIUS is mandatory" of "United States".
+
+source r401 "31 CFR § 800.401: mandatory declarations" url "https://www.ecfr.gov/current/title-31/section-800.401" file "sources/us/startup/cfr-31-800.401.txt".
+source r211 "31 CFR § 800.211: covered investment" url "https://www.ecfr.gov/current/title-31/section-800.211" file "sources/us/startup/cfr-31-800.211.txt".
+source r244 "31 CFR § 800.244: substantial interest" url "https://www.ecfr.gov/current/title-31/section-800.244" file "sources/us/startup/cfr-31-800.244.txt".
+source r248 "31 CFR § 800.248: TID U.S. business" url "https://www.ecfr.gov/current/title-31/section-800.248" file "sources/us/startup/cfr-31-800.248.txt".
+source r256 "31 CFR § 800.256: voting interest for critical technologies" url "https://www.ecfr.gov/current/title-31/section-800.256" file "sources/us/startup/cfr-31-800.256.txt".
+
+-- The investor
+fact foreign "the investor is a foreign person" or "the investor is not a foreign person" : yes or no, ask "Is the investor a foreign person: somebody who is not a U.S. citizen (also with a green card), a foreign government, a company or fund formed abroad and run or mainly traded from abroad (unless U.S. citizens own most of it in the end), or any entity that one of these controls (also a fund whose general partner is foreign)?".
+fact excepted "the investor is an excepted investor" or "the investor is not an excepted investor" : yes or no, ask "Does the investor meet every condition for an excepted investor from Australia, Canada, New Zealand or the United Kingdom? (A person: a citizen of one of them and of no other foreign country. A company, with each of its parents: formed and run there or in the United States, at least 75 percent of its board and every holder of 10 percent or more from there or from the United States, at least 80 percent of it (listed there or in the United States: more than half) owned from there or from the United States, and no penalty or finding by CFIUS, the sanctions office or the export authorities in the last five years.)".
+fact us_run_fund "the investor is a fund that a general partner who is not foreign runs alone and whose foreign limited partners have no say and no technical information" or "the investor is not such a fund" : yes or no, ask "Is the investor a fund that is managed only by a general partner who is not a foreign person, and do its foreign limited partners have no control over its decisions (also not through an advisory board, or by choosing, dismissing or paying the general partner) and no access to material nonpublic technical information?".
+fact government_share "the share of one foreign government in the investor" : percent, ask "What percentage of the votes in the investor (for a fund: of its general partner, not of the limited partners) does a single foreign government hold, with its regional governments? (Its share in a parent of the investor counts in full, as if the parent held all of the investor.)".
+fact excepted_state "that government is one of an excepted foreign state" or "that government is not one of an excepted foreign state" : yes or no, ask "Is it the government of an excepted foreign state: Australia, Canada, New Zealand or the United Kingdom?".
+
+-- The company
+fact makes_critical "the company makes, designs, tests or develops a critical technology" or "the company does not make, design, test or develop a critical technology" : yes or no, ask "Does the company produce, design, test, manufacture or develop a critical technology: something on the munitions list; something on the Commerce Control List because of national security, missiles, chemical, biological or nuclear weapons, regional stability or surreptitious listening (this can include encryption software); listed nuclear equipment; select agents and toxins; or an emerging technology controlled for export? (Being able to make it is enough. Only buying it or building it into something else is not.)".
+fact infrastructure "the company runs or supplies critical infrastructure of the listed kind" or "the company does not run or supply critical infrastructure of the listed kind" : yes or no, ask "Does the company perform a function listed in appendix A for critical infrastructure (for example, run an internet exchange point or a data center on a military base)? (Selling ordinary off-the-shelf parts or software for it does not count.)".
+fact sensitive_data "the company holds sensitive personal data of U.S. citizens" or "the company holds no sensitive personal data of U.S. citizens" : yes or no, ask "Does the company keep or collect, itself or through others, sensitive personal data of U.S. citizens: genetic test results, however few; or data on financial distress, credit reports, insurance applications, health, private messages, location, biometrics, government ID cards or security clearances, if it has them on more than one million people within 12 months, aims at that as part of its main product, or serves U.S. security agencies, the military or their staff? (Not data on its own employees or from public records.)".
+fact license_needed "sending the technology to the investor or to a holder of 25 percent of it would need a license" or "sending the technology to the investor or to a holder of 25 percent of it would not need a license" : yes or no, ask "Would a U.S. license or other authorization be needed to export that technology to the country of the investor (its main place of business, or a person's nationality), or to that of somebody who holds 25 percent or more of the votes in it (for a fund: in its general partner)? Answer as if there were no license exceptions.".
+fact exception_fits "one of the three named license exceptions fits every such technology and person" or "none of the three named license exceptions fits" : yes or no, ask "Is every such technology and person eligible for one of these license exceptions: 15 CFR 740.13 (public software and technology), 740.17(b) (encryption) or 740.20(c)(1) (allied countries)?".
+
+-- The rights
+fact voting_share "the share of the votes that the investor gets" : percent, ask "What percentage of the votes in the company will the investor hold after the deal, directly and indirectly, with what it held before?".
+fact control "the investor gets control of the company" or "the investor does not get control of the company" : yes or no, ask "Will the investor get control, that is, the power to decide important matters of the company, alone or with others who act with it (a veto over the budget, large contracts, new business or senior officers can be enough)? (The usual protections of a minority do not count: a veto over selling the whole company or bankruptcy, a right to keep its share in new rounds, no change to its class of stock.)".
+fact gets_information "the investor gets access to technical information that is not public" or "the investor gets no access to technical information that is not public" : yes or no, ask "Will the investor have access to material nonpublic technical information of the company: know-how needed to design, make or test the critical technology, or about how the infrastructure is built, run or secured? (Financial information does not count.)".
+fact board_right "the investor gets a seat on the board, a right to observe it or a right to name somebody" or "the investor gets no board seat, observer or right to name somebody" : yes or no, ask "Will the investor get a seat on the board or a similar body, an observer there, or the right to nominate somebody?".
+fact takes_part "the investor takes part in decisions on data, technology or infrastructure" or "the investor takes no part in decisions on data, technology or infrastructure" : yes or no, ask "Will the investor be involved, other than by voting shares, in decisions about the sensitive data, the critical technology or the infrastructure?".
+
+fact closing_on "the closing date" : date, ask "On which date does the investment close?".
+fact submitted "a declaration or a notice has been submitted" or "no declaration or notice has been submitted" : yes or no, ask "Have the parties submitted a declaration or a notice to CFIUS?".
+fact submitted_on "the date on which it was submitted" : date, ask "On which date?".
+fact cfius_done "CFIUS has said in writing that it is done" or "CFIUS has not said in writing that it is done" : yes or no, ask "Has CFIUS told the parties in writing that it has concluded all action, or that it cannot complete action on the declaration?".
+given "The closing is after March 14, 2020": closing_on after 2020-03-14.
+
+define tid "the company is a TID business" or "the company is not a TID business" : yes or no.
+  §800.248(a) of r248 "Produces, designs, tests, manufactures, fabricates, or develops one or more critical technologies"
+    yes if makes_critical.
+  §800.248(b) of r248 "with respect to covered investment critical infrastructure"
+    yes if infrastructure.
+  §800.248(c) of r248 "Maintains or collects, directly or indirectly, sensitive personal data of U.S. citizens"
+    yes if sensitive_data.
+  otherwise no.
+
+define covered_investment "the deal is a covered investment" or "the deal is not a covered investment" : yes or no.
+  §800.211(b)(1) of r211 "Access to any material nonpublic technical information in the possession of the TID U.S. business"
+    yes if foreign and not excepted and tid and not control and gets_information.
+  §800.211(b)(2) of r211 "Membership or observer rights on, or the right to nominate an individual to a position on, the board of directors"
+    yes if foreign and not excepted and tid and not control and board_right.
+  §800.211(b)(3) of r211 "Any involvement, other than through voting of shares, in substantive decisionmaking of the TID U.S. business"
+    yes if foreign and not excepted and tid and not control and takes_part.
+  otherwise no.
+
+define covered "CFIUS can review the deal under these rules" or "CFIUS cannot review the deal under these rules" : yes or no.
+  §800.211 of r211 "an investment, direct or indirect, by a foreign person other than an excepted investor, in an unaffiliated TID U.S. business"
+    yes if covered_investment.
+  §800.211(a) of r211 "Is not a covered control transaction"
+    yes if foreign and control.
+  otherwise no.
+
+define state_backed "the rule for investors of a foreign government asks for a filing" or "the rule for investors of a foreign government asks for no filing" : yes or no.
+  §800.401(b)(1) of r401 "a foreign person in which the national or subnational governments of a single foreign state (other than an excepted foreign state) have a substantial interest"
+    yes if covered and tid and voting_share >= 25 percent and government_share >= 49 percent and not excepted_state.
+  §800.401(d)(1) of r401 "The submission of a declaration shall not be required under paragraph (b) of this section with respect to"
+    despite §800.401(b)(1): no if us_run_fund.
+  otherwise no.
+
+define critical_tech "the rule for critical technologies asks for a filing" or "the rule for critical technologies asks for no filing" : yes or no.
+  §800.401(c)(1) of r401 "one or more critical technologies for which a U.S. regulatory authorization would be required for the export, reexport, transfer (in-country), or retransfer of such critical technology to a person"
+    yes if covered and makes_critical and license_needed.
+  §800.401(e)(1) of r401 "A covered control transaction by an excepted investor"
+    despite §800.401(c)(1): no if control and excepted.
+  §800.401(e)(3) of r401 "The submission of a declaration shall not be required under paragraph (c) of this section with respect to"
+    despite §800.401(c)(1): no if us_run_fund.
+  §800.401(e)(6) of r401 "is eligible for at least one of the following license exceptions under the EAR, as applicable"
+    despite §800.401(c)(1): no if exception_fits.
+  otherwise no.
+
+define mandatory "a filing with CFIUS is mandatory" or "a filing with CFIUS is not mandatory" : yes or no.
+  §800.401(a) of r401 "the parties to a transaction described in paragraph (b) or (c) of this section shall submit to the Committee a declaration with information regarding the transaction"
+    yes if state_backed or critical_tech.
+  otherwise no.
+
+define last_day "the last day to submit" : date.
+  §800.401(g)(2) of r401 "Thirty days before the completion date of the transaction"
+    is [closing_on - 30 days] always.
+
+duty file "the parties must submit the deal to CFIUS thirty days before closing" or "the parties need not submit the deal to CFIUS"
+  must be done: submitted and (submitted_on on_or_before last_day or cfius_done).
+  §800.401(a)(duty) of r401 "shall submit to the Committee a declaration with information regarding the transaction in accordance with § 800.403"
+    yes if mandatory.
+  otherwise no.
+
+claim one_percent "An investor with 1 percent and an observer on the board can need a filing" :
+  when foreign and not excepted and not us_run_fund and not control and makes_critical and license_needed and not exception_fits and board_right and voting_share = 1 percent, then mandatory.
+claim passive_money "A foreign investor who gets only shares, below control, needs no filing" :
+  when not control and not gets_information and not board_right and not takes_part, then not mandatory.
+claim ten_percent "Below 10 percent there is never a mandatory filing" :
+  when voting_share < 10 percent, then not mandatory.
+claim data_only "A company that only holds sensitive data never needs a mandatory filing" :
+  when sensitive_data and not makes_critical and not infrastructure, then not mandatory.
+claim us_fund "A fund that a U.S. general partner runs needs no filing, even with foreign money in it" :
+  when us_run_fund, then not mandatory.
+claim sign_and_close "Signing and closing on the same day works when a filing is mandatory" :
+  when mandatory and submitted_on = closing_on and not cfius_done, then not breach of file.
+
+question "Our new investor is foreign. Do we have to file with CFIUS?" answers mandatory, state_backed, critical_tech.
+question "Can CFIUS look at our round at all?" answers covered, covered_investment, tid.
+question "When must we file?" answers last_day, file.
+
+omits "Investments among companies that already belong together, and a new wait of 30 days after a filing is rejected or withdrawn (31 CFR § 800.401(i))".
+omits "Funds and other buyers that U.S. nationals alone control in the end, which the rule for critical technologies also frees".
+omits "Who is a foreign person, what control is, and which technology is critical: each has long definitions, and the export classification of the product decides most cases".
+omits "The rules on filling in the 25 percent and 49 percent through chains of parents, and on groups of foreign persons who act together".
+omits "Changes of rights in an existing investment, and deals made to get around the rules, which also count".
+omits "Voluntary filings and their benefit, the fee for a notice, what CFIUS may order, and fines".
+omits "Facility clearances and air carriers; real estate (31 CFR part 802); and the separate rules on investments by U.S. persons abroad".
+omits "Two examples in the text of the rule, (j)(1) and (2), still speak of a list of industries in an appendix that the rule itself no longer uses; this file follows the rule".

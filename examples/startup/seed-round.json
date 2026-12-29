@@ -1,0 +1,28 @@
+{
+  "facts": {
+    "route": "Rule 506(b), the quiet round",
+    "public_offer": false,
+    "demo_day": false,
+    "unaccredited": 0,
+    "unaccredited_90": 0,
+    "can_judge": true,
+    "papers_given": true,
+    "resale_care": true,
+    "bad_actor_present": false,
+    "uses_reg_d": true,
+    "first_sale": "2027-01-11",
+    "due_day_holiday": false,
+    "form_filed": false,
+    "still_selling": true,
+    "mistake": false,
+    "other_change": false,
+    "amount_filed": "$1,500,000",
+    "amount_now": "$1,500,000",
+    "enjoined": false
+  },
+  "plan": [
+    {"on": "2027-01-11", "what": "Family and friends sign SAFEs, 22 of them not accredited", "add": {"unaccredited_90": 22}, "set": {"today": "2027-01-11", "unaccredited": 22}},
+    {"on": "2027-01-26", "what": "Form D goes to the SEC on its last day", "set": {"today": "2027-01-26", "form_filed": true, "form_filed_on": "2027-01-26", "last_notice_on": "2027-01-26"}},
+    {"on": "2027-03-22", "what": "Former colleagues sign SAFEs, 15 of them not accredited", "add": {"unaccredited_90": 15}, "set": {"today": "2027-03-22", "unaccredited": 37}}
+  ]
+}

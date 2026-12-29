@@ -1,0 +1,12 @@
+name: New law
+description: A law that Eagle should work out in detail
+labels: [new law]
+body:
+  - type: input
+    id: law
+    attributes: { label: Which law, placeholder: "The citation, and a link to the official text" }
+    validations: { required: true }
+  - type: textarea
+    id: question
+    attributes: { label: A question it should answer, description: With the facts of an invented case and the answer you expect }
+    validations: { required: true }

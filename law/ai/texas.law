@@ -1,0 +1,73 @@
+law texas_ai "Artificial intelligence in Texas (TRAIGA)" of "Texas, United States".
+uses company.
+
+source bc "Business and Commerce Code, chapters 551 to 554 (H.B. 149)" url "https://statutes.capitol.texas.gov/Docs/BC/htm/BC.552.htm" file "sources/ai/texas.txt".
+
+fact in_texas "the company does business in Texas, or people there use its product" or "the company does no business in Texas, and nobody there uses its product" : yes or no, ask "Does the company do business or advertise in Texas, do people who live there use its product, or does it develop or deploy an AI system there? (one is enough)".
+fact meant_harm "the system was made or used on purpose to push people to self-harm, violence or crime" or "the system was not made or used on purpose to push people to self-harm, violence or crime" : yes or no, ask "Was the system made or used with the aim of pushing people to hurt themselves (suicide included) or others, or to commit crimes? (that it happened without such an aim is not enough)".
+fact meant_bias "the system was made or used to discriminate on purpose" or "nobody meant the system to discriminate" : yes or no, ask "Was the system made or used with the intent to discriminate unlawfully? (a worse result for a group does not show intent by itself)".
+fact has_bias "the system in fact puts a protected group at a disadvantage" or "the system puts no protected group at a disadvantage" : yes or no, ask "Does the system in fact put people at a disadvantage by race, color, national origin, sex, age, religion, disability or another class that civil rights law protects?".
+fact patients "artificial intelligence is used in the treatment of patients" or "artificial intelligence is not used in the treatment of patients" : yes or no, ask "Is artificial intelligence used in health care services or treatment that you provide through licensed, registered or certified staff?".
+fact patients_told "patients are told no later than the first treatment" or "patients are not told by the first treatment" : yes or no, ask "Are patients, or those who act for them, told clearly and in plain language that artificial intelligence is used, no later than on the day of the first treatment (in an emergency: as soon as reasonably possible)? A link to a web page can do; that it is obvious does not.".
+fact fixed_after "the number of days between the Texas Attorney General's notice and the repair" : count, ask "How many days after the notice of the Attorney General of Texas did the company repair the violation, change its internal policies as needed, and say so in writing with documents that show it? (if it has not done all of this, give 1000, not 0)".
+fact curable "the violation can be repaired" or "the violation cannot be repaired" : yes or no, ask "Can the violation be repaired? (in the end a court decides this)".
+
+fact tx_days "the number of days on which the violation went on" : count, ask "For how many days did the violation go on after the 60 days for a repair (0 if it ended before, or if only the penalty for the violation itself is asked for)?".
+usually "only the penalty for the violation itself is asked for, without days on which it went on": tx_days = 0.
+
+define tx_on "the Texas act applies" or "the Texas act does not apply" : yes or no.
+  §551.002(1) of bc "promotes, advertises, or conducts business in this state"
+    yes if in_texas and on_day on_or_after 2026-01-01.
+  otherwise no.
+
+duty tx_no_harm "nobody may make or use a system to push people to self-harm, violence or crime" or "the Texas ban on such systems does not reach the company"
+  must not be done: meant_harm.
+  §552.052 of bc "in a manner that intentionally aims to incite or encourage a person to"
+    yes if tx_on.
+  otherwise no.
+
+duty tx_no_bias "nobody may make or use a system with the intent to discriminate" or "the Texas ban on discrimination does not reach the company"
+  must not be done: meant_bias.
+  §552.056(b) of bc "A person may not develop or deploy an artificial intelligence system with the intent to unlawfully discriminate against a protected class"
+    yes if tx_on.
+  otherwise no.
+
+duty tx_tell_patients "the provider must tell patients about the artificial intelligence" or "the Texas act asks a private company for no notice"
+  must be done: patients_told.
+  §552.051(f) of bc "not later than the date the service or treatment is first provided"
+    yes if tx_on and patients.
+  otherwise no.
+
+define tx_most "the highest civil penalty for one violation in Texas, without the days on which it goes on" : money.
+  §552.105(a)(1) of bc "not less than $10,000 and not more than $12,000"
+    is $12,000 if (breach of tx_no_harm or breach of tx_no_bias or breach of tx_tell_patients) and curable.
+  §552.105(a)(2) of bc "not less than $80,000 and not more than $200,000"
+    is $200,000 if (breach of tx_no_harm or breach of tx_no_bias or breach of tx_tell_patients) and not curable.
+  §552.104(b)(2) of bc "if, before the 60th day after the date the attorney general provides the notice under Subsection (a), the person"
+    despite §552.105(a)(1), §552.105(a)(2): is $0 if curable and fixed_after < 60.
+  otherwise is $0.
+
+define tx_daily "the highest civil penalty for the days on which one violation goes on, on top" : money.
+  §552.105(a)(3) of bc "for a continued violation, not less than $2,000 and not more than $40,000 for each day the violation continues"
+    is [$40,000 * tx_days] if tx_most > $0.
+  otherwise is $0.
+
+define tx_least "the lowest civil penalty for one violation in Texas, its further days included" : money.
+  §552.105(a)(1)(least) of bc "not less than $10,000 and not more than $12,000"
+    is [$10,000 + [$2,000 * tx_days]] if tx_most > $0 and curable.
+  §552.105(a)(2)(least) of bc "not less than $80,000 and not more than $200,000"
+    is [$80,000 + [$2,000 * tx_days]] if tx_most > $0 and not curable.
+  otherwise is $0.
+
+claim effect_free "A system that in fact disadvantages a protected group does not break the Texas ban on discrimination as long as nobody meant it" :
+  when tx_on and has_bias and not meant_bias, then not breach of tx_no_bias.
+claim day_sixty "A repair on day 59 costs nothing, a repair on day 60 up to $12,000" :
+  when breach of tx_no_bias and curable and (fixed_after = 59 or fixed_after = 60), then (tx_most = $0 and fixed_after = 59) or (tx_most = $12,000 and fixed_after = 60).
+
+question "Does the Texas AI law apply to us, and what does it forbid?" answers tx_on, tx_no_harm, tx_no_bias, tx_tell_patients, tx_most, tx_daily, tx_least.
+
+omits "From which day a violation counts as continued, which the act does not say (section 552.105(a)(3)); penalties of up to $100,000 by licensing agencies (section 552.106)".
+omits "The bans on systems whose sole intent is to take away constitutional rights or to make child abuse material, and on sexual chat that imitates a child; rules for government agencies (social scoring, biometric data); the sandbox (chapter 553)".
+omits "Whoever finds the violation through feedback, its own tests, or an internal review while largely following a recognized framework such as that of the National Institute of Standards and Technology, is not liable (section 552.105(e)); the presumption of reasonable care".
+omits "Section 552.056 does not apply to insurers under their own rules, and banks that follow banking law are taken to comply; emergencies in health care; the Texas laws on biometric data and on discrimination in employment".
+omits "No penalty for a system that was never put into use (section 552.105(f))".

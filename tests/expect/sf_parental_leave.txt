@@ -1,0 +1,2 @@
+gap  # the State's maximum for years outside those published
+false everybody_full  # A parent who earns $3,000 a week gets the full wage when the State pays its maximum of $1,765

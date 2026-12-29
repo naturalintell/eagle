@@ -1,0 +1,30 @@
+law health_privacy_fines "The yearly cap on fines for breaking the health privacy rules, mended" of "United States".
+
+source act "42 U.S.C. § 1320d-5: general penalty for failure to comply with requirements and standards" url "https://uscode.house.gov/us/usc/t42/s1320d-5/" file "findings/health-privacy-fines/usc-42-1320d-5.txt".
+source reg "45 CFR § 160.404: amount of a civil money penalty" url "https://www.ecfr.gov/current/title-45/section-160.404" file "findings/health-privacy-fines/cfr-45-160.404.txt".
+
+fact fault "the fault of the person who broke the rule" : one of "did not know" or "reasonable cause" or "wilful neglect, corrected" or "wilful neglect, not corrected", ask "Did they not know, was there reasonable cause, or was it wilful neglect, and was it put right within 30 days?".
+
+define cap "the most that can be asked in one year for violations of one and the same requirement" : money.
+  §1320d–5(a)(3)(A) of act "the total amount imposed on the person for all such violations of an identical requirement or prohibition during a calendar year may not exceed $25,000"
+    is $25,000 if fault is "did not know".
+  §1320d–5(a)(3)(B) of act "the total amount imposed on the person for all such violations of an identical requirement or prohibition during a calendar year may not exceed $100,000"
+    is $100,000 if fault is "reasonable cause".
+  §1320d–5(a)(3)(C) of act "the total amount imposed on the person for all such violations of an identical requirement or prohibition during a calendar year may not exceed $250,000"
+    is $250,000 if fault is "wilful neglect, corrected".
+  §1320d–5(a)(3)(D) of act "the total amount imposed on the person for all such violations of an identical requirement or prohibition during a calendar year may not exceed $1,500,000"
+    is $1,500,000 if fault is "wilful neglect, not corrected".
+  §160.404(b)(2)(i)(B) of reg "In excess of $1,500,000 for identical violations during a calendar year"
+    is $25,000 if fault is "did not know".
+  §160.404(b)(2)(ii)(B) of reg "In excess of $1,500,000 for identical violations during a calendar year"
+    is $100,000 if fault is "reasonable cause".
+  §160.404(b)(2)(iii)(B) of reg "In excess of $1,500,000 for identical violations during a calendar year"
+    is $250,000 if fault is "wilful neglect, corrected".
+  §160.404(b)(2)(iv)(B) of reg "In excess of $1,500,000 for identical violations during a calendar year"
+    is $1,500,000 if fault is "wilful neglect, not corrected".
+  otherwise silent.
+
+question "What is the most that we can be fined in a year for one kind of violation?" answers cap.
+
+omits "The increase of all amounts for inflation (45 CFR part 102), the fine for each violation, and fines by a State".
+omits "The reading under which subparagraph (D) caps every tier, which the department itself followed from 2009 to 2019".

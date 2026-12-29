@@ -1,0 +1,58 @@
+{
+ "rank": 35,
+ "provisions": [
+  [
+   "20 U.S.C. § 974(d)(4)",
+   "https://uscode.house.gov/us/usc/t20/s974/"
+  ]
+ ],
+ "kind": "number",
+ "says": "The law on insuring art exhibitions has a step for collections worth “not less than $125,000,000 but less than $200,000”, so nothing is said for those between $125 million and $200 million.",
+ "fault": [
+  "gap deductible",
+  "never applies deductible §974(d)(4)"
+ ],
+ "who": "Museums that borrow very valuable works.",
+ "outside": "worth >= $125,000,000 and worth < $200,000,000",
+ "cases": [
+  {
+   "facts": {
+    "worth": "$150,000,000"
+   },
+   "answers": {
+    "deductible": "silent"
+   }
+  },
+  {
+   "facts": {
+    "worth": "$124,000,000"
+   },
+   "answers": {
+    "deductible": "$50,000"
+   }
+  },
+  {
+   "facts": {
+    "worth": "$200,000,000"
+   },
+   "answers": {
+    "deductible": "$200,000"
+   }
+  }
+ ],
+ "repair": "$200,000,000 for $200,000.",
+ "sources": [
+  {
+   "file": "usc-20-974.txt",
+   "cite": "20 USC 974",
+   "url": "https://uscode.house.gov/us/usc/t20/s974/",
+   "pieces": [
+    [
+     "(d) Deductible limit",
+     "(8) $500,000,000 or more"
+    ]
+   ]
+  }
+ ],
+ "practice": "A footnote in the Code says that it probably should be $200,000,000."
+}

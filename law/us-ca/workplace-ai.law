@@ -1,0 +1,122 @@
+law ca_workplace_ai "Artificial intelligence and surveillance at work" of "California, United States".
+uses company.
+
+-- Three acts of 2026: SB 947 (automated decisions, operative July 1, 2027), AB 1883 (emotions and brain data) and AB 1331
+-- (surveillance in bathrooms), both in force from January 1, 2027.
+
+source ads "Labor Code, sections 1520 to 1526.7 (SB 947)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=1522." file "sources/us-ca/labor-1520.txt".
+source watch "Labor Code, sections 1560 to 1583 (AB 1331 and AB 1883)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=1561." file "sources/us-ca/labor-1560.txt".
+
+fact discipline "the decision disciplines or dismisses an employee" or "the decision does not discipline or dismiss anybody" : yes or no, ask "Is it a decision to discipline or dismiss an employee? Hiring, promotion, pay or the assignment of work: no.".
+fact reliance "the weight of the software's output in the decision" : one of "none" or "one thing among others" or "the main basis" or "the only basis", ask "How much did the decision rest on a score, ranking, classification or recommendation by software? A calculator, spreadsheet or database that only holds facts: none.".
+fact human_check "a person checked the decision against evaluations, files, work or other information" or "no person checked the decision against other information" : yes or no, ask "Did a person check the output against the data behind it or other information, such as evaluations, the personnel file, the work itself, peer reviews or witnesses?".
+fact borne_out "that person found the output to be accurate and complete" or "that person could not confirm the output" : yes or no, ask "Did that person confirm that the output was accurate, complete and not misleading?".
+fact notice_given "the employee got a separate written notice with the decision, saying that software was the main basis, that a person confirmed it, whom to ask and that retaliation is forbidden" or "the employee got no such written notice with the decision" : yes or no, ask "Did the employee get, together with the decision, a separate written notice in plain words that software was the main basis, that a human confirmed it, whom to contact also to see their own data, and that retaliation is forbidden?".
+fact data_asked "the employee asked for a description of the data used" or "the employee did not ask for a description of the data used" : yes or no, ask "Did the employee ask which of their data the software used?".
+fact data_described "the employer described the employee's own data that the software used" or "the employer did not describe the employee's own data that the software used" : yes or no, ask "Did the employer give a meaningful description of the employee's own data that the software used?".
+fact infers_status "software is used to infer race, sex, age, disability or another protected status" or "software is not used to infer a protected status" : yes or no, ask "Is software used to infer an employee's race, religion, national origin, sex, gender, sexual orientation, marital status, age, disability, medical condition or other status that the Fair Employment and Housing Act protects?".
+fact predicts_rights "software is used to predict and punish the use of legal rights" or "software is not used to predict and punish the use of legal rights" : yes or no, ask "Is software used to predict who will use their legal rights (organizing, complaints, leave), and to act against them?".
+fact waived "a union agreement clearly waives the rules on automated decisions and protects against management by algorithm" or "no union agreement waives the rules on automated decisions" : yes or no, ask "Is there a union contract that clearly and explicitly waives these rules, sets pay and conditions, and gives protection from management by algorithm? All three are needed.".
+fact defense "a federal law or contract for aircraft, defense or space makes the use reasonably necessary" or "no federal law or contract for aircraft, defense or space makes the use necessary" : yes or no, ask "Is the use required by, or reasonably necessary under, a federal law or a binding federal contract about developing aircraft, or products or services for national security, military, space or defense?".
+fact reads_emotions "a tool with artificial intelligence recognizes or predicts employees' emotions" or "no tool with artificial intelligence recognizes or predicts employees' emotions" : yes or no, ask "Does the company use an AI tool on employees that recognizes, infers or predicts how they feel?".
+fact for_safety "the tool is used to ensure safety" or "the tool is not used to ensure safety" : yes or no, ask "Is that tool used to ensure safety (for example, to see that a machine operator is in distress)?".
+fact reads_brains "a tool with artificial intelligence collects data from employees' brains or nerves" or "no tool with artificial intelligence collects data from employees' brains or nerves" : yes or no, ask "Does the company use an AI tool on employees that collects neural data (measurements of brain or nerve activity)?".
+fact bathroom_watch "employees are monitored in a bathroom at work" or "employees are not monitored in a bathroom at work" : yes or no, ask "Does any camera, microphone, tracker or other tool monitor employees inside a bathroom at work? No for: a check only of who goes in and out; a device that the employee brings along by choice; a required badge or alarm without sound, video or AI; smoke detectors.".
+fact court_order "a court ordered it" or "no court ordered it" : yes or no, ask "Is that monitoring directed by a court order?".
+fact violations "the number of violations" : count, ask "How many violations were there (for example, how many decisions)?".
+usually "no union agreement waives the rules on automated decisions": not waived.
+usually "no federal law or contract for aircraft, defense or space makes the use necessary": not defense.
+usually "no court ordered the monitoring": not court_order.
+
+define in_force "the rules on automated decisions apply on this day" or "the rules on automated decisions do not apply to this" : yes or no.
+  §1526.7 of ads "This part shall become operative on July 1, 2027."
+    yes if on_day on_or_after 2027-07-01.
+  §1526.5 of ads "The provisions of this part shall not apply to parties covered by a collective bargaining agreement if the agreement explicitly waives this part in clear and unambiguous terms"
+    despite §1526.7: no if waived.
+  §1526.6 of ads "This part shall not apply to the use of an automated decision system to the extent that use of the system is required by, or reasonably necessary to comply with, a federal statute"
+    despite §1526.7: no if defense.
+  otherwise no.
+
+define mainly_software "software is the main or only basis of the decision" or "software is not the main basis of the decision" : yes or no.
+  §1522(b)(2) of ads "If an employer primarily relies upon an ADS output to make a"
+    yes if discipline and (reliance is "the main basis" or reliance is "the only basis").
+  otherwise no.
+
+duty not_alone "the employer must not let software alone discipline or dismiss" or "the rule against decisions by software alone does not apply"
+  must not be done: reliance is "the only basis".
+  §1522(b)(1) of ads "An employer shall not rely solely on an ADS when making a disciplinary or termination decision."
+    yes if in_force and discipline.
+  otherwise no.
+
+duty corroborate "a person must confirm the decision with other information" or "no person has to confirm the decision"
+  must be done: human_check and borne_out.
+  §1522(b)(2) of ads "the employer shall direct a human to corroborate the decision using data that was collected or used to produce the ADS output or other relevant corroborating or supporting information"
+    yes if in_force and mainly_software.
+  §1522(c) of ads "or the human reviewer has concluded that the ADS output is inaccurate, incomplete, or misleading, the employer shall not use the ADS output to"
+    yes if in_force and discipline and reliance is not "none" and human_check and not borne_out.
+  otherwise no.
+
+duty tell_employee "the employer must tell the employee in writing that software was the main basis" or "the employer need not tell the employee about software"
+  must be done: notice_given.
+  §1524(a) of ads "shall provide the affected employee with a written postuse notice at the time the employer informs the"
+    yes if in_force and mainly_software.
+  otherwise no.
+
+duty describe_data "the employer must describe the employee's data that the software used" or "the employer need not describe any data now"
+  must be done: data_described.
+  §1522(d) of ads "An employee shall have the right to request, and an employer shall provide, a meaningful, objective description of"
+    yes if in_force and mainly_software and data_asked.
+  otherwise no.
+
+duty not_infer_status "the employer must not use software to infer a protected status" or "the rules on automated decisions do not forbid this inference yet"
+  must not be done: infers_status.
+  §1522(a)(2) of ads "Infer an employee’s protected status under Section 12940 of the Government Code."
+    yes if in_force.
+  otherwise no.
+
+duty not_predict_rights "the employer must not use software to predict and punish the use of legal rights" or "the rules on automated decisions do not forbid this prediction yet"
+  must not be done: predicts_rights.
+  §1522(a)(3) of ads "Predict and take adverse action against a worker for exercising their legal rights"
+    yes if in_force.
+  otherwise no.
+
+duty no_emotions "the employer must not use artificial intelligence to read emotions or brain data of employees" or "the ban on reading emotions and brain data does not apply"
+  must not be done: reads_emotions or reads_brains.
+  §1581(a) of watch "An employer shall not use a workplace surveillance tool that uses artificial intelligence on employees for either of the following:"
+    yes if on_day on_or_after 2027-01-01.
+  §1581(b) of watch "This section does not prohibit an employer from using a workplace surveillance tool to ensure safety"
+    despite §1581(a): no if for_safety.
+  §1583(a) of watch "This part does not prohibit the use of a workplace surveillance tool by an employer relating to any of the following:"
+    despite §1581(a): no if defense.
+  otherwise no.
+
+duty no_bathroom "the employer must not monitor employees in a bathroom" or "the ban on monitoring in bathrooms does not apply"
+  must not be done: bathroom_watch.
+  §1561(a) of watch "Unless directed by a court order, an employer shall not use a workplace surveillance tool to monitor or surveil employees in a bathroom located in the workplace."
+    yes if on_day on_or_after 2027-01-01 and not court_order.
+  §1565(a) of watch "This part does not prohibit the use of a workplace surveillance tool by an employer relating to either of the following:"
+    despite §1561(a): no if defense.
+  otherwise no.
+
+define ads_fine "the civil penalty for breaking the rules on automated decisions" : money.
+  §1526.1(e) of ads "An employer who violates this part shall be subject to a civil penalty of five hundred dollars ($500) per violation."
+    is [$500 * violations] if breach of not_alone or breach of corroborate or breach of tell_employee or breach of describe_data or breach of not_infer_status or breach of not_predict_rights.
+  otherwise is $0.
+
+claim still_legal "Until June 30, 2027 these rules do not stop software alone from dismissing somebody" :
+  when on_day on_or_before 2027-06-30, then not breach of not_alone.
+claim rubber_stamp "A person who signs off without looking at anything else does not make the dismissal lawful" :
+  when on_day on_or_after 2027-07-01 and discipline and reliance is "the main basis" and not human_check and not waived and not defense, then breach of corroborate.
+claim hiring_free "The rules on automated decisions say nothing about hiring by software" :
+  when not discipline and not infers_status and not predicts_rights, then ads_fine = $0.
+
+question "Can software fire me?" answers not_alone, corroborate, tell_employee.
+question "Our performance tool flags people for dismissal: what must we do?" answers corroborate, tell_employee, describe_data, ads_fine.
+question "Can my employer use AI to read my mood?" answers no_emotions.
+
+omits "Use of software to break other labor, safety or civil rights laws (section 1522(a)(1)), which depends on those laws; how the notice must be worded; what counts as an automated decision system".
+omits "Orders of the Labor Commissioner, civil actions, punitive damages and lawyers' fees; the fines of up to $500 for each violation of the surveillance rules; retaliation (section 1526)".
+omits "The federal exception covers only the operations that need it".
+omits "Rules on automated decisions of the Civil Rights Council (discrimination) and of the California Privacy Protection Agency (privacy), which apply as well".
+omits "How far the sentence on safety in section 1581(b) reaches is open: it may cover only tools that do not read emotions at all".
+omits "The right to leave devices outside the bathroom (section 1561(b)), and the older rule on recording in restrooms and changing rooms (section 435)".

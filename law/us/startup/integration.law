@@ -1,0 +1,74 @@
+law two_rounds "Two rounds close in time: integration under Rule 152" of "United States".
+
+source r152 "17 CFR § 230.152: integration" url "https://www.ecfr.gov/current/title-17/section-230.152" file "sources/us/startup/cfr-17-230.152.txt".
+
+fact first_kind "the kind of the first round" : one of "a round that may not be offered in public, such as Rule 506(b)" or "a round that may be offered in public, such as Rule 506(c) or Regulation Crowdfunding" or "grants to the team under Rule 701 or an employee plan, or sales abroad under Regulation S", ask "What kind of round was the first? (Not in public: Rule 506(b), section 4(a)(2), as a rule Rule 504. In public: Rule 506(c), Regulation A, Regulation Crowdfunding, Rule 147A.)".
+fact second_kind "the kind of the second round" : one of "a round that may not be offered in public, such as Rule 506(b)" or "a round that may be offered in public, such as Rule 506(c) or Regulation Crowdfunding" or "a registered offering, such as an IPO" or "grants to the team under Rule 701 or an employee plan, or sales abroad under Regulation S", ask "What kind of round is the second? (Not in public: Rule 506(b), section 4(a)(2), as a rule Rule 504. In public: Rule 506(c), Regulation A, Regulation Crowdfunding, Rule 147A.)".
+fact first_ended "the date on which the first round ended" : date, ask "On which date did the first round end: the day on which all its money was bound or the day on which the company stopped making offers, whichever is later? (With Regulation Crowdfunding: the deadline of the offering.)".
+fact second_began "the date on which the second round began" : date, ask "On which date was the first offer made in the second round? (With Regulation A or Crowdfunding: the first post that tests interest, or the public filing if that came first. For an IPO: the first filing of the registration statement.)".
+fact first_over "the first round had ended before the second began" or "the first round was still open when the second began" : yes or no, ask "Was the first round over before the second began?".
+given "The dates fit": (first_over and first_ended on_or_before second_began) or (not first_over and first_ended on_or_after second_began).
+fact no_buyer_from_public "no buyer in the round without public offers came through a public offer, or each was known to the company before that round" or "some buyer in the round without public offers came through a public offer and was not known before" : yes or no, ask "For every buyer in the round that may not be offered in public (the second one, if neither may): did the company either not reach them through a public offer, or already have a real relationship with them before that round began?".
+fact each_stands "each round meets all the conditions of an exemption by itself" or "one of the rounds does not meet the conditions of an exemption by itself" : yes or no, ask "Looking at each round alone, does each one meet every condition of its exemption?".
+fact scheme "the split is part of a plan to get around registration" or "the split is not a plan to get around registration" : yes or no, ask "Were the rounds split up as part of a plan to avoid registering with the SEC?".
+fact first_public_professional "the first round was offered in public but sold only to large institutions" or "the first round was not of the kind that is sold only to large institutions" : yes or no, ask "Was the first round one with public offers that was sold only to qualified institutional buyers and institutional accredited investors?".
+usually "the first round was not of the kind that is sold only to large institutions": not first_public_professional.
+
+define gap "the time between the two rounds" : days.
+  §152(b)(1)(gap) of r152 "more than 30 calendar days after the termination or completion of any other offering"
+    is [second_began - first_ended] if first_over.
+  otherwise is 0 days.
+
+define thirty_over "the first day on which more than thirty days have passed" : date.
+  §152(b)(1)(first-day) of r152 "more than 30 calendar days"
+    is [first_ended + 31 days] always.
+
+define needs_look "the buyers of the round without public offers must be looked at one by one" or "no buyers must be looked at one by one" : yes or no.
+  §152(b)(1)(proviso) of r152 "for an exempt offering for which general solicitation is not permitted that follows by 30 calendar days or more an offering that allows general solicitation, the provisions of § 230.152(a)(1) shall apply"
+    yes if first_kind is "a round that may be offered in public, such as Rule 506(c) or Regulation Crowdfunding" and second_kind is "a round that may not be offered in public, such as Rule 506(b)" and gap >= 30 days.
+  §152(a)(1) of r152 "For an exempt offering prohibiting general solicitation, the issuer must have a reasonable belief, based on the facts and circumstances, with respect to each purchaser in the exempt offering prohibiting general solicitation"
+    yes if second_kind is "a round that may not be offered in public, such as Rule 506(b)" and first_kind is not "grants to the team under Rule 701 or an employee plan, or sales abroad under Regulation S" and gap <= 30 days.
+  §152(a)(1)(first) of r152 "with respect to each purchaser in the exempt offering prohibiting general solicitation"
+    yes if first_kind is "a round that may not be offered in public, such as Rule 506(b)" and not first_over and second_kind is not "grants to the team under Rule 701 or an employee plan, or sales abroad under Regulation S".
+  otherwise no.
+
+define safe_harbor "a safe harbor keeps the two rounds apart" or "no safe harbor keeps the two rounds apart" : yes or no.
+  §152(b)(1) of r152 "Any offering made more than 30 calendar days before the commencement of any other offering, or more than 30 calendar days after the termination or completion of any other offering, will not be integrated with such other offering"
+    yes if gap > 30 days and (not needs_look or no_buyer_from_public).
+  §152(b)(2) of r152 "Offers and sales made in compliance with § 230.701, pursuant to an employee benefit plan, or in compliance with §§ 230.901 through 230.905 (Regulation S) will not be integrated with other offerings"
+    yes if first_kind is "grants to the team under Rule 701 or an employee plan, or sales abroad under Regulation S" or second_kind is "grants to the team under Rule 701 or an employee plan, or sales abroad under Regulation S".
+  §152(b)(3)(i) of r152 "A terminated or completed offering for which general solicitation is not permitted"
+    yes if second_kind is "a registered offering, such as an IPO" and first_over and first_kind is "a round that may not be offered in public, such as Rule 506(b)".
+  §152(b)(3)(ii) of r152 "A terminated or completed offering for which general solicitation is permitted made only to qualified institutional buyers and institutional accredited investors"
+    yes if second_kind is "a registered offering, such as an IPO" and first_over and first_public_professional.
+  §152(b)(4) of r152 "Offers and sales made in reliance on an exemption for which general solicitation is permitted will not be integrated if made subsequent to any terminated or completed offering"
+    yes if second_kind is "a round that may be offered in public, such as Rule 506(c) or Regulation Crowdfunding" and first_over.
+  §152(intro) of r152 "is part of a plan or scheme to evade the registration requirements of the Act"
+    despite §152(b)(1), §152(b)(2), §152(b)(3)(i), §152(b)(3)(ii), §152(b)(4): no if scheme.
+  otherwise no.
+
+define apart "the two rounds are looked at separately" or "the two rounds may be looked at as one" : yes or no.
+  §152(b) of r152 "No integration analysis under paragraph (a) of this section is required, if any of the following non-exclusive safe harbors apply"
+    yes if safe_harbor.
+  §152(a) of r152 "offers and sales will not be integrated if, based on the particular facts and circumstances, the issuer can establish that each offering either complies with the registration requirements of the Act, or that an exemption from registration is available for the particular offering"
+    yes if each_stands and not scheme and (not needs_look or no_buyer_from_public).
+  otherwise no.
+
+claim thirty_one_days "Waiting 31 days always keeps two rounds apart" :
+  when gap >= 31 days, then safe_harbor.
+claim thirty_days "Waiting 30 days is enough" :
+  when gap = 30 days and not scheme and no_buyer_from_public, then safe_harbor.
+claim public_after_quiet "A public round for accredited investors can open the day after a quiet round has ended" :
+  when first_over and second_kind is "a round that may be offered in public, such as Rule 506(c) or Regulation Crowdfunding" and not scheme, then apart.
+claim quiet_after_public "A quiet round can open the day after a public round has ended" :
+  when first_over and first_kind is "a round that may be offered in public, such as Rule 506(c) or Regulation Crowdfunding" and not scheme, then apart.
+claim team_grants "Option grants to the team never merge with a financing round" :
+  when second_kind is "grants to the team under Rule 701 or an employee plan, or sales abroad under Regulation S" and not scheme, then apart.
+
+question "We closed a round and want to raise again. Do the two count as one?" answers apart, safe_harbor.
+question "Can we post publicly now that our quiet round is closed?" answers apart.
+question "How long must we wait between rounds?" answers thirty_over, gap, safe_harbor.
+
+omits "The dates on which each kind of offering counts as begun or ended, which § 230.152(c) and (d) describe".
+omits "Two public rounds at the same time, where the material of one can be an offer in the other".
+omits "Whether the limit of 35 buyers without accreditation is kept, which counts all quiet rounds of 90 days together even when they are looked at separately (see private_round)".

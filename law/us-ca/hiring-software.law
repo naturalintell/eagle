@@ -1,0 +1,75 @@
+law ca_hiring "Software in hiring and promotion in California" of "California, United States".
+uses hiring_software, ca_privacy.
+
+-- Two agencies: the Civil Rights Council (discrimination, since October 1, 2025, employers of five or more) and the Privacy
+-- Protection Agency (automated decisions, from January 1, 2027, only companies under the privacy act).
+
+source crd "California Code of Regulations, title 2, sections 11008 to 11079" url "https://calcivilrights.ca.gov/wp-content/uploads/sites/32/2025/06/Final-Text-regulations-automated-employment-decision-systems.pdf" file "sources/us-ca/regs/crd-ads.txt".
+source regs "California Code of Regulations, title 11, sections 7001 and 7200 to 7222" url "https://cppa.ca.gov/regulations/" file "sources/us-ca/regs/ccpa-regs.txt".
+
+fact ca_person "the person applies for, or has, a job in California" or "the person has nothing to do with California" : yes or no, ask "Is the job, or the person, in California?".
+fact worse_off "the software puts a protected group at a disadvantage without a business necessity" or "the software puts no protected group at a disadvantage, or a business necessity justifies it" : yes or no, ask "Does the software put people at a disadvantage by race, color, ancestry, national origin, religion, sex, gender, sexual orientation, pregnancy, marital status, disability, medical condition, age from 40 or another protected class, also through something closely tied to one of these such as an accent, without a business necessity that no milder tool would serve?".
+fact ca_kept "the applications, scores and other data are kept for four years" or "the applications, scores and other data are not kept for four years" : yes or no, ask "Are applications, selection criteria, scores and the software's other data (also data used to adapt it) kept for four years from the record or the decision, whichever is later?".
+fact only_ability "the software only assesses in hiring who can do the job, or only assigns work or sets pay, and it works without discrimination" or "the software is used for more than the ability to do the job in hiring or the assignment of work and pay, or does not work, or discriminates" : yes or no, ask "Is the software used only to assess whether applicants can do the job (hiring, not promotion), or only to assign work or set pay; and does it work for that, without unlawful discrimination? Promotion, demotion, suspension or dismissal: no.".
+fact appeal "the person can appeal to a human who can change the decision" or "the person cannot appeal to a human who can change the decision" : yes or no, ask "Can the person easily appeal the decision to a human who understands the software, looks at what the person submits and has the power to change it?".
+fact opt_out "the person can opt out of the software" or "the person cannot opt out of the software" : yes or no, ask "Can the person ask for a decision without the software, in at least two ways (for a company that works online: one of them a form linked in the notice)?".
+
+define fair_employment "the State's civil rights rules on such software apply" or "the State's civil rights rules on such software do not apply" : yes or no.
+  §11008(e) of crd "Any person or individual engaged in any business or enterprise regularly employing five or more individuals"
+    yes if ca_person and (scores_people or judges_staff) and employees >= 5 and on_day on_or_after 2025-10-01.
+  otherwise no.
+
+define admt "the software decides in place of a human" or "the software does not decide in place of a human" : yes or no.
+  §7001(e) of regs "uses computation to replace human decisionmaking or substantially replace human decisionmaking"
+    yes if (scores_people or judges_staff) and not real_review.
+  otherwise no.
+
+define admt_rules "the privacy agency's rules on automated decisions apply" or "the privacy agency's rules on automated decisions do not apply" : yes or no.
+  §7200(a) of regs "A business that uses ADMT to make a significant decision concerning a consumer must comply with the requirements of this Article."
+    yes if ccpa_business and ca_person and admt and on_day on_or_after 2027-01-01.
+  otherwise no.
+
+duty ca_no_bias "the employer must not use software that discriminates" or "the rule on discrimination by software does not apply"
+  must not be done: worse_off.
+  §11009(f) of crd "It is unlawful for an employer or other covered entity to use an automated-decision system or selection criteria (including a qualification standard, employment test, or proxy) that discriminates against an applicant or employee"
+    yes if fair_employment.
+  otherwise no.
+
+duty ca_keep "the employer must keep the software's data for four years" or "the rule on records does not apply"
+  must be done: ca_kept.
+  §11013(c) of crd "shall be preserved by the employer or other covered entity for a period of four years from the date of the making of the record"
+    yes if fair_employment.
+  otherwise no.
+
+duty ca_pre_use "the company must give notice before the use, with the right to opt out and to ask how it works" or "California asks for no notice before the use"
+  must be done: told_before.
+  §7220(a) of regs "must provide consumers with a Pre-use Notice"
+    yes if admt_rules.
+  otherwise no.
+
+duty ca_opt_out "the company must let the person opt out of the software" or "the company need not let the person opt out"
+  must be done: opt_out.
+  §7221(a) of regs "A business must provide consumers with the ability to opt-out of the use of ADMT to make a significant decision concerning the consumer"
+    yes if admt_rules.
+  §7221(b)(1) of regs "The business provides the consumer with a method to appeal the decision to a human reviewer who has the authority to overturn the decision."
+    despite §7221(a): no if appeal.
+  §7221(b)(2) of regs "For admission, acceptance, or hiring decisions as set forth in section 7001"
+    despite §7221(a): no if only_ability.
+  §7221(b)(3) of regs "For allocation/assignment of work and compensation decisions as set forth in section 7001"
+    despite §7221(a): no if only_ability.
+  otherwise no.
+
+claim review_frees "A real look by a person takes the company out of the privacy agency's rules on automated decisions, but not out of the civil rights rules" :
+  when real_review and ca_person and scores_people and employees >= 5 and on_day on_or_after 2027-01-01, then not admt_rules and fair_employment.
+claim five_people "A startup of five that ranks applicants with software must keep the scores for four years, although it owes no notice" :
+  when employees = 5 and ca_person and scores_people and revenue = $0 and traded = 0 and trade_percent = 0 and on_day on_or_after 2027-01-01, then ca_keep and not ca_pre_use.
+
+claim pay_software "Software that only sets pay or assigns work, and works without discrimination, needs a notice but no way to opt out" :
+  when admt_rules and judges_staff and only_ability, then ca_pre_use and not ca_opt_out.
+
+question "May we use AI to screen applicants in California?" answers fair_employment, ca_no_bias, ca_keep, admt_rules, ca_pre_use, ca_opt_out.
+
+omits "Discrimination is a judgement: disparate treatment or disparate impact, the employer's defense, less discriminatory alternatives. Tests against bias, or their absence, are evidence (section 11009(f))".
+omits "What the notice must say; two ways to opt out, with an end within 15 business days; what the company must answer to a request about the software (section 7222); a written risk assessment (the law ca_privacy_audits)".
+omits "Accommodation of disabilities in tests by software; vendors as agents of the employer; criminal records (in San Francisco the law sf_fair_chance)".
+omits "The words come from the text layer of an earlier version of the civil rights rules, compared with the scan of the final text".

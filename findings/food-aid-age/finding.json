@@ -1,0 +1,72 @@
+{
+ "rank": 16,
+ "provisions": [
+  [
+   "7 U.S.C. § 2015(o)(3)(A)",
+   "https://uscode.house.gov/us/usc/t7/s2015/"
+  ],
+  [
+   "7 CFR § 273.24(c)(1)",
+   "https://www.ecfr.gov/current/title-7/section-273.24"
+  ]
+ ],
+ "kind": "stale",
+ "says": "The statute asks people up to 64 to work for their food aid; the regulation still lets everybody off from 55 on.",
+ "fault": [
+  "conflict limited §2015(o)(3)(A)(others) and §273.24(c)(1)"
+ ],
+ "who": "People aged 55 to 64 without children under 14 who receive food aid.",
+ "outside": "age >= 55 and age < 65",
+ "cases": [
+  {
+   "facts": {
+    "age": "57"
+   },
+   "answers": {
+    "limited": "contradiction"
+   }
+  },
+  {
+   "facts": {
+    "age": "54"
+   },
+   "answers": {
+    "limited": "yes"
+   }
+  },
+  {
+   "facts": {
+    "age": "66"
+   },
+   "answers": {
+    "limited": "no"
+   }
+  }
+ ],
+ "repair": "In the regulation, “65 years of age or older”, as proposed; the exemption in § 273.24(c)(5), which lets people off from 60 on, needs the same change.",
+ "sources": [
+  {
+   "file": "usc-7-2015.txt",
+   "cite": "7 USC 2015",
+   "url": "https://uscode.house.gov/us/usc/t7/s2015/",
+   "pieces": [
+    [
+     "(3) Exceptions Paragraph (2) shall not apply",
+     "(A) under 18, or over 65"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-7-273.24.txt",
+   "cite": "7 CFR 273.24",
+   "url": "https://www.ecfr.gov/current/title-7/section-273.24",
+   "pieces": [
+    [
+     "(c) Exceptions. The time limit",
+     "(1) Under 18 or 55"
+    ]
+   ]
+  }
+ ],
+ "practice": "The Department of Agriculture told the States to follow the statute, and proposed in November 2026 to write “65 years of age or older” ([91 FR 72439](https://www.federalregister.gov/documents/2026/11/10/2026-22944/modification-to-work-requirements-for-able-bodied-adults)). The regulation in force is unchanged."
+}

@@ -1,0 +1,73 @@
+{
+ "rank": 1,
+ "provisions": [
+  [
+   "33 U.S.C. § 1321(b)(7)(D)",
+   "https://uscode.house.gov/us/usc/t33/s1321/"
+  ],
+  [
+   "40 CFR § 19.4",
+   "https://www.ecfr.gov/current/title-40/section-19.4"
+  ]
+ ],
+ "kind": "impossible",
+ "says": "For a small oil spill caused by gross negligence or willful misconduct the law sets a lowest penalty that is higher than the highest one: at least $236,451, and at most $7,093 for each barrel, which is less for 33 barrels or fewer.",
+ "fault": [
+  "claim adjusted is false",
+  "claim statute is false"
+ ],
+ "who": "The owner or operator of a ship or plant that spills up to 33 barrels of oil (1,386 gallons), and the court that has to set the penalty.",
+ "outside": "barrels <= 33",
+ "cases": [
+  {
+   "facts": {
+    "barrels": "10"
+   },
+   "answers": {
+    "least_now": "$236,451",
+    "most_now": "$70,930",
+    "least": "$100,000",
+    "most": "$30,000"
+   }
+  },
+  {
+   "facts": {
+    "barrels": "34"
+   },
+   "answers": {
+    "most_now": "$241,162",
+    "most": "$102,000"
+   }
+  }
+ ],
+ "repair": "Say that the highest penalty is the greater of the two amounts.",
+ "sources": [
+  {
+   "file": "usc-33-1321.txt",
+   "cite": "33 USC 1321",
+   "url": "https://uscode.house.gov/us/usc/t33/s1321/",
+   "pieces": [
+    [
+     "(D) Gross negligence",
+     "(D) Gross negligence"
+    ],
+    [
+     "(8) Determination of amount",
+     "(8) Determination of amount"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-40-19.4.txt",
+   "cite": "40 CFR 19.4",
+   "url": "https://www.ecfr.gov/current/title-40/section-19.4",
+   "pieces": [
+    [
+     "33 U.S.C. 1321(b)(7)(D) | CWA | 236,451/7,093",
+     "33 U.S.C. 1321(b)(7)(D) | CWA | 236,451/7,093"
+    ]
+   ]
+  }
+ ],
+ "practice": "The Coast Guard's own table, 33 CFR 27.3, lists the $236,451 as the lowest penalty too."
+}

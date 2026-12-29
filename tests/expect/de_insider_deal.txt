@@ -1,0 +1,3 @@
+false one_of_two  # In a buyout by a controlling holder, a clean committee alone is enough
+false committee_of_one  # A committee of one clean director is enough for a deal with a controlling holder
+false small_board  # On a board of founders with one outside director, that director's vote is enough

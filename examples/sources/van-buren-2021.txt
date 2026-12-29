@@ -1,0 +1,8 @@
+URL: https://www.supremecourt.gov/opinions/20pdf/19-783_k53l.pdf
+Case: Van Buren v. United States, 593 U.S. 374 (2021), decided June 3, 2021
+Retrieved: 2026-12-27
+Note: extracts from the official text; words that were divided at the end of a line are joined.
+
+This provision covers those who obtain information from particular areas in the computer—such as files, folders, or databases—to which their computer access does not extend. It does not cover those who, like Van Buren, have improper motives for obtaining information that is otherwise available to them.
+
+In sum, an individual “exceeds authorized access” when he accesses a computer with authorization but then obtains information located in particular areas of the computer— such as files, folders, or databases—that are off limits to him.

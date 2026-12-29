@@ -1,0 +1,9 @@
+29 CFR 1915.12  § 1915.12 Precautions and the order of testing before entering confined and enclosed spaces and other dangerous atmospheres.
+https://www.ecfr.gov/current/title-29/section-1915.12
+Electronic Code of Federal Regulations, title 29, as amended through Dec. 9, 2026 (bulk file of 14 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-29/ECFR-title29.xml)
+Retrieved 2026-12-27
+
+[...]
+(2) If the space to be entered contains an oxygen deficient atmosphere, the space shall be labeled “Not Safe for Workers” or, if oxygen-enriched, “Not Safe for Workers—Not Safe for Hot Work.” If an oxygen-deficient or oxygen-enriched atmosphere is found, ventilation shall be provided at volumes and flow rates sufficient to ensure that the oxygen content is maintained at or above 19.5 percent and below 22.0 percent by volume. The warning label may be removed when the oxygen content is equal to or greater than 19.5 and less than 22.0 percent by volume.
+(3) An employee may not enter a space where the oxygen content, by volume, is below 19.5 percent or above 22.0 percent. Exception: An employee may enter for emergency rescue or for a short duration for installation of ventilation equipment necessary to start work in the space provided:
+[...]

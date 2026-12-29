@@ -1,0 +1,94 @@
+law sf_growing_company "What a growing company in San Francisco has to have in place" of "San Francisco, California, United States".
+uses sf_health_care, ca_generative_ai, ca_privacy, ca_frontier.
+
+-- One duty for each line that a growing company crosses, so that a plan with dates shows which hire or which million of revenue
+-- brings what. The rules themselves are in their own files.
+
+source fair "Government Code, section 12952 (Fair Chance Act)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=12952." file "sources/us-ca/gov-12952.txt".
+source cfra "Government Code, section 12945.2 (California Family Rights Act)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=12945.2." file "sources/us-ca/gov-12945.2.txt".
+source pay "Labor Code, section 432.3" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=432.3." file "sources/us-ca/labor-432.3.txt".
+source hcso "San Francisco Labor and Employment Code, Article 21" url "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_laboremployment/0-0-0-774" file "sources/us-ca-sf/health-care-security.txt".
+source ff "San Francisco Labor and Employment Code, Article 32" url "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_laboremployment/0-0-0-1064" file "sources/us-ca-sf/family-friendly.txt".
+source ccpa "Civil Code, section 1798.130" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.130." file "sources/us-ca/civ-1798.100.txt".
+source report "Government Code, section 12999" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=12999." file "sources/us-ca/gov-12999.txt".
+source phel "San Francisco Labor and Employment Code, Article 13" url "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_laboremployment/0-0-0-454" file "sources/us-ca-sf/public-health-emergency-leave.txt".
+
+fact late_checks "criminal records are looked at only after a conditional offer" or "criminal records are looked at before a conditional offer" : yes or no, ask "Do recruiters look at criminal records only after a conditional offer?".
+fact leave_policy "the company holds jobs open for 12 weeks of family and medical leave" or "the company does not hold jobs open for family and medical leave" : yes or no, ask "Does the company hold a job open for up to 12 weeks of family or medical leave?".
+fact ranges_shown "every job posting shows the pay range" or "not every job posting shows the pay range" : yes or no, ask "Does every job posting show the pay range, also those through recruiters and job sites?".
+fact care_program "the company spends the required amount on health care for everybody in the City" or "the company does not spend the required amount on health care for everybody in the City" : yes or no, ask "Does the company spend at least the City's hourly rate on health care for each employee who works 8 or more hours a week in the City and was hired 90 or more days ago?".
+fact flex_policy "the company answers requests for flexible work within 21 days" or "the company has no way to answer requests for flexible work within 21 days" : yes or no, ask "Does the company answer caregivers' requests for flexible work in writing within 21 days?".
+fact pay_data "the company files the State's yearly pay data report" or "the company files no pay data report" : yes or no, ask "Does the company file the pay data report with the State's Civil Rights Department each May?".
+fact emergency_policy "the company grants the City's leave in a public health emergency" or "the company does not grant the City's leave in a public health emergency" : yes or no, ask "Does the company grant paid leave in a public health emergency?".
+fact requests_ready "the company can answer requests about personal data within 45 days" or "the company cannot answer requests about personal data within 45 days" : yes or no, ask "Can the company answer people's requests about their personal data within 45 days?".
+
+given "these rules are read as they stand since 2026": on_day on_or_after 2026-01-01.
+given "everybody works in an average week": weekly_persons = employees.
+
+duty need_late_checks "criminal records may be looked at only after a conditional offer" or "the company is too small for the State's rule on criminal records"
+  must be done: late_checks.
+  §12952(a) of fair "it is an unlawful employment practice for an employer with five or more employees to do any of the following"
+    yes if employees >= 5.
+  otherwise no.
+
+duty need_leave "the company must hold jobs open for family and medical leave" or "the company is too small for the Family Rights Act"
+  must be done: leave_policy.
+  §12945.2(b)(4) of cfra "Any person who directly employs five or more persons to perform services for a wage or salary."
+    yes if employees >= 5.
+  otherwise no.
+
+duty need_ranges "every job posting must show the pay range" or "the company is too small for pay ranges in postings"
+  must be done: ranges_shown.
+  §432.3(c)(3) of pay "An employer with 15 or more employees shall include the pay scale for a position in any job posting."
+    yes if employees >= 15.
+  otherwise no.
+
+duty need_care "the company must spend the City's rate on health care" or "the company is too small for the City's health care rule"
+  must be done: care_program.
+  §21.3(a) of hcso "Covered Employers shall make Required Health Care Expenditures to or on behalf of each Covered Employee each quarter."
+    yes if care_medium or care_large.
+  otherwise no.
+
+duty need_flex "the company must answer requests for flexible work" or "the company is too small for the City's rule on flexible work"
+  must be done: flex_policy.
+  §32.3 of ff "who regularly employs 20 or more employees, regardless of location"
+    yes if employees >= 20.
+  otherwise no.
+
+duty need_pay_data "the company must file the yearly pay data report" or "the company is too small for the pay data report"
+  must be done: pay_data.
+  §12999(a)(1) of report "a private employer that has 100 or more employees shall submit a pay data report to the department covering the prior calendar year"
+    yes if employees >= 100.
+  otherwise no.
+
+duty need_emergency "the company must grant the City's leave in a public health emergency" or "the company is too small for the City's emergency leave"
+  must be done: emergency_policy.
+  §13.2 of phel "working conditions of 100 or more employees worldwide"
+    yes if employees >= 100.
+  otherwise no.
+
+duty need_requests "the company must be able to answer requests about personal data" or "the privacy act does not reach the company"
+  must be done: requests_ready.
+  §1798.130 of ccpa "within 45 days of receiving a verifiable consumer request from the consumer"
+    yes if ccpa_business.
+  otherwise no.
+
+define care_bill "the City's health care spending in a year if everybody works full time in the City" : money.
+  §21.3(a)(year) of hcso "the sum total of Required Health Care Expenditures that a Covered Employer must make for all of its Covered Employees"
+    is [4 * full_house] always.
+
+claim ninety_nine "In 2027, 99 people cost $610,964.64 a year under the City's health care rule" :
+  when on_day on_or_after 2027-01-01 and not nonprofit and weekly_persons = 99, then care_bill = $610,964.64.
+claim hundredth_hire "The hundredth hire raises that to $926,736, by $315,771.36" :
+  when on_day on_or_after 2027-01-01 and not nonprofit and weekly_persons = 100, then care_bill = $926,736.
+claim nineteen "With 19 people the City's rules on health care and flexible work do not apply" :
+  when weekly_persons = 19, then care_bill = $0 and not need_care and not need_flex.
+
+question "Which rules come with our next hires?" answers need_late_checks, need_leave, need_ranges, need_care, need_flex, need_pay_data, need_emergency, care_bill.
+question "What must a growing AI startup in San Francisco have in place?" answers need_late_checks, need_leave, need_ranges, need_care, need_flex, need_pay_data, need_emergency, need_requests, describe_training, mark_content, offer_tool, ca_publish_report, ca_publish_framework, care_bill.
+
+omits "Rules that apply from the first employee: minimum wage, overtime, sick leave, wage statements, reimbursement and many more; federal lines (15, 20, 50 and 100 employees); the State's plant closing act at 75 persons on one site (the law cal_warn)".
+omits "The rule on criminal records does not cover jobs for which a law requires a check (section 12952(d)(4))".
+omits "How each rule counts employees: some count everywhere, some by site or by week, some for a part of the year. This file uses one number for all".
+omits "The yearly bill assumes that everybody is covered, works full time in the City and has no other health care; most companies already spend as much on insurance".
+omits "The City's paid parental leave and its tax rules; the emergency leave is due only while an emergency lasts, and not for every nonprofit".

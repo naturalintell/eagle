@@ -1,0 +1,30 @@
+law dealer_capital_50 "Capital that a swap dealer or large broker sets aside for one big counterparty" of "United States".
+source e "17 CFR § 240.15c3-1e: deductions for market and credit risk for certain brokers or dealers" url "https://www.ecfr.gov/current/title-17/section-240.15c3-1e" file "findings/dealer-capital-50/cfr-17-240.15c3-1e.txt".
+source s "17 CFR § 240.18a-1: net capital requirements for security-based swap dealers" url "https://www.ecfr.gov/current/title-17/section-240.18a-1" file "findings/dealer-capital-50/cfr-17-240.18a-1.txt".
+
+fact weight "the credit risk weight of the counterparty" : one of "20 percent" or "50 percent" or "150 percent", ask "Which of the three risk weights does the counterparty have?".
+define risk "the credit risk weight as a number" : percent.
+  §240.18a-1(e)(2)(iii)(F) of s "shall apply a credit risk weight for transactions with a counterparty of either 20 percent, 50 percent, or 150 percent"
+    is 20 percent if weight is "20 percent".
+  §240.15c3-1e(c)(4)(vi) of e "shall apply a credit risk weight for transactions with a counterparty of either 20%, 50%, or 150%"
+    is 50 percent if weight is "50 percent".
+  otherwise is 150 percent.
+
+define dealer "the share of the excess exposure that a swap dealer deducts" : percent.
+  §240.18a-1(e)(2)(ii)(A) of s "For each counterparty with a credit risk weight of 20 percent or less, 5 percent of the amount of the current exposure"
+    is 5 percent if risk <= 20 percent.
+  §240.18a-1(e)(2)(ii)(B) of s "For each counterparty with a credit risk weight of greater than 20 percent but less than 50 percent, 20 percent of the amount of the current exposure"
+    is 20 percent if risk > 20 percent and risk < 50 percent.
+  §240.18a-1(e)(2)(ii)(C) of s "For each counterparty with a credit risk weight of greater than 50 percent, 50 percent of the amount of the current exposure"
+    is 50 percent if risk > 50 percent.
+  otherwise silent.
+define broker "the share of the excess exposure that a large broker deducts" : percent.
+  §240.15c3-1e(c)(2)(i) of e "For each counterparty with a credit risk weight of 20% or less, 5% of the amount of the current exposure"
+    is 5 percent if risk <= 20 percent.
+  §240.15c3-1e(c)(2)(ii) of e "For each counterparty with a credit risk weight of greater than 20% but less than 50%, 20% of the amount of the current exposure"
+    is 20 percent if risk > 20 percent and risk < 50 percent.
+  §240.15c3-1e(c)(2)(iii) of e "For each counterparty with a credit risk weight of greater than 50%, 50% of the amount of the current exposure"
+    is 50 percent if risk > 50 percent.
+  otherwise silent.
+question "What does the firm deduct?" answers dealer, broker.
+omits "The exposure itself, of which only the part above 5 percent of tentative net capital counts, and the charge on all counterparties together".

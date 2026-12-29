@@ -1,0 +1,2 @@
+false secondaries  # A venture fund may put a quarter of its capital into shares bought from founders and employees
+false credit_line  # A venture fund may use a credit line of 15 percent for half a year

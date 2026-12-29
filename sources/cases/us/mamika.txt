@@ -1,0 +1,10 @@
+Mamika v. Barca
+68 Cal.App.4th 487 (1998)
+Court of Appeal of California, Third Appellate District
+Decided 1998-12-03
+https://static.case.law/cal-app-4th/68/cases/0487-01.json
+
+Passages of the decision that Eagle relies on, word for word.
+
+[rule]
+unpaid wages continue to accrue on a daily basis for up to a 30-day period. Penalties accrue not only on the days that the employee might have worked, but also on nonworkdays.

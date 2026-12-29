@@ -1,0 +1,1 @@
+false no_dev_contractors  # A software company can take on a freelance developer for its product under the ABC test if the developer is free and has other clients

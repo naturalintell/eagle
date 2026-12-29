@@ -1,0 +1,12 @@
+law tribal_claim "When the Department of Transportation must decide a claim of a Tribe, mended" of "United States".
+source rule "49 CFR § 29.919: how long the Self-Governance Official has to issue a decision" url "https://www.ecfr.gov/current/title-49/section-29.919" file "findings/tribal-claim/cfr-49-29.919.txt".
+
+fact claimed "the amount of the claim" : money, ask "How much does the Tribe claim?".
+define sixty "the Department must decide within 60 days or name a date" or "the Department must decide within 60 days only if the Tribe asks for it" : yes or no.
+  §29.919(a) of rule "If the claim is for less than $100,000, the Tribe may request that the Self-Governance Official issue a decision within 60 days of the date of receipt of the claim."
+    no if claimed <= $100,000.
+  §29.919(b) of rule "If the claim is for more than $100,000, the Self-Governance Official must issue a decision within 60 days of the date of receipt of the claim or notify the Tribe of the time within which the Self-Governance Official will issue a decision."
+    yes if claimed > $100,000.
+  otherwise silent.
+question "When must the Department decide?" answers sixty.
+omits "What happens when the Department misses the time, and the Contract Disputes Act, 41 U.S.C. § 7103(f), which has the same two groups with the line at $100,000 or less".

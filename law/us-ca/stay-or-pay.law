@@ -1,0 +1,101 @@
+law ca_stay_or_pay "Stay-or-pay clauses: paying back a bonus or training when you leave" of "California, United States".
+
+-- AB 692 was to apply to contracts made from January 1, 2026. AB 1697 (in force since September 30, 2026) moved that to
+-- January 1, 2027 and made the 2026 version inoperative for the whole of 2026.
+
+source b16608 "Business and Professions Code, section 16608" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=16608." file "sources/us-ca/bpc-16608.txt".
+source l926 "Labor Code, section 926" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=926." file "sources/us-ca/labor-926.txt".
+
+fact made_on "the day on which the contract was made" : date, ask "On what day was the contract with the pay-back clause made?".
+fact pay_on_leaving "the contract makes the worker pay when the work ends" or "the contract does not make the worker pay when the work ends" : yes or no, ask "Does the contract make the worker pay because the job ends: pay back money, a loan that then falls due or is collected again, a fee for quitting, replacement, retraining or visa costs, or damages for lost profit? A debt that is owed whether or not the job ends: no.".
+fact kind "the reason for the payment" : one of "a bonus that is not tied to performance" or "tuition for a transferable degree" or "a state-approved apprenticeship" or "a government loan or grant program" or "a loan for a home" or "paid time off taken before it was earned" or "something else", ask "What would the worker have to pay back? A bonus: money such as a sign-on or retention bonus that does not depend on performance. Tuition: only for a degree from an accredited outside school that is useful elsewhere and not required for the job. An apprenticeship: only one approved by the State's Division of Apprenticeship Standards. A loan for a home: also for renting one. Training, a bootcamp, visa costs, a performance bonus or a fee for quitting: something else.".
+fact separate_paper "the pay-back terms are in an agreement of their own" or "the pay-back terms are in the employment contract" : yes or no, ask "Are the pay-back terms in a document separate from the employment contract (for paid time off: separate, and shown when the worker asked for the time)?".
+fact lawyer_days "the business days that the worker had to ask a lawyer after being told of that right" : count, ask "Was the worker told of the right to ask a lawyer, and how many business days did the employer give for it before signing (0 if not told)? Leave out weekends and holidays; the time offered counts, even if the worker signed sooner.".
+fact charges_interest "interest is charged" or "no interest is charged" : yes or no, ask "Does interest build up on the amount to pay back?".
+fact retention "the period that the worker must stay" : months, ask "How many months must the worker stay, counted from the day the money was received?".
+fact served "the period that the worker stayed after receiving it" : months, ask "How many full months had passed since the money was received when the job ended? A month only begun does not count here, so it is 0 during the first month. To judge a clause before anybody leaves, take the last full month before the amount goes down.".
+fact received "the bonus or tuition that was paid" : money, ask "How much was paid to or for the worker in all (the whole bonus or tuition, not the part still owed)?".
+fact demanded "the amount that the worker must pay back" : money, ask "How much does the contract say must be paid back on that day? Work it out by the contract's own schedule (for example 1/24 less for every month begun, or for every full month).".
+fact may_defer "the worker could choose to get the bonus at the end of the period instead" or "the worker could not choose to get the bonus at the end instead" : yes or no, ask "Could the worker have chosen to receive the bonus only at the end of the period, with nothing to pay back?".
+fact left_by_choice "the worker chose to leave or was dismissed for misconduct" or "the worker was dismissed without misconduct" : yes or no, ask "Did the worker choose to leave, or were they dismissed for misconduct? (no: laid off or dismissed for another reason; to judge a clause before anybody leaves: yes only if it asks for money in these two cases alone)".
+fact even_if_dismissed "the contract demands repayment even after a dismissal without misconduct" or "the contract demands no repayment after a dismissal without misconduct" : yes or no, ask "Does the contract demand the money back even if the worker is dismissed without misconduct?".
+fact condition_of_job "the degree is a condition of the job" or "the degree is not a condition of the job" : yes or no, ask "For tuition: did the employer require the degree for the job?".
+fact stated_amount "the contract states the amount and it is no more than the employer paid" or "the contract does not state the amount or it is more than the employer paid" : yes or no, ask "For tuition: did the contract state the amount to pay back before the worker agreed, and is it no more than what the employer paid?".
+fact advance_hours "the hours of paid time off that must be paid back" : count, ask "Only for paid time off taken before it was earned: how many hours of it must be paid back?".
+fact worker_damage "the actual damage of the worker" : money, ask "What did the clause cost the worker ($0 if nothing yet)?".
+
+given "nobody stays longer than counted": served <= retention.
+
+define in_proportion "what must be paid back is no more than the share of the period that is left" or "more must be paid back than the share of the period that is left" : yes or no.
+  §16608(b)(2)(D)(iii) of b16608 "is prorated based on the remaining term of any retention period"
+    yes if [demanded * number of months in retention] <= [received * number of months in [retention - served]].
+  otherwise no.
+
+define most_back "the most that a contract of 2027 or later may ask back by full months if the period is 6 or 12 or 18 or 24 months" : money.
+  §16608(b)(2)(D)(iii)(6) of b16608 "is prorated based on the remaining term of any retention period"
+    is rounded down 1/6 of [received * number of months in [retention - served]] if retention = 6 months.
+  §16608(b)(2)(D)(iii)(12) of b16608 "is prorated based on the remaining term of any retention period"
+    is rounded down 1/12 of [received * number of months in [retention - served]] if retention = 12 months.
+  §16608(b)(2)(D)(iii)(18) of b16608 "is prorated based on the remaining term of any retention period"
+    is rounded down 1/18 of [received * number of months in [retention - served]] if retention = 18 months.
+  §16608(b)(2)(D)(iii)(24) of b16608 "is prorated based on the remaining term of any retention period"
+    is rounded down 1/24 of [received * number of months in [retention - served]] if retention = 24 months.
+  otherwise silent.
+
+define asked_too_much "the amount that a contract of 2027 or later asks back beyond the most allowed" : money.
+  §16608(b)(2)(D)(iii)(over) of b16608 "is prorated based on the remaining term of any retention period"
+    is greater of [demanded - most_back] and $0 always.
+
+define allowed "one of the exceptions for pay-back clauses applies" or "none of the exceptions for pay-back clauses applies" : yes or no.
+  §16608(b)(2)(A) of b16608 "A contract entered into under any loan repayment assistance program or loan forgiveness program provided by a federal, state, or local governmental agency."
+    yes if kind is "a government loan or grant program".
+  §16608(b)(2)(B) of b16608 "A contract related to the repayment of the cost of tuition for a transferable credential that meets all of the following requirements:"
+    yes if kind is "tuition for a transferable degree" and separate_paper and not condition_of_job and stated_amount and in_proportion and not even_if_dismissed.
+  §16608(b)(2)(C) of b16608 "A contract related to enrollment in an apprenticeship program approved by the Division of Apprenticeship Standards."
+    yes if kind is "a state-approved apprenticeship".
+  §16608(b)(2)(D) of b16608 "A contract for the receipt of a discretionary or unearned monetary payment, including a financial bonus, that is not tied to specific job performance"
+    yes if kind is "a bonus that is not tied to performance" and separate_paper and lawyer_days >= 5 and not charges_interest and in_proportion and retention <= 24 months and may_defer and left_by_choice.
+  §16608(b)(2)(E) of b16608 "A contract related to the lease, financing, or purchase of residential property"
+    yes if kind is "a loan for a home".
+  §16608(b)(2)(G) of b16608 "A repayment obligation arising from voluntary separation of employment related to an advanced payment made by the employer for paid time off in excess of a worker’s accrued paid time off"
+    yes if kind is "paid time off taken before it was earned" and separate_paper and advance_hours <= 40 and not charges_interest and left_by_choice.
+  otherwise no.
+
+duty no_clause "the employer must not put this pay-back clause in the contract" or "the employer may put this pay-back clause in the contract"
+  must not be done: pay_on_leaving.
+  §16608(b)(1) of b16608 "for contracts entered into on or after January 1, 2027, it shall be unlawful to include in any employment contract"
+    yes if made_on on_or_after 2027-01-01 and not allowed.
+  otherwise no.
+
+define clause_void "the pay-back clause is void" or "the pay-back clause is not void under this law" : yes or no.
+  §926(a) of l926 "is void as contrary to public policy only if entered into on or after January 1, 2027"
+    yes if breach of no_clause.
+  otherwise no.
+
+define worker_award "what each worker can claim in court" : money.
+  §926(c) of l926 "shall be liable for actual damages sustained by the worker or workers on whose behalf the case"
+    is greater of worker_damage and $5,000 if breach of no_clause.
+  otherwise is $0.
+
+claim new_years_eve "The same clause is not void under this law when it is signed on December 31, 2026, and void when it is signed on January 1, 2027" :
+  when made_on = 2026-12-31, then not clause_void.
+claim new_years_day "A clause that makes a worker repay training costs is void from January 1, 2027" :
+  when made_on = 2027-01-01 and pay_on_leaving and kind is "something else", then clause_void and worker_award >= $5,000.
+claim laid_off "A worker who is laid off never has to pay back a bonus under a contract of 2027 or later" :
+  when made_on on_or_after 2027-01-01 and pay_on_leaving and kind is "a bonus that is not tied to performance" and not left_by_choice, then clause_void.
+claim three_years "A sign-on bonus with a three-year pay-back period is void from 2027, however fair the other terms are" :
+  when made_on on_or_after 2027-01-01 and pay_on_leaving and kind is "a bonus that is not tied to performance" and retention = 36 months, then clause_void.
+
+claim first_month "Whoever leaves in the first month may be asked for the whole bonus, and after one full month of 24 for no more than 23 of 24 parts" :
+  when kind is "a bonus that is not tied to performance" and retention = 24 months and received = $24,000 and demanded = $24,000, then (served = 0 months and in_proportion) or (served > 0 months and not in_proportion).
+
+question "Do I have to pay back my sign-on bonus if I leave?" answers clause_void, no_clause.
+question "How much of my bonus can they ask back at most?" answers most_back, asked_too_much, in_proportion.
+question "Can we ask for the training costs back when somebody quits?" answers no_clause, worker_award.
+
+omits "The most that may be asked back is worked out here for periods of 6, 12, 18 and 24 months only; for another period multiply the payment by the full months left and divide by the months of the period".
+omits "One further exception: payments by securities and insurance firms to their agents (paragraph (2)(F)); if that is the case, this file is too strict".
+omits "The law asks for a share of the remaining term and does not say whether it is counted in months or in days. This file counts full months, so the whole amount may be asked back during the first month; counted by the day it would be a little less from the first day on. A contract that takes off a part for every month begun asks for less and passes both ways".
+omits "Paid time off counts here only when the worker chose to leave; whether a dismissal for misconduct is enough for it is not settled by the text (paragraph (2)(G) speaks of voluntary separation)".
+omits "The conditions of grants for recruitment (paragraph (2)(A)(ii)); contracts from before 2027, which may still be unlawful under sections 201 to 221 and 2802 of the Labor Code or as unfair competition".
+omits "That tuition repayment may not be accelerated on leaving (paragraph (2)(B)(iv)) is counted here as part of being in proportion".

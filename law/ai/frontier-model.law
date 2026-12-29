@@ -1,0 +1,30 @@
+law frontier_model "Frontier models: the facts that three States ask about" of "United States".
+uses company.
+
+-- California, New York and Illinois use the same two lines, word for word: more than 10^26 operations, and more than $500 million of
+-- revenue of the whole group in the calendar year before.
+
+source sb53 "Business and Professions Code, section 22757.11 (SB 53)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22757.11." file "sources/us-ca/bpc-22757.10.txt".
+
+fact compute "the computing power for training in units of 10^24 operations, fine-tuning included" : count, ask "How much computing power went, or will go, into training your largest model, in units of 10^24 operations, rounded up (10^26 is 100, anything above it at least 101)? Count the first training run, fine-tuning and reinforcement learning, and the training of a model from somebody else that you built on.".
+fact deploying "the company is putting a new or substantially changed frontier model on the market" or "the company is not putting a new or substantially changed frontier model on the market" : yes or no, ask "Is the company about to release a new frontier model, or a substantially changed version of one, to others?".
+fact incident "a critical safety incident happened" or "no critical safety incident happened" : yes or no, ask "Did something like this happen: death or injury from stolen weights or from a loss of control; harm from a catastrophic risk come true (such as a cyberattack by the model with more than $1 billion of damage); or a model that, outside of a test, deceived its developer to get around its controls in a way that shows a clearly greater catastrophic risk?".
+fact imminent "the incident poses an imminent risk of death or serious physical injury" or "the incident poses no imminent risk of death or serious physical injury" : yes or no, ask "Is there an imminent risk that somebody dies or is seriously injured?".
+fact report_after "the time between learning of the incident and the report" : hours, ask "How many hours after the company learned of the incident did it report it (or: how many hours have passed)?".
+fact earlier_violations "the number of earlier violations" : count, ask "How many violations of the same act were there before?".
+usually "there was no earlier violation of the act": earlier_violations = 0.
+
+define frontier_developer "the company is a developer of a frontier model" or "the company is not a developer of a frontier model" : yes or no.
+  §22757.11(i)(1) of sb53 "that was trained using a quantity of computing power greater than 10^26 integer or floating-point operations"
+    yes if compute > 100.
+  otherwise no.
+
+define large_developer "the company is a large developer of a frontier model" or "the company is not a large developer of a frontier model" : yes or no.
+  §22757.11(j) of sb53 "in excess of five hundred million dollars ($500,000,000) in the preceding calendar year"
+    yes if frontier_developer and group_revenue > $500,000,000.
+  otherwise no.
+
+omits "The words are those of California; section 1420(8) to (10) of New York's General Business Law and section 5 of the Illinois act draw the same lines; Illinois speaks of a person who trains, or starts the training of, a model".
+omits "Fine-tuning somebody else's model: the acts add up the computing for the first training run and for the changes that the developer applies to a preceding model; whether whoever only fine-tunes a very large open model is itself a frontier developer is an open question".
+omits "A model whose training has started counts too, by the computing power that the developer intends to use (in Illinois these words are missing); a model that is only planned does not count".
+omits "Only foundation models count: trained on broad data, for general output, fit for many tasks. Access given mainly to develop or test a model is not a release".

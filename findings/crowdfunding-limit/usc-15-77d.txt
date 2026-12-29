@@ -1,0 +1,14 @@
+15 U.S.C. 77d  Exempted transactions
+https://uscode.house.gov/us/usc/t15/s77d/
+United States Code, release point 119-162not155 (https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_uscAll@119-162not155.zip)
+Retrieved 2026-12-27
+
+[...]
+(6) transactions involving the offer or sale of securities by an issuer (including all entities controlled by or under common control with the issuer), provided that—
+(A) the aggregate amount sold to all investors by the issuer, including any amount sold in reliance on the exemption provided under this paragraph during the 12-month period preceding the date of such transaction, is not more than $1,000,000;
+(B) the aggregate amount sold to any investor by an issuer, including any amount sold in reliance on the exemption provided under this paragraph during the 12-month period preceding the date of such transaction, does not exceed—
+(i) the greater of $2,000 or 5 percent of the annual income or net worth of such investor, as applicable, if either the annual income or the net worth of the investor is less than $100,000; and
+(ii) 10 percent of the annual income or net worth of such investor, as applicable, not to exceed a maximum aggregate amount sold of $100,000, if either the annual income or net worth of the investor is equal to or more than $100,000;
+(C) the transaction is conducted through a broker or funding portal that complies with the requirements of section 77d–1(a) of this title; and
+(D) the issuer complies with the requirements of section 77d–1(b) of this title.
+[...]

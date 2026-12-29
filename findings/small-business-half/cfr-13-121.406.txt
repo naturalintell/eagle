@@ -1,0 +1,9 @@
+13 CFR 121.406  § 121.406 How does a small business concern qualify to provide manufactured products or other supply items under a small business set-aside, service-disabled veteran-owned small business, HUBZone, WOSB or EDWOSB, or 8(a) contract?
+https://www.ecfr.gov/current/title-13/section-121.406
+Electronic Code of Federal Regulations, title 13, as amended through Nov. 17, 2026 (bulk file of 18 Nov 2026, https://www.govinfo.gov/bulkdata/ECFR/title-13/ECFR-title13.xml)
+Retrieved 2026-12-27
+
+[...]
+(d) Multiple item acquisitions. (1) If at least 50% of the estimated contract value is composed of items that are manufactured by small business concerns, then a waiver of the nonmanufacturer rule is not required. There is no requirement that each and every item acquired in a multiple-item procurement be manufactured by a small business.
+(2) If more than 50% of the estimated contract value is composed of items manufactured by other than small concerns, then a waiver is required. SBA may grant a contract specific waiver for one or more items in order to ensure that at least 50% of the value of the products to be supplied by the nonmanufacturer comes from domestic small business manufacturers or are subject to a waiver.
+[...]

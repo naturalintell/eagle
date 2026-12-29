@@ -1,0 +1,2 @@
+false exactly_half  # A rise of exactly 50 points is already a change
+false big_exit  # A company sold for $200,000,000 can use $50,000,000 of losses in the first year

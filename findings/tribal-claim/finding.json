@@ -1,0 +1,57 @@
+{
+ "rank": 29,
+ "provisions": [
+  [
+   "49 CFR § 29.919(a), (b)",
+   "https://www.ecfr.gov/current/title-49/section-29.919"
+  ]
+ ],
+ "kind": "gap",
+ "says": "The Department of Transportation must decide a claim of a Tribe within 60 days or name a date if it is above $100,000, and on request if it is below; for exactly $100,000 the regulation says nothing.",
+ "fault": [
+  "gap sixty"
+ ],
+ "who": "Tribes that run transport programs under a self-governance agreement.",
+ "outside": "claimed = $100,000",
+ "cases": [
+  {
+   "facts": {
+    "claimed": "$100,000"
+   },
+   "answers": {
+    "sixty": "silent"
+   }
+  },
+  {
+   "facts": {
+    "claimed": "$100,001"
+   },
+   "answers": {
+    "sixty": "yes"
+   }
+  },
+  {
+   "facts": {
+    "claimed": "$99,999"
+   },
+   "answers": {
+    "sixty": "no"
+   }
+  }
+ ],
+ "repair": "“$100,000 or less” in paragraph (a).",
+ "sources": [
+  {
+   "file": "cfr-49-29.919.txt",
+   "cite": "49 CFR 29.919",
+   "url": "https://www.ecfr.gov/current/title-49/section-29.919",
+   "pieces": [
+    [
+     "(a) If the claim",
+     "(b) If the claim"
+    ]
+   ]
+  }
+ ],
+ "practice": "The statute on contract disputes, 41 U.S.C. 7103(f), has “$100,000 or less” and so answers the case."
+}

@@ -1,0 +1,97 @@
+law loss_limit "Losses after a change of owners: section 382" of "United States".
+
+source s382 "26 U.S.C. § 382: limitation after an ownership change" url "https://uscode.house.gov/us/usc/t26/s382/" file "sources/us/startup/usc-26-382.txt".
+source s172 "26 U.S.C. § 172: net operating losses" url "https://uscode.house.gov/us/usc/t26/s172/" file "sources/us/startup/usc-26-172.txt".
+source rr24 "Rev. Rul. 2026-24: rates for December 2026" url "https://www.irs.gov/pub/irs-drop/rr-26-24.pdf" file "sources/us/startup/rev-rul-2026-24.txt".
+
+fact rise "the rise in the share of the five-percent holders" : percent, ask "Take each holder of 5 percent or more (all smaller holders count together as one). For each, how many percentage points of the company's stock, by value and not by votes, do they own now more than at their lowest point in the last three years? (Start later if there was an earlier change of owners, or if all the losses began later.) Add up only the rises. What is the sum?".
+fact old_value "the value of the stock just before the change" : money, ask "What was all the stock of the company worth just before the round or sale that brought the change (the pre-money value, preferred stock included, less what the company itself pays out to holders in the deal)?".
+fact recent_capital "the capital put in during the two years before to raise that value" : money, ask "How much capital was put into the company in the two years before the change that counts as made to raise this limit? (the law presumes it for all such capital; IRS guidance leaves out most ordinary funding)".
+fact idle_reduction "the reduction for assets held for investment" : money, ask "If at least a third of the company's assets were held for investment: by how much do these assets exceed their share of the debts? ($0 otherwise)".
+fact rate "the long-term tax-exempt rate in hundredths of a percent" : count, ask "What was the long-term tax-exempt rate for the month of the change, in hundredths of a percent? (418 for 4.18 percent, the rate of December 2026. The IRS publishes it each month; it is already the highest of three months.)".
+fact days_after "the days of the year of the change that come after the day of the change" : count, ask "How many days of the tax year of the change come after the day of the change itself? (for a change on June 30 of a calendar year: 184)".
+given "A year has at most 366 days": days_after <= 366.
+fact goes_on "the company goes on with its business for two years after the change" or "the company gives up its business within two years after the change" : yes or no, ask "Does the company go on with its old business (or keep using most of its assets) for two years after the change?".
+fact old_losses "the losses from before the change" : money, ask "How much net operating loss did the company have from before the change? (From years since 2018, with the part of the year of the change up to that day, less what later years have already used.)".
+fact unused_limit "the limit left unused from earlier years" : money, ask "How much of the yearly limit was left unused in earlier years since the change, added up? ($0 in the first year; for a plan over several years it is limit_carried of the year before)".
+fact income "the taxable income of the year before losses" : money, ask "What is the taxable income of the year before losses are taken off?".
+
+define changed "the company has had an ownership change" or "the company has had no ownership change" : yes or no.
+  §382(g)(1) of s382 "has increased by more than 50 percentage points, over"
+    yes if rise > 50 percent.
+  otherwise no.
+
+define counted_value "the value that counts" : money.
+  §382(e)(1) of s382 "the value of the old loss corporation is the value of the stock of such corporation (including any stock described in section 1504(a)(4)) immediately before the ownership change"
+    is greater of [old_value - [recent_capital + idle_reduction]] and $0 always.
+
+define december_rate "the rate for a change in December 2026 in hundredths of a percent" : count.
+  §382(f)(1) of rr24 "Long-term tax-exempt rate for ownership changes during the current month (the highest of the adjusted federal long-term rates for the current month and the prior two months.) 4.18%"
+    is 418 always.
+
+define new_limit "the limit that each year adds" : money.
+  §382(b)(1) of s382 "the value of the old loss corporation, multiplied by"
+    is rounded nearest 1/10000 of [counted_value * rate] if goes_on.
+  §382(c)(1) of s382 "the section 382 limitation for any post-change year shall be zero"
+    is $0 if not goes_on.
+  otherwise silent.
+
+define change_year_limit "the limit for the part of the year of the change that comes after it" : money.
+  §382(b)(3)(B) of s382 "an amount which bears the same ratio to such limitation (determined without regard to this paragraph) as"
+    is rounded nearest 1/365 of [new_limit * days_after] always.
+
+define year_limit "the most of the older losses that the year can use under section 382" : money.
+  §382(b)(2) of s382 "the section 382 limitation for the next post-change year shall be increased by the amount of such excess"
+    is [new_limit + unused_limit] if goes_on.
+  §382(c)(1)(all) of s382 "the section 382 limitation for any post-change year shall be zero"
+    is $0 if not goes_on.
+  otherwise silent.
+
+define income_room "eighty percent of the income" : money.
+  §172(a)(2)(B)(ii) of s172 "80 percent of the excess (if any) of"
+    is rounded down 80 percent of income always.
+
+define losses_and_room "the older losses up to that part of the income" : money.
+  §172(a)(2)(B) of s172 "taxable income computed without regard to the deductions under this section and sections 199A and 250"
+    is lesser of old_losses and income_room always.
+
+define usable "the older losses that the year can use" : money.
+  §382(a) of s382 "The amount of the taxable income of any new loss corporation for any post-change year which may be offset by pre-change losses shall not exceed the section 382 limitation for such year"
+    is lesser of losses_and_room and year_limit if changed.
+  §172(a)(2) of s172 "the sum of"
+    is losses_and_room if not changed.
+  otherwise silent.
+
+define taxed_income "the income that is taxed all the same" : money.
+  §172(a) of s172 "There shall be allowed as a deduction for the taxable year"
+    is [income - usable] always.
+
+define losses_left "the older losses that are left for later years" : money.
+  §172(a)(left) of s172 "There shall be allowed as a deduction for the taxable year"
+    is [old_losses - usable] always.
+define limit_carried "the unused limit that goes on to the next year" : money.
+  §382(b)(2)(carried) of s382 "the section 382 limitation for the next post-change year shall be increased by the amount of such excess"
+    is [year_limit - usable] if changed.
+  otherwise is $0.
+
+claim ten_million "A company worth $10,000,000 before the change can use at most $418,000 of its old losses a year at the rate of December 2026" :
+  when changed and rate = 418 and old_value = $10,000,000 and unused_limit = $0, then usable <= $418,000.
+claim exactly_half "A rise of exactly 50 points is already a change" :
+  when rise = 50 percent, then changed.
+claim pivot "A company that drops its old business within two years loses the use of its old losses" :
+  when changed and not goes_on, then usable = $0.
+claim big_exit "A company sold for $200,000,000 can use $50,000,000 of losses in the first year" :
+  when changed and goes_on and rate = 418 and old_value = $200,000,000 and recent_capital = $0 and idle_reduction = $0 and old_losses = $50,000,000 and unused_limit = $0 and income = $100,000,000, then usable = $50,000,000.
+claim some_tax "Even with no change of owners, a profitable company pays tax on a fifth of its income" :
+  when not changed and income = $1,000,000, then taxed_income >= $200,000.
+
+question "Can we still use our losses after the new round?" answers changed, usable.
+question "What are the startup's losses worth to a buyer?" answers year_limit, usable.
+question "How much of the losses and of the limit is left for the next year?" answers losses_left, limit_carried.
+question "What is the limit in the year of the change itself?" answers change_year_limit, new_limit.
+question "How is the yearly limit worked out?" answers new_limit, counted_value, december_rate.
+
+omits "How owners are found and counted through funds, families, options, preferred stock and public groups, and the exceptions for small issues and issues for cash (26 CFR § 1.382-3), which make the rise smaller".
+omits "The guidance of the IRS on capital put in during the two years before (Notice 2008-78)".
+omits "Gains and losses built into assets, which can raise or lower the limit; the income and the losses of the year of the change, which are split by days or by closing the books; a tax year of 366 days or a short one; and bankruptcy".
+omits "Credits such as the research credit, which section 383 limits in the same way; losses from years before 2018; and State limits".

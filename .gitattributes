@@ -1,0 +1,8 @@
+# The language bar of GitHub: the engine is Lean; tests, benchmark and data tools are not part of it.
+tests/** linguist-detectable=false
+benchmark/** linguist-detectable=false
+findings/** linguist-detectable=false
+scripts/** linguist-detectable=false
+# Written by scripts/write_types.py
+sdk/python/eagle_law/laws.py linguist-generated=true
+sdk/typescript/laws.d.ts linguist-generated=true

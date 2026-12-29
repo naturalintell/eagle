@@ -1,0 +1,51 @@
+{
+ "rank": 24,
+ "provisions": [
+  [
+   "48 U.S.C. § 1421g(d)(2)",
+   "https://uscode.house.gov/us/usc/t48/s1421g/"
+  ]
+ ],
+ "kind": "impossible",
+ "says": "If the elected Attorney General of Guam leaves office between six and nine months before the general election, the law calls for a special election at least three months later and at least six months before the general one, and there is no such day.",
+ "fault": [
+  "claim possible is false"
+ ],
+ "who": "The voters and the government of Guam. The person whom the Governor appoints in the meantime stays.",
+ "outside": "ahead >= 6 months and ahead < 9 months",
+ "cases": [
+  {
+   "facts": {
+    "ahead": "7 months"
+   },
+   "answers": {
+    "governor": "no",
+    "earliest": "3 months",
+    "before_general": "6 months"
+   }
+  },
+  {
+   "facts": {
+    "ahead": "5 months"
+   },
+   "answers": {
+    "governor": "yes"
+   }
+  }
+ ],
+ "repair": "Let the Governor fill the office if fewer than nine months are left.",
+ "sources": [
+  {
+   "file": "usc-48-1421g.txt",
+   "cite": "48 USC 1421g",
+   "url": "https://uscode.house.gov/us/usc/t48/s1421g/",
+   "pieces": [
+    [
+     "(d) Attorney General",
+     "(B) by a special election"
+    ]
+   ]
+  }
+ ],
+ "practice": ""
+}

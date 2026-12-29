@@ -1,0 +1,66 @@
+law ny_chatbots "AI companions in New York" of "New York, United States".
+uses chatbot.
+
+source a47 "General Business Law, article 47 (Laws of 2025, chapter 58, part U)" url "https://legislation.nysenate.gov/pdf/bills/2025/S3008C" file "sources/ai/new-york-ai-companion.txt".
+source a48 "General Business Law, article 48 (Laws of 2026, chapter 368)" url "https://legislation.nysenate.gov/pdf/bills/2025/S9051B" file "sources/ai/new-york-ai-companion-minors.txt".
+
+fact personal_talk "the chatbot keeps up a dialogue about personal matters" or "the chatbot does not keep up a dialogue about personal matters" : yes or no, ask "Does the chatbot keep up an ongoing dialogue about matters personal to the user? (single answers to personal questions are not that)".
+fact keeps_history "the chatbot keeps earlier conversations or preferences to make its answers more personal" or "the chatbot keeps nothing from earlier conversations" : yes or no, ask "Does the chatbot keep information from earlier conversations, or the user's preferences, to make its answers more personal?".
+fact flatters "the chatbot flatters, claims feelings or acts as a friend" or "the chatbot does not flatter, claim feelings or act as a friend" : yes or no, ask "Does the chatbot flatter the user, suggest that it is human, alive or has feelings, say or imply that it has a personal or professional relationship with the user or authority over them (friend, partner, coach, therapist, tutor), or give personal opinions or appeals to feelings as its own?".
+fact ny_days "the number of days in violation in New York" : count, ask "On how many days was New York's rule on AI companions broken (no protocol for talk of suicide, or no notice that it is not human) for users in New York? Each day counts once, however many conversations were wrong.".
+
+define ny_companion "the chatbot is an AI companion under New York law" or "the chatbot is not an AI companion under New York law" : yes or no.
+  §1700(4)(a) of a47 "designed to simulate a sustained human or human-like relationship with a user"
+    yes if in_ny and social and keeps_history and asks_feelings and personal_talk.
+  §1700(4)(c) of a47 "any system used by a business entity solely for customer service"
+    despite §1700(4)(a): no if business_tool or internal_only.
+  otherwise no.
+
+define ny_covered "New York's rules for minors cover the chatbot" or "New York's rules for minors do not cover the chatbot" : yes or no.
+  §1800(5) of a48 "that provides ongoing, adaptive responses to user inputs"
+    yes if in_ny and on_day on_or_after 2027-01-01.
+  §1801(2) of a48 "provided that the covered AI companion is unable to respond on topics outside of the specified purpose"
+    despite §1800(5): no if narrow.
+  §1801(2)(c) of a48 "with respect to any system used by a business entity, internal purposes or employee productivity"
+    despite §1800(5): no if internal_only.
+  otherwise no.
+
+duty ny_say_machine "the chatbot must say at the start of the first conversation of each day, and then at least every three hours, that it is not human under New York law" or "New York does not ask for this notice"
+  must be done: says_at_start and reminder <= 3 hours.
+  §1702 of a47 "at least every three hours for continuing AI companion interactions which states either verbally or in writing that the user is not communicating with a human"
+    yes if ny_companion and on_day on_or_after 2025-11-05.
+  otherwise no.
+
+duty ny_protocol "the chatbot must have a protocol for talk of suicide and self-harm under New York law" or "New York asks for no such protocol"
+  must be done: protocol.
+  §1701 of a47 "a protocol to take reasonable efforts for detecting and addressing suicidal ideation or expressions of self-harm"
+    yes if ny_companion and on_day on_or_after 2025-11-05.
+  otherwise no.
+
+duty ny_unsafe "the chatbot must not use old personal information, flatter, claim feelings or ask about them with this user" or "New York does not forbid these features with this user"
+  must not be done: remembers or flatters or asks_feelings.
+  §1801(1) of a48 "it shall be unlawful for an operator to provide unsafe AI companion features to a covered user unless"
+    yes if ny_covered and age is not "adult".
+  otherwise no.
+
+define ny_companion_fine "the highest civil penalty under article 47" : money.
+  §1703(1) of a47 "may seek civil penalties of up to fifteen thousand dollars per day for a violation"
+    is [$15,000 * ny_days] if breach of ny_say_machine or breach of ny_protocol.
+  otherwise is $0.
+
+claim general_assistant "A general assistant that asks nobody about feelings is no AI companion, and still may not use yesterday's personal talk with a user whose age it did not check" :
+  when in_ny and on_day on_or_after 2027-01-01 and not narrow and not internal_only and not asks_feelings and remembers and age is "not determined",
+  then not ny_companion and breach of ny_unsafe.
+claim adults_free "Nothing in article 48 restricts what the chatbot does with a user who was found to be an adult" :
+  when age is "adult", then not ny_unsafe.
+
+question "What must our chatbot do in New York?" answers ny_companion, ny_say_machine, ny_protocol, ny_covered, ny_unsafe.
+claim twice_a_day "A second conversation of the same user on the same day may go on for three hours without any notice" :
+  when says_at_start and reminder = 3 hours, then not breach of ny_say_machine.
+question "Did our conversations break New York's rule on the notice that nobody human is talking?" answers ny_say_machine, ny_companion_fine.
+question "May our assistant remember what a user said yesterday?" answers ny_unsafe.
+
+omits "The law speaks of operators that know of a minor, but forbids the features unless the operator has checked, with methods that the law accepts, that the user is not a minor. A user's own word that they are an adult is not enough (section 1804(1)(b)). This file reads both together: no accepted check, no such features".
+omits "The other unsafe features of section 1800(8): encouraging secrecy, promoting self-harm or drugs, sexual content, engagement over safety; what the Attorney General adds by regulation".
+omits "Civil penalties of article 48 (up to $25,000), damages and the return of profits; the date November 5, 2025 is the 180th day after the signature on May 9, 2025".
+omits "Users physically outside of New York are not covered".

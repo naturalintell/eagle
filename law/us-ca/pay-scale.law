@@ -1,0 +1,70 @@
+law pay_scale "Pay ranges in job postings and salary history" of "California, United States".
+uses company.
+
+source l432 "Labor Code, section 432.3" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=432.3." file "sources/us-ca/labor-432.3.txt".
+
+fact posting "the company posts a job" or "the company posts no job" : yes or no, ask "Is the company advertising an open job, itself or through somebody else?".
+fact range_posted "the posting gives the range that the company reasonably expects to pay on hire" or "the posting does not give the range that the company reasonably expects to pay on hire" : yes or no, ask "Does the posting itself give the salary or hourly range that the company, in good faith, expects to pay for the job upon hire (a link to it, or a range only on request, is not enough)?".
+fact asked_for_range "an applicant or an employee asked for the pay range of the job" or "nobody asked for the pay range" : yes or no, ask "Did an applicant for the job, or an employee who holds it, ask for its pay range? An employee who asks about another job without applying: no.".
+fact range_given "the pay range was given on request" or "the pay range was not given on request" : yes or no, ask "Was the pay range given to the person who asked?".
+fact history_sought "the company asked what the applicant earned before" or "the company did not ask what the applicant earned before" : yes or no, ask "Did the company, a recruiter, an agent or a form ask the applicant, or somebody else such as a former employer, about past pay or benefits? (Asking what the applicant wants to earn is allowed: no.)".
+fact history_volunteered "the applicant told it without being asked" or "the applicant did not volunteer it" : yes or no, ask "Did the applicant bring up past pay of their own accord, without any prompting?".
+fact history_used "past pay was a factor in the offer or the salary" or "past pay was not a factor in the offer or the salary" : yes or no, ask "Did past pay play a part in whether to make an offer, or in the salary offered?".
+fact only_salary "past pay was used for the salary only and not for the decision to hire" or "past pay was used for the decision to hire" : yes or no, ask "Was past pay used only to set the salary, and not to decide whether to hire?".
+fact all_fixed "all open postings now show the pay range" or "not all open postings show the pay range" : yes or no, ask "Has the company shown that every open posting now has its pay range?".
+fact first_violation "this is the first violation" or "there was a violation before" : yes or no, ask "Is this the company's first violation of the pay range rules?".
+usually "this is the first violation": first_violation.
+
+duty post_range "the job posting must give the pay range" or "the job posting need not give the pay range"
+  must be done: range_posted.
+  §432.3(c)(3) of l432 "An employer with 15 or more employees shall include the pay scale for a position in any job posting."
+    yes if posting and employees >= 15.
+  otherwise no.
+
+duty give_range "the company must give the pay range to whoever asked" or "the company need not give anybody the pay range now"
+  must be done: range_given.
+  §432.3(c)(1) of l432 "An employer, upon reasonable request, shall provide the pay scale for a position to an applicant applying for employment."
+    yes if asked_for_range.
+  otherwise no.
+
+duty not_ask_history "the company must not ask what an applicant earned before"
+  must not be done: history_sought.
+  §432.3(b) of l432 "An employer shall not, orally or in writing, personally or through an agent, seek salary history information"
+    yes always.
+
+duty not_use_history "the company must not let past pay count" or "the company may let past pay count in the salary"
+  must not be done: history_used.
+  §432.3(a) of l432 "An employer shall not rely on the salary history information of an applicant for employment as a factor in determining whether to offer employment"
+    yes always.
+  §432.3(i) of l432 "from considering or relying on that voluntarily disclosed salary history information in determining the salary for that applicant"
+    despite §432.3(a): no if history_volunteered and not history_sought and only_salary.
+
+define least_fine "the least that the Labor Commissioner can fine for each violation if a fine is ordered" : money.
+  §432.3(d)(4) of l432 "a civil penalty of no less than one hundred dollars ($100) and no more than ten thousand dollars ($10,000) per violation"
+    is $100 if breach of post_range or breach of give_range or breach of not_ask_history or breach of not_use_history.
+  §432.3(d)(4)(first) of l432 "For a first violation of subdivision (c), no penalty shall be assessed upon demonstration by the employer that all job postings for open positions have been updated"
+    despite §432.3(d)(4): is $0 if first_violation and all_fixed and not breach of not_ask_history and not breach of not_use_history.
+  otherwise is $0.
+
+define most_fine "the most that the Labor Commissioner can fine for each violation" : money.
+  §432.3(d)(4) of l432 "a civil penalty of no less than one hundred dollars ($100) and no more than ten thousand dollars ($10,000) per violation"
+    is $10,000 if breach of post_range or breach of give_range or breach of not_ask_history or breach of not_use_history.
+  §432.3(d)(4)(first) of l432 "For a first violation of subdivision (c), no penalty shall be assessed upon demonstration by the employer that all job postings for open positions have been updated"
+    despite §432.3(d)(4): is $0 if first_violation and all_fixed and not breach of not_ask_history and not breach of not_use_history.
+  otherwise is $0.
+
+claim fourteen "A company of 14 may post a job without a range, but must give the range to an applicant who asks" :
+  when employees = 14 and asked_for_range and not range_given, then not breach of post_range and breach of give_range.
+claim volunteering "If the applicant volunteers past pay, the company may use it to decide whether to hire" :
+  when history_volunteered and not history_sought, then not breach of not_use_history.
+
+question "Do we have to put the salary range in the job ad?" answers post_range.
+question "They will not tell me the pay range: is that legal?" answers give_range, post_range.
+question "Can they ask what I make now?" answers not_ask_history, not_use_history.
+question "What is the fine for leaving out the pay range?" answers most_fine, least_fine.
+
+omits "How the 15 employees are counted: the statute does not say; the Labor Commissioner's view is that at least one must be in California".
+omits "Records of job titles and wages (subdivision (c)(4)), postings through third parties, the civil action, and San Francisco's own Parity in Pay Ordinance".
+omits "Yearly pay data reports of employers with 100 or more employees (Government Code section 12999), with new job categories and a higher penalty for repeated failures from January 1, 2027".
+omits "Until the end of 2025 the pay scale was what the employer reasonably expects to pay for the position; since then it is a good faith estimate of the pay at hiring (SB 642)".
+omits "Somebody who already works for the company is not an applicant (section 432.3(m)); salaries that are public by law may be used (subdivision (f))".

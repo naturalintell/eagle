@@ -1,0 +1,108 @@
+law form_d "Form D: the notice after a private round" of "United States".
+
+source r503 "17 CFR § 230.503: filing of notice of sales" url "https://www.ecfr.gov/current/title-17/section-230.503" file "sources/us/startup/cfr-17-230.503.txt".
+source r507 "17 CFR § 230.507: disqualifying provision" url "https://www.ecfr.gov/current/title-17/section-230.507" file "sources/us/startup/cfr-17-230.507.txt".
+
+fact uses_reg_d "the company relies on Rule 504 or Rule 506" or "the company does not rely on Rule 504 or Rule 506" : yes or no, ask "Does the company rely on Rule 504, Rule 506(b) or Rule 506(c) for the round? (Most SAFE and priced rounds do. Regulation Crowdfunding, Regulation A, Regulation S, Rule 701 and section 4(a)(2) alone are not meant.)".
+fact first_sale "the date of the first sale" : date, ask "On which date was the first investor bound to invest (the first signed SAFE, note or purchase agreement, even if the money arrives later or the round closes later)?".
+fact due_day_holiday "the first weekday on or after the fifteenth day is a federal holiday" or "the first weekday on or after the fifteenth day is not a federal holiday" : yes or no, ask "Is the filing day (the 15th day, or the Monday after it if that is a weekend) a federal holiday?".
+fact today "the date of the question" : date, ask "What is the date today?".
+fact form_filed "Form D has been filed" or "Form D has not been filed" : yes or no, ask "Has the company filed Form D for this round?".
+fact form_filed_on "the date on which Form D was filed" : date, ask "On which date was it filed?".
+fact still_selling "the offering is still going on" or "the offering is over" : yes or no, ask "Is the company still selling in the same offering?".
+fact last_notice_on "the date of the last Form D or amendment" : date, ask "On which date was the last Form D or amendment for this offering filed?".
+fact amended "the amendment that was due has been filed" or "no amendment has been filed since the change" : yes or no, ask "Has an amendment been filed since the change?".
+fact mistake "the filed Form D has a material mistake" or "the filed Form D has no material mistake" : yes or no, ask "Is there a material mistake in the Form D that was filed?".
+fact amount_filed "the total offering amount in the last filing" : money, ask "What total offering amount does the last filing give?".
+fact amount_now "the total offering amount now" : money, ask "What is the total offering amount now?".
+fact other_change "other information in the notice has changed that the rule does not excuse" or "no other information in the notice has changed" : yes or no, ask "Has anything else in the notice changed, for example a new director, executive officer or promoter, or the exemption claimed? These changes do not count: addresses and roles of people already named, States of solicitation, revenues, the amount sold or left, the number of investors (unless more than 35 are now not accredited), a minimum investment that went up or fell by at most 10 percent, and commissions or payments to insiders that fell or rose by at most 10 percent.".
+fact enjoined "a court has ordered the company to obey the filing rule" or "no court has ordered the company to obey the filing rule" : yes or no, ask "Has a court ever enjoined the company, a predecessor or an affiliate for failing to file Form D?".
+fact sec_relief "the SEC has decided that the exemption need not be denied" or "the SEC has not decided that the exemption need not be denied" : yes or no, ask "Has the SEC decided, for good cause, that the exemption need not be denied?".
+usually "no court has ordered the company to obey the filing rule": not enjoined.
+usually "the SEC has made no decision to spare the exemption": not sec_relief.
+
+define fifteenth_day "the fifteenth day after the first sale" : date.
+  §503(a)(1) of r503 "for each new offering of securities no later than 15 calendar days after the first sale of securities in the offering"
+    is [first_sale + 15 days] always.
+
+-- 1970-01-05 was a Monday: 0 is Monday, 5 is Saturday, 6 is Sunday.
+define days_since_monday "the number of days from Monday January 5, 1970 to the fifteenth day" : count.
+  §503(a)(1)(days) of r503 "15 calendar days after the first sale"
+    is number of days in [fifteenth_day - 1970-01-05] always.
+define whole_weeks "the number of whole weeks in those days" : count.
+  §503(a)(1)(weeks) of r503 "15 calendar days after the first sale"
+    is rounded down 1/7 of days_since_monday always.
+define weekday "the place of the fifteenth day in its week with Monday as 0" : count.
+  §503(a)(1)(day-of-week) of r503 "15 calendar days after the first sale"
+    is [days_since_monday - [7 * whole_weeks]] always.
+
+define filing_day "the first weekday on or after the fifteenth day" : date.
+  §503(a)(1)(Saturday) of r503 "unless the end of that period falls on a Saturday, Sunday or holiday"
+    is [fifteenth_day + 2 days] if weekday = 5.
+  §503(a)(1)(Sunday) of r503 "falls on a Saturday, Sunday or holiday, in which case the due date would be the first business day following"
+    is [fifteenth_day + 1 day] if weekday = 6.
+  §503(a)(1)(weekday-due) of r503 "no later than 15 calendar days after the first sale"
+    is fifteenth_day if weekday <= 4.
+  otherwise silent.
+
+define form_due "the last day for Form D" : date.
+  §503(a)(1)(due) of r503 "no later than 15 calendar days after the first sale of securities in the offering"
+    is filing_day if not due_day_holiday.
+  §503(a)(1)(Friday-holiday) of r503 "falls on a Saturday, Sunday or holiday, in which case the due date would be the first business day following"
+    is [filing_day + 3 days] if due_day_holiday and weekday = 4.
+  §503(a)(1)(holiday) of r503 "falls on a Saturday, Sunday or holiday, in which case the due date would be the first business day following"
+    is [filing_day + 1 day] if due_day_holiday and weekday != 4.
+  otherwise silent.
+
+duty file_form_d "the company must file Form D" or "the company need not file Form D"
+  must be done: (form_filed and form_filed_on on_or_before form_due) or (not form_filed and today on_or_before form_due).
+  §503(a)(1)(duty) of r503 "must file with the Commission a notice of sales containing the information required by Form D"
+    yes if uses_reg_d and first_sale on_or_before today.
+  otherwise no.
+
+define next_year_due "the last day for the yearly amendment" : date.
+  §503(a)(3)(iii) of r503 "Annually, on or before the first anniversary of the filing of the notice of sales on Form D or the filing of the most recent amendment to the notice of sales on Form D, if the offering is continuing at that time"
+    is [last_notice_on + 1 year] always.
+
+duty renew_form_d "the company must renew Form D within a year of the last filing" or "the company need not renew Form D"
+  must be done: today on_or_before next_year_due.
+  §503(a)(3)(iii)(duty) of r503 "Annually, on or before the first anniversary"
+    yes if uses_reg_d and form_filed and still_selling.
+  otherwise no.
+
+define change_counts "something in Form D must be corrected or reported" or "nothing in Form D must be corrected or reported" : yes or no.
+  §503(a)(3)(ii) of r503 "To reflect a change in the information provided in the previously filed notice of sales on Form D, as soon as practicable after the change"
+    yes if other_change and still_selling.
+  §503(a)(3)(i) of r503 "To correct a material mistake of fact or error in the previously filed notice of sales on Form D, as soon as practicable after discovery of the mistake or error"
+    yes if mistake.
+  §503(a)(3)(ii)(E) of r503 "does not result in an increase of more than 10%"
+    yes if amount_now > rounded down 110 percent of amount_filed and still_selling.
+  otherwise no.
+
+duty amend_form_d "the company must amend Form D as soon as practicable" or "the company need not amend Form D now"
+  must be done: amended.
+  §503(a)(3) of r503 "An issuer must file an amendment to a previously filed notice of sales on Form D for an offering"
+    yes if uses_reg_d and form_filed and change_counts.
+  otherwise no.
+
+define barred_for_filing "the filing rule closes Rules 504 and 506 to the company" or "the filing rule leaves Rules 504 and 506 open to the company" : yes or no.
+  §507(a) of r507 "temporarily, preliminary or permanently enjoining such person for failure to comply with § 230.503"
+    yes if enjoined.
+  §507(b) of r507 "if the Commission determines, upon a showing of good cause, that it is not necessary under the circumstances that the exemption be denied"
+    despite §507(a): no if sec_relief.
+  otherwise no.
+
+claim late_is_fatal "Filing Form D late takes the exemption away" :
+  when breach of file_form_d, then barred_for_filing.
+claim never_early "The last day for Form D is never less than 15 days after the first sale" :
+  then form_due on_or_after [first_sale + 15 days].
+claim at_most_three_more "Weekends and one holiday move the last day by at most three days" :
+  then form_due on_or_before [first_sale + 18 days].
+
+question "Do I have to file Form D, and by when?" answers file_form_d, form_due.
+question "Do I have to file Form D again?" answers renew_form_d, next_year_due, amend_form_d.
+question "I filed Form D late. Is my exemption gone?" answers barred_for_filing.
+
+omits "State notice filings and fees (blue sky filings), which most states ask for after a Rule 506 round, often within 15 days as well".
+omits "Two or more days in a row on which the SEC is closed, and filing under a hardship exemption".
+omits "Fines and other action by the SEC for not filing, which do not depend on losing the exemption".

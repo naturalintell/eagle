@@ -1,0 +1,11 @@
+law hiring_software "Software in hiring: the facts that several places ask about" of "United States".
+uses company.
+
+fact scores_people "software scores, ranks or recommends people for a job or a promotion" or "no software scores, ranks or recommends people for a job or a promotion" : yes or no, ask "Does software score, rank, sort or recommend applicants, or employees for a promotion?".
+fact judges_staff "software weighs in on dismissal, discipline, training, pay or other terms of work" or "no software weighs in on dismissal, discipline, training, pay or other terms of work" : yes or no, ask "Does software score, rank, sort or recommend employees when it comes to dismissal, discipline, training, pay or other terms of their work?".
+fact weight "the weight of the software's result in the decision" : one of "one thing among others" or "above any other single thing" or "the only thing" or "one thing among others that can overrule the people", ask "How much does the software's result count: is it one thing among others, does it count above any other single thing, is it the only thing, or can it overrule what people concluded?".
+fact real_review "a person who can change the decision looks at the result and at other information before deciding" or "no person with the power to change the decision looks at other information before deciding" : yes or no, ask "Before the decision, does a person who understands the software, and can decide otherwise, look at the result and at other information?".
+fact told_before "notice was given before the use that software is used in the decision" or "no notice was given before the use" : yes or no, ask "Was notice given, before the software was used, that it is used in the decision (to the person, or prominently where people apply)?".
+fact lost "the person did not get the job, promotion, loan, home, insurance or service, or got worse terms, or lost what they had" or "the person got the job, promotion, loan, home, insurance or service, on the usual terms" : yes or no, ask "Did the decision go against the person: did they not get the job, promotion, loan, home, insurance or service, get clearly worse terms, or lose what they had?".
+
+omits "Which software counts: the definitions differ; spreadsheets, calculators, databases and the like are left out nearly everywhere".

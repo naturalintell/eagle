@@ -1,0 +1,123 @@
+law ca_privacy "The California Consumer Privacy Act" of "California, United States".
+uses company.
+
+source ccpa "Civil Code, sections 1798.100 to 1798.199.95 (California Consumer Privacy Act)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.140." file "sources/us-ca/civ-1798.100.txt".
+source ccpa_2020 "Civil Code, sections 1798.140, 1798.150 and 1798.155, as in force until the end of 2022" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.140." file "sources/us-ca/civ-1798.100-2020.txt".
+source cpi "California Privacy Protection Agency, adjusted amounts of the privacy act (2027 and 2028, 2025 and 2026, and before)" url "https://cppa.ca.gov/regulations/cpi_adjustment.html" file "sources/us-ca/regs/ccpa-adjusted.txt".
+source regs "California Code of Regulations, title 11, sections 7000 to 7304" url "https://cppa.ca.gov/regulations/" file "sources/us-ca/regs/ccpa-regs.txt".
+
+fact in_business "the company does business in California for profit and decides how personal data are used" or "the company does no business in California for profit, or does not decide how personal data are used" : yes or no, ask "Does the company do business in California for profit (a nonprofit: no), and does it decide why and how personal data are used, alone or with others (rather than only working on data for a customer)?".
+fact traded "the number of people and households whose data the company buys, sells or shares for advertising in a year" : count, ask "Of how many people or households in California does the company buy, sell or share personal data in a year, each counted once for all three together? Selling means for money or anything else of value; sharing means for advertising across sites, even without money. Data that it only collects and uses itself, gives to a service provider under a contract, or passes on because the person asked do not count.".
+fact trade_percent "the share of revenue from selling or sharing personal data in percent" : count, ask "What percentage of the company's yearly revenue comes from selling personal data, or sharing them for advertising (in whole percent, rounded down: 49.9 is 49)?".
+fact asked_on "the day on which the company got the request" : date, ask "On what day did the company get the request (to delete, to correct, to know)? The day of receipt itself is not counted, and the time runs from then, even if checking who asks takes longer.".
+fact request_kind "what the person asks for" : one of "to delete, correct or know" or "to stop a use of the data", ask "What does the person ask for? To delete or correct data, or to know or get a copy of what the company has: to delete, correct or know (45 calendar days). To opt out of the sale or sharing of data, or to limit the use of sensitive data: to stop a use of the data (15 business days, and no confirmation).".
+fact told_longer "the company told the person within 45 days that it needs more time, and why" or "the company did not tell the person that it needs more time" : yes or no, ask "Did the company tell the person within 45 calendar days of the request that it needs more time, and why? A notice after the 45 days, or one without a reason: no. Being late without a word: no.".
+fact answered_on "the day of the answer" : date, ask "On what day did the company answer: do what was asked, or refuse and say why (or today's date, if it still has not)? A mere confirmation of receipt is no answer.".
+fact confirm_days "the number of business days until the company confirmed the request" : count, ask "After how many business days did the company confirm that it got the request (not calendar days; the first business day after the request is 1)?".
+fact stop_days "the number of business days until the company stopped the use" : count, ask "Only for a request to stop the sale, the sharing or the use of sensitive data: after how many business days did the company stop (the first business day after the day of the request is 1; if it still has not, count to today)? In a table: workdays(request + 1, stop), with the columns of the two days.".
+fact privacy_violations "the number of violations of the privacy act" : count, ask "How many violations were there (often one for each person affected)?".
+fact aggravated "the violations were intentional or concern children under 16 whom the company knew to be so" or "the violations were not intentional and concern no children" : yes or no, ask "Were the violations intentional, or did they concern the data of children who the company knew were under 16?".
+
+given "the act is in force since January 1, 2020, and the amounts here go to the end of 2028": on_day on_or_after 2020-01-01 and on_day on_or_before 2028-12-31.
+given "a share is at most 100 percent": trade_percent <= 100.
+given "an answer comes after the request": asked_on on_or_before answered_on.
+usually "the company did not tell the person that it needs more time": not told_longer.
+usually "the person asks to delete, to correct or to know": request_kind is "to delete, correct or know".
+
+define ccpa_line "the revenue above which the privacy act applies" : money.
+  §1798.140(d)(1)(A)(2020) of cpi "$28,488,750 | $26,625,000 | $25,000,000"
+    is $25,000,000 if on_day before 2025-01-01.
+  §1798.140(d)(1)(A)(2025) of cpi "$28,488,750 | $26,625,000 | $25,000,000"
+    is $26,625,000 if on_day on_or_after 2025-01-01 and on_day before 2027-01-01.
+  §1798.140(d)(1)(A)(2027) of cpi "2027–2028 Amount (effective January 1, 2027)"
+    is $28,488,750 if on_day on_or_after 2027-01-01.
+  otherwise silent.
+
+define ccpa_business "the privacy act applies to the company" or "the privacy act does not apply to the company" : yes or no.
+  §1798.140(d)(1)(A) of ccpa "As of January 1 of the calendar year, had annual gross revenues in excess of twenty-five million dollars ($25,000,000) in the preceding calendar year, as adjusted"
+    yes if in_business and revenue > ccpa_line.
+  §1798.140(d)(1)(B) of ccpa "Alone or in combination, annually buys, sells, or shares the personal information of 100,000 or more consumers or households."
+    yes if in_business and traded >= 100000 and on_day on_or_after 2023-01-01.
+  §1798.140(c)(1)(B)(2020) of ccpa_2020 "sells, or shares for commercial purposes, alone or in combination, the personal information of 50,000 or more consumers, households, or devices."
+    yes if in_business and traded >= 50000 and on_day before 2023-01-01.
+  §1798.140(d)(1)(C) of ccpa "Derives 50 percent or more of its annual"
+    yes if in_business and trade_percent >= 50.
+  otherwise no.
+
+define answer_by "the last day for the answer" : date.
+  §7021(b) of regs "no later than 45 calendar days after receipt of the request"
+    is [asked_on + 45 days] if not told_longer and request_kind is "to delete, correct or know".
+  §7021(b)(longer) of regs "for a maximum total of 90 calendar days from the day the request is received, provided that the business provides the consumer with notice and an explanation"
+    is [asked_on + 90 days] if told_longer and request_kind is "to delete, correct or know".
+  otherwise silent.
+
+define extend_by "the last day to tell the person that the company needs more time" : date.
+  §7021(b)(extension) of regs "provided that the business provides the consumer with notice and an explanation of the reason that the business will take more than 45 days to respond to the request"
+    is [asked_on + 45 days] if request_kind is "to delete, correct or know".
+  otherwise silent.
+
+define answer_late "the days by which the answer came too late" : days.
+  §7021(b)(late) of regs "no later than 45 calendar days after receipt of the request"
+    is greater of [answered_on - answer_by] and 0 days if ccpa_business and request_kind is "to delete, correct or know".
+  otherwise is 0 days.
+
+duty confirm_request "the company must confirm the request within 10 business days" or "the company need not confirm the request"
+  must be done: confirm_days <= 10.
+  §7021(a) of regs "No later than 10 business days after receiving a request to delete, request to correct, request to know"
+    yes if ccpa_business and request_kind is "to delete, correct or know".
+  otherwise no.
+
+duty answer_request "the company must answer the request in time" or "the company need not answer under this act"
+  must be done: answered_on on_or_before answer_by.
+  §1798.130 of ccpa "within 45 days of receiving a verifiable consumer request from the consumer"
+    yes if ccpa_business and request_kind is "to delete, correct or know".
+  otherwise no.
+
+duty stop_use "the company must stop the use of the data within 15 business days" or "the 15 business days for a request to stop do not apply"
+  must be done: stop_days <= 15.
+  §7026(f)(1) of regs "Ceasing to sell to and/or share with third parties the consumer’s personal information as soon as feasibly possible, but no later than 15 business days from the date the business receives the request."
+    yes if ccpa_business and request_kind is "to stop a use of the data".
+  §7027(g)(1) of regs "Ceasing to use and disclose the consumer’s sensitive personal information for purposes other than those set forth in subsection (m) as soon as feasibly possible, but no later than 15 business days from the date the business receives the request."
+    yes if ccpa_business and request_kind is "to stop a use of the data".
+  otherwise no.
+
+define privacy_fine "the highest fine for these violations" : money.
+  §1798.155(b)(2020) of ccpa_2020 "liable for a civil penalty of not more than two thousand five hundred dollars ($2,500) for each violation"
+    is [$2,500 * privacy_violations] if ccpa_business and on_day before 2023-01-01 and not aggravated.
+  §1798.155(b)(2020)(aggravated) of ccpa_2020 "or seven thousand five hundred dollars ($7,500) for each intentional violation"
+    is [$7,500 * privacy_violations] if ccpa_business and on_day before 2023-01-01 and aggravated.
+  §1798.155(a)(2023) of cpi "Not more than $2,500 for each violation or $7,500 for each intentional violation"
+    is [$2,500 * privacy_violations] if ccpa_business and on_day on_or_after 2023-01-01 and on_day before 2025-01-01 and not aggravated.
+  §1798.155(a)(2023)(aggravated) of cpi "$7,500 for each intentional violation and violations involving the personal information of consumers"
+    is [$7,500 * privacy_violations] if ccpa_business and on_day on_or_after 2023-01-01 and on_day before 2025-01-01 and aggravated.
+  §1798.155(a) of cpi "Not more than $2,663 for each violation or $7,988 for each intentional violation"
+    is [$2,663 * privacy_violations] if ccpa_business and on_day on_or_after 2025-01-01 and on_day before 2027-01-01 and not aggravated.
+  §1798.155(a)(aggravated) of cpi "and violations involving the personal information of consumers whom the violator has actual knowledge are under 16 years of age"
+    is [$7,988 * privacy_violations] if ccpa_business and on_day on_or_after 2025-01-01 and on_day before 2027-01-01 and aggravated.
+  §1798.155(a)(2027) of cpi "Not more than $2,849 for each violation or $8,547 for each intentional violation"
+    is [$2,849 * privacy_violations] if ccpa_business and on_day on_or_after 2027-01-01 and not aggravated.
+  §1798.155(a)(2027)(aggravated) of cpi "$8,547 for each intentional violation and violations involving the personal information of consumers"
+    is [$8,547 * privacy_violations] if ccpa_business and on_day on_or_after 2027-01-01 and aggravated.
+  otherwise is $0.
+
+claim drops_out "A company with $28 million of revenue that trades no data falls out of the act on January 1, 2027" :
+  when in_business and revenue = $28,000,000 and traded = 0 and trade_percent = 0, then (ccpa_business and on_day before 2027-01-01) or (not ccpa_business and on_day on_or_after 2027-01-01).
+claim smaller_until_2023 "A free app that trades the data of 60,000 people left the act on January 1, 2023" :
+  when in_business and revenue = $0 and traded = 60000 and trade_percent = 0, then (ccpa_business and on_day before 2023-01-01) or (not ccpa_business and on_day on_or_after 2023-01-01).
+claim small_app "A free app without revenue is outside the act, whatever it shares with advertisers" :
+  when in_business and revenue = $0 and traded >= 100000 and trade_percent = 0, then not ccpa_business.
+claim ninety "Nobody waits more than 90 days for an answer under the act" :
+  when not breach of answer_request and ccpa_business and request_kind is "to delete, correct or know", then answered_on on_or_before [asked_on + 90 days].
+
+question "Does the CCPA apply to our company?" answers ccpa_business, ccpa_line.
+question "How long do we have to answer a request to delete personal data?" answers answer_by, answer_request, answer_late, extend_by, confirm_request, privacy_fine.
+question "How long do we have to stop selling a person's data after an opt-out?" answers stop_use, privacy_fine.
+
+omits "Companies that control or are controlled by a covered business under the same brand, joint ventures, and companies that opt in (section 1798.140(d)(2) to (4))".
+omits "The exceptions of sections 1798.145 and 1798.146, among them health data and credit reports; service providers and contractors; what may be kept despite a request to delete; checking who asks".
+omits "The other duties: notice at collection, privacy policy, opt-out links and signals, contracts, limits on use; who enforces; the time that a holiday adds".
+omits "What was different until the end of 2022: data that a company received for its own purposes and devices also counted towards the 50,000; half of the revenue had to come from selling alone; the higher fine was for intentional violations only; and there was no fine for what was cured within 30 days of a notice".
+omits "A request to stop a use must be followed as soon as feasible: the 15 business days are the limit, and a company that can stop at once must (title 11, sections 7026(f) and 7027(g)). Passing the request on to those who got the data, opt-out signals of a browser, and asking again only after 12 months. From 2027 on the same 15 business days hold for opting out of automated decisions, for companies under those rules".
+omits "Correcting data on request, which exists since January 1, 2023; requests before the first regulations of August 2020, when no rule set the 10 business days".
+omits "What SB 923 (Stats. 2026, Ch. 482) changes from January 1, 2027 on: a request to delete also reaches data about the person that came from others, the company keeps a record of it, and requests can be made online. The times to answer stay the same".
+omits "Fines are ceilings; what counts as one violation is decided case by case".

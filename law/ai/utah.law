@@ -1,0 +1,38 @@
+law utah_ai "Generative artificial intelligence towards consumers in Utah" of "Utah, United States".
+uses company.
+
+source code "Utah Code, title 13, chapters 72, 72a and 77" url "https://le.utah.gov/xcode/Title13/Chapter77/13-77.html" file "sources/ai/utah.txt".
+
+fact in_utah "the company sells to consumers in Utah, and a machine talks with them" or "the company sells to no consumers in Utah, or no machine talks with them" : yes or no, ask "Does generative artificial intelligence (it writes or speaks its own answers; fixed scripts do not count) talk with consumers in Utah for the company, in connection with a sale or service?".
+fact asked_human "the person clearly asked whether they are talking with a human" or "the person did not clearly ask whether they are talking with a human" : yes or no, ask "Did the person clearly and without doubt ask whether they are talking with a human or a machine? (a vague hint is not enough)".
+fact answered_truly "the person was told that it is a machine" or "the person was not told that it is a machine" : yes or no, ask "Was the person told that it is a machine: when they asked, or, in the service of a licensed professional, without being asked, aloud at the start of a talk or in writing before a chat begins?".
+fact always_says "the machine says at the start and throughout that it is one" or "the machine does not say at the start and throughout that it is one" : yes or no, ask "Does the machine say clearly at the start, and throughout, that it is artificial intelligence and not a human?".
+fact licensed_work "a professional licensed by Utah's Department of Commerce uses it in the service, for health, money or sensitive data" or "no professional licensed by Utah's Department of Commerce uses it for health, money or sensitive data" : yes or no, ask "Is it used in the service of a professional whom Utah's Department of Commerce licenses or certifies, and does it collect health, financial or biometric data, or give personal advice for important decisions (financial, legal, medical, mental health)?".
+fact ut_times "the number of violations in Utah" : count, ask "How many times was a person in Utah not told although they had to be?".
+
+duty ut_say_machine "the person must be told that it is a machine" or "Utah asks for no notice here"
+  must be done: answered_truly.
+  §13-77-103(1)(a) of code "if the individual asks or otherwise prompts the supplier about whether artificial intelligence is being used"
+    yes if in_utah and asked_human and on_day on_or_after 2025-05-07.
+  §13-77-103(2)(a) of code "prominently disclose when an individual receiving services is interacting with generative artificial intelligence in the provision of regulated services"
+    yes if in_utah and licensed_work and on_day on_or_after 2025-05-07.
+  otherwise no.
+
+define ut_fine "the highest fine in Utah" : money.
+  §13-77-105(4)(a) of code "the division director may impose an administrative fine of up to $2,500 for each violation of this chapter"
+    is [$2,500 * ut_times] if breach of ut_say_machine.
+  §13-77-104(1) of code "A person is not subject to an enforcement action for violating Section 13-77-103 if the person's generative artificial intelligence clearly and conspicuously discloses"
+    despite §13-77-105(4)(a): is $0 if always_says.
+  otherwise is $0.
+
+claim silent_shop "A shop's chatbot may stay silent about being a machine as long as nobody asks" :
+  when in_utah and not asked_human and not licensed_work, then not ut_say_machine.
+claim safe_harbor "Whoever always says so is never fined" :
+  when always_says, then ut_fine = $0.
+
+question "Must our chatbot tell people in Utah that it is a machine?" answers ut_say_machine, ut_fine.
+
+omits "A TRAP IN THE CODE: chapter 77 takes its definition of artificial intelligence from section 13-72-101, and chapter 72 is repealed on July 1, 2027 (section 63I-2-213(2)). What chapter 77 means after that day, if nothing is changed, is open".
+omits "Mental health chatbots (chapter 72a): no sale of what users say, marked advertising, a notice before access and after seven days; court fines of the same amount, and $5,000 for breaking an order".
+omits "A person who is asked by a machine is misled in other ways too: the general law on deceptive sales applies to what a machine says as to what a human says (section 13-77-102)".
+omits "A violation is also a deceptive act under the law on consumer sales; courts can order repayment, and up to $5,000 for breaking an order (section 13-77-105)".

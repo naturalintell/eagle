@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eagle-law"
+version = "0.1.0"
+description = "Eagle: what a law says, worked out from facts and proved, with the provisions quoted. Client for Python, and the server for agents (MCP)."
+readme = "README.md"
+requires-python = ">=3.9"
+keywords = ["law", "legal", "legaltech", "rules as code", "compliance", "mcp", "agent", "lean", "formal verification", "deterministic"]
+
+[project.scripts]
+eagle-law = "eagle_law.client:main"
+
+[tool.setuptools]
+packages = ["eagle_law"]
+
+[tool.setuptools.package-data]
+eagle_law = ["py.typed"]

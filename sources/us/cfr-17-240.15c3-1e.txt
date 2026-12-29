@@ -1,0 +1,14 @@
+URL: https://www.ecfr.gov/current/title-17/section-240.15c3-1e (text from https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-17.xml?part=240&section=240.15c3-1e)
+Current to: December 22, 2026 (eCFR up-to-date-as-of date)
+Retrieved: 2026-12-27
+
+§ 240.15c3-1e Deductions for market and credit risk for certain brokers or dealers (Appendix E to 17 CFR 240.15c3-1).
+* * *
+(c) A broker or dealer whose application, including amendments, has been approved under paragraph (a) of this appendix E shall compute a deduction for credit risk on transactions in derivative instruments (if this appendix E is used to calculate a deduction for market risk on those instruments) in an amount equal to the sum of the following:
+* * *
+(2) A concentration charge by counterparty in an amount equal to the sum of the following:
+(i) For each counterparty with a credit risk weight of 20% or less, 5% of the amount of the current exposure to the counterparty in excess of 5% of the tentative net capital of the broker or dealer;
+(ii) For each counterparty with a credit risk weight of greater than 20% but less than 50%, 20% of the amount of the current exposure to the counterparty in excess of 5% of the tentative net capital of the broker or dealer; and
+(iii) For each counterparty with a credit risk weight of greater than 50%, 50% of the amount of the current exposure to the counterparty in excess of 5% of the tentative net capital of the broker or dealer; and
+* * *
+[69 FR 34462, June 21, 2004, as amended at 79 FR 1549, Jan. 8, 2014; 79 FR 38451, July 8, 2014; 84 FR 44046, Aug. 22, 2019]

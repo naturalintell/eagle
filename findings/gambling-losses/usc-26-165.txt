@@ -1,0 +1,12 @@
+26 U.S.C. 165  Losses
+https://uscode.house.gov/us/usc/t26/s165/
+United States Code, release point 119-162not155 (https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_uscAll@119-162not155.zip)
+Retrieved 2026-12-27
+
+[...]
+(d) Wagering losses
+(1) In general For purposes of losses from wagering transactions, the amount allowed as a deduction for any taxable year—
+(A) shall be equal to 90 percent of the amount of such losses during such taxable year, and
+(B) shall be allowed only to the extent of the gains from such transactions during such taxable year.
+(2) Special rule
+[...]

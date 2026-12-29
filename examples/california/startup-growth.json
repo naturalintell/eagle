@@ -1,0 +1,21 @@
+{
+  "facts": {
+    "on_day": "2026-07-01", "employees": 4, "weekly_persons": 4, "nonprofit": false,
+    "revenue": "$0", "group_revenue": "$0", "in_business": true, "traded": 0, "trade_percent": 0,
+    "compute": 0, "deploying": false,
+    "makes_genai": false, "system_users": 0, "makes_media": false, "only_games": false, "special_use": false, "sites_users": 0,
+    "released": "2026-07-01", "hidden_mark": false, "free_tool": false, "data_page": false,
+    "late_checks": false, "leave_policy": false, "ranges_shown": false, "care_program": false, "flex_policy": false,
+    "pay_data": false, "emergency_policy": false, "requests_ready": false,
+    "ca_report": false, "ca_framework": false, "ca_summary": false
+  },
+  "plan": [
+    { "on": "2026-09-01", "what": "Launch of an image model, open to everybody", "set": { "on_day": "2026-09-01", "makes_genai": true, "system_users": 20000, "makes_media": true, "released": "2026-09-01" } },
+    { "on": "2026-09-30", "what": "The State's act SB 1000 drops the minimum of a million users", "set": { "on_day": "2026-09-30" } },
+    { "on": "2026-10-01", "what": "Fifth person", "set": { "on_day": "2026-10-01", "employees": 5, "weekly_persons": 5 } },
+    { "on": "2027-01-04", "what": "Fifteen people", "set": { "on_day": "2027-01-04", "employees": 15, "weekly_persons": 15, "revenue": "$3,000,000", "group_revenue": "$3,000,000" } },
+    { "on": "2027-04-01", "what": "Twenty people", "set": { "on_day": "2027-04-01", "employees": 20, "weekly_persons": 20 } },
+    { "on": "2028-01-03", "what": "Books of 2027 closed: $40 million", "set": { "on_day": "2028-01-03", "revenue": "$40,000,000", "group_revenue": "$40,000,000", "employees": 80, "weekly_persons": 80 } },
+    { "on": "2028-03-01", "what": "Hundredth person", "set": { "on_day": "2028-03-01", "employees": 100, "weekly_persons": 100 } }
+  ]
+}

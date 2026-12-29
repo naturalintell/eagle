@@ -1,0 +1,195 @@
+law fmla "The Family and Medical Leave Act: rights, powers and penalties" of "United States".
+
+-- The act gives rights, powers, exemptions and penalties, and each is written here as what it is. How many days of the twelve weeks
+-- are left is worked out in the law leave_left; California's own leave is in the law ca_leave.
+
+source s2611 "29 U.S.C. § 2611 (Family and Medical Leave Act)" url "https://www.govinfo.gov/content/pkg/USCODE-2024-title29/html/USCODE-2024-title29-chap28-subchapI-sec2611.htm" file "sources/us-ca/federal/usc-29-2611.txt".
+source s2612 "29 U.S.C. § 2612 (Family and Medical Leave Act)" url "https://www.govinfo.gov/content/pkg/USCODE-2024-title29/html/USCODE-2024-title29-chap28-subchapI-sec2612.htm" file "sources/us-ca/federal/usc-29-2612.txt".
+source s2613 "29 U.S.C. § 2613 (Family and Medical Leave Act)" url "https://uscode.house.gov/us/usc/t29/s2613/" file "sources/us/usc-29-2613.txt".
+source s2614 "29 U.S.C. § 2614 (Family and Medical Leave Act)" url "https://uscode.house.gov/us/usc/t29/s2614/" file "sources/us/usc-29-2614.txt".
+source s2615 "29 U.S.C. § 2615 (Family and Medical Leave Act)" url "https://uscode.house.gov/us/usc/t29/s2615/" file "sources/us/usc-29-2615.txt".
+source s2617 "29 U.S.C. § 2617 (Family and Medical Leave Act)" url "https://uscode.house.gov/us/usc/t29/s2617/" file "sources/us/usc-29-2617.txt".
+source r313 "29 CFR § 825.313: failure to provide certification" url "https://www.ecfr.gov/current/title-29/section-825.313" file "sources/us/cfr-29-825-313.txt".
+
+fact fifty "the employer has 50 employees in 20 weeks of this year or the last" or "the employer does not have 50 employees in 20 weeks of this year or the last" : yes or no, ask "Did the employer have 50 or more employees, anywhere, on each working day of at least 20 weeks of this calendar year or the last one? Part-timers and people on leave count.".
+fact public_agency "the employer is a public agency" or "the employer is not a public agency" : yes or no, ask "Is the employer a government: federal, a State, a county, a city, or one of their agencies or public schools?".
+fact near_50 "the number of employees within 75 miles of the workplace" : count, ask "How many people does the employer have within 75 miles of this person's workplace, part-timers included (for remote work: of the office from which they get their work)?".
+fact hired_on "the day of the hire" : date, ask "On what day did this person start at the employer? If they left and came back, the earlier time counts too, unless the break lasted seven years or more: give a start that is earlier by that time.".
+fact leave_from "the first day of the leave" : date, ask "On what day does the leave begin?".
+fact hours_worked "the hours worked in the twelve months before the leave" : count, ask "How many hours did this person really work for the employer in the 12 months before the leave? Overtime counts; vacation, holidays, sick days and earlier leave do not.".
+fact why "the reason of the leave" : one of "a new child" or "a serious illness of the spouse, a child or a parent" or "a serious illness of the employee" or "the active duty of the spouse, a child or a parent" or "another reason", ask "What is the leave for? A new child: birth, adoption or foster placement, and care for the child. A serious illness needs hospital care or continuing treatment; a child is one under 18, or a grown one who cannot care for themselves because of a disability. The employee's own illness counts if it keeps them from doing the job; pregnancy and childbirth are such an illness while they do. Active duty: matters that arise because a family member is called to it.".
+fact child_came_on "the day of the birth or placement" : date, ask "If the leave is for a new child: on what day was the child born or placed, or when is it expected?".
+fact used_weeks "the weeks already taken" : weeks, ask "How many weeks of leave under this act did this person already take in these 12 months? (If some was taken in single days or hours, the law leave_left works out what is left.)".
+fact asks_note "the employer asks for a doctor's certification" or "the employer does not ask for a doctor's certification" : yes or no, ask "Did the employer ask for a certification by a doctor or another health care provider?".
+fact note_given "the certification was given in time" or "the certification was not given in time" : yes or no, ask "If the employer asked for a certification: did it get a complete one within the time allowed (at least 15 days after it asked, longer if that was not practicable)?".
+fact leave_granted "the employer grants the leave" or "the employer refuses the leave" : yes or no, ask "Does the employer let the person take the leave, as far as the twelve weeks go?".
+fact paid_first "the employer makes the employee use paid leave for these weeks" or "the employer does not make the employee use paid leave for these weeks" : yes or no, ask "Does the employer make the person use up paid vacation, sick or family leave during these weeks?".
+fact comes_back "the employee comes back when the leave ends" or "the employee does not come back when the leave ends" : yes or no, ask "Does the person come back to work at the end of the leave?".
+fact restored "the employer gives back the same or an equivalent job" or "the employer does not give back the same or an equivalent job" : yes or no, ask "Does the employer give the person the same job back, or one with equivalent pay, benefits and other terms?".
+fact gone_anyway "the job would have ended without the leave" or "the job would not have ended without the leave" : yes or no, ask "Would this person have lost the job even without the leave, for example in a layoff that would have included them?".
+fact top_tenth "the employee is salaried and among the best paid tenth" or "the employee is not both salaried and among the best paid tenth" : yes or no, ask "Is this person paid a salary, and among the highest paid 10 percent of all employees within 75 miles of the workplace?".
+fact grave_injury "giving the job back would do the employer substantial and grievous economic injury" or "giving the job back would not do the employer substantial and grievous economic injury" : yes or no, ask "Would giving the job back cause substantial and grievous economic injury to the operations of the employer? Inconvenience and ordinary cost are not enough.".
+fact warned "the employer gave notice that it will refuse the job" or "the employer gave no notice that it will refuse the job" : yes or no, ask "Did the employer tell the person that it intends to refuse the job for this reason, as soon as it saw that the injury would occur?".
+fact stayed_out "the employee chose not to come back at once after that notice" or "the employee chose to come back at once after that notice" : yes or no, ask "If the leave had begun when that notice came: did the person choose not to return to work then? (Answer yes if the notice came before the leave began.)".
+fact has_plan "the employee has health insurance through the employer" or "the employee has no health insurance through the employer" : yes or no, ask "Is this person covered by a group health plan of the employer?".
+fact plan_kept "the employer keeps the health insurance going" or "the employer does not keep the health insurance going" : yes or no, ask "During the leave, does the employer keep the health insurance at the same level and on the same terms as if the person were at work?".
+fact benefits_cut "benefits earned before the leave are taken away" or "no benefits earned before the leave are taken away" : yes or no, ask "Did the person lose any benefit because of the leave that was earned before it began, such as saved vacation days?".
+fact hinders "the employer hinders the use of these rights in another way" or "the employer does not hinder the use of these rights in another way" : yes or no, ask "Apart from refusing the leave, the job or the insurance: did the employer discourage, restrain or punish the use of leave under this act, or an attempt to use it?".
+fact punishes "the employer punishes somebody for standing up for these rights" or "the employer punishes nobody for standing up for these rights" : yes or no, ask "Did the employer dismiss this person or treat them worse because they opposed a practice that this act forbids, filed a charge, or gave information or testimony?".
+fact lost_pay "the pay and benefits lost" : money, ask "How much pay, benefits and other compensation did this person lose because of the violation? If none: the direct costs, such as paying somebody else for care, up to 12 weeks of pay.".
+fact interest "the interest on them" : money, ask "How much interest has run on that sum at the prevailing rate?".
+fact reduced "a court takes off the doubling because the employer acted in good faith" or "no court takes off the doubling" : yes or no, ask "Did the employer prove to the court that it acted in good faith and had reasonable grounds to believe that it broke no rule, and did the court reduce the sum for that reason?".
+fact last_event_on "the day of the last event of the violation" : date, ask "On what day did the last event happen that makes up the violation, for example the refusal or the dismissal?".
+fact willful "the violation was willful" or "the violation was not willful" : yes or no, ask "Did the employer know that the act forbids what it did, or show reckless disregard for whether it does?".
+fact sued_on "the day of the lawsuit" : date, ask "On what day is the lawsuit filed, or on what day would it be?".
+fact secretary_sued "the Secretary of Labor has sued for this employee" or "the Secretary of Labor has not sued for this employee" : yes or no, ask "Has the Secretary of Labor already filed a complaint in court over this person's losses, which was not dismissed without prejudice on the Secretary's own motion?".
+
+usually "the job would not have ended anyway": not gone_anyway.
+usually "the Secretary of Labor has not sued": not secretary_sued.
+
+meaning employer_means "the employer is an employer in the sense of the act" or "the employer is no employer in the sense of the act" of "employer".
+  §2611(4)(A)(i) of s2611 "who employs 50 or more employees for each working day during each of 20 or more calendar workweeks in the current or preceding calendar year"
+    yes if fifty.
+  §2611(4)(B) of s2611 "a public agency shall be considered to be a person engaged in commerce or in an industry or activity affecting commerce"
+    yes if public_agency.
+  otherwise no.
+
+meaning eligible_means "the employee is an eligible employee" or "the employee is no eligible employee" of "eligible employee".
+  §2611(2)(A) of s2611 "for at least 1,250 hours of service with such employer during the previous 12-month period"
+    yes if employer_means and leave_from on_or_after [hired_on + 12 months] and hours_worked >= 1250.
+  §2611(2)(B)(ii) of s2611 "if the total number of employees employed by that employer within 75 miles of that worksite is less than 50"
+    despite §2611(2)(A): no if near_50 < 50.
+  otherwise no.
+
+power demand_note "the employer can demand a doctor's certification" or "the employer cannot demand a doctor's certification under this act" held by "the employer" against "the employee".
+  may be done: asks_note.
+  §2613(a) of s2613 "be supported by a certification issued by the health care provider of the eligible employee or of the son, daughter, spouse, or parent of the employee"
+    yes if employer_means and why is "a serious illness of the spouse, a child or a parent".
+  §2613(a)(own) of s2613 "be supported by a certification issued by the health care provider of the eligible employee"
+    yes if employer_means and why is "a serious illness of the employee".
+  otherwise no.
+
+right unpaid_leave "the employee has a right to unpaid leave" or "the employee has no right to unpaid leave under this act" held by "an eligible employee" against "the employer".
+  must be done: leave_granted.
+  §2612(a)(1) of s2612 "an eligible employee shall be entitled to a total of 12 workweeks of leave during any 12-month period for one or more of the following"
+    yes if eligible_means and used_weeks < 12 weeks and why is not "another reason".
+  §2612(a)(2) of s2612 "shall expire at the end of the 12-month period beginning on the date of such birth or placement"
+    despite §2612(a)(1): no if why is "a new child" and leave_from on_or_after [child_came_on + 12 months].
+  §825.313 of r313 "If the employee never produces the certification, the leave is not FMLA leave."
+    despite §2612(a)(1): no if demand_note and asks_note and not note_given.
+  otherwise no.
+
+permission use_paid_leave "the employer may count paid leave toward these weeks" or "the employer may not count paid leave toward these weeks under this act" held by "the employer".
+  may be done: paid_first.
+  §2612(d)(2)(A) of s2612 "an employer may require the employee, to substitute any of the accrued paid vacation leave, personal leave, or family leave"
+    yes if unpaid_leave and why is not "a serious illness of the employee".
+  §2612(d)(2)(B) of s2612 "an employer may require the employee, to substitute any of the accrued paid vacation leave, personal leave, or medical or sick leave"
+    yes if unpaid_leave and why is "a serious illness of the employee".
+  otherwise no.
+
+exemption key_employee "the employer is exempt from giving the job back" or "the employer is not exempt from giving the job back" held by "the employer" against "a highly paid employee".
+  may be done: not restored.
+  §2614(b)(1) of s2614 "such denial is necessary to prevent substantial and grievous economic injury to the operations of the employer"
+    yes if top_tenth and grave_injury and warned and stayed_out.
+  otherwise no.
+
+right job_back "the employee has a right to the same or an equivalent job" or "the employee has no right to the job under this act" held by "an employee who comes back from the leave" against "the employer".
+  must be done: restored.
+  §2614(a)(1) of s2614 "to be restored by the employer to the position of employment held by the employee when the leave commenced"
+    yes if unpaid_leave and comes_back.
+  §2614(a)(3)(B) of s2614 "any right, benefit, or position to which the employee would have been entitled had the employee not taken the leave"
+    despite §2614(a)(1): no if gone_anyway.
+  §2614(b)(1) of s2614 "An employer may deny restoration under subsection (a) to any eligible employee described in paragraph (2)"
+    despite §2614(a)(1): no if key_employee.
+  otherwise no.
+
+right insurance_kept "the employee has a right to keep the health insurance during the leave" or "the employee has no right to keep the health insurance under this act" held by "an employee on leave" against "the employer".
+  must be done: plan_kept.
+  §2614(c)(1) of s2614 "for the duration of such leave at the level and under the conditions coverage would have been provided if the employee had continued in employment continuously"
+    yes if unpaid_leave and leave_granted and has_plan.
+  otherwise no.
+
+effect benefits_stay "benefits earned before the leave stay the employee's" or "this act does not protect benefits earned before the leave" for "the employee".
+  §2614(a)(2) of s2614 "shall not result in the loss of any employment benefit accrued prior to the date on which the leave commenced"
+    yes if unpaid_leave.
+  otherwise no.
+
+duty no_interference "the employer must not interfere with these rights" or "this act does not bind the employer".
+  must not be done: hinders or (benefits_stay and benefits_cut).
+  §2615(a)(1) of s2615 "to interfere with, restrain, or deny the exercise of or the attempt to exercise, any right provided under this subchapter"
+    yes if employer_means.
+  otherwise no.
+
+duty no_retaliation "the employer must not punish anybody for standing up for these rights" or "this act does not forbid the employer to punish".
+  must not be done: punishes.
+  §2615(a)(2) of s2615 "to discharge or in any other manner discriminate against any individual for opposing any practice made unlawful by this subchapter"
+    yes if employer_means.
+  otherwise no.
+
+define violation "the employer breaks section 2615" or "the employer does not break section 2615" : yes or no.
+  §2615(a)(1) of s2615 "It shall be unlawful for any employer to interfere with, restrain, or deny the exercise of or the attempt to exercise, any right provided under this subchapter."
+    yes if breach of unpaid_leave or breach of job_back or breach of insurance_kept or breach of no_interference.
+  §2615(a)(2) of s2615 "It shall be unlawful for any employer to discharge or in any other manner discriminate against any individual"
+    yes if breach of no_retaliation.
+  otherwise no.
+
+penalty damages "the employer owes damages" or "the employer owes no damages under this act" for "the employer" toward "the employee".
+  §2617(a)(1) of s2617 "Any employer who violates section 2615 of this title shall be liable to any eligible employee affected"
+    yes if violation and eligible_means.
+  otherwise no.
+
+penalty doubled "the employer owes the same sum again as liquidated damages" or "the employer owes no liquidated damages" for "the employer" toward "the employee".
+  §2617(a)(1)(A)(iii) of s2617 "an additional amount as liquidated damages equal to the sum of the amount described in clause (i) and the interest described in clause (ii)"
+    yes if damages.
+  §2617(a)(1)(A)(iii)(reduced) of s2617 "such court may, in the discretion of the court, reduce the amount of the liability to the amount and interest determined under clauses (i) and (ii), respectively"
+    despite §2617(a)(1)(A)(iii): no if reduced.
+  otherwise no.
+
+define sum_owed "the damages in all" : money.
+  §2617(a)(1)(A) of s2617 "the interest on the amount described in clause (i) calculated at the prevailing rate"
+    is [lost_pay + interest] if damages.
+  §2617(a)(1)(A)(iii) of s2617 "an additional amount as liquidated damages equal to the sum of the amount described in clause (i) and the interest described in clause (ii)"
+    despite §2617(a)(1)(A): is [2 * [lost_pay + interest]] if doubled.
+  otherwise is $0.
+
+define last_day_to_sue "the last day to sue" : date.
+  §2617(c)(1) of s2617 "not later than 2 years after the date of the last event constituting the alleged violation for which the action is brought"
+    is [last_event_on + 24 months] always.
+  §2617(c)(2) of s2617 "within 3 years of the date of the last event constituting the alleged violation for which such action is brought"
+    despite §2617(c)(1): is [last_event_on + 36 months] if willful.
+
+procedure lawsuit "the employee can sue in a federal or State court" or "the employee cannot sue under this act" for "the employee" toward "the employer".
+  §2617(a)(2) of s2617 "may be maintained against any employer (including a public agency) in any Federal or State court of competent jurisdiction"
+    yes if damages.
+  §2617(c) of s2617 "an action may be brought under this section not later than 2 years after the date of the last event"
+    despite §2617(a)(2): no if sued_on after last_day_to_sue.
+  §2617(a)(4) of s2617 "The right provided by paragraph (2) to bring an action by or on behalf of any employee shall terminate"
+    despite §2617(a)(2): no if secretary_sued.
+  otherwise no.
+
+claim small_office "Fewer than 50 people within 75 miles: no right to the leave" :
+  when near_50 < 50, then not unpaid_leave.
+claim anniversary "On the first anniversary of the hire the right to leave is there" :
+  when fifty and near_50 >= 50 and hours_worked >= 1250 and hired_on = 2026-01-05 and leave_from = 2027-01-05 and why is "a new child" and child_came_on = 2026-12-20 and used_weeks = 0 weeks, then unpaid_leave.
+claim refused_leave "Whoever refuses a leave that is due owes damages" :
+  when unpaid_leave and not leave_granted, then damages.
+claim twice "Pay of $10,000 and interest of $400 come to $20,800" :
+  when doubled and lost_pay = $10,000 and interest = $400, then sum_owed = $20,800.
+claim key_job "A key employee who was warned and stayed out has no right to the job, and keeps the insurance" :
+  when key_employee and unpaid_leave and leave_granted and has_plan, then not job_back and insurance_kept.
+claim third_year "In the third year only a willful violation can be brought to court" :
+  when last_event_on = 2024-03-01 and sued_on = 2026-06-01 and not willful, then not lawsuit.
+
+question "Do I have a right to family or medical leave?" answers unpaid_leave.
+question "Do I get my job back after family leave?" answers job_back, insurance_kept, benefits_stay.
+question "Can my employer demand a doctor's note for medical leave?" answers demand_note.
+question "Can my employer make me use my vacation during family leave?" answers use_paid_leave.
+question "My employer refused my family leave. What does it owe me, and until when can I sue?" answers violation, damages, sum_owed, last_day_to_sue, lawsuit.
+
+omits "The laws of the States, which can give more: for California the law ca_leave, for San Francisco the law sf_parental_leave".
+omits "Leave to care for a service member (26 weeks), leave in single days or hours, airline crews, teachers, and couples who work for the same employer and may share the twelve weeks".
+omits "Federal officers and employees under chapter 63 of title 5, who are not covered by these sections, and the special rules for the Government Accountability Office and the Library of Congress".
+omits "The notice that the employee must give (30 days if the need is foreseeable, otherwise as soon as practicable), and the notices that the employer must give".
+omits "A second and a third medical opinion, and a certification that the employee is fit to return, which an employer can require under a uniform policy".
+omits "Equitable relief such as reinstatement, the fees of the employee's lawyer, and lawsuits by the Secretary of Labor".
+omits "Seniority and benefits do not grow during the leave, and the employer can ask for its health insurance premiums back from somebody who does not return for a reason of their own".

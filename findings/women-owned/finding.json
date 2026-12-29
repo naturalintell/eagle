@@ -1,0 +1,76 @@
+{
+ "rank": 13,
+ "provisions": [
+  [
+   "12 CFR § 1002.102(s)",
+   "https://www.ecfr.gov/current/title-12/section-1002.102"
+  ],
+  [
+   "12 CFR part 1002, Supp. I, comment 102(s)-1",
+   "https://www.ecfr.gov/current/title-12/chapter-X/part-1002/appendix-Supplement%20I%20to%20Part%201002"
+  ]
+ ],
+ "kind": "conflict",
+ "says": "Under the rule on small business loan data a firm that women own is women-owned if more than 50 percent of the profit goes to women; under the bureau's own commentary on that rule 50 percent is enough.",
+ "fault": [
+  "conflict women_owned §1002.102(s)(no) and §comment-102(s)-1(yes)"
+ ],
+ "who": "Firms that women own or control by more than half and whose profit is shared half and half, and the lenders that must report on them from 2028. Firms owned by members of minorities have the same two texts.",
+ "outside": "share = 50 percent",
+ "cases": [
+  {
+   "facts": {
+    "share": "50 percent"
+   },
+   "answers": {
+    "women_owned": "contradiction"
+   }
+  },
+  {
+   "facts": {
+    "share": "51 percent"
+   },
+   "answers": {
+    "women_owned": "yes"
+   }
+  },
+  {
+   "facts": {
+    "share": "49 percent"
+   },
+   "answers": {
+    "women_owned": "no"
+   }
+  }
+ ],
+ "repair": "In comments 102(m)-1 and 102(s)-1, “more than 50 percent” for “50 percent or more”.",
+ "sources": [
+  {
+   "file": "cfr-12-1002.102.txt",
+   "cite": "12 CFR 1002.102",
+   "url": "https://www.ecfr.gov/current/title-12/section-1002.102",
+   "pieces": [
+    [
+     "(m) Minority-owned business",
+     "(m) Minority-owned business"
+    ],
+    [
+     "(s) Women-owned business",
+     "(s) Women-owned business"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-12-1002-supp-1.txt",
+   "cite": "12 CFR [8.0.2.1.3.2.1.15.7] Supplement I to Part 1002—Official Interpretations",
+   "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1002/appendix-Supplement%20I%20to%20Part%201002",
+   "pieces": [
+    [
+     "102(s) Women-Owned Business",
+     "1. General. In order to be a women-owned"
+    ]
+   ]
+  }
+ ],
+ "practice": "The bureau revised the rule in May 2026 ([91 FR 23530](https://www.federalregister.gov/documents/2026/05/01/2026-08494/small-business-lending-under-the-equal-credit-opportunity-act-regulation-b)) and left both texts. The statute, 15 U.S.C. 1691c-2(h), says more than 50 percent."
+}

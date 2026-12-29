@@ -1,0 +1,2 @@
+false option_wait  # Time during which an employee only held the option counts
+false founder_sale  # A founder on the board can sell everything a year after the IPO

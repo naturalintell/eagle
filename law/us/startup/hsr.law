@@ -1,0 +1,270 @@
+law merger_filing "Premerger notification: the Hart-Scott-Rodino Act" of "United States".
+
+source s18a "15 U.S.C. § 18a: premerger notification" url "https://uscode.house.gov/us/usc/t15/s18a/" file "sources/us/startup/usc-15-18a.txt".
+source r80231 "16 CFR § 802.31: convertible voting securities" url "https://www.ecfr.gov/current/title-16/section-802.31" file "sources/us/startup/cfr-16-802.31.txt".
+source fr2022 "87 FR 3541 (January 24, 2022): thresholds for 2022" url "https://www.govinfo.gov/content/pkg/FR-2022-01-24/html/2022-01214.htm" file "sources/us/startup/fr-2022-01214.txt".
+source fr2023 "88 FR 5004 (January 26, 2023): thresholds and fees for 2023" url "https://www.govinfo.gov/content/pkg/FR-2023-01-26/html/2023-01533.htm" file "sources/us/startup/fr-2023-01533.txt".
+source fr2024 "89 FR 7708 (February 5, 2024): thresholds and fees for 2024" url "https://www.govinfo.gov/content/pkg/FR-2024-02-05/html/2024-02227.htm" file "sources/us/startup/fr-2024-02227.txt".
+source fr2025 "90 FR 7697 (January 22, 2025): thresholds and fees for 2025" url "https://www.govinfo.gov/content/pkg/FR-2025-01-22/html/2025-01518.htm" file "sources/us/startup/fr-2025-01518.txt".
+source r8039 "16 CFR § 803.9: filing fee, as in force until February 26, 2023" url "https://www.ecfr.gov/on/2022-06-01/title-16/section-803.9" file "sources/us/startup/cfr-16-803.9-2022.txt".
+source fr2026 "91 FR (January 16, 2026): thresholds and fees for 2026" url "https://www.govinfo.gov/content/pkg/FR-2026-01-16/html/2026-00877.htm" file "sources/us/startup/fr-2026-00877.txt".
+
+fact bought "the thing that is bought" : one of "voting stock" or "assets of a business" or "a SAFE, a note, a warrant or an option that does not vote yet", ask "What does the buyer get? (Stock that votes for directors now is voting stock, preferred stock too, and so is a merger. What can vote only after a conversion or an exercise, stock without a vote, and loans are the third kind. If it gets several, take the voting stock or the assets, and leave the third kind out of the value.)".
+fact held_after "the value of everything in the company that the buyer will hold afterwards" : money, ask "After the deal, what will all the voting stock and assets of this company be worth that the buyer holds, together with what the buyer held before? (Add what its parent, companies under the same control, a spouse and minor children hold. Leave out SAFEs, notes, warrants and options that do not vote yet. Founders and funds count as buyers too.)".
+fact buyer_size "the larger of the total assets and the yearly sales of the buyer" : money, ask "What is the larger of the buyer's total assets and its yearly net sales, with everything under the same control?".
+fact target_assets "the total assets of the company that is bought" : money, ask "What are the total assets of the company that is bought, together with its parent and everything else under the same control (on the last regular balance sheet, cash included)?".
+fact target_sales "the yearly sales of the company that is bought" : money, ask "What are the yearly net sales of the company that is bought, together with its parent and everything else under the same control?".
+fact manufacturing "the company that is bought is a manufacturer" or "the company that is bought is not a manufacturer" : yes or no, ask "Is that company engaged in manufacturing: does it make goods and earn more than $1,000,000 a year with them? (Software and services are not manufacturing.)".
+fact passive "the buyer buys solely for the purpose of investment" or "the buyer does not buy solely for the purpose of investment" : yes or no, ask "Does the buyer only invest, with no intention to take part in basic business decisions? (Against it speak a board seat or the right to name a director or officer, proposals to the shareholders, and being a competitor.)".
+fact share_after "the share of the votes that the buyer will hold" : percent, ask "What percentage of the voting stock will the buyer hold afterwards?".
+fact half_before "the buyer already held half of the votes before" or "the buyer held less than half of the votes before" : yes or no, ask "Did the buyer already hold at least 50 percent of the voting stock before this deal?".
+fact share_grows "the share of the votes that the buyer holds grows" or "the share of the votes that the buyer holds does not grow" : yes or no, ask "Does the buyer's percentage of the votes go up through this deal? (it does not, for example, in a round where everybody buys their part)".
+fact cash_tender "the deal is a cash tender offer" or "the deal is not a cash tender offer" : yes or no, ask "Is it a cash tender offer?".
+fact received_on "the date on which the agencies received the filings" : date, ask "On which date did the FTC and the Department of Justice receive, or will they receive, the complete filings of both sides (in a tender offer: of the buyer)?".
+fact filed "the filings have been made" or "the filings have not been made" : yes or no, ask "Have the filings been made?".
+fact end_day_holiday "the first weekday on or after the end of the wait is a legal holiday" or "the first weekday on or after the end of the wait is not a legal holiday" : yes or no, ask "Is the day on which the wait would end (or the Monday after it) a legal public holiday?".
+fact second_request "the agencies have asked for more information" or "the agencies have not asked for more information" : yes or no, ask "Has either agency sent a request for additional information?".
+fact cleared_early "the agencies have ended the wait early" or "the agencies have not ended the wait early" : yes or no, ask "Have the agencies granted early termination?".
+fact closing_on "the closing date" : date, ask "On which date does the deal close?".
+given "this file has the thresholds from February 23, 2022 on, and those of 2026 stand until the next notice early in 2027": closing_on on_or_after 2022-02-23 and closing_on before 2027-03-01.
+given "this file has the fees for filings from February 23, 2022 on": received_on on_or_after 2022-02-23.
+usually "the buyer held less than half of the votes before": not half_before.
+usually "the deal is not a cash tender offer": not cash_tender.
+usually "the agencies have not asked for more information": not second_request.
+usually "the agencies have not ended the wait early": not cleared_early.
+
+-- The thresholds of the day of the closing count; the fee goes by the day of the filing.
+
+define large_deal "the value above which every deal counts" : money.
+  §18a(a)(2)(A)(2022) of fr2022 "$200 $403.9"
+    is $403,900,000 if closing_on before 2023-02-27.
+  §18a(a)(2)(A)(2023) of fr2023 "$200 $445.5"
+    is $445,500,000 if closing_on on_or_after 2023-02-27 and closing_on before 2024-03-06.
+  §18a(a)(2)(A)(2024) of fr2024 "$200 $478"
+    is $478,000,000 if closing_on on_or_after 2024-03-06 and closing_on before 2025-02-21.
+  §18a(a)(2)(A)(2025) of fr2025 "$200 million...... $505.8 million"
+    is $505,800,000 if closing_on on_or_after 2025-02-21 and closing_on before 2026-02-17.
+  §18a(a)(2)(A)(2026) of fr2026 "$200 $535.5"
+    is $535,500,000 if closing_on on_or_after 2026-02-17.
+  otherwise silent.
+define small_deal "the value above which a deal counts if the companies are large enough" : money.
+  §18a(a)(2)(B)(i)(2022) of fr2022 "50 101"
+    is $101,000,000 if closing_on before 2023-02-27.
+  §18a(a)(2)(B)(i)(2023) of fr2023 "50 111.4"
+    is $111,400,000 if closing_on on_or_after 2023-02-27 and closing_on before 2024-03-06.
+  §18a(a)(2)(B)(i)(2024) of fr2024 "50 119.5"
+    is $119,500,000 if closing_on on_or_after 2024-03-06 and closing_on before 2025-02-21.
+  §18a(a)(2)(B)(i)(2025) of fr2025 "$50 million....... $126.4 million"
+    is $126,400,000 if closing_on on_or_after 2025-02-21 and closing_on before 2026-02-17.
+  §18a(a)(2)(B)(i)(2026) of fr2026 "50 133.9"
+    is $133,900,000 if closing_on on_or_after 2026-02-17.
+  otherwise silent.
+define small_size "the size that the smaller of the two companies needs" : money.
+  §18a(a)(2)(B)(ii)(ten)(2022) of fr2022 "10 20.2"
+    is $20,200,000 if closing_on before 2023-02-27.
+  §18a(a)(2)(B)(ii)(ten)(2023) of fr2023 "10 22.3"
+    is $22,300,000 if closing_on on_or_after 2023-02-27 and closing_on before 2024-03-06.
+  §18a(a)(2)(B)(ii)(ten)(2024) of fr2024 "10 23.9"
+    is $23,900,000 if closing_on on_or_after 2024-03-06 and closing_on before 2025-02-21.
+  §18a(a)(2)(B)(ii)(ten)(2025) of fr2025 "$10 million....... $25.3 million"
+    is $25,300,000 if closing_on on_or_after 2025-02-21 and closing_on before 2026-02-17.
+  §18a(a)(2)(B)(ii)(ten)(2026) of fr2026 "10 26.8"
+    is $26,800,000 if closing_on on_or_after 2026-02-17.
+  otherwise silent.
+define large_size "the size that the larger of the two companies needs" : money.
+  §18a(a)(2)(B)(ii)(hundred)(2022) of fr2022 "100 202"
+    is $202,000,000 if closing_on before 2023-02-27.
+  §18a(a)(2)(B)(ii)(hundred)(2023) of fr2023 "100 222.7"
+    is $222,700,000 if closing_on on_or_after 2023-02-27 and closing_on before 2024-03-06.
+  §18a(a)(2)(B)(ii)(hundred)(2024) of fr2024 "100 239"
+    is $239,000,000 if closing_on on_or_after 2024-03-06 and closing_on before 2025-02-21.
+  §18a(a)(2)(B)(ii)(hundred)(2025) of fr2025 "$100 million...... $252.9 million"
+    is $252,900,000 if closing_on on_or_after 2025-02-21 and closing_on before 2026-02-17.
+  §18a(a)(2)(B)(ii)(hundred)(2026) of fr2026 "100 267.8"
+    is $267,800,000 if closing_on on_or_after 2026-02-17.
+  otherwise silent.
+
+define size_met "the companies are large enough" or "the companies are not large enough" : yes or no.
+  §18a(a)(2)(B)(ii)(I) of s18a "any voting securities or assets of a person engaged in manufacturing which has annual net sales or total assets of $10,000,000 (as so adjusted and published) or more"
+    yes if manufacturing and (target_assets >= small_size or target_sales >= small_size) and buyer_size >= large_size.
+  §18a(a)(2)(B)(ii)(II) of s18a "any voting securities or assets of a person not engaged in manufacturing which has total assets of $10,000,000 (as so adjusted and published) or more"
+    yes if not manufacturing and target_assets >= small_size and buyer_size >= large_size.
+  §18a(a)(2)(B)(ii)(III) of s18a "any voting securities or assets of a person with annual net sales or total assets of $100,000,000 (as so adjusted and published) or more"
+    yes if (target_assets >= large_size or target_sales >= large_size) and buyer_size >= small_size.
+  otherwise no.
+
+define reportable "the deal reaches the thresholds" or "the deal does not reach the thresholds" : yes or no.
+  §18a(a)(2)(A) of s18a "in excess of $200,000,000 (as so adjusted and published)"
+    yes if held_after > large_deal.
+  §18a(a)(2)(B)(i) of s18a "in excess of $50,000,000 (as so adjusted and published) but not in excess of $200,000,000 (as so adjusted and published)"
+    yes if held_after > small_deal and size_met.
+  otherwise no.
+
+define most_unfiled "the highest value that can be held without a filing" : money.
+  §18a(a)(2)(B)(i)(most) of s18a "in excess of $50,000,000 (as so adjusted and published) but not in excess of $200,000,000 (as so adjusted and published)"
+    is small_deal if size_met.
+  §18a(a)(2)(A)(most) of s18a "in excess of $200,000,000 (as so adjusted and published)"
+    is large_deal if not size_met.
+  otherwise silent.
+define more_unfiled "the value that can be added without a filing" : money.
+  §18a(a)(2)(rest) of s18a "in excess of $200,000,000 (as so adjusted and published)"
+    is greater of [most_unfiled - held_after] and $0 always.
+
+define exempt "the deal is exempt" or "the deal is not exempt" : yes or no.
+  §802.31 of r80231 "Acquisitions of convertible voting securities shall be exempt from the requirements of the act"
+    yes if bought is "a SAFE, a note, a warrant or an option that does not vote yet".
+  §18a(c)(3) of s18a "acquisitions of voting securities of an issuer at least 50 per centum of the voting securities of which are owned by the acquiring person prior to such acquisition"
+    yes if bought is "voting stock" and half_before.
+  §18a(c)(9) of s18a "the securities acquired or held do not exceed 10 per centum of the outstanding voting securities of the issuer"
+    yes if bought is "voting stock" and passive and share_after <= 10 percent.
+  §18a(c)(10) of s18a "the voting securities acquired do not increase, directly or indirectly, the acquiring person’s per centum share of outstanding voting securities of the issuer"
+    yes if bought is "voting stock" and not share_grows.
+  otherwise no.
+
+define must_file "both sides must file and wait" or "no filing is needed" : yes or no.
+  §18a(a) of s18a "unless both persons (or in the case of a tender offer, the acquiring person) file notification pursuant to rules under subsection (d)(1) and the waiting period described in subsection (b)(1) has expired"
+    yes if reportable.
+  §18a(c) of s18a "The following classes of transactions are exempt from the requirements of this section"
+    despite §18a(a): no if exempt.
+  otherwise no.
+
+define old_step_1 "the first step of the old filing fees" : money.
+  §605(b)(1)(limit) of fr2022 "Section 7A note: Assessment and Collection of 100 202. Filing Fees (3)(b)(2)."
+    is $202,000,000 always.
+define old_step_2 "the second step of the old filing fees" : money.
+  §605(b)(3)(limit) of fr2022 "Section 7A note: Assessment and Collection of 500 1.0098 billion. Filing Fees (3)(b)(3)."
+    is $1,009,800,000 always.
+
+define fee "the filing fee" : money.
+  §605(b)(1)(2022) of r8039 "pay a filing fee of $45,000 because the aggregate total amount of the acquisition is less than $100 million (as adjusted)"
+    is $45,000 if must_file and received_on before 2023-02-27 and held_after < old_step_1.
+  §605(b)(2)(2022) of r8039 "pay a filing fee of $125,000 because the aggregate total amount of the acquisition is less than $500 million (as adjusted), but not less than $100 million (as adjusted)"
+    is $125,000 if must_file and received_on before 2023-02-27 and held_after >= old_step_1 and held_after < old_step_2.
+  §605(b)(3)(2022) of r8039 "valued in excess of $500 million (as adjusted) and pay a filing fee of $280,000"
+    is $280,000 if must_file and received_on before 2023-02-27 and held_after >= old_step_2.
+  §605(b)(1)(2023) of fr2023 "$30,000................................... less than $161.5 million"
+    is $30,000 if must_file and received_on on_or_after 2023-02-27 and received_on before 2024-03-06 and held_after < $161,500,000.
+  §605(b)(2)(2023) of fr2023 "$100,000.................................. not less than $161.5 million but less than $500 million"
+    is $100,000 if must_file and received_on on_or_after 2023-02-27 and received_on before 2024-03-06 and held_after >= $161,500,000 and held_after < $500,000,000.
+  §605(b)(3)(2023) of fr2023 "$250,000.................................. not less than $500 million but less than $1 billion"
+    is $250,000 if must_file and received_on on_or_after 2023-02-27 and received_on before 2024-03-06 and held_after >= $500,000,000 and held_after < $1,000,000,000.
+  §605(b)(4)(2023) of fr2023 "$400,000.................................. not less than $1 billion but less than $2 billion"
+    is $400,000 if must_file and received_on on_or_after 2023-02-27 and received_on before 2024-03-06 and held_after >= $1,000,000,000 and held_after < $2,000,000,000.
+  §605(b)(5)(2023) of fr2023 "$800,000.................................. not less than $2 billion but less than $5 billion"
+    is $800,000 if must_file and received_on on_or_after 2023-02-27 and received_on before 2024-03-06 and held_after >= $2,000,000,000 and held_after < $5,000,000,000.
+  §605(b)(6)(2023) of fr2023 "$2.25 million............................. $5 billion or more"
+    is $2,250,000 if must_file and received_on on_or_after 2023-02-27 and received_on before 2024-03-06 and held_after >= $5,000,000,000.
+  §605(b)(1)(2024) of fr2024 "$30,000 less than $173.3 million"
+    is $30,000 if must_file and received_on on_or_after 2024-03-06 and received_on before 2025-02-21 and held_after < $173,300,000.
+  §605(b)(2)(2024) of fr2024 "not less than $161.5 105,000 not less than $173.3"
+    is $105,000 if must_file and received_on on_or_after 2024-03-06 and received_on before 2025-02-21 and held_after >= $173,300,000 and held_after < $536,500,000.
+  §605(b)(3)(2024) of fr2024 "not less than $500 million 260,000 not less than $536.5"
+    is $260,000 if must_file and received_on on_or_after 2024-03-06 and received_on before 2025-02-21 and held_after >= $536,500,000 and held_after < $1,073,000,000.
+  §605(b)(4)(2024) of fr2024 "not less than $1 billion 415,000 not less than $1.073"
+    is $415,000 if must_file and received_on on_or_after 2024-03-06 and received_on before 2025-02-21 and held_after >= $1,073,000,000 and held_after < $2,146,000,000.
+  §605(b)(5)(2024) of fr2024 "not less than $2 billion 830,000 not less than $2.146"
+    is $830,000 if must_file and received_on on_or_after 2024-03-06 and received_on before 2025-02-21 and held_after >= $2,146,000,000 and held_after < $5,365,000,000.
+  §605(b)(6)(2024) of fr2024 "$5 billion or more........ 2,335,000 $5.365 billion or more"
+    is $2,335,000 if must_file and received_on on_or_after 2024-03-06 and received_on before 2025-02-21 and held_after >= $5,365,000,000.
+  §605(b)(1)(2025) of fr2025 "less than $161.5 million. $30,000 less than $179.4 million"
+    is $30,000 if must_file and received_on on_or_after 2025-02-21 and received_on before 2026-02-17 and held_after < $179,400,000.
+  §605(b)(2)(2025) of fr2025 "not less than $161.5 million but 105,000 not less than $179.4"
+    is $105,000 if must_file and received_on on_or_after 2025-02-21 and received_on before 2026-02-17 and held_after >= $179,400,000 and held_after < $555,500,000.
+  §605(b)(3)(2025) of fr2025 "not less than $500 million but 265,000 not less than $555.5"
+    is $265,000 if must_file and received_on on_or_after 2025-02-21 and received_on before 2026-02-17 and held_after >= $555,500,000 and held_after < $1,111,000,000.
+  §605(b)(4)(2025) of fr2025 "not less than $1 billion but less 425,000 not less than $1.111"
+    is $425,000 if must_file and received_on on_or_after 2025-02-21 and received_on before 2026-02-17 and held_after >= $1,111,000,000 and held_after < $2,222,000,000.
+  §605(b)(5)(2025) of fr2025 "not less than $2 billion but less 850,000 not less than $2.222"
+    is $850,000 if must_file and received_on on_or_after 2025-02-21 and received_on before 2026-02-17 and held_after >= $2,222,000,000 and held_after < $5,555,000,000.
+  §605(b)(6)(2025) of fr2025 "$5 billion or more. 2,390,000 $5.555 billion or more"
+    is $2,390,000 if must_file and received_on on_or_after 2025-02-21 and received_on before 2026-02-17 and held_after >= $5,555,000,000.
+  §605(b)(1)(2026) of fr2026 "$35,000 less than $189.6 million"
+    is $35,000 if must_file and received_on on_or_after 2026-02-17 and held_after < $189,600,000.
+  §605(b)(2)(2026) of fr2026 "not less than $161.5 110,000 not less than $189.6"
+    is $110,000 if must_file and received_on on_or_after 2026-02-17 and held_after >= $189,600,000 and held_after < $586,900,000.
+  §605(b)(3)(2026) of fr2026 "not less than $500 million 275,000 not less than $586.9"
+    is $275,000 if must_file and received_on on_or_after 2026-02-17 and held_after >= $586,900,000 and held_after < $1,174,000,000.
+  §605(b)(4)(2026) of fr2026 "not less than $1 billion 440,000 not less than $1.174"
+    is $440,000 if must_file and received_on on_or_after 2026-02-17 and held_after >= $1,174,000,000 and held_after < $2,347,000,000.
+  §605(b)(5)(2026) of fr2026 "not less than $2 billion 875,000 not less than $2.347"
+    is $875,000 if must_file and received_on on_or_after 2026-02-17 and held_after >= $2,347,000,000 and held_after < $5,869,000,000.
+  §605(b)(6)(2026) of fr2026 "$5 billion or more........ 2,460,000 $5.869 billion or more"
+    is $2,460,000 if must_file and received_on on_or_after 2026-02-17 and held_after >= $5,869,000,000.
+  otherwise is $0.
+
+define wait_end "the last day of the wait before weekends and holidays" : date.
+  §18a(b)(1)(B) of s18a "end on the thirtieth day after the date of such receipt"
+    is [received_on + 30 days] if not cash_tender.
+  §18a(b)(1)(B)(tender) of s18a "in the case of a cash tender offer, the fifteenth day"
+    is [received_on + 15 days] if cash_tender.
+  otherwise silent.
+
+-- 1970-01-05 was a Monday: 0 is Monday, 5 is Saturday, 6 is Sunday.
+define days_since_monday "the number of days from Monday January 5, 1970 to that day" : count.
+  §18a(k)(days) of s18a "If the end of any period of time provided in this section"
+    is number of days in [wait_end - 1970-01-05] always.
+define whole_weeks "the number of whole weeks in those days" : count.
+  §18a(k)(weeks) of s18a "If the end of any period of time provided in this section"
+    is rounded down 1/7 of days_since_monday always.
+define weekday "the place of that day in its week with Monday as 0" : count.
+  §18a(k)(day-of-week) of s18a "If the end of any period of time provided in this section"
+    is [days_since_monday - [7 * whole_weeks]] always.
+define end_weekday "the first weekday on or after the end of the wait" : date.
+  §18a(k)(Saturday) of s18a "falls on a Saturday, Sunday, or legal public holiday"
+    is [wait_end + 2 days] if weekday = 5.
+  §18a(k)(Sunday) of s18a "falls on a Saturday, Sunday, or legal public holiday"
+    is [wait_end + 1 day] if weekday = 6.
+  §18a(k)(weekday) of s18a "then such period shall be extended to the end of the next day that is not a Saturday, Sunday, or legal public holiday"
+    is wait_end if weekday <= 4.
+  otherwise silent.
+define last_wait_day "the last day of the wait" : date.
+  §18a(k) of s18a "then such period shall be extended to the end of the next day that is not a Saturday, Sunday, or legal public holiday"
+    is end_weekday if not end_day_holiday.
+  §18a(k)(Friday-holiday) of s18a "extended to the end of the next day that is not a Saturday, Sunday, or legal public holiday"
+    is [end_weekday + 3 days] if end_day_holiday and weekday = 4.
+  §18a(k)(holiday) of s18a "extended to the end of the next day that is not a Saturday, Sunday, or legal public holiday"
+    is [end_weekday + 1 day] if end_day_holiday and weekday != 4.
+  otherwise silent.
+
+define first_closing "the first day on which the deal may close if a filing is needed" : date.
+  §18a(a)(first) of s18a "the waiting period described in subsection (b)(1) has expired"
+    is [last_wait_day + 1 day] always.
+
+duty wait "the parties must not close before the wait is over" or "the parties need not wait"
+  must be done: filed and ((closing_on after last_wait_day and not second_request) or cleared_early).
+  §18a(a)(wait) of s18a "no person shall acquire, directly or indirectly, any voting securities or assets of any other person, unless both persons"
+    yes if must_file.
+  otherwise no.
+
+claim top_up "An investor who holds stock worth $130,000,000 and buys $5,000,000 more passes the first threshold of 2026" :
+  when closing_on on_or_after 2026-02-17 and held_after = $135,000,000 and size_met, then reportable.
+claim software "The sale of a software startup with $50,000,000 of sales and $20,000,000 of assets for $400,000,000 needs no filing, however large the buyer is" :
+  when bought is "voting stock" and held_after = $400,000,000 and target_sales = $50,000,000 and target_assets = $20,000,000 and not manufacturing, then not must_file.
+claim factory "The same sale with a manufacturer needs one when the buyer is large" :
+  when bought is "voting stock" and held_after = $400,000,000 and target_sales = $50,000,000 and target_assets = $20,000,000 and manufacturing and buyer_size = $1,000,000,000 and not half_before and share_after = 100 percent and share_grows, then must_file.
+claim large "Every purchase of voting stock for more than $535,500,000 in 2026 needs a filing" :
+  when closing_on on_or_after 2026-02-17 and bought is "voting stock" and held_after > $535,500,000, then must_file.
+claim small "No deal of $133,900,000 or less that closes since February 17, 2026 needs a filing" :
+  when closing_on on_or_after 2026-02-17 and held_after <= $133,900,000, then not must_file.
+claim safe_first "A SAFE needs no filing on the day it is signed" :
+  when bought is "a SAFE, a note, a warrant or an option that does not vote yet", then not must_file.
+claim thirty_days "Closing on the thirtieth day after the filing is in time" :
+  when must_file and not cleared_early and not cash_tender and closing_on = [received_on + 30 days], then not breach of wait.
+claim fee_step "At $189,600,000 the fee is $110,000, and a dollar below it is $35,000 (for filings since February 17, 2026)" :
+  when must_file and received_on on_or_after 2026-02-17 and (held_after = $189,600,000 or held_after = $189,599,999), then (held_after = $189,600,000 and fee = $110,000) or (held_after = $189,599,999 and fee = $35,000).
+claim same_deal "A deal of $120,000,000 between companies of $1 billion each needed a filing if it closed in 2024, and needs none in 2026" :
+  when bought is "assets of a business" and held_after = $120,000,000 and buyer_size = $1,000,000,000 and target_assets = $1,000,000,000
+    and closing_on on_or_after 2024-03-06 and (closing_on before 2025-01-01 or closing_on on_or_after 2026-02-17),
+  then (must_file and closing_on before 2025-01-01) or (not must_file and closing_on on_or_after 2026-02-17).
+
+question "Does our deal need an HSR filing?" answers must_file, reportable, exempt.
+question "What does the filing cost?" answers fee.
+question "When can we close?" answers first_closing, last_wait_day, wait.
+question "How much can a buyer hold without a filing, and how much more can it buy?" answers most_unfiled, more_unfiled.
+
+omits "How value, size and control are measured (16 CFR parts 801 to 803), among them newly formed buyers without a balance sheet, earnouts, debt that is paid off, and the holdings of one family or fund group; interests in a limited liability company or a partnership, which count only when the buyer gets control".
+omits "The conversion of a SAFE or a note into stock, and the vesting of founder stock, which are purchases on the day on which they happen and have to be asked about then".
+omits "The other exemptions, among them foreign companies, real estate, and banks and institutional investors".
+omits "The amounts for 2027, which are published early that year: a fee for a filing in 2027 is counted here with those of 2026; deals that closed before February 23, 2022".
+omits "What the agencies can do after the wait: they can still sue; the length of a second request; and the daily fines, which are far above the $10,000 of the statute after adjustment (16 CFR § 1.98)".
+omits "State premerger notice laws, foreign merger control, and the rule against acting together before the closing".

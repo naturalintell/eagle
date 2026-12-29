@@ -1,0 +1,125 @@
+law parachute "Golden parachute payments in a sale of the company" of "United States".
+
+source s280 "26 U.S.C. § 280G: golden parachute payments" url "https://uscode.house.gov/us/usc/t26/s280G/" file "sources/us/startup/usc-26-280G.txt".
+source s4999 "26 U.S.C. § 4999: tax on the person" url "https://uscode.house.gov/us/usc/t26/s4999/" file "sources/us/startup/usc-26-4999.txt".
+source r280 "26 CFR § 1.280G-1: questions and answers on golden parachutes" url "https://www.ecfr.gov/current/title-26/section-1.280G-1" file "sources/us/startup/cfr-26-1.280G-1.txt".
+source s1361 "26 U.S.C. § 1361: small business corporation" url "https://uscode.house.gov/us/usc/t26/s1361/" file "sources/us/startup/usc-26-1361.txt".
+
+fact works_for_it "the person works for the company" or "the person does not work for the company" : yes or no, ask "Did the person work for the company at any time in the 12 months up to the sale, as an employee, a director or a contractor?".
+fact top_person "the person is an officer, a shareholder that the rule counts or among the best paid one percent" or "the person is none of these" : yes or no, ask "At any time in the 12 months up to the sale, was the person an officer, a shareholder with more than 1 percent of the value, or among the best paid 1 percent of the employees (at most 250 people)? An officer is who has the powers of one, whatever the title, and at most 50 count (in a small company the greater of 3 people or 10 percent of the employees). For the 1 percent, count stock of close family and options that are vested or vest with the sale.".
+fact base "the average yearly pay of the person" : money, ask "What did the company pay the person per year on average (Form W-2, box 1, or Form 1099) in the 5 tax years that ended before the sale? The year of the sale does not count. If they worked there for a shorter time, take that time only, and scale the pay of a part of a year, but not one-time bonuses, up to a full year. If they began in the year of the sale: their pay up to the sale, scaled in the same way, without what they get because of it.".
+fact payments "the value of all that the person gets because of the sale" : money, ask "What is everything worth that the person gets because of the sale, from the company or the buyer: bonus, severance (also for a dismissal within a year after it), benefits, and faster vesting? For shares that needed only more time at work, count vesting_counts, usually a small part of their value; count the whole value if they vest by the sale itself or by a goal. Leave out the price for shares and options already vested, and payments from a 401(k) or similar plan.".
+fact for_later_work "the part shown to be fair pay for work after the sale" : money, ask "How much of that is clearly fair pay for work after the sale, or for keeping to a non-compete that really limits the person and is likely to be enforced? ($0 if not shown; nothing of severance, and nothing of the part for faster vesting)".
+fact for_earlier_work "the part shown to be fair pay for work before the sale" : money, ask "How much of that is clearly fair pay for work already done before the sale? ($0 if not shown; nothing of severance, and nothing of the part for faster vesting)".
+given "A part is not more than the whole": [for_later_work + for_earlier_work] <= payments.
+
+-- Vesting that is speeded up
+fact vesting_value "the value of the shares that vest faster" : money, ask "What are the shares or options worth at the sale that vest faster because of it, and needed only more time at work? (options: at least the value less the exercise price; leave out what vests by a goal; $0 if none)".
+fact months_early "the number of full months by which they vest earlier" : count, ask "How many full months earlier do they vest than without the sale? (work out each vesting date by itself, and do not count a month that is not complete)".
+fact early_gain "the gain from getting them earlier" : money, ask "How much is gained by getting them earlier: their value, less that value discounted from the old vesting date to the sale at 120 percent of the applicable federal rate?".
+
+fact traded "stock of the company can readily be traded on a market" or "no stock of the company can readily be traded on a market" : yes or no, ask "Just before the sale, was any stock of the company, or of a company in its group, readily tradeable: on an exchange or regularly quoted by dealers? Answer yes also if a traded company holds stock of it that makes up a third or more of that holder's assets.".
+fact vote_share "the share of the votes that approved the payments" : percent, ask "What percentage of the voting power approved the payments? Leave the shares of those who get such payments, and of their close family, out of both numbers (unless nobody else holds votes); all other shares that may vote count, also those that did not vote. Options do not vote.".
+fact vote_binding "the person would really have lost the money without the vote" or "the person would have got the money whatever the vote" : yes or no, ask "Did the vote decide whether the person could get or keep the money (did they give up the right to it first)? Answer no also if the sale itself depended on approval of the payments.".
+fact shareholders_told "all shareholders entitled to vote were told everything material" or "the shareholders were not told everything material" : yes or no, ask "Before the vote, did all shareholders entitled to vote get adequate disclosure of all material facts: the event that triggers the payments, the total for each person, and a short description of each payment?".
+
+fact us_corporation "the company is an ordinary corporation of the United States" or "the company is a foreign corporation, a bank, an insurer or a DISC" : yes or no, ask "Is the company a corporation formed in the United States that is not a bank with bad-debt reserves, an insurance company or a DISC (or former DISC)?".
+fact shareholder_count "the number of shareholders" : count, ask "How many shareholders does the company have just before the sale (a family counts as one)?".
+fact only_people "every shareholder is a person, an estate or a trust of the allowed kinds" or "some shareholder is a fund, a company or a partnership" : yes or no, ask "Is every shareholder an individual, an estate, a permitted trust, a charity or a pension plan (so no venture fund, no company and no LLC with partners)? Shareholders who live abroad do no harm here.".
+fact one_class "the company has one class of stock" or "the company has more than one class of stock" : yes or no, ask "Does the company have only one class of stock (no preferred stock)? Differences in voting rights alone make no second class.".
+
+define could_be_s "the company could be an S corporation" or "the company could not be an S corporation" : yes or no.
+  §1361(b)(1) of s1361 "a domestic corporation which is not an ineligible corporation"
+    yes if us_corporation.
+  §1361(b)(1)(A) of s1361 "have more than 100 shareholders"
+    despite §1361(b)(1): no if shareholder_count > 100.
+  §1361(b)(1)(B) of s1361 "who is not an individual"
+    despite §1361(b)(1): no if not only_people.
+  §1361(b)(1)(D) of s1361 "have more than 1 class of stock"
+    despite §1361(b)(1): no if not one_class.
+  otherwise no.
+
+define vote_works "the vote of the shareholders frees the payments" or "no vote of the shareholders frees the payments" : yes or no.
+  §280G(b)(5)(B) of s280 "more than 75 percent of the voting power of all outstanding stock of the corporation"
+    yes if not traded and vote_share > 75 percent and shareholders_told and vote_binding.
+  otherwise no.
+
+define vesting_counts "the part of the faster vesting that counts" : money.
+  §1.280G-1(A-24)(c)(4) of r280 "1 percent of the amount of the accelerated payment multiplied by the number of full months between the date that the individual's right to receive the payment is vested and the date that, absent the acceleration, the payment would have been vested"
+    is lesser of vesting_value and [early_gain + rounded nearest 1/100 of [vesting_value * months_early]] always.
+
+define counted_payments "the payments that count" : money.
+  §280G(b)(4)(A) of s280 "is reasonable compensation for personal services to be rendered on or after the date of the change"
+    is [payments - for_later_work] always.
+
+define threshold "three times the average pay" : money.
+  §280G(b)(2)(A)(ii)(amount) of s280 "equals or exceeds an amount equal to 3 times the base amount"
+    is [3 * base] always.
+
+define is_parachute "the payments are parachute payments" or "the payments are not parachute payments" : yes or no.
+  §280G(b)(2)(A) of s280 "the aggregate present value of the payments in the nature of compensation to (or for the benefit of) such individual which are contingent on such change equals or exceeds"
+    yes if works_for_it and top_person and counted_payments >= threshold and counted_payments > $0.
+  §280G(b)(5)(A)(i) of s280 "was a small business corporation (as defined in section 1361(b) but without regard to paragraph (1)(C) thereof)"
+    despite §280G(b)(2)(A): no if could_be_s.
+  §280G(b)(5)(A)(ii) of s280 "no stock in such corporation was readily tradeable on an established securities market or otherwise"
+    despite §280G(b)(2)(A): no if vote_works.
+  otherwise no.
+
+define greater_offset "the part that is not in excess" : money.
+  §280G(b)(4)(B) of s280 "reasonable compensation for services actually rendered before the date of the change described in paragraph (2)(A)(i) shall be first offset against the base amount"
+    is greater of base and for_earlier_work always.
+
+define excess "the excess parachute payment" : money.
+  §280G(b)(1) of s280 "an amount equal to the excess of any parachute payment over the portion of the base amount allocated to such payment"
+    is [counted_payments - greater_offset] if is_parachute.
+  otherwise is $0.
+
+define excise "the tax on the person" : money.
+  §4999(a) of s4999 "a tax equal to 20 percent of the amount of such payment"
+    is rounded nearest 20 percent of excess always.
+
+define lost_deduction "the amount that the company cannot deduct" : money.
+  §280G(a) of s280 "No deduction shall be allowed under this chapter for any excess parachute payment"
+    is excess always.
+
+define kept "what the person keeps before income tax" : money.
+  §4999(a)(kept) of s4999 "There is hereby imposed on any person who receives an excess parachute payment a tax"
+    is [payments - excise] always.
+
+define most_untaxed "the largest payment that brings no such tax" : money.
+  §280G(b)(2)(A)(ii)(below) of s280 "equals or exceeds an amount equal to 3 times the base amount"
+    is [for_later_work + greater of [threshold - $0.01] and $0] always.
+define to_cut "the amount that would have to be cut from the payments to avoid the tax" : money.
+  §280G(b)(2)(A)(ii)(cut) of s280 "equals or exceeds an amount equal to 3 times the base amount"
+    is [payments - most_untaxed] if is_parachute.
+  otherwise is $0.
+define cut_pays "the person keeps more before income tax if the payments are cut" or "the person does not keep more before income tax if the payments are cut" : yes or no.
+  §4999(a)(cut) of s4999 "a tax equal to 20 percent of the amount of such payment"
+    yes if is_parachute and most_untaxed > kept.
+  otherwise no.
+
+claim cliff "For somebody with an average pay of $200,000, a payment of $599,999 brings no tax" :
+  when base = $200,000 and payments = $599,999 and for_later_work = $0, then excise = $0.
+claim one_dollar "The next dollar costs $80,000" :
+  when base = $200,000 and payments = $600,000 and for_later_work = $0 and for_earlier_work = $0 and is_parachute, then excise = $80,000.
+claim worse_off "With that average pay, a payment of $690,000 leaves less than one of $599,999" :
+  when base = $200,000 and payments = $690,000 and for_later_work = $0 and for_earlier_work = $0 and is_parachute, then kept < $599,999.
+claim only_the_top "The tax is only on the part above three times the average pay" :
+  when is_parachute and for_later_work = $0 and for_earlier_work = $0, then excise <= rounded up 20 percent of [payments - threshold].
+claim no_venture "A startup with venture funds among its owners can use the exemption for small business corporations" :
+  when not only_people, then could_be_s.
+claim three_quarters "A vote of exactly 75 percent is enough" :
+  when vote_share = 75 percent and not traded and shareholders_told and vote_binding, then vote_works.
+
+question "We are being acquired. Do I pay a penalty tax on my bonus and faster vesting?" answers is_parachute, excise, threshold.
+question "How much may the person get without the tax, and is it better to cut the payments?" answers most_untaxed, to_cut, cut_pays.
+question "How much of my faster vesting counts?" answers vesting_counts.
+question "Can a shareholder vote avoid the tax?" answers vote_works, could_be_s.
+question "What can the company no longer deduct?" answers lost_deduction.
+
+omits "The lowest pay from which somebody counts among the best paid one percent (Q&A 19)".
+omits "What an option is worth, which is more than the gap between price and value (26 CFR § 1.280G-1, Q&A 13), and shares that would have vested by a goal or that were promised within a year before the sale, whose whole value counts".
+omits "Agreements made within a year before the sale, which are presumed to be because of the sale".
+omits "When a sale or a financing counts as a change of ownership or control, payments under qualified plans, and payments that break securities law".
+omits "Who may vote when a shareholder is a fund, and the shares of the people who get the payments, which are left out of the vote (26 CFR § 1.280G-1, Q&A 7)".
+omits "The income tax on the payments themselves, and contracts that cut the payment or make the person whole".

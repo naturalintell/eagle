@@ -1,0 +1,62 @@
+[
+  {
+    "id": "helix-v-hewitt-2023",
+    "name": "Helix Energy Solutions Group, Inc. v. Hewitt",
+    "cite": "598 U.S. 39 (2023)",
+    "court": "Supreme Court of the United States",
+    "date": "2023-02-22",
+    "url": "https://www.supremecourt.gov/opinions/22pdf/21-984_j426.pdf",
+    "quote": "Daily-rate workers, of whatever income level, are paid on a salary basis only through the test set out in §604(b)",
+    "rule": "A worker paid by the day, however highly, is not paid on a salary basis unless the pay also meets 29 CFR 541.604(b): a guaranteed weekly salary reasonably related to usual earnings."
+  },
+  {
+    "id": "edwards-v-arthur-andersen-2008",
+    "name": "Edwards v. Arthur Andersen LLP",
+    "cite": "44 Cal.4th 937 (2008)",
+    "court": "Supreme Court of California",
+    "date": "2008-08-07",
+    "url": "https://static.case.law/cal-4th/44/cases/0937-01.json",
+    "quote": "Noncompetition agreements are invalid under section 16600 in California, even if narrowly drawn, unless they fall within the applicable statutory exceptions of section 16601, 16602, or 16602.5.",
+    "rule": "An employee noncompete is void under section 16600 even if it is narrow; only the statutory exceptions save it, and there is no \"narrow restraint\" exception."
+  },
+  {
+    "id": "easom-v-us-well-services-2022",
+    "name": "Easom v. US Well Services, Inc.",
+    "cite": "37 F.4th 238 (5th Cir. 2022)",
+    "court": "United States Court of Appeals for the Fifth Circuit",
+    "date": "2022-06-15",
+    "url": "https://www.ca5.uscourts.gov/opinions/pub/21/21-20202-CV0.pdf",
+    "quote": "we hold that the COVID-19 pandemic is not a natural disaster under the WARN Act and that the natural-disaster exception incorporates proximate causation",
+    "rule": "COVID-19 is not a \"natural disaster\" under WARN, and an employer using that exception must show the disaster proximately caused the layoff."
+  },
+  {
+    "id": "encino-v-navarro-2018",
+    "name": "Encino Motorcars, LLC v. Navarro",
+    "cite": "584 U.S. 79 (2018)",
+    "court": "Supreme Court of the United States",
+    "date": "2018-04-02",
+    "url": "https://www.supremecourt.gov/opinions/boundvolumes/584BV.pdf",
+    "quote": "Because the FLSA gives no “textual indication” that its exemptions should be construed narrowly, “there is no reason to give [them] anything other than a fair (rather than a ‘narrow’) interpretation.”",
+    "rule": "FLSA exemptions get a fair reading, not a narrow one."
+  },
+  {
+    "id": "emd-sales-v-carrera-2025",
+    "name": "E.M.D. Sales, Inc. v. Carrera",
+    "cite": "604 U.S. 45 (2025)",
+    "court": "Supreme Court of the United States",
+    "date": "2025-01-15",
+    "url": "https://www.supremecourt.gov/opinions/24pdf/23-217_9o6b.pdf",
+    "quote": "We hold that the preponderance-of-the-evidence standard applies when an employer seeks to show that an employee is exempt from the minimum-wage and overtime-pay provisions of the Fair Labor Standards Act.",
+    "rule": "An employer must prove an FLSA exemption by a preponderance of the evidence, not by clear and convincing evidence."
+  },
+  {
+    "id": "mamika-v-barca-1998",
+    "name": "Mamika v. Barca",
+    "cite": "68 Cal.App.4th 487 (1998)",
+    "court": "Court of Appeal of California, Third Appellate District",
+    "date": "1998-12-03",
+    "url": "https://static.case.law/cal-app-4th/68/cases/0487-01.json",
+    "quote": "unpaid wages continue to accrue on a daily basis for up to a 30-day period. Penalties accrue not only on the days that the employee might have worked, but also on nonworkdays.",
+    "rule": "The section 203 waiting-time penalty is the daily wage times each calendar day of nonpayment, including days not normally worked, up to 30 days."
+  }
+]

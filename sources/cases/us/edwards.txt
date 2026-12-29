@@ -1,0 +1,10 @@
+Edwards v. Arthur Andersen LLP
+44 Cal.4th 937 (2008)
+Supreme Court of California
+Decided 2008-08-07
+https://static.case.law/cal-4th/44/cases/0937-01.json
+
+Passages of the decision that Eagle relies on, word for word.
+
+[rule]
+Noncompetition agreements are invalid under section 16600 in California, even if narrowly drawn, unless they fall within the applicable statutory exceptions of section 16601, 16602, or 16602.5.

@@ -1,0 +1,60 @@
+{
+ "rank": 7,
+ "provisions": [
+  [
+   "15 U.S.C. § 77d(a)(6)(B)",
+   "https://uscode.house.gov/us/usc/t15/s77d/"
+  ]
+ ],
+ "kind": "conflict",
+ "says": "Somebody who earns $60,000 and owns $150,000 falls under both limits for investing in a startup through a crowdfunding portal, $7,500 and $15,000, and the statute does not say which one governs.",
+ "fault": [
+  "conflict limit §77d(a)(6)(B)(i) and §77d(a)(6)(B)(ii)"
+ ],
+ "who": "Investors with one of the two figures below $100,000 and the other at or above it, except accredited ones, and the startups that raise money from them. The amounts are adjusted for inflation; the line is now at $124,000.",
+ "outside": "(income < $100,000 and worth >= $100,000) or (worth < $100,000 and income >= $100,000)",
+ "cases": [
+  {
+   "facts": {
+    "income": "$60,000",
+    "worth": "$150,000"
+   },
+   "answers": {
+    "limit": "contradiction"
+   }
+  },
+  {
+   "facts": {
+    "income": "$60,000",
+    "worth": "$90,000"
+   },
+   "answers": {
+    "limit": "$4,500"
+   }
+  },
+  {
+   "facts": {
+    "income": "$120,000",
+    "worth": "$150,000"
+   },
+   "answers": {
+    "limit": "$15,000"
+   }
+  }
+ ],
+ "repair": "In clause (ii), “both … are” for “either … is”.",
+ "sources": [
+  {
+   "file": "usc-15-77d.txt",
+   "cite": "15 USC 77d",
+   "url": "https://uscode.house.gov/us/usc/t15/s77d/",
+   "pieces": [
+    [
+     "(6) transactions involving the offer or sale of securities by an issuer",
+     "(D) the issuer complies"
+    ]
+   ]
+  }
+ ],
+ "practice": "The SEC saw it and chose the lower limit, 17 CFR 227.100(a)(2). The two clauses are joined by “and”; if that means that both ceilings hold, the second can never matter for these people. The statute is unchanged since 2012."
+}

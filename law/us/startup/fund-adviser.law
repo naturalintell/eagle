@@ -1,0 +1,84 @@
+law fund_adviser "Venture capital funds and the registration of their advisers" of "United States".
+
+source r203l "17 CFR § 275.203(l)-1: venture capital fund defined" url "https://www.ecfr.gov/current/title-17/section-275.203(l)-1" file "sources/us/startup/cfr-17-275.203(l)-1.txt".
+source r203m "17 CFR § 275.203(m)-1: private fund adviser exemption" url "https://www.ecfr.gov/current/title-17/section-275.203(m)-1" file "sources/us/startup/cfr-17-275.203(m)-1.txt".
+source s203 "15 U.S.C. § 80b-3: registration of investment advisers" url "https://uscode.house.gov/us/usc/t15/s80b-3/" file "sources/us/startup/usc-15-80b-3.txt".
+
+fact venture_strategy "the fund tells its investors that it pursues a venture capital strategy" or "the fund does not tell its investors that it pursues a venture capital strategy" : yes or no, ask "Does the fund tell investors that it pursues a venture capital strategy? (If it is established, for example by counsel, that the fund is a venture capital fund under this rule, give is_vc_fund as a fact and leave out the other facts about the fund itself.)".
+fact commitments "the capital paid in and still promised to the fund" : money, ask "How much capital had the investors paid in and still promised to the fund in all right after that purchase? (The rule looks at the moment of each purchase: what investors signed at a later closing does not count yet. With a list of closings, add up those until the day of the purchase.)".
+fact other_assets "the assets outside the venture basket right after the latest purchase" : money, ask "Right after its latest purchase of that kind, how much did the fund hold in anything other than shares got directly from private companies (convertible notes included, and what it got in exchange for such shares) and short-term cash: shares bought from other holders, tokens, stock of listed or reporting companies, plain loans, stakes in other funds? (At cost or at fair value, always the same way. Cash, money market funds and Treasuries of at most 60 days are short-term; longer ones count here.)".
+fact borrowed "the borrowing of the fund" : money, ask "How much does the fund borrow, owe or guarantee in all, guarantees for its portfolio companies included?".
+fact borrowed_days "the term of that borrowing" : days, ask "For how many days does that borrowing run, without renewal? (leave out guarantees for its portfolio companies up to the value of its stake)".
+fact redeemable "investors can ordinarily take their money out" or "investors can take money out only in extraordinary circumstances" : yes or no, ask "Can investors ordinarily withdraw or redeem (as in a hedge fund)?".
+fact fund_registered "the fund is registered as an investment company or is a business development company" or "the fund is neither registered nor a business development company" : yes or no, ask "Is the fund registered under the Investment Company Act, or has it chosen to be a business development company?".
+fact all_venture "every fund that the adviser manages is a venture capital fund" or "the adviser also manages something other than venture capital funds" : yes or no, ask "Is every client of the manager a venture capital fund in this sense?".
+fact only_private_funds "the adviser only advises private funds" or "the adviser also has clients that are not private funds" : yes or no, ask "Does the manager advise only private funds (and no separate accounts for individuals or companies)? (A vehicle for a single deal that relies on section 3(c)(1) or 3(c)(7) is a private fund. With a main office abroad: look only at clients in the United States and at what is managed from there.)".
+fact fund_assets "the assets in all private funds of the adviser" : money, ask "What are the regulatory assets under management of all its private funds together (value of the holdings plus uncalled commitments, without taking off debts)? (With a main office abroad: only what is managed from a place in the United States.)".
+fact us_office "the adviser has its main office in the United States" or "the adviser has its main office outside the United States" : yes or no, ask "Is the manager's main office in the United States?".
+usually "the fund is neither registered nor a business development company": not fund_registered.
+
+define basket "the room for other assets" : money.
+  §203(l)-1(a)(2)(room) of r203l "holds no more than 20 percent of the amount of the fund's aggregate capital contributions and uncalled committed capital in assets (other than short-term holdings) that are not qualifying investments"
+    is rounded down 20 percent of commitments always.
+define leverage_room "the most that the fund may borrow" : money.
+  §203(l)-1(a)(3)(room) of r203l "in excess of 15 percent of the private fund's aggregate capital contributions and uncalled committed capital"
+    is rounded down 15 percent of commitments always.
+
+define basket_left "the money that can still go into other assets" : money.
+  §203(l)-1(a)(2)(rest) of r203l "20 percent"
+    is greater of [basket - other_assets] and $0 always.
+define borrowing_left "the money that the fund can still borrow" : money.
+  §203(l)-1(a)(3)(rest) of r203l "15 percent"
+    is greater of [leverage_room - borrowed] and $0 always.
+
+define is_vc_fund "the fund is a venture capital fund" or "the fund is not a venture capital fund" : yes or no.
+  §203(l)-1(a) of r203l "Represents to investors and potential investors that it pursues a venture capital strategy"
+    yes if venture_strategy.
+  §203(l)-1(a)(2) of r203l "Immediately after the acquisition of any asset, other than qualifying investments or short-term holdings, holds no more than 20 percent"
+    despite §203(l)-1(a): no if other_assets > basket.
+  §203(l)-1(a)(3) of r203l "Does not borrow, issue debt obligations, provide guarantees or otherwise incur leverage, in excess of 15 percent"
+    despite §203(l)-1(a): no if borrowed > leverage_room.
+  §203(l)-1(a)(3)(term) of r203l "is for a non-renewable term of no longer than 120 calendar days"
+    despite §203(l)-1(a): no if borrowed > $0 and borrowed_days > 120 days.
+  §203(l)-1(a)(4) of r203l "do not provide a holder with any right, except in extraordinary circumstances, to withdraw, redeem or require the repurchase of such securities"
+    despite §203(l)-1(a): no if redeemable.
+  §203(l)-1(a)(5) of r203l "Is not registered under section 8 of the Investment Company Act of 1940"
+    despite §203(l)-1(a): no if fund_registered.
+  otherwise no.
+
+define adviser_exempt "the adviser need not register with the SEC" or "neither fund exemption frees the adviser from registering with the SEC" : yes or no.
+  §203(l)(1) of s203 "No investment adviser that acts as an investment adviser solely to 1 or more venture capital funds shall be subject to the registration requirements"
+    yes if all_venture and is_vc_fund.
+  §203(m)-1(a) of r203m "Manages private fund assets of less than $150 million"
+    yes if us_office and only_private_funds and fund_assets < $150,000,000.
+  §203(m)-1(b) of r203m "The investment adviser has no client that is a United States person except for one or more qualifying private funds"
+    yes if not us_office and only_private_funds and fund_assets < $150,000,000.
+  otherwise no.
+given "Venture funds are private funds": not all_venture or only_private_funds.
+
+define must_report "the adviser must still file reports as an exempt adviser" or "the adviser does not report as an exempt adviser" : yes or no.
+  §203(l)(1)(reports) of s203 "The Commission shall require such advisers to maintain such records and provide to the Commission such annual or other reports as the Commission determines necessary or appropriate"
+    yes if adviser_exempt.
+  otherwise no.
+
+claim no_size_limit "A manager of venture funds only needs no registration, however large the funds are" :
+  when all_venture and is_vc_fund, then adviser_exempt.
+claim secondaries "A venture fund may put a quarter of its capital into shares bought from founders and employees" :
+  when venture_strategy and other_assets = rounded down 1/4 of commitments and commitments >= $1,000,000, then is_vc_fund.
+claim small_manager "A manager with less than $150,000,000 in private funds needs no registration, even if the funds are not venture funds" :
+  when us_office and only_private_funds and fund_assets < $150,000,000, then adviser_exempt.
+claim one_side_account "One managed account for a friend beside a small hedge fund costs the exemption" :
+  when not only_private_funds, then not adviser_exempt.
+claim credit_line "A venture fund may use a credit line of 15 percent for half a year" :
+  when venture_strategy and commitments >= $1,000,000 and borrowed = leverage_room and borrowed_days = 180 days, then is_vc_fund.
+
+question "Is my fund a venture capital fund for the SEC?" answers is_vc_fund, basket, leverage_room.
+question "Do I have to register as an investment adviser with the SEC?" answers adviser_exempt, must_report.
+question "How many secondaries or tokens can a venture fund buy, and how many more?" answers basket, basket_left.
+question "How much more can the fund borrow?" answers borrowing_left, leverage_room.
+
+omits "What makes a company a qualifying portfolio company: no reporting or foreign listing, no borrowing to pay the fund out, and not itself a fund".
+omits "Which holdings are qualifying in detail; whether a SAFE or a token is an equity security depends on its terms".
+omits "State registration of advisers and the exemptions of the States (California has its own for private fund advisers), and the limits for federal registration that depend on size".
+omits "Funds from before 2011, small business investment companies, rural funds and family offices".
+omits "Form ADV and the other filings of exempt advisers in detail, and the rules on fraud and pay to play that apply to every adviser".

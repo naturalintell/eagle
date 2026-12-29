@@ -1,0 +1,164 @@
+law esa "Employment Standards Act, 2000: ending a job" of "Ontario, Canada".
+
+-- An invented amendment, to show what `check --against` does: severance pay from three years of work, where the Act
+-- says five. Nothing else differs from law/ca-on/esa.law. This is not the law of Ontario.
+
+source act "Employment Standards Act, 2000, S.O. 2000, c. 41, Part XV" url "https://www.ontario.ca/laws/statute/00e41" file "sources/ca-on/esa-part-xv.txt".
+source reg "O. Reg. 288/01: Termination and Severance of Employment" url "https://www.ontario.ca/laws/regulation/010288" file "sources/ca-on/oreg-288-01.txt".
+case hawkes "Hawkes v. Max Aicher (North America) Limited" cited "2021 ONSC 4290" court "Ontario Superior Court of Justice (Divisional Court)" decided 2021-06-15 url "https://www.minicounsel.ca/odc/2021/4290" file "sources/cases/on/hawkes.txt".
+
+fact start "the day the employment began" : date, ask "On what day did the job begin?".
+fact last_day "the day the employment ends" : date, ask "On what day does (or did) the job end?".
+fact weekly_wage "the regular weekly wage" : money, ask "What are the regular wages for one regular week, before tax and without overtime?".
+fact notice_given "the written notice given" : weeks, ask "How many weeks of written notice were given before the last day? (0 if none)".
+fact terminated "the number of employees whose employment is terminated at the establishment in the same four weeks" : count, ask "How many people at the same workplace are losing their jobs within the same four weeks, including this one?".
+fact staff "the number of employees employed at the establishment for at least three months" : count, ask "How many people have worked at that workplace for three months or more?".
+fact part_closed "part of the business at the establishment has closed for good" or "no part of the business at the establishment has closed for good" : yes or no, ask "Is all or part of the business at that workplace closing for good?".
+fact severed_in_closure "the number of employees severed within six months because of the closing" : count, ask "How many people lose their jobs because of that closing within six months?".
+fact wages_four_weeks "the worldwide payroll of the employer in the last four weeks" : money, ask "What did the employer pay all its employees, everywhere in the world, in total over the last four weeks before the last day?".
+fact wages_last_year "the worldwide payroll of the employer in its last fiscal year" : money, ask "What did the employer pay all its employees, everywhere in the world, in total in its last fiscal year?".
+fact wages_year_before "the worldwide payroll of the employer in the fiscal year before that" : money, ask "What did the employer pay all its employees, everywhere in the world, in total in the fiscal year before that?".
+fact misconduct "the employee is guilty of wilful misconduct, disobedience or wilful neglect of duty that is not trivial and was not condoned" or "the employee is not guilty of wilful misconduct, disobedience or wilful neglect of duty" : yes or no, ask "Was the person dismissed for serious misconduct done on purpose, which the employer had not let pass before?".
+fact refused_other_work "the employee refused reasonable alternative employment with the employer" or "the employee did not refuse reasonable alternative employment with the employer" : yes or no, ask "Did the employer offer another reasonable job, and was it refused?".
+fact impossible "the contract became impossible to perform or was frustrated" or "the contract did not become impossible to perform" : yes or no, ask "Did the job become impossible to do because of something nobody could foresee?".
+fact illness "the impossibility comes from an illness or injury of the employee" or "the impossibility does not come from an illness or injury of the employee" : yes or no, ask "Is the reason an illness or injury of the employee?".
+fact fixed_term "the employee was hired for a definite term or a specific task, which has now ended" or "the employment was not for a definite term or a specific task that has now ended" : yes or no, ask "Was the person hired only for a fixed term or a single task, and has that now ended?".
+fact construction "the employee is a construction employee" or "the employee is not a construction employee" : yes or no, ask "Is the person a construction employee?".
+fact termination_paid "the termination pay that was paid" : money, ask "How much termination pay has been paid?".
+fact severance_paid "the severance pay that was paid" : money, ask "How much severance pay has been paid?".
+
+given "the employment ends after it begins": start on_or_before last_day.
+given "those severed in the closing are counted only if something closed": part_closed or severed_in_closure = 0.
+
+define service "the period of employment" : months.
+  §8(1) of reg "an employee’s period of employment is the period beginning on the day he or she most recently commenced employment and ending on"
+    is months from start to last_day always.
+
+define no_notice_due "the employee is not entitled to notice of termination or termination pay" or "the employee is not excluded from notice of termination" : yes or no.
+  §2(1)1 of reg "an employee who is hired on the basis that his or her employment is to terminate on the expiry of a definite term or the completion of a specific task"
+    yes if fixed_term.
+  §2(1)3 of reg "An employee who has been guilty of wilful misconduct, disobedience or wilful neglect of duty that is not trivial and has not been condoned by the employer"
+    yes if misconduct.
+  §2(1)4 of reg "An employee whose contract of employment has become impossible to perform or has been frustrated by a fortuitous or unforeseeable event or circumstance"
+    yes if impossible.
+  §2(3) of reg "Paragraph 4 of subsection (1) does not apply if the impossibility or frustration is the result of an illness or injury suffered by the employee"
+    despite §2(1)4: nothing if illness.
+  §2(1)5 of reg "An employee whose employment is terminated after refusing an offer of reasonable alternative employment with the employer"
+    yes if refused_other_work.
+  §2(1)9 of reg "A construction employee"
+    yes if construction.
+  otherwise no.
+
+define mass "the longer notice for mass terminations applies" or "the longer notice for mass terminations does not apply" : yes or no.
+  §58(1) of act "if the employer terminates the employment of 50 or more employees at the employer’s establishment in the same four-week period"
+    yes if terminated >= 50.
+  §3(4) of reg "the number of employees whose employment is terminated at the establishment is not more than 10 per cent of the number of employees who have been employed there for at least three months"
+    despite §58(1): nothing if terminated <= 10 percent of staff and not part_closed.
+  otherwise no.
+
+define notice "the notice that the law requires" : weeks.
+  §57(a) of act "at least one week before the termination, if the employee’s period of employment is less than one year"
+    is 1 week if service >= 3 months and service < 1 year.
+  §57(b) of act "at least two weeks before the termination, if the employee’s period of employment is one year or more and fewer than three years"
+    is 2 weeks if service >= 1 year and service < 3 years.
+  §57(c) of act "at least three weeks before the termination, if the employee’s period of employment is three years or more and fewer than four years"
+    is 3 weeks if service >= 3 years and service < 4 years.
+  §57(d) of act "at least four weeks before the termination, if the employee’s period of employment is four years or more and fewer than five years"
+    is 4 weeks if service >= 4 years and service < 5 years.
+  §57(e) of act "at least five weeks before the termination, if the employee’s period of employment is five years or more and fewer than six years"
+    is 5 weeks if service >= 5 years and service < 6 years.
+  §57(f) of act "at least six weeks before the termination, if the employee’s period of employment is six years or more and fewer than seven years"
+    is 6 weeks if service >= 6 years and service < 7 years.
+  §57(g) of act "at least seven weeks before the termination, if the employee’s period of employment is seven years or more and fewer than eight years"
+    is 7 weeks if service >= 7 years and service < 8 years.
+  §57(h) of act "at least eight weeks before the termination, if the employee’s period of employment is eight years or more"
+    is 8 weeks if service >= 8 years.
+  §3(1)1 of reg "Notice shall be given at least eight weeks before termination if the number of employees whose employment is terminated is 50 or more but fewer than 200"
+    despite §57(a), §57(b), §57(c), §57(d), §57(e), §57(f), §57(g), §57(h):
+    is 8 weeks if mass and service >= 3 months and terminated < 200.
+  §3(1)2 of reg "Notice shall be given at least 12 weeks before termination if the number of employees whose employment is terminated is 200 or more but fewer than 500"
+    despite §57(a), §57(b), §57(c), §57(d), §57(e), §57(f), §57(g), §57(h):
+    is 12 weeks if mass and service >= 3 months and terminated >= 200 and terminated < 500.
+  §3(1)3 of reg "Notice shall be given at least 16 weeks before termination, if the number of employees whose employment is terminated is 500 or more"
+    despite §57(a), §57(b), §57(c), §57(d), §57(e), §57(f), §57(g), §57(h):
+    is 16 weeks if mass and service >= 3 months and terminated >= 500.
+  §55 of act "Prescribed employees are not entitled to notice of termination or termination pay under this Part"
+    despite §57(a), §57(b), §57(c), §57(d), §57(e), §57(f), §57(g), §57(h), §3(1)1, §3(1)2, §3(1)3:
+    is 0 weeks if no_notice_due.
+  otherwise is 0 weeks.
+
+define notice_missing "the notice that should have been given and was not" : weeks.
+  §65(4) of act "a period equal to the period of notice that should have been given and was not"
+    is greater of [notice - notice_given] and 0 weeks always.
+
+define termination_pay "the termination pay owed" : money.
+  §61(1)(a) of act "pays to the employee termination pay in a lump sum equal to the amount the employee would have been entitled to receive under section 60 had notice been given in accordance with that section"
+    is rounded nearest [weekly_wage * number of weeks in notice_missing] always.
+
+define large_payroll "the employer has a payroll of $2.5 million or more" or "the employer has a payroll under $2.5 million" : yes or no.
+  §64(2)(a) of act "the total wages earned by all of the employer’s employees in the four weeks that ended with the last day of the last pay period completed prior to the severance of an employee’s employment, when multiplied by 13, was $2.5 million or more"
+    yes if [wages_four_weeks * 13] >= $2,500,000.
+  §64(2)(b) of act "the total wages earned by all of the employer’s employees in the last or second-last fiscal year of the employer prior to the severance of an employee’s employment was $2.5 million or more"
+    yes if wages_last_year >= $2,500,000 or wages_year_before >= $2,500,000.
+  -- Hawkes decides whose wages are counted; the three facts above are asked for accordingly.
+  otherwise no.
+
+define severance_due "the employee is entitled to severance pay" or "the employee is not entitled to severance pay" : yes or no.
+  §64(1)(a) of act "the severance occurred because of a permanent discontinuance of all or part of the employer’s business at an establishment and the employee is one of 50 or more employees who have their employment relationship severed within a six-month period as a result"
+    yes if service >= 3 years and part_closed and severed_in_closure >= 50.
+  §64(1)(b) of act "the employer has a payroll of $2.5 million or more"
+    yes if service >= 3 years and large_payroll.
+  §9(1)2 of reg "an employee whose contract of employment has become impossible to perform or has been frustrated"
+    despite §64(1)(a), §64(1)(b): no if impossible.
+  §9(2)(b) of reg "the impossibility or frustration is the result of an illness or injury suffered by the employee"
+    despite §9(1)2: nothing if illness.
+  §9(1)4 of reg "An employee whose employment is severed after refusing an offer of reasonable alternative employment with the employer"
+    despite §64(1)(a), §64(1)(b): no if refused_other_work.
+  §9(1)6 of reg "An employee who has been guilty of wilful misconduct, disobedience or wilful neglect of duty that is not trivial and has not been condoned by the employer"
+    despite §64(1)(a), §64(1)(b): no if misconduct.
+  §9(1)7 of reg "A construction employee"
+    despite §64(1)(a), §64(1)(b): no if construction.
+  otherwise no.
+
+define severance_service "the employment that counts for the amount of severance pay" : months.
+  §65(4) of act "the amount of severance pay to which the employee is entitled shall be calculated as if the employee continued to be employed for a period equal to the period of notice that should have been given and was not"
+    is months from start to [last_day + notice_missing] always.
+
+define severance_formula "the severance pay before the limit" : money.
+  §65(1) of act "Severance pay under this section shall be calculated by multiplying the employee’s regular wages for a regular work week by the sum of"
+    is rounded nearest 1/12 of [weekly_wage * number of months in severance_service] if severance_due.
+  otherwise is $0.
+
+define severance_pay "the severance pay owed" : money.
+  §65(5) of act "shall not exceed an amount equal to the employee’s regular wages for a regular work week for 26 weeks"
+    is lesser of severance_formula and [26 * weekly_wage] always.
+
+duty pay_termination "the employer must give the notice or pay termination pay instead" or "the employer owes no notice or termination pay"
+  must be done: termination_paid >= termination_pay.
+  §54 of act "No employer shall terminate the employment of an employee who has been continuously employed for three months or more unless the employer"
+    yes if service >= 3 months and not no_notice_due.
+  otherwise no.
+
+duty pay_severance "the employer must pay severance pay" or "the employer owes no severance pay"
+  must be done: severance_paid >= severance_pay.
+  §64(1) of act "An employer who severs an employment relationship with an employee shall pay severance pay to the employee"
+    yes if severance_due.
+  otherwise no.
+
+claim more_service "Nobody who has worked for three months, and is not excluded, is left without notice" :
+  when service >= 3 months and not no_notice_due, then notice >= 1 week.
+claim cap "Severance pay is never more than 26 weeks of wages" :
+  then severance_pay <= [26 * weekly_wage].
+claim no_severance_under_five "Nobody with less than five years of work is owed severance pay" :
+  when service < 5 years, then severance_pay = $0.
+claim excluded_alike "Whoever is excluded from notice is also excluded from severance pay" :
+  when no_notice_due, then not severance_due.
+
+question "How much severance am I entitled to?" answers severance_pay, termination_pay, notice.
+question "Do I get severance pay at all?" answers severance_due.
+question "How much notice must my employer give me?" answers notice.
+question "Was it illegal to let me go like this?" answers pay_termination, pay_severance.
+
+omits "Lay-offs, and when they count as a termination (sections 56, 63 and 66.1); recall rights; benefit plan contributions; instalments; deductions under section 65(8)".
+omits "Exclusions for strikes, ship repair, retirement, seniority systems and on-site maintenance (O. Reg. 288/01, sections 2 and 9)".
+omits "Fixed terms that end early, last over 12 months or run on (O. Reg. 288/01, section 2(2)); breaks between two jobs with the same employer".

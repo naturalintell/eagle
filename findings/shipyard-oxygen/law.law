@@ -1,0 +1,18 @@
+law shipyard_oxygen "Welding in a ship's tank with too much oxygen" of "United States".
+source defs "29 CFR § 1915.11: definitions" url "https://www.ecfr.gov/current/title-29/section-1915.11" file "findings/shipyard-oxygen/cfr-29-1915.11.txt".
+source rule "29 CFR § 1915.12: precautions before entering confined spaces" url "https://www.ecfr.gov/current/title-29/section-1915.12" file "findings/shipyard-oxygen/cfr-29-1915.12.txt".
+
+fact oxygen "the oxygen content in tenths of a percent" : count, ask "What does the meter show, in tenths of a percent of oxygen?".
+
+define hot_work "the oxygen content is safe for hot work" or "the space must be labeled as not safe for hot work" : yes or no.
+  §1915.11(safe-for-hot-work) of defs "The oxygen content of the atmosphere does not exceed 22.0 percent by volume;"
+    yes if oxygen <= 220.
+  §1915.12(a)(2) of rule "or, if oxygen-enriched, “Not Safe for Workers—Not Safe for Hot Work.”"
+    no if oxygen >= 220.
+  otherwise silent.
+define may_enter "an employee may enter as far as oxygen is concerned" or "an employee may not enter" : yes or no.
+  §1915.12(a)(3) of rule "An employee may not enter a space where the oxygen content, by volume, is below 19.5 percent or above 22.0 percent."
+    no if oxygen < 195 or oxygen > 220.
+  otherwise yes.
+question "Can we weld in this tank?" answers hot_work, may_enter.
+omits "Flammable vapors, toxic substances and the certificate of a Marine Chemist, and the definition of an oxygen-enriched atmosphere, which begins at 22.0 percent and on which the second clause rests".

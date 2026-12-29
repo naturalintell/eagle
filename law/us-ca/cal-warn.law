@@ -1,0 +1,112 @@
+law cal_warn "California WARN Act" of "California, United States".
+uses warn.
+
+-- California counts differently from the federal act: part-timers count, there is no one-third rule, there is no adding up
+-- of rounds over 90 days, and there is no exception for unforeseeable business circumstances. Both laws apply at once.
+
+source labor "Labor Code, sections 1400 to 1405" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=1401." file "sources/us-ca/labor-1400.txt".
+case nassco "International Brotherhood of Boilermakers v. NASSCO Holdings Inc." cited "17 Cal.App.5th 1105 (2017)" court "Court of Appeal of California, Fourth Appellate District" decided 2017-11-30 url "https://static.case.law/cal-rptr-3d/226/cases/0206-01.json" file "sources/cases/ca/nassco.txt".
+
+fact site_persons "the largest number of persons that the establishment in California employed in the last twelve months, part-timers included" : count, ask "What is the most people the site in California has employed at any time in the last 12 months? Count everybody: part-timers, and people hired a short time ago.".
+fact ca_laid_off "the number of employees at the establishment who are laid off within 30 days for lack of work or funds" : count within any 30 days, ask "How many people at the site are laid off for lack of work or money within any 30 days? Count part-timers, and furloughs however short; leave out who quits, retires or is dismissed for cause, and who worked there in fewer than 6 of the 12 months before the notice was due (60 days before the layoff).".
+fact moves_away "all or nearly all of the establishment moves 100 miles or more away" or "the establishment does not move 100 miles or more away" : yes or no, ask "Is all or nearly all of the site moving 100 miles or more away?".
+fact ceases "the establishment stops all or nearly all of its operations" or "the establishment does not stop its operations" : yes or no, ask "Is the site stopping all or nearly all of its operations?".
+fact calamity "a physical calamity or an act of war makes it necessary" or "no physical calamity or act of war makes it necessary" : yes or no, ask "Is it made necessary by a physical calamity (fire, earthquake) or an act of war? Lost customers or a bad market: no.".
+fact capital_sought "the Employment Development Department found that the employer was seeking capital that notice would have cost it" or "there is no finding of the Employment Development Department about capital that the employer sought" : yes or no, ask "Did the Employment Development Department determine that the employer was actively seeking capital or business that would have avoided this, and that giving notice would have cost it that money?".
+fact ordered_on "the day on which the notice is given or was due" : date, ask "On what day is (or was) the written notice to be given?".
+fact ca_layoff_day "the first day on which California's act counts people as laid off" : date, ask "On what day does the layoff, move or closing take effect: the first day on which somebody is without work for it (for several rounds within 30 days, the day of the first round)?".
+fact automation "artificial intelligence or automation replacing jobs causes it in whole or in substantial part" or "artificial intelligence or automation is not a substantial cause" : yes or no, ask "Is it caused, wholly or in substantial part, by an AI system or other automation replacing jobs?".
+fact automation_stated "the notice is headed as a technology displacement and says how many jobs and which functions are automated and by what kind of system" or "the notice does not say what is automated" : yes or no, ask "Does the notice start with the words of section 1401(d), that it is for a technology displacement, and give the number, jobs and places of the automated positions, the functions automated and the kind of system?".
+fact ca_daily_pay "the pay for one day, at the last rate or the average of three years if that is higher" : money, ask "What is this employee's pay for one day, at the final rate or at the average of the last three years, whichever is higher?".
+fact half_year "the employee worked for the employer in at least 6 of the 12 months before the notice was due" or "the employee worked for the employer in fewer than 6 of the 12 months before the notice was due" : yes or no, ask "Did this employee work for the employer in at least 6 of the 12 months before the notice was due (60 days before the layoff, not the day of the layoff)?".
+fact paid_in_three_weeks "all employees were paid what is owed within three weeks of the order" or "not all employees were paid what is owed within three weeks of the order" : yes or no, ask "Did the employer pay every affected employee the full back pay and benefits within three weeks of ordering the layoff?".
+
+given "everybody whom the federal act counts at the site is among the persons there": site_staff <= site_persons.
+given "whoever loses a job under the federal act is laid off here too": losses_30 <= ca_laid_off.
+given "nobody is laid off who was not there": ca_laid_off <= site_persons.
+usually "no physical calamity or act of war makes it necessary": not calamity.
+usually "the Employment Development Department made no finding about capital that the employer sought": not capital_sought.
+
+define ca_covered "the establishment is covered by California's act" or "the establishment is not covered by California's act" : yes or no.
+  §1400.5(b) of labor "any industrial or commercial facility or part thereof that employs, or has employed within the preceding 12 months, 75 or more persons"
+    yes if site_persons >= 75.
+  otherwise no.
+
+define ca_event "there is a mass layoff, a relocation or a termination under California's act" or "there is no mass layoff, relocation or termination under California's act" : yes or no.
+  §1400.5(e) of labor "a layoff during any 30-day period of 50 or more employees at a covered establishment"
+    yes if ca_covered and ca_laid_off >= 50.
+  §1400.5(d) of nassco "even if the layoffs were not permanent and were for less than six months"
+    yes if ca_covered and ca_laid_off >= 50.
+  §1400.5(f) of labor "to a different location 100 miles or more away"
+    yes if ca_covered and moves_away.
+  §1400.5(g) of labor "the cessation or substantial cessation of"
+    yes if ca_covered and ceases.
+  otherwise no.
+
+define ca_notice "the notice that California requires" : days.
+  §1401(a) of labor "unless, 60 days before the order takes effect, the employer gives written notice of the order"
+    is 60 days if ca_event.
+  §1401(g) of labor "an employer is not required to provide notice if a mass layoff, relocation, or termination is necessitated by a physical calamity or act of war"
+    despite §1401(a): is 0 days if calamity.
+  §1402.5(a) of labor "The capital or business sought, if obtained, would have enabled the employer to avoid or postpone the relocation or"
+    despite §1401(a): is 0 days if capital_sought and (moves_away or ceases).
+  otherwise is 0 days.
+
+define ca_notice_by "the last day to give the notice that California requires" : date.
+  §1401(a)(day) of labor "unless, 60 days before the order takes effect, the employer gives written notice of the order"
+    is [ca_layoff_day - ca_notice] if ca_event and ca_notice > 0 days.
+  otherwise silent.
+
+duty ca_give_notice "the employer must give 60 days of written notice under California law" or "the employer need not give notice under California law"
+  must be done: notice_days >= ca_notice.
+  §1401(a) of labor "An employer may not order a mass layoff, relocation, or termination at a covered establishment unless, 60 days before the order takes effect, the employer gives written notice"
+    yes if ca_event and ca_notice > 0 days.
+  otherwise no.
+
+duty say_automation "the notice must say which jobs artificial intelligence or automation replaces" or "the notice need not say anything about automation"
+  must be done: automation_stated.
+  §1401(d) of labor "caused in whole or in substantial part by an AI system or other automated technology replacing or"
+    yes if ca_event and ca_notice > 0 days and automation and ordered_on on_or_after 2027-01-01.
+  otherwise no.
+
+define ca_missing "the days of notice missing under California law" : days.
+  §1402(b) of labor "Liability under this section is calculated for the period of the employer’s violation, up to a maximum of 60 days"
+    is greater of [ca_notice - notice_days] and 0 days always.
+
+define ca_back_pay "the back pay that California law gives this employee" : money.
+  §1402(b) of labor "or one-half the number of days that the employee was employed by the employer, whichever period is smaller"
+    is rounded nearest [ca_daily_pay * number of days in lesser of ca_missing and 1/2 of days_employed] always.
+  §1400.5(i) of labor "means a person employed by an employer for at least 6 months of the 12 months preceding the date on which notice is required."
+    despite §1402(b): is $0 if not half_year.
+
+define ca_civil_penalty "the most that the state can fine the employer" : money.
+  §1403 of labor "a civil penalty of not more than five hundred dollars ($500) for each day of the employer’s violation"
+    is [$500 * number of days in ca_missing] if ca_missing > 0 days.
+  §1403(paid) of labor "The employer is not subject to a civil penalty under this section, however, if the employer pays to all applicable employees the amounts for which the employer is liable under Section 1402 within three weeks"
+    despite §1403: is $0 if paid_in_three_weeks.
+  otherwise is $0.
+
+claim federal_is_enough "Whoever owes no notice under the federal act owes none in California" :
+  when notice_required = 0 days, then ca_notice = 0 days.
+claim rounds_escape "Rounds of layoffs that stay under 50 within 30 days need no notice in California, however large they are together" :
+  when ca_laid_off < 50 and not moves_away and not ceases, then ca_notice = 0 days.
+claim no_excuse_here "A crash that nobody could foresee shortens the federal notice, not California's" :
+  when ca_covered and ca_laid_off >= 50 and unforeseeable and not calamity and not capital_sought, then ca_notice = 60 days.
+claim small_company "An employer too small for the federal act can still owe 60 days in California" :
+  when workforce = 80 and not aggregate_hours and site_persons = 80 and ca_laid_off = 50 and not calamity and not capital_sought, then ca_notice = 60 days and notice_required = 0 days.
+claim ca_cap "California back pay never exceeds 60 days of pay" :
+  then ca_missing <= 60 days.
+
+question "Do we have to give notice of this layoff in California?" answers ca_give_notice, ca_notice, ca_notice_by, give_notice, notice_required.
+question "We are replacing people with AI: what must the layoff notice say?" answers say_automation, ca_give_notice.
+question "What am I owed because California notice was not given?" answers ca_back_pay, ca_missing.
+question "What can the state fine us for a late notice?" answers ca_civil_penalty.
+
+omits "Work on projects under Wage Orders 11, 12 and 16, and seasonal work (section 1400.5(h))".
+omits "The other contents of the notice: rapid response services, CalFresh, contact details; copies to the state, the workforce board and the city and county".
+omits "The sections are cited with the letters that they have since January 1, 2027 (SB 951, Stats. 2026, Ch. 860); in 2026 the letters differ in part, and the rules used here are the same".
+omits "The value of lost benefits, and payments that reduce what is owed (section 1402(a)(2) and (c)); a court may also reduce a penalty for good faith (section 1405)".
+omits "Whether back pay counts calendar or working days: as for the federal act, this file counts each day of violation once, at the pay for one day".
+omits "Section 1402.5(d) takes mass layoffs out of the exception for capital by pointing to subdivision (d) of Section 1400; since 2027 that definition stands in section 1400.5(e). This file reads the old reference as meaning the same thing, and lets the exception reach a closing or a move even when 50 or more people lose their jobs by it; somebody else could read that differently".
+omits "The fine is for not telling the State and the local offices (section 1401(a)(2)); this file takes the notice as given to everybody on the same day".
+omits "Hours cut by more than half count as a loss of employment under the federal act, but not as a layoff in California; for such cases ask the two laws one at a time".

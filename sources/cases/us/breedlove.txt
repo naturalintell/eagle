@@ -1,0 +1,10 @@
+Breedlove v. Earthgrains Baking Companies, Inc.
+140 F.3d 797 (8th Cir. 1998)
+United States Court of Appeals for the Eighth Circuit
+Decided 1998-04-09
+https://static.case.law/f3d/140/cases/0797-01.json
+
+Passages of the decision that Eagle relies on, word for word.
+
+[days]
+We hold that an employer’s liability under the WARN Act’s compensation provision, 29 U.S.C. § 2104(a)(1), is calculated based on working days. Because the employees admitted in their complaint that they were paid all wages for working days within the violation period, we affirm the decision of the district court to dismiss the complaint for failure to state a claim upon which relief could be granted.

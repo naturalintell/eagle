@@ -1,0 +1,2 @@
+false twenty  # A foreign company with 20 employees and $6,000,000 of U.S. receipts is large enough to be exempt
+false us_founder  # A founder who is a U.S. citizen has to be named

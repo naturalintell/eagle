@@ -1,0 +1,32 @@
+law food_aid_cost_share "What a State pays towards food aid in 2028" of "United States".
+source act "7 U.S.C. § 2013: supplemental nutrition assistance program" url "https://uscode.house.gov/us/usc/t7/s2013/" file "findings/food-aid-cost-share/usc-7-2013.txt".
+
+fact rate25 "the payment error rate of the State for 2025 in hundredths of a percent" : count, ask "What was the State's payment error rate for fiscal year 2025, in hundredths of a percent (10.50 percent is 1050)?".
+fact rate26 "the payment error rate of the State for 2026 in hundredths of a percent" : count, ask "What was the State's payment error rate for fiscal year 2026, in hundredths of a percent?".
+
+define delayed "the State starts to pay only in 2029 or 2030" or "the State starts to pay in 2028" : yes or no.
+  §2013(a)(2)(B)(iii)(I) of act "If, for fiscal year 2025, the payment error rate of a State multiplied by 1.5 is equal to or above 20 percent, the implementation date under clause (i) for that State shall be fiscal year 2029."
+    yes if [15 * rate25] >= 20000.
+  §2013(a)(2)(B)(iii)(II) of act "If, for fiscal year 2026, the payment error rate of a State multiplied by 1.5 is equal to or above 20 percent, the implementation date under clause (i) for that State shall be fiscal year 2030."
+    yes if [15 * rate26] >= 20000.
+  otherwise no.
+define chosen "the error rate that the State chooses for 2028, in hundredths of a percent" : count.
+  §2013(a)(2)(B)(ii)(I) of act "a State may elect to use the payment error rate of the State from fiscal year 2025 or 2026"
+    is lesser of rate25 and rate26 always.
+define share "the share of food aid that the State pays in 2028" : percent.
+  §2013(a)(2)(B)(iii) of act "the implementation date under clause (i) for that State shall be fiscal year 2029"
+    is 0 percent if delayed.
+  §2013(a)(2)(B)(i)(I) of act "less than 6 percent, the Federal share of the cost of the allotment described in paragraph (1) for that State in a fiscal year shall be 100 percent, and the State share shall be 0 percent;"
+    is 0 percent if not delayed and chosen < 600.
+  §2013(a)(2)(B)(i)(II) of act "equal to or greater than 6 percent but less than 8 percent, the Federal share of the cost of the allotment described in paragraph (1) for that State in a fiscal year shall be 95 percent, and the State share shall be 5 percent;"
+    is 5 percent if not delayed and chosen >= 600 and chosen < 800.
+  §2013(a)(2)(B)(i)(III) of act "equal to or greater than 8 percent but less than 10 percent, the Federal share of the cost of the allotment described in paragraph (1) for that State in a fiscal year shall be 90 percent, and the State share shall be 10 percent;"
+    is 10 percent if not delayed and chosen >= 800 and chosen < 1000.
+  §2013(a)(2)(B)(i)(IV) of act "equal to or greater than 10 percent, the Federal share of the cost of the allotment described in paragraph (1) for that State in a fiscal year shall be 85 percent, and the State share shall be 15 percent."
+    is 15 percent if not delayed and chosen >= 1000.
+  otherwise silent.
+
+claim worst_pay "A State that misses 10 percent in both years pays the highest share" : when rate25 >= 1000 and rate26 >= 1000, then share = 15 percent.
+
+question "What will my State pay in 2028?" answers share.
+omits "The years after 2028, and the older penalty for high error rates in § 2025(c)".

@@ -1,0 +1,29 @@
+law exam_table_width "Widths of accessible medical equipment, in inches and in millimeters" of "United States".
+source std "36 CFR Part 1195, Appendix: standards for accessible medical diagnostic equipment" url "https://www.ecfr.gov/current/title-36/chapter-XI/part-1195/appendix-Appendix%20to%20Part%201195" file "findings/exam-table-width/cfr-36-1195-app.txt".
+
+fact width "the width in millimeters" : count, ask "How wide is the surface, in millimeters?".
+
+-- 21 inches are 533 millimeters and 24 inches are 610 millimeters, to the nearest millimeter.
+define seat_inches "the surface for a seated patient is wide enough in inches" or "the surface for a seated patient is too narrow in inches" : yes or no.
+  §M302.2.3(inches) of std "Transfer surfaces shall be 21 inches (610 mm) wide minimum"
+    yes if width >= 533.
+  otherwise no.
+define seat_metric "the surface for a seated patient is wide enough in millimeters" or "the surface for a seated patient is too narrow in millimeters" : yes or no.
+  §M302.2.3(metric) of std "Transfer surfaces shall be 21 inches (610 mm) wide minimum"
+    yes if width >= 610.
+  otherwise no.
+define short_inches "the imaging bed may have the short transfer support by its width in inches" or "the imaging bed needs the long transfer support by its width in inches" : yes or no.
+  §M305.2.2.2(exception-2-inches) of std "Where the width of an imaging bed is more than 24 inches (533 mm), transfer supports shall be permitted to be 12 inches (305 mm) long minimum."
+    yes if width > 610.
+  otherwise no.
+define short_metric "the imaging bed may have the short transfer support by its width in millimeters" or "the imaging bed needs the long transfer support by its width in millimeters" : yes or no.
+  §M305.2.2.2(exception-2-metric) of std "Where the width of an imaging bed is more than 24 inches (533 mm), transfer supports shall be permitted to be 12 inches (305 mm) long minimum."
+    yes if width > 533.
+  otherwise no.
+
+claim seats "A surface that is wide enough in inches is wide enough in millimeters" : when seat_inches, then seat_metric.
+claim beds "A bed that may have the short support in millimeters may have it in inches" : when short_metric, then short_inches.
+
+question "Is the equipment wide enough?" answers seat_inches, seat_metric, short_inches, short_metric.
+omits "The tolerances of the trade in M101.6, which do not reach 77 millimeters".
+omits "The sentence in M101.7 that inches and millimeters are two systems, to be used independently of each other".

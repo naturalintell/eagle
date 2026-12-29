@@ -1,0 +1,23 @@
+law crowdfunding_limit "How much one person may invest through crowdfunding, mended" of "United States".
+
+source act "15 U.S.C. § 77d: exempted transactions" url "https://uscode.house.gov/us/usc/t15/s77d/" file "findings/crowdfunding-limit/usc-15-77d.txt".
+
+fact income "the annual income of the investor" : money, ask "What is the investor's annual income?".
+fact worth "the net worth of the investor" : money, ask "What is the investor's net worth?".
+
+-- "as applicable" does not say which of the two counts. This file takes the larger, as the SEC did in 2020.
+define base "the larger of annual income and net worth" : money.
+  §77d(a)(6)(B) of act "of the annual income or net worth of such investor, as applicable"
+    is greater of income and worth always.
+
+define limit "the most that the investor may buy from one issuer in twelve months" : money.
+  §77d(a)(6)(B)(i) of act "the greater of $2,000 or 5 percent of the annual income or net worth of such investor, as applicable, if either the annual income or the net worth of the investor is less than $100,000"
+    is greater of $2,000 and [rounded nearest 5 percent of base] if income < $100,000 or worth < $100,000.
+  §77d(a)(6)(B)(ii) of act "10 percent of the annual income or net worth of such investor, as applicable, not to exceed a maximum aggregate amount sold of $100,000, if either the annual income or net worth of the investor is equal to or more than $100,000"
+    is lesser of [rounded nearest 10 percent of base] and $100,000 if income >= $100,000 and worth >= $100,000.
+  otherwise silent.
+
+question "How much may I invest in a startup through a crowdfunding portal?" answers limit.
+
+omits "The adjustment of the dollar amounts for inflation, and the exemption by which the SEC lifted the limit for accredited investors".
+omits "The reading under which both ceilings hold at once and the lower one decides".

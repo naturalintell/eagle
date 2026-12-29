@@ -1,0 +1,27 @@
+law oil_spill_floor "The civil penalty for an oil spill caused by gross negligence" of "United States".
+source cwa "33 U.S.C. § 1321: oil and hazardous substance liability" url "https://uscode.house.gov/us/usc/t33/s1321/" file "findings/oil-spill-floor/usc-33-1321.txt".
+source epa "40 CFR § 19.4: penalties as adjusted for inflation" url "https://www.ecfr.gov/current/title-40/section-19.4" file "findings/oil-spill-floor/cfr-40-19.4.txt".
+
+fact barrels "the number of barrels of oil spilled" : count, ask "How many barrels were spilled?".
+given "some oil was spilled": barrels >= 1.
+
+define least "the lowest penalty that a court may set, in the words of the statute" : money.
+  §1321(b)(7)(D)(floor) of cwa "the person shall be subject to a civil penalty of not less than $100,000"
+    is $100,000 always.
+define most "the highest penalty that a court may set, in the words of the statute" : money.
+  §1321(b)(7)(D)(ceiling) of cwa "and not more than $3,000 per barrel of oil or unit of reportable quantity of hazardous substance discharged"
+    is [$3,000 * barrels] always.
+define least_now "the lowest penalty at the amounts in force" : money.
+  §19.4(floor) of epa "33 U.S.C. 1321(b)(7)(D) | CWA | 236,451/7,093"
+    is $236,451 always.
+define most_now "the highest penalty at the amounts in force" : money.
+  §19.4(ceiling) of epa "33 U.S.C. 1321(b)(7)(D) | CWA | 236,451/7,093"
+    is [$7,093 * barrels] always.
+
+claim statute "Some penalty is lawful for every spill caused by gross negligence" : then least <= most.
+claim adjusted "Some penalty is lawful for every such spill at the amounts in force" : then least_now <= most_now.
+
+question "What can the penalty be for a small oil spill that was caused on purpose?" answers least_now, most_now.
+
+omits "Hazardous substances other than oil, which are counted in units of the reportable quantity".
+omits "The factors in § 1321(b)(8), the administrative penalties in § 1321(b)(6) and criminal liability".

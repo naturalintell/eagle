@@ -1,0 +1,10 @@
+Burns v. Stone Forest Industries, Inc.
+147 F.3d 1182 (9th Cir. 1998)
+United States Court of Appeals for the Ninth Circuit
+Decided 1998-07-14
+https://static.case.law/f3d/147/cases/1182-01.json
+
+Passages of the decision that Eagle relies on, word for word.
+
+[days]
+The only significant issue in this case is whether employees deprived of 60 days notice of a plant closing are entitled to get paid for each of the 60 days, or for what would have been work days during the 60 days. The Worker Adjustment and Retraining Notification Act, 29 U.S.C. § 2101 et seq., controls. We join most of the other circuits that have ruled on the issue in construing the statute.to mean work days.

@@ -1,0 +1,3 @@
+false salary_exempts  # Whoever is paid a yearly salary of $120,000 for writing software is exempt in 2027
+false two_figures  # Twelve equal payments of the State's yearly figure for software work meet its monthly figure
+false federal_enough  # A salary that is high enough for federal law is high enough for California

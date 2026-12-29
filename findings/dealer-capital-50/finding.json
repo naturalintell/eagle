@@ -1,0 +1,84 @@
+{
+ "rank": 18,
+ "provisions": [
+  [
+   "17 CFR § 240.18a-1(e)(2)(ii)",
+   "https://www.ecfr.gov/current/title-17/section-240.18a-1"
+  ],
+  [
+   "17 CFR § 240.15c3-1e(c)(2)",
+   "https://www.ecfr.gov/current/title-17/section-240.15c3-1e"
+  ]
+ ],
+ "kind": "gap",
+ "says": "Swap dealers and large brokers set extra capital aside for one big counterparty, 5 percent of the excess if its risk weight is at most 20, 20 percent between 20 and 50, and 50 percent above 50; for a weight of exactly 50, one of the three standard weights, no charge is set.",
+ "fault": [
+  "gap broker",
+  "gap dealer",
+  "never applies broker §240.15c3-1e(c)(2)(ii)",
+  "never applies dealer §240.18a-1(e)(2)(ii)(B)"
+ ],
+ "who": "Security-based swap dealers and the largest brokers. With the three standard weights the middle step is never used.",
+ "outside": "weight is \"50 percent\"",
+ "cases": [
+  {
+   "facts": {
+    "weight": "50 percent"
+   },
+   "answers": {
+    "dealer": "silent",
+    "broker": "silent"
+   }
+  },
+  {
+   "facts": {
+    "weight": "20 percent"
+   },
+   "answers": {
+    "dealer": "5 percent"
+   }
+  },
+  {
+   "facts": {
+    "weight": "150 percent"
+   },
+   "answers": {
+    "dealer": "50 percent"
+   }
+  }
+ ],
+ "repair": "“50 percent or less” in the middle step.",
+ "sources": [
+  {
+   "file": "cfr-17-240.15c3-1e.txt",
+   "cite": "17 CFR 240.15c3-1e",
+   "url": "https://www.ecfr.gov/current/title-17/section-240.15c3-1e",
+   "pieces": [
+    [
+     "(2) A concentration charge by counterparty",
+     "(iii) For each counterparty with a credit risk weight"
+    ],
+    [
+     "(vi) Credit risk weights of counterparties",
+     "(vi) Credit risk weights of counterparties"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-17-240.18a-1.txt",
+   "cite": "17 CFR 240.18a-1",
+   "url": "https://www.ecfr.gov/current/title-17/section-240.18a-1",
+   "pieces": [
+    [
+     "(ii) Counterparty concentration charge",
+     "(C) For each counterparty with a credit risk weight"
+    ],
+    [
+     "shall apply a credit risk weight for transactions with a counterparty of either 20 percent",
+     "shall apply a credit risk weight for transactions with a counterparty of either 20 percent"
+    ]
+   ]
+  }
+ ],
+ "practice": ""
+}

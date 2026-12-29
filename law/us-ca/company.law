@@ -1,0 +1,14 @@
+law company "A company with people in San Francisco" of "California, United States".
+
+-- Facts that several laws ask about. Laws that build on this file ask for them once.
+
+source labor "Labor Code, section 1400.5" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=1400.5." file "sources/us-ca/labor-1400.txt".
+
+fact on_day "the day in question" : date, ask "For which day do you want to know this (the day of the breach or the violation, if there was one; otherwise today, or a day in the future)?".
+fact employees "the number of people on the payroll of the company, everywhere" : count, ask "How many people does the company employ in all, everywhere, part-timers included?".
+fact revenue "the gross revenue of the company in the calendar year before" : money, ask "What was the company's gross revenue in the last full calendar year, worldwide and without affiliates?".
+fact group_revenue "the gross revenue of the company and its affiliates in the calendar year before" : money, ask "What was the gross revenue of the company together with everyone who controls it, is controlled by it, or is under common control with it, in the last full calendar year?".
+
+given "the group earns at least what the company earns": revenue <= group_revenue.
+
+omits "Which people count as employees differs from law to law: each law says how it counts".

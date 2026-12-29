@@ -1,0 +1,24 @@
+law bumped_two_hours "What an airline owes a passenger it bumps from a domestic flight" of "United States".
+source r5 "14 CFR § 250.5: amount of denied boarding compensation" url "https://www.ecfr.gov/current/title-14/section-250.5" file "findings/bumped-two-hours/cfr-14-250.5.txt".
+source r9 "14 CFR § 250.9: written explanation of denied boarding compensation" url "https://www.ecfr.gov/current/title-14/section-250.9" file "findings/bumped-two-hours/cfr-14-250.9.txt".
+
+fact delay "the delay in arrival that the airline planned for the passenger" : minutes, ask "How much later than the original flight was the replacement flight planned to arrive?".
+
+define rate "the compensation in percent of the fare" : percent.
+  §250.5(a)(1) of r5 "not later than one hour after the planned arrival time of the passenger's original flight"
+    is 0 percent if delay <= 60 minutes.
+  §250.5(a)(2) of r5 "Compensation shall be at least 200 percent of the fare to the passenger's destination or first stopover, or $1,075, whichever is lower"
+    is 200 percent if delay > 60 minutes and delay < 120 minutes.
+  §250.5(a)(3) of r5 "Compensation shall be at least 400 percent of the fare to the passenger's destination or first stopover, or $2,150, whichever is lower"
+    is 400 percent if delay >= 120 minutes.
+  -- The chart that the airline must hand out. Read so that it agrees with the rule at exactly one hour.
+  §250.9(b)(chart-first-hour) of r9 "0 to 1 hour arrival delay: No compensation."
+    is 0 percent if delay <= 60 minutes.
+  §250.9(b)(chart-second-hour) of r9 "1 to 2 hour arrival delay: 200% of one-way fare (carriers may limit this amount to $1,075 if it is higher than $1,075)."
+    is 200 percent if delay > 60 minutes and delay <= 120 minutes.
+  §250.9(b)(chart-later) of r9 "Over 2 hours arrival delay: 400% of one-way fare (carriers may limit this amount to $2,150 if it is higher than $2,150)."
+    is 400 percent if delay > 120 minutes.
+  otherwise silent.
+
+question "What does the airline owe me?" answers rate.
+omits "The caps of $1,075 and $2,150, the exceptions in § 250.6, and flights abroad, where the same chart has the same wording at four hours".

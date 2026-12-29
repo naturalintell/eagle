@@ -1,0 +1,61 @@
+{
+ "rank": 32,
+ "provisions": [
+  [
+   "7 CFR § 273.2(j)(2)",
+   "https://www.ecfr.gov/current/title-7/section-273.2"
+  ]
+ ],
+ "kind": "gap",
+ "says": "Under the regulation a State must treat a household as eligible for food aid if it receives services from a program that is more than half paid with welfare money, and may do so if the program is less than half; for exactly half it says nothing.",
+ "fault": [
+  "gap must_accept"
+ ],
+ "who": "States and the households in programs paid half and half.",
+ "outside": "funded = 50 percent",
+ "cases": [
+  {
+   "facts": {
+    "funded": "50 percent"
+   },
+   "answers": {
+    "must_accept": "silent"
+   }
+  },
+  {
+   "facts": {
+    "funded": "51 percent"
+   },
+   "answers": {
+    "must_accept": "yes"
+   }
+  },
+  {
+   "facts": {
+    "funded": "49 percent"
+   },
+   "answers": {
+    "must_accept": "no"
+   }
+  }
+ ],
+ "repair": "“50 percent or less” in (j)(2)(ii)(A) and (B).",
+ "sources": [
+  {
+   "file": "cfr-7-273.2.txt",
+   "cite": "7 CFR 273.2",
+   "url": "https://www.ecfr.gov/current/title-7/section-273.2",
+   "pieces": [
+    [
+     "(B) Any household (except those listed in paragraph (j)(2)(vii) of this section) in which all members receive or are authorized to receive non-cash or in-kind benefits",
+     "(B) Any household"
+    ],
+    [
+     "(ii) The State agency, at its option, may extend categorical",
+     "(A) Any household"
+    ]
+   ]
+  }
+ ],
+ "practice": "The statute, 7 U.S.C. 2014(a), has no percentage and may answer the case. The Department proposed in November 2026 to take these paragraphs out ([91 FR 72454](https://www.federalregister.gov/documents/2026/11/10/2026-22936/supplemental-nutrition-assistance-program-reforming-categorical-eligibility))."
+}

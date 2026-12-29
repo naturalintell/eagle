@@ -1,0 +1,31 @@
+law student_loan_step "The yearly payment on a student loan under the Repayment Assistance Plan" of "United States".
+source act "20 U.S.C. § 1087e: terms and conditions of loans" url "https://uscode.house.gov/us/usc/t20/s1087e/" file "findings/student-loan-step/usc-20-1087e.txt".
+
+fact income "the adjusted gross income of the borrower" : money, ask "What is your adjusted gross income?".
+given "the case is about incomes above $70,000": income > $70,000.
+
+define payment "the yearly payment at this income" : money.
+  §1087e(q)(4)(B)(iv)(VIII) of act "more than $70,000 and not more than $80,000, is 7 percent of such adjusted gross income;"
+    is rounded nearest 7 percent of income if income <= $80,000.
+  §1087e(q)(4)(B)(iv)(IX) of act "more than $80,000 and not more than $90,000, is 8 percent of such adjusted gross income;"
+    is rounded nearest 8 percent of income if income > $80,000 and income <= $90,000.
+  §1087e(q)(4)(B)(iv)(X) of act "more than $90,000 and not more than $100,000, is 9 percent of such adjusted gross income;"
+    is rounded nearest 9 percent of income if income > $90,000 and income <= $100,000.
+  §1087e(q)(4)(B)(iv)(XI) of act "more than $100,000, is 10 percent of such adjusted gross income."
+    is rounded nearest 10 percent of income if income > $100,000.
+  otherwise silent.
+define payment_after "the yearly payment at an income one dollar higher" : money.
+  §1087e(q)(4)(B)(iv)(VIII)(one-more) of act "more than $70,000 and not more than $80,000, is 7 percent of such adjusted gross income;"
+    is rounded nearest 7 percent of [income + $1] if [income + $1] <= $80,000.
+  §1087e(q)(4)(B)(iv)(IX)(one-more) of act "more than $80,000 and not more than $90,000, is 8 percent of such adjusted gross income;"
+    is rounded nearest 8 percent of [income + $1] if [income + $1] > $80,000 and [income + $1] <= $90,000.
+  §1087e(q)(4)(B)(iv)(X)(one-more) of act "more than $90,000 and not more than $100,000, is 9 percent of such adjusted gross income;"
+    is rounded nearest 9 percent of [income + $1] if [income + $1] > $90,000 and [income + $1] <= $100,000.
+  §1087e(q)(4)(B)(iv)(XI)(one-more) of act "more than $100,000, is 10 percent of such adjusted gross income."
+    is rounded nearest 10 percent of [income + $1] if [income + $1] > $100,000.
+  otherwise silent.
+
+claim one_dollar "One more dollar of income never costs more than ten dollars a year" : then payment_after <= [payment + $10].
+
+question "What do I pay in a year?" answers payment, payment_after.
+omits "The $50 a month that is taken off for each dependent, the least payment of $10 a month, and lower incomes, which have steps of the same kind".

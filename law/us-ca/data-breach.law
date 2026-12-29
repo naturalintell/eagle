@@ -1,0 +1,108 @@
+law ca_data_breach "After a data breach in California" of "California, United States".
+uses ca_privacy.
+
+source notice "Civil Code, section 1798.82" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.82." file "sources/us-ca/civ-1798.82.txt".
+source notice_2023 "Civil Code, section 1798.82, as in force until the end of 2025" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.82." file "sources/us-ca/civ-1798.82-2023.txt".
+source ccpa "Civil Code, section 1798.150" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.150." file "sources/us-ca/civ-1798.100.txt".
+source cpi "California Privacy Protection Agency, adjusted amounts of the privacy act (2027 and 2028, 2025 and 2026, and before)" url "https://cppa.ca.gov/regulations/cpi_adjustment.html" file "sources/us-ca/regs/ccpa-adjusted.txt".
+
+fact taken "the number of people in California whose data were taken" : count, ask "Of how many residents of California were personal data taken in this one breach (staff count too; leave out people in other States)? An employee who saw data in good faith for the work is no breach: 0.".
+fact holds_data "the company or organization does business in California and owns or licenses the data" or "the company or organization does no business in California, or only keeps the data for others" : yes or no, ask "Does the company or organization (a nonprofit counts too) do business in California, and does it own or license the data? Yes also if the breach was at a vendor that kept the data for it; no for that vendor, which only keeps data of others.".
+fact readable "the data were readable: not encrypted, or taken together with the key" or "the data were encrypted and the key was not taken" : yes or no, ask "Were the data readable for whoever took them (not encrypted, or taken together with the key)?".
+fact serious_data "the data include names with numbers such as Social Security, bank, health or biometric data, or email addresses with passwords" or "the data include no names with such numbers and no passwords" : yes or no, ask "Were names taken together with a Social Security, driver's license, state ID, tax, passport, military or other government ID number; with a card or account number and the code that opens it; or with medical, health insurance, biometric, genetic or license plate reader data; or were user names or email addresses taken with the password or security answer? Names with only addresses, phone numbers, birth dates, photos or purchases, or data from public government records: no.".
+fact careless "the company did not keep reasonable security" or "the company kept reasonable security" : yes or no, ask "Did the breach happen because the company did not keep security that was reasonable for such data?".
+fact found_on "the day on which the company found out" : date, ask "On what day did this company itself discover the breach, or get told of it, whichever came first? If a vendor was breached: the day on which the vendor told this company, not the day on which the vendor found out.".
+fact told_on "the day on which the people were told" : date, ask "On what day were the people told, the last of them if the letters went out on several days (or today's date, if they still are not)?".
+fact state_told_on "the day on which the Attorney General got a copy" : date, ask "On what day did the Attorney General get a copy of the notice (or today's date)?".
+fact police "the police asked to wait, or the size of the breach is still being found out" or "nobody asked to wait, and the size of the breach is known" : yes or no, ask "Did the police say that a notice would get in the way of their investigation (a report to them is not enough), or does the company still need time to find out how large the breach is or to repair the system?".
+fact keeps_for_others "the company keeps the data for somebody else who owns them" or "the company keeps no data for somebody else" : yes or no, ask "Does this company only keep the data for a customer or somebody else who owns them (a vendor, a host, a payroll service)?".
+fact each_loss "the actual damages of each person" : money, ask "What are the actual damages of each person, on average ($0 if nobody can show a loss)?".
+
+given "the claim for fixed damages exists since January 1, 2020": found_on on_or_after 2020-01-01.
+given "people are told after the company found out": found_on on_or_before told_on.
+
+define notice_due "the people must be told of the breach" or "the people need not be told of the breach" : yes or no.
+  §1798.82(a)(1) of notice_2023 "shall disclose a breach of the security of the system following discovery or notification of the breach in the security of the data to a resident of California"
+    yes if holds_data and taken > 0 and readable and serious_data.
+  otherwise no.
+
+define copy_due "a copy of the notice goes to the Attorney General" or "no copy of the notice goes to the Attorney General" : yes or no.
+  §1798.82(f)(copy) of notice_2023 "to more than 500 California residents as a result of a single breach of the security system shall electronically submit a single sample copy of that security breach notification"
+    yes if notice_due and taken > 500.
+  otherwise no.
+
+define tell_owner "the company must tell the owner of the data at once" or "the company has no owner of the data to tell" : yes or no.
+  §1798.82(b) of notice "shall notify the owner or licensee of the information of the breach of the security of the data immediately following discovery"
+    yes if keeps_for_others and taken > 0 and readable and serious_data.
+  otherwise no.
+
+define tell_by "the last day to tell the people" : date.
+  §1798.82(a)(2)(A)(day) of notice "shall be made within 30 calendar days of discovery or notification of the data breach"
+    is [found_on + 30 days] if notice_due and found_on on_or_after 2026-01-01 and not police.
+  otherwise silent.
+
+define told_late "the days by which the people were told too late" : days.
+  §1798.82(a)(2)(A)(late) of notice "shall be made within 30 calendar days of discovery or notification of the data breach"
+    is greater of [told_on - [found_on + 30 days]] and 0 days if notice_due and found_on on_or_after 2026-01-01 and not police.
+  otherwise is 0 days.
+
+define state_tell_by "the last day to send the Attorney General a copy" : date.
+  §1798.82(f)(day) of notice "to the Attorney General within 15 calendar days of notifying affected consumers of the security breach"
+    is [told_on + 15 days] if copy_due and found_on on_or_after 2026-01-01.
+  otherwise silent.
+
+duty tell_people "the company must tell the people within 30 days" or "the 30 days do not apply"
+  must be done: told_on on_or_before [found_on + 30 days].
+  §1798.82(a)(2)(A) of notice "shall be made within 30 calendar days of discovery or notification of the data breach"
+    yes if notice_due and found_on on_or_after 2026-01-01.
+  §1798.82(a)(2)(B) of notice "An individual or business may delay the disclosure required by this subdivision to accommodate the legitimate needs of law enforcement"
+    despite §1798.82(a)(2)(A): no if police.
+  otherwise no.
+
+duty tell_state "the company must send the Attorney General a copy within 15 days of telling the people" or "the 15 days for a copy to the Attorney General do not apply"
+  must be done: state_told_on on_or_before [told_on + 15 days].
+  §1798.82(f) of notice "to more than 500 California residents as a result of a single breach of the security system shall electronically submit a single sample copy of that security breach notification"
+    yes if copy_due and found_on on_or_after 2026-01-01.
+  otherwise no.
+
+define may_sue "the people can claim fixed damages" or "the people cannot claim fixed damages" : yes or no.
+  §1798.150(a)(1) of ccpa "Any consumer whose nonencrypted and nonredacted personal information"
+    yes if ccpa_business and careless and readable and serious_data and taken > 0.
+  otherwise no.
+
+define least_damages "the lowest damages if everybody sues" : money.
+  §1798.150(a)(1)(A)(2020) of cpi "Not less than $100 and not greater than $750 per consumer per incident or actual damages, whichever is greater."
+    is [taken * greater of $100 and each_loss] if may_sue and on_day before 2025-01-01.
+  §1798.150(a)(1)(A)(2025) of cpi "Not less than $107 and not greater than $799 per consumer per incident or actual damages, whichever is greater."
+    is [taken * greater of $107 and each_loss] if may_sue and on_day on_or_after 2025-01-01 and on_day before 2027-01-01.
+  §1798.150(a)(1)(A)(2027) of cpi "Not less than $114 and not greater than $855 per consumer per incident or actual damages, whichever is greater."
+    is [taken * greater of $114 and each_loss] if may_sue and on_day on_or_after 2027-01-01.
+  otherwise is $0.
+
+define most_damages "the highest damages if everybody sues" : money.
+  §1798.150(a)(1)(A)(most)(2020) of cpi "Not less than $100 and not greater than $750 per consumer per incident or actual damages, whichever is greater."
+    is [taken * greater of $750 and each_loss] if may_sue and on_day before 2025-01-01.
+  §1798.150(a)(1)(A)(most)(2025) of cpi "Not less than $107 and not greater than $799 per consumer per incident or actual damages, whichever is greater."
+    is [taken * greater of $799 and each_loss] if may_sue and on_day on_or_after 2025-01-01 and on_day before 2027-01-01.
+  §1798.150(a)(1)(A)(most)(2027) of cpi "Not less than $114 and not greater than $855 per consumer per incident or actual damages, whichever is greater."
+    is [taken * greater of $855 and each_loss] if may_sue and on_day on_or_after 2027-01-01.
+  otherwise is $0.
+
+claim hundred_thousand "A careless leak of 100,000 records costs at least $11.4 million in 2027 although nobody can show a loss" :
+  when may_sue and on_day on_or_after 2027-01-01 and taken = 100000 and each_loss = $0, then least_damages = $11,400,000 and most_damages = $85,500,000.
+claim encrypted "Encryption with a safe key takes away the notice and the damages" :
+  when not readable, then not tell_people and not tell_state and most_damages = $0.
+claim small_company "A startup below the lines of the privacy act pays the same damages for a leak" :
+  when in_business and careless and readable and serious_data and taken > 0 and each_loss = $0, then least_damages > $0.
+
+question "We had a data breach: whom must we tell, and by when?" answers tell_people, tell_by, tell_state, state_tell_by, notice_due, copy_due, told_late.
+question "We are a vendor and our customers' data were taken: whom must we tell?" answers tell_owner, notice_due.
+question "What can a data breach cost us in California?" answers may_sue, least_damages, most_damages.
+
+omits "Before a claim for fixed damages the person must give 30 days' written notice; if the violation can be cured and is cured, there is no such claim. Better security after the breach does not cure it (section 1798.150(b))".
+omits "Which data count: the lists of sections 1798.81.5(d) and 1798.82(h) differ a little (user names with passwords, license plates, genetic data); this file treats them as one".
+omits "If the 30 days do not run because of the police or an open investigation, the notice must still come without unreasonable delay".
+omits "What the notice must say; a year of free identity protection if Social Security or license numbers were taken; damages under other laws, which startups face as well; laws of other States".
+omits "Whether the 30 days of an owner can begin on the day on which its vendor found out: the statute counts from discovery or notification, and this file takes the day on which the owner itself knew".
+omits "Encrypted data that were taken together with the key: the duty to tell people covers them (section 1798.82(a)(1)); section 1798.150 speaks of data that are not encrypted, so the fixed damages are less sure".
+omits "For a breach found before 2026 the law named no number of days: the people had to be told in the most expedient time possible and without unreasonable delay, and the Attorney General got the copy without a date".

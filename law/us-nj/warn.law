@@ -1,0 +1,113 @@
+law nj_warn "Millville Dallas Airmotive Plant Job Loss Notification Act" of "New Jersey, United States".
+
+source act "N.J.S.A. 34:21-1 to 34:21-7" url "https://pub.njleg.gov/statutes/STATUTES-TEXT.zip" file "sources/us-nj/warn.txt".
+
+fact workforce "the number of employees of the employer" : count, ask "How many people does the employer employ, in any place, part-timers included?".
+fact place_years "the time that the employer has operated the establishment" : months, ask "For how long has the employer operated this place of work?".
+fact lost_30 "the number of employees who lose their employment at the establishment" : count within any 30 days, ask "How many people, part-timers included, lose their jobs at (or reporting to) this place within any 30 days? Count every place of work of the employer in New Jersey together. Do not count people who quit, retired or were dismissed for misconduct, seasonal staff, people who were offered an equal job in New Jersey within 50 miles, or layoffs with a commitment to take them back within 6 months.".
+fact lost_90 "the number of employees who lose their employment at the establishment, all groups together" : count within any 90 days, ask "How many people, part-timers included, lose their jobs at (or reporting to) this place within any 90 days, all rounds together? Count every place of work of the employer in New Jersey together. Do not count people who quit, retired or were dismissed for misconduct, seasonal staff, people who were offered an equal job in New Jersey within 50 miles, or layoffs with a commitment to take them back within 6 months.".
+fact disaster "a fire, flood, natural disaster, national emergency, act of war, civil disorder, industrial sabotage, or the loss of a health care licence or of Medicare and Medicaid made it necessary" or "no disaster, emergency or loss of a health care licence made it necessary" : yes or no, ask "Was it made necessary by a fire, flood, natural disaster, national emergency, war, civil disorder or sabotage, or because a health care facility lost its licence or its place in Medicare and Medicaid?".
+fact transfer "the work is moved to another location" or "the work is not moved to another location" : yes or no, ask "Is the work of this place, or of a unit of it, being moved to another location, for good or for a time, in or outside New Jersey?".
+fact separate_causes "the employer shows that each group has a separate and distinct cause" or "the groups do not have separate and distinct causes" : yes or no, ask "Can the employer show that each round has a separate and distinct cause?".
+fact notice_days "the notice given before the first job loss" : days, ask "How many days of written notice were given before the first job loss? (For the severance pay of one employee: the notice that this employee got.)".
+fact started "the day this employee began to work for the employer" : date, ask "On what day did this employee start?".
+fact ended "the day this employee's work ends" : date, ask "On what day does this employee's job end?".
+fact weekly_pay "the regular pay of this employee for one week" : money, ask "What is this employee's regular pay for one week (the higher of the last rate and the average over three years)?".
+fact other_severance "the severance pay promised by a contract, a policy or a union agreement" : money, ask "How much severance does a contract, a policy, a union agreement or any other promise of the employer give?".
+fact severance_paid "the severance pay that was paid" : money, ask "How much severance has been paid? (Count back pay under the federal WARN Act too, but not wages or vacation pay that were owed anyway.)".
+
+fact notice_given_on "the day on which the written notice is given" : date, ask "On what day is the written notice given? (For a plan: the day on which you want to give it.)".
+fact first_loss_on "the day on which the first job ends" : date, ask "On what day does the first job end? (The notice must be given 90 days before the first job loss, also for those who leave later.)".
+
+given "whoever is lost within 30 days is also lost within 90 days": lost_30 <= lost_90.
+given "nobody is lost who is not there": lost_90 <= workforce.
+given "this is the text in force since April 10, 2023": ended on_or_after 2023-04-10.
+given "the job ends after it begins": started on_or_before ended.
+usually "no disaster, emergency or loss of a health care licence made it necessary": not disaster.
+
+define triggered "the law on mass layoffs applies" or "the law on mass layoffs does not apply" : yes or no.
+  §34:21-2 of act "during any continuous period of not more than 30 days, in the termination of employment of 50 or more employees, or if an employer conducts a mass layoff"
+    yes if lost_30 >= 50 and place_years > 3 years.
+  §34:21-2(groups) of act "when each group has less than the number of terminations which would trigger the notification requirements of this section but the aggregate for all of the groups exceeds that number"
+    yes if lost_90 > 50 and place_years > 3 years and not separate_causes.
+  §34:21-1 of act "shall not include a mass layoff made necessary because of a fire, flood, natural disaster, national emergency"
+    despite §34:21-2, §34:21-2(groups): no if disaster and not transfer.
+  otherwise no.
+
+-- A question that the text leaves open: paragraph 2 calls groups that are added together “subject to the notification
+-- requirements” and does not mention severance pay. No past case is given, so the answer is a range for a court. The language
+-- asks for a factor to weigh; without past cases it has no effect.
+
+judge groups_paid "severance pay is due when only groups added together reach the number" or "severance pay is not due when only groups added together reach the number" : yes or no.
+  §34:21-2 of act "shall be regarded as subject to the notification requirements unless the employer demonstrates".
+  weighs lost_90 up.
+
+define severance_due "severance pay is due under this law" or "no severance pay is due under this law" : yes or no.
+  §34:21-2(b) of act "Provide to each employee whose employment is terminated severance pay equal to one week of pay for each full year of employment"
+    yes if triggered and (lost_30 >= 50 or groups_paid).
+  otherwise no.
+
+define notice_required "the notice that must be given" : days.
+  §34:21-2(a) of act "in the case of an employer who employs 100 or more employees, not less than 90 days"
+    is 90 days if triggered and workforce >= 100.
+  otherwise is 0 days.
+
+duty give_notice "the employer must give 90 days of notice" or "the employer need not give notice under this law"
+  must be done: notice_days >= notice_required.
+  §34:21-2(a) of act "in the case of an employer who employs 100 or more employees, not less than 90 days"
+    yes if triggered and workforce >= 100.
+  otherwise no.
+
+define full_years "the full years of employment" : count.
+  §34:21-2(b) of act "severance pay equal to one week of pay for each full year of employment"
+    is rounded down number of years in months from started to ended always.
+
+define statutory_severance "the severance pay under this law" : money.
+  §34:21-2(b) of act "severance pay equal to one week of pay for each full year of employment"
+    is [weekly_pay * full_years] if severance_due.
+  §34:21-2(b)(extra) of act "If the employer provides any employee with less than the number of days of notification required pursuant to subsection a. of this section, the employer shall provide that employee with an additional four weeks of pay"
+    despite §34:21-2(b): is [weekly_pay * [full_years + 4]] if severance_due and notice_days < notice_required.
+  otherwise is $0.
+
+define severance_owed "the severance pay owed" : money.
+  §34:21-2(b)(greater) of act "or any severance pay provided by the employer pursuant to a collective bargaining agreement or for any other reason, whichever is greater"
+    is greater of statutory_severance and other_severance always.
+
+duty pay_severance "the employer must pay severance pay under this law" or "the employer owes no severance pay under this law"
+  must be done: severance_paid >= severance_owed.
+  §34:21-2(b) of act "Provide to each employee whose employment is terminated severance pay equal to one week of pay for each full year of employment"
+    yes if severance_due.
+  otherwise no.
+
+define losses_left "the job losses that are still possible before the law applies" : count.
+  §34:21-2(room) of act "when each group has less than the number of terminations which would trigger the notification requirements of this section but the aggregate for all of the groups exceeds that number"
+    is greater of lesser of [49 - lost_30] and lesser of [50 - lost_90] and [workforce - lost_90] and 0 if place_years > 3 years and not separate_causes.
+  §34:21-1(room) of act "during any 30-day period for 50 or more of the employees at or reporting to the establishment"
+    is greater of lesser of [49 - lost_30] and [workforce - lost_90] and 0 if place_years > 3 years and separate_causes.
+  otherwise is [workforce - lost_90].
+
+define first_end_day "the first day on which a job may end if notice is due" : date.
+  §34:21-2(a)(first) of act "before the first termination of employment occurs in connection with the termination or transfer of operations, or mass layoff"
+    is [notice_given_on + 90 days] always.
+
+define last_notice_day "the last day for the notice if notice is due" : date.
+  §34:21-2(a)(last) of act "before the first termination of employment occurs in connection with the termination or transfer of operations, or mass layoff"
+    is [first_loss_on - 90 days] always.
+
+claim exactly_fifty "Fifty job losses count the same whether they come at once or in rounds within 90 days" :
+  when lost_90 = 50 and place_years > 3 years and not separate_causes and not disaster, then triggered.
+claim notice_does_not_replace_pay "Giving full notice does not remove the severance pay" :
+  when severance_due and full_years >= 1, then statutory_severance >= weekly_pay.
+claim hospital "A hospital that has to close because it lost its licence owes neither notice nor severance pay under this law" :
+  when disaster and not transfer, then not triggered and not severance_due and notice_required = 0 days.
+
+question "How much severance am I entitled to?" answers severance_owed, statutory_severance, full_years.
+question "Do we have to give notice of this layoff?" answers give_notice, notice_required.
+question "How many more people can we let go before the law applies?" answers losses_left.
+question "From which day may the jobs end, and by when must the notice go out?" answers first_end_day, last_notice_day.
+question "Is this layoff illegal?" answers give_notice, pay_severance.
+
+omits "Who counts as an employer behind the employer; waivers approved by the commissioner".
+omits "Job losses before April 10, 2023, to which an older text of the act applies, with a shorter notice and with severance only as a sanction for late notice".
+omits "Which places of work count together as one establishment, if that is disputed; government employers and temporary construction sites, which are not covered".
+omits "To whom the notice must go besides the employees, and what it must say".

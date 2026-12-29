@@ -1,0 +1,188 @@
+law iso "Incentive stock options" of "United States".
+
+source s422 "26 U.S.C. § 422: incentive stock options" url "https://uscode.house.gov/us/usc/t26/s422/" file "sources/us/startup/usc-26-422.txt".
+source s424 "26 U.S.C. § 424(d): whose stock counts" url "https://uscode.house.gov/us/usc/t26/s424/" file "sources/us/startup/usc-26-424-d.txt".
+source s421 "26 U.S.C. § 421: general rules" url "https://uscode.house.gov/us/usc/t26/s421/" file "sources/us/startup/usc-26-421.txt".
+source s83 "26 U.S.C. § 83: property for services" url "https://uscode.house.gov/us/usc/t26/s83/" file "sources/us/startup/usc-26-83.txt".
+source r4224 "26 CFR § 1.422-4: the $100,000 limit" url "https://www.ecfr.gov/current/title-26/section-1.422-4" file "sources/us/startup/cfr-26-1.422-4.txt".
+
+-- The plan and the option
+fact called_iso "the option is granted as an incentive stock option" or "the option is granted as a nonstatutory option" : yes or no, ask "Does the grant say that the option is an incentive stock option (ISO)?".
+fact is_employee "the person is an employee on the day of the grant" or "the person is not an employee on the day of the grant" : yes or no, ask "Is the person an employee of the company, its parent or its subsidiary on the day of the grant (not a contractor, an adviser or an outside director)?".
+fact plan_approved "the shareholders approved the plan within twelve months of its adoption" or "the shareholders did not approve the plan within twelve months of its adoption" : yes or no, ask "Is there an option plan that says how many shares it covers and which employees can get options, and did the shareholders approve it within 12 months before or after the board adopted it?".
+fact plan_date "the date on which the plan was adopted or approved" : date, ask "On which date was the plan adopted by the board or approved by the shareholders (the earlier of the two)?".
+fact granted_on "the date of the grant" : date, ask "On which date was the option granted (when the board fixed the person, the number of shares and the price, not the date of the offer letter)?".
+fact term_years "the term of the option" : years, ask "For how many years can the option be exercised under its terms?".
+fact price "the exercise price of one share" : money, ask "What is the exercise price per share?".
+fact value_at_grant "the value of one share on the day of the grant" : money, ask "What was the fair market value of one share on the day of the grant?".
+fact good_faith "the company tried in good faith to find that value" or "the company did not try in good faith to find that value" : yes or no, ask "If the price turns out to be too low: did the company try in good faith to find the value (for example with an independent 409A valuation)?".
+fact not_transferable "only the person can exercise the option while alive" or "the option can be passed on during life" : yes or no, ask "Do the terms say that the option cannot be passed on except by will or inheritance, and that only the person can exercise it while alive?".
+fact voting_share "the share of the votes that the person holds" : percent, ask "What percentage of the votes in the company, or in its parent or subsidiary if that is more, does the person hold on the day of the grant? (With the person's part of what a company, partnership, estate or trust holds; without options that are not exercised. What the family holds goes into family_votes.)".
+fact family_votes "the share of the votes that close family holds" : percent, ask "What percentage of the votes do the person's spouse, brothers and sisters (half ones too), parents, grandparents, children and grandchildren hold together, each with their part of what a company or trust holds? It counts as the person's own, also if they do not work for the company. (Not meant: uncles, cousins, in-laws.)".
+
+-- The yearly limit
+fact this_value "the value of the shares under this option that open up this year" : money, ask "What are the shares worth, at their value on the day of the grant, that can be exercised under this option for the first time in the year in question? (If the option can be exercised before it vests, the whole grant counts in the year of the grant. Shares that open early, for example because the company is sold, count in that year.)".
+fact earlier_value "the value of the shares under earlier options that open up this year" : money, ask "What are the shares worth, at grant value, that open up in the same calendar year under ISOs granted earlier by the company, its parent or its subsidiaries? ($0 if there are none. Count them also if they were exercised, sold or cancelled during that year.)".
+
+-- Exercise and sale
+fact still_employed "the person was employed until the exercise" or "the person had left before the exercise" : yes or no, ask "Was the person still an employee of the company, its parent or its subsidiary on the day of the exercise? (Somebody who went on only as a contractor or an adviser was not. In a file with the last day worked: yes only where that day is blank, or not before the day of the exercise.)".
+fact left_on "the date on which the employment ended" : date, ask "If the employment has ended: on which date? (The last day as an employee, also if the person goes on as a contractor or an adviser.)".
+fact disabled "the person is permanently disabled" or "the person is not permanently disabled" : yes or no, ask "Is the person totally and permanently disabled: unable to do any substantial paid work because of a condition that has lasted or will last at least a year or lead to death?".
+fact exercised_on "the date of the exercise" : date, ask "On which date was the option exercised?".
+fact sold_iso_on "the date of the sale of the shares" : date, ask "On which date are the shares sold or given away? (Not meant: a transfer to a spouse or in a divorce, a pledge, or an inheritance.)".
+fact value_at_exercise "the value of the shares on the day of the exercise" : money, ask "What were all the shares that are sold now worth on the day of the exercise?".
+fact paid_for_shares "the price paid for the shares" : money, ask "What did the person pay to exercise, for all the shares that are sold now?".
+fact sale_price "the price got in the sale" : money, ask "What did the person get for all the shares that are sold now?".
+fact arms_length "the shares were sold to a stranger in an ordinary sale" or "the shares were given away or sold in a way that does not count a loss" : yes or no, ask "Was it an ordinary sale to somebody unrelated (not a gift, not a wash sale, not a sale to family)?".
+given "The order of events": granted_on on_or_before exercised_on and exercised_on on_or_before sold_iso_on.
+given "Whoever had left before the exercise was not employed on that day": (still_employed or left_on on_or_before exercised_on) and (not still_employed or left_on on_or_after exercised_on).
+given "Nobody holds more than all the votes": [voting_share + family_votes] <= 100 percent.
+usually "nobody in the close family holds votes": family_votes = 0 percent.
+usually "the person is not disabled": not disabled.
+usually "the shares are sold to a stranger in an ordinary sale": arms_length.
+usually "the option cannot be passed on during life": not_transferable.
+usually "the shareholders approved the plan in time": plan_approved.
+usually "the option has the usual term of ten years": term_years = 10 years.
+
+define counted_votes "the share of the votes that counts as the person's" : percent.
+  §424(d)(1) of s424 "shall be considered as owning the stock owned, directly or indirectly, by or for his brothers and sisters (whether by the whole or half blood), spouse, ancestors, and lineal descendants"
+    is [voting_share + family_votes] always.
+
+define lowest_price "the lowest exercise price at which the option can be an incentive stock option" : money.
+  §422(b)(4)(lowest) of s422 "the option price is not less than the fair market value of the stock at the time such option is granted"
+    is value_at_grant if counted_votes <= 10 percent.
+  §422(c)(5)(price) of s422 "at the time such option is granted the option price is at least 110 percent of the fair market value of the stock subject to the option"
+    is rounded up 110 percent of value_at_grant if counted_votes > 10 percent.
+  otherwise silent.
+
+define last_option_day "the latest day until which the terms may let the option be exercised" : date.
+  §422(b)(3) of s422 "such option by its terms is not exercisable after the expiration of 10 years from the date such option is granted"
+    is [granted_on + 10 years] if counted_votes <= 10 percent.
+  §422(c)(5)(term) of s422 "such option by its terms is not exercisable after the expiration of 5 years from the date such option is granted"
+    is [granted_on + 5 years] if counted_votes > 10 percent.
+  otherwise silent.
+
+define ten_percent_ok "the rule for large holders is met" or "the rule for large holders is not met" : yes or no.
+  §422(b)(6) of s422 "does not own stock possessing more than 10 percent of the total combined voting power of all classes of stock of the employer corporation"
+    yes if counted_votes <= 10 percent.
+  §422(c)(5) of s422 "at least 110 percent of the fair market value of the stock subject to the option and such option by its terms is not exercisable after the expiration of 5 years from the date such option is granted"
+    yes if price >= rounded up 110 percent of value_at_grant and term_years <= 5 years.
+  otherwise no.
+
+define price_ok "the exercise price is high enough" or "the exercise price is too low" : yes or no.
+  §422(b)(4) of s422 "the option price is not less than the fair market value of the stock at the time such option is granted"
+    yes if price >= value_at_grant.
+  §422(c)(1) of s422 "because there was a failure in an attempt, made in good faith, to meet the requirement of subsection (b)(4), the requirement of subsection (b)(4) shall be considered to have been met"
+    yes if good_faith.
+  otherwise no.
+
+define qualifies "the option can be an incentive stock option" or "the option cannot be an incentive stock option" : yes or no.
+  §422(b) of s422 "an option granted to an individual for any reason connected with his employment by a corporation"
+    yes if called_iso and is_employee and price_ok and ten_percent_ok.
+  §422(b)(1) of s422 "approved by the stockholders of the granting corporation within 12 months before or after the date such plan is adopted"
+    despite §422(b): no if not plan_approved.
+  §422(b)(2) of s422 "such option is granted within 10 years from the date such plan is adopted, or the date such plan is approved by the stockholders, whichever is earlier"
+    despite §422(b): no if granted_on after [plan_date + 10 years].
+  §422(b)(3) of s422 "not exercisable after the expiration of 10 years from the date such option is granted"
+    despite §422(b): no if term_years > 10 years.
+  §422(b)(5) of s422 "not transferable by such individual otherwise than by will or the laws of descent and distribution"
+    despite §422(b): no if not not_transferable.
+  otherwise no.
+
+define room_left "the room under the yearly limit that earlier options leave" : money.
+  §422(d)(2) of s422 "taking options into account in the order in which they were granted"
+    is greater of [$100,000 - earlier_value] and $0 always.
+
+define iso_part "the value of the shares that open up this year as incentive stock options" : money.
+  §422(d)(1) of s422 "exceeds $100,000, such options shall be treated as options which are not incentive stock options"
+    is lesser of this_value and room_left if qualifies.
+  otherwise is $0.
+
+define other_part "the value of the shares that open up this year as nonstatutory options" : money.
+  §1.422-4(a) of r4224 "exceeds $100,000, such option is treated as a nonstatutory option"
+    is [this_value - iso_part] always.
+
+define latest_exercise "the last day for an exercise that keeps the benefit after leaving" : date.
+  §422(a)(2) of s422 "ending on the day 3 months before the date of such exercise"
+    is [left_on + 3 months] if not disabled.
+  §422(c)(6) of s422 "the 3-month period of subsection (a)(2) shall be 1 year"
+    is [left_on + 1 year] if disabled.
+  otherwise silent.
+
+define exercised_in_time "the option was exercised in time" or "the option was exercised too late after leaving" : yes or no.
+  §422(a)(2)(employed) of s422 "such individual was an employee of either the corporation granting such option"
+    yes if still_employed or exercised_on on_or_before latest_exercise.
+  otherwise no.
+
+define tax_free_exercise "the exercise itself brings no ordinary income" or "the exercise brings ordinary income" : yes or no.
+  §421(a)(1) of s421 "no income shall result at the time of the transfer of such share to the individual upon his exercise of the option with respect to such share"
+    yes if qualifies and exercised_in_time.
+  otherwise no.
+
+define held_long_enough "the shares were held long enough" or "the shares were sold too early" : yes or no.
+  §422(a)(1) of s422 "no disposition of such share is made by him within 2 years from the date of the granting of the option nor within 1 year after the transfer of such share to him"
+    yes if sold_iso_on after [granted_on + 2 years] and sold_iso_on after [exercised_on + 1 year].
+  otherwise no.
+
+define first_good_sale "the first day for a sale that keeps the whole benefit" : date.
+  §422(a)(1)(from-grant) of s422 "no disposition of such share is made by him within 2 years from the date of the granting of the option"
+    is [granted_on + 2 years + 1 day] if [granted_on + 2 years] on_or_after [exercised_on + 1 year].
+  §422(a)(1)(from-exercise) of s422 "nor within 1 year after the transfer of such share to him"
+    is [exercised_on + 1 year + 1 day] if [granted_on + 2 years] before [exercised_on + 1 year].
+  otherwise silent.
+
+define spread "the gain at exercise" : money.
+  §83(a) of s83 "the fair market value of such property (determined without regard to any restriction other than a restriction which by its terms will never lapse)"
+    is greater of [value_at_exercise - paid_for_shares] and $0 always.
+define sale_gain "the gain in the sale" : money.
+  §422(c)(2)(gain) of s422 "the excess (if any) of the amount realized on such sale or exchange over the adjusted basis of such share"
+    is greater of [sale_price - paid_for_shares] and $0 always.
+
+define wage_income "the part taxed like wages" : money.
+  §421(a) of s421 "no income shall result at the time of the transfer"
+    is $0 if tax_free_exercise and held_long_enough.
+  §421(b) of s421 "any increase in the income of such individual or deduction from the income of his employer corporation"
+    is spread if tax_free_exercise and not held_long_enough and not (arms_length and sale_gain < spread).
+  §422(c)(2) of s422 "shall not exceed the excess (if any) of the amount realized on such sale or exchange over the adjusted basis of such share"
+    is sale_gain if tax_free_exercise and not held_long_enough and arms_length and sale_gain < spread.
+  §83(a)(exercise) of s83 "shall be included in the gross income of the person who performed such services"
+    is spread if not tax_free_exercise.
+  otherwise silent.
+
+define pay_day "the day whose year has the income that is taxed like wages" : date.
+  §83(a)(when) of s83 "in the first taxable year in which the rights of the person having the beneficial interest in such property are transferable or are not subject to a substantial risk of forfeiture"
+    is exercised_on if not tax_free_exercise.
+  §421(b)(when) of s421 "shall be treated as an increase in income or a deduction from income in the taxable year of such individual or of such employer corporation in which such disposition occurred"
+    is sold_iso_on if tax_free_exercise.
+  otherwise silent.
+
+claim early_exercise "A grant of $400,000 that can be exercised at once is an ISO for its full amount" :
+  when qualifies and this_value = $400,000 and earlier_value = $0, then iso_part = $400,000.
+claim quarter "The same grant opening up over four years, $100,000 a year, is an ISO in full" :
+  when qualifies and this_value = $100,000 and earlier_value = $0, then other_part = $0.
+claim ninety_days "Somebody who exercises 100 days after leaving still has an ISO" :
+  when qualifies and not still_employed and not disabled and exercised_on = [left_on + 100 days], then tax_free_exercise.
+claim too_late "Somebody who exercises four months after leaving has pay in the year of the exercise, in the amount of the whole gain at exercise, whatever the shares bring later" :
+  when qualifies and not still_employed and not disabled and exercised_on = [left_on + 4 months], then wage_income = spread and pay_day = exercised_on.
+claim year_and_two "Holding the shares for a year after the exercise is enough" :
+  when qualifies and still_employed and sold_iso_on after [exercised_on + 1 year], then wage_income = $0.
+claim never_more "In an ordinary sale after a proper exercise, the part taxed like wages is never more than the gain in the sale" :
+  when tax_free_exercise and arms_length, then wage_income <= sale_gain.
+claim founder_trap "A founder with a third of the votes can get ISOs at fair market value" :
+  when voting_share >= 33 percent and price = value_at_grant and value_at_grant >= $0.10, then qualifies.
+claim contractor "A contractor can never get an ISO" :
+  when not is_employee, then not qualifies.
+
+question "What is the lowest price and the longest term for this person?" answers lowest_price, last_option_day, counted_votes.
+question "Is my option an ISO?" answers qualifies, iso_part, other_part.
+question "How much of my grant is above the $100,000 limit?" answers other_part, iso_part.
+question "I am leaving. How long do I have to exercise?" answers latest_exercise, exercised_in_time.
+question "From which day can I sell my ISO shares with no part taxed like wages?" answers first_good_sale, held_long_enough.
+question "I sold my shares. What is taxed like wages?" answers wage_income, held_long_enough.
+question "What has the company to report as pay for exercises and sales of ISO shares, and in which year?" answers wage_income, pay_day, exercised_in_time.
+
+omits "Exercises that mix the two kinds: the tax at the exercise and the sale is worked out here as if all the shares came from the part that is an incentive stock option, so the part above $100,000 has to be asked about separately".
+omits "The alternative minimum tax, which counts the gain at exercise as income in the year of the exercise even when this tax does not (26 U.S.C. § 56(b)(3)); it can be large and should be worked out before exercising".
+omits "The tax on the rest of the gain, whose rate depends on the time of holding; payroll taxes; and State income tax".
+omits "Changes of the option after the grant, exchanges in a merger, death, leaves of absence, and stock that is still subject to vesting when it is bought".
+omits "The right of the company to end the option sooner: most plans give 90 days after leaving, which can be shorter than three months".

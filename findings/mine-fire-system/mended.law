@@ -1,0 +1,13 @@
+law mine_fire_system "How fast a dry-chemical fire system in a coal mine must work, mended" of "United States".
+source rule "30 CFR § 75.1107-9: dry chemical devices, capacity and minimum requirements" url "https://www.ecfr.gov/current/title-30/section-75.1107-9" file "findings/mine-fire-system/cfr-30-75.1107-9.txt".
+
+fact pounds "the size of the system in pounds" : count, ask "How many pounds of dry chemical does the system hold?".
+
+define minutes_allowed "the longest time in minutes in which the system may empty itself" : count.
+  §75.1107-9(a)(5)(small) of rule "The system shall discharge in 1 minute or less, for quantities less than 50 pounds (nominal)"
+    is 1 if pounds < 50.
+  §75.1107-9(a)(5)(large) of rule "and in less than 2 minutes for quantities more than 50 pounds;"
+    is 2 if pounds >= 50.
+  otherwise silent.
+question "How fast must the system empty itself?" answers minutes_allowed.
+omits "The other requirements for the system, and what nominal means, which the footnote explains with the example of a 50-pound system".

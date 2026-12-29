@@ -1,0 +1,214 @@
+law crowdfunding "Regulation Crowdfunding" of "United States".
+uses accredited.
+
+source r100 "17 CFR § 227.100: crowdfunding exemption" url "https://www.ecfr.gov/current/title-17/section-227.100" file "sources/us/startup/cfr-17-227.100.txt".
+source r201 "17 CFR § 227.201: disclosure" url "https://www.ecfr.gov/current/title-17/section-227.201" file "sources/us/startup/cfr-17-227.201.txt".
+source r100_2019 "17 CFR § 227.100, as in force until March 14, 2021" url "https://www.ecfr.gov/on/2019-06-01/title-17/section-227.100" file "sources/us/startup/cfr-17-227.100-2019.txt".
+source r100_2021 "17 CFR § 227.100, as in force until September 19, 2022" url "https://www.ecfr.gov/on/2021-04-01/title-17/section-227.100" file "sources/us/startup/cfr-17-227.100-2021.txt".
+source r201_2021 "17 CFR § 227.201, as in force until September 19, 2022" url "https://www.ecfr.gov/on/2021-04-01/title-17/section-227.201" file "sources/us/startup/cfr-17-227.201-2021.txt".
+source r202 "17 CFR § 227.202: ongoing reports" url "https://www.ecfr.gov/current/title-17/section-227.202" file "sources/us/startup/cfr-17-227.202.txt".
+source r204 "17 CFR § 227.204: advertising" url "https://www.ecfr.gov/current/title-17/section-227.204" file "sources/us/startup/cfr-17-227.204.txt".
+source r501cf "17 CFR § 227.501: resales" url "https://www.ecfr.gov/current/title-17/section-227.501" file "sources/us/startup/cfr-17-227.501.txt".
+
+fact cf_day "the day of the crowdfunding offer or sale" : date, ask "On which day is the offering made, or does the investor buy? (the limits changed on March 15, 2021 and September 20, 2022)".
+given "this file has the amounts in force since April 12, 2017": cf_day on_or_after 2017-04-12.
+
+-- The company
+fact cf_sold "the amount sold by the company under Regulation Crowdfunding in twelve months" : money within any 365 days, ask "How much has the company sold under Regulation Crowdfunding in the last 12 months, this offering included? (Add what predecessors and companies under the same control sold in this way; leave out money raised in other ways, such as under Regulation D. To learn how much can still be raised, give only what is sold so far.)".
+fact us_company "the company is organized in the United States" or "the company is not organized in the United States" : yes or no, ask "Is the company organized under the laws of a State, a territory or the District of Columbia?".
+fact cf_reports_to_sec "the company files reports with the SEC" or "the company does not file reports with the SEC" : yes or no, ask "Does the company have to file reports with the SEC under the Exchange Act, like a listed company? (Yearly reports under Regulation Crowdfunding or Regulation A are not meant.)".
+fact cf_is_fund "the company is an investment company or a private fund" or "the company is neither an investment company nor a private fund" : yes or no, ask "Is the company an investment company or a fund (its business is holding securities), or is it none only through an exception in section 3(b) or 3(c) of the Investment Company Act, such as private funds and many businesses that buy loans or mortgages?".
+fact cf_disqualified "somebody in the offering is disqualified for a past conviction or order" or "nobody in the offering is disqualified for a past conviction or order" : yes or no, ask "Is the company, a director, officer, general partner or managing member, a holder of 20 percent of the votes, a promoter or a paid finder disqualified for a past securities conviction or order (see bad_actor)?".
+fact cf_late_reports "yearly reports of an earlier crowdfunding offering are missing" or "no yearly report of an earlier crowdfunding offering is missing" : yes or no, ask "Did the company sell under Regulation Crowdfunding before, and is a yearly report that was due in the last two years still missing? (A report that was filed late is no longer missing.)".
+fact cf_no_plan "the company has no business plan, or only plans to merge with a company it has not named" or "the company has a business plan of its own" : yes or no, ask "Is the company without a specific plan, or does it only plan to merge with some company not yet named?".
+fact on_platform "the offering runs only through one registered crowdfunding platform" or "the offering does not run only through one registered crowdfunding platform" : yes or no, ask "Does the offering run only on one SEC-registered funding portal or broker-dealer platform?".
+fact cf_disclosed "the company filed Form C with everything it must contain" or "the company has not filed a complete Form C" : yes or no, ask "Did the company file Form C and give investors what it must contain?".
+fact target "the amount of the offering with everything sold under this exemption in twelve months" : money, ask "How much does the company offer (the highest amount that it will accept, if that is more than the target), plus what was sold under Regulation Crowdfunding in the 12 months before, by companies under the same control too?".
+fact first_cf "the company has never sold under this exemption before" or "the company has sold under this exemption before" : yes or no, ask "Is this the first offering under Regulation Crowdfunding of the company, its predecessors and all companies under the same control?".
+
+-- The investor
+fact cf_bought "the amount bought by the investor in all crowdfunding offerings in twelve months" : money within any 365 days, ask "How much has this investor bought in all Regulation Crowdfunding offerings in the last 12 months, this purchase included? (To learn how much more the investor can buy, give only what is bought so far.) (If the income or net worth is counted together with a spouse: what both bought.)".
+fact cf_income "the yearly income of the investor" : money, ask "What is the investor's annual income (alone, or with a spouse if they invest within one common limit)?".
+
+-- Talking about it
+fact ad_names_terms "the message names terms of the offering" or "the message names no terms of the offering" : yes or no, ask "Does the post or ad mention any term: the amount, the kind of security, the price, the closing date, the use of the money, or the progress? (Saying only that the company raises money on the platform names none.)".
+fact ad_minimal "the message only points to the platform, gives the terms and says who the company is" or "the message says more than the rule allows beside the terms" : yes or no, ask "Is the message limited to: that the offering exists, the name of and a link to the platform, the terms, and the company's name, address, phone, website, an email address and a brief description of its business? (Praise, customer quotes, results or forecasts are more than that.)".
+fact ad_on_platform "the message is posted on the channels of the platform by somebody who says who they are" or "the message is posted outside the platform" : yes or no, ask "Is it posted in the platform's own channels, by somebody who says that they speak for the company?".
+
+-- Afterwards
+fact year_end "the last day of the fiscal year of the company" : date, ask "On which day did the company's last fiscal year end?".
+fact cf_today "the date of the question" : date, ask "What is the date today?".
+fact report_filed "the yearly report for that year has been filed and posted" or "the yearly report for that year has not been filed" : yes or no, ask "Has the company filed Form C-AR for that year and posted it on its site?".
+fact reports_filed "the number of yearly reports since the last sale" : count, ask "How many annual reports has the company filed since it last sold under this exemption?".
+fact cf_holders "the number of holders of record of the company" : count, ask "How many holders of record does the company have?".
+fact cf_assets "the total of the assets of the company" : money, ask "What are the company's total assets?".
+fact cf_bought_back "all securities sold in crowdfunding were bought back" or "securities sold in crowdfunding are still outstanding" : yes or no, ask "Have all the securities sold in crowdfunding been bought back, by the company or somebody else, or paid off in full?".
+fact issued_on "the date on which the investor got the securities" : date, ask "On which date were the securities issued to the investor?".
+fact resold_on "the date of the resale" : date, ask "On which date does the investor want to sell or give them on?".
+fact resale_to "the person who gets the securities" : one of "the company" or "an accredited investor" or "a family member, a trust of the investor or of family, or somebody after a death or divorce" or "a buyer in a registered offering" or "somebody else", ask "Who gets the securities? (Family: children, grandchildren, parents, grandparents, spouse or partner living together, brothers and sisters, step and adoptive relations and in-laws; not cousins, uncles or friends. Take the last option only if no other fits.)".
+usually "the company does not file reports with the SEC": not cf_reports_to_sec.
+usually "the securities sold in crowdfunding were not all bought back": not cf_bought_back.
+
+define wealth "the income or the net worth by which the limit is measured" : money.
+  §100(a)(2)(measure)(2019) of r100_2019 "the lesser of the investor's annual income or net worth"
+    is lesser of cf_income and net_worth if cf_day before 2021-03-15.
+  §100(a)(2)(measure) of r100 "the greater of the investor's annual income or net worth"
+    is greater of cf_income and net_worth if cf_day on_or_after 2021-03-15.
+  otherwise silent.
+
+define cf_limit "the most that the investor may put into crowdfunding in twelve months" : money.
+  §100(a)(2)(i) of r100 "The greater of $2,500, or 5 percent of the greater of the investor's annual income or net worth, if either the investor's annual income or net worth is less than $124,000"
+    is greater of $2,500 and rounded down 5 percent of wealth if cf_day on_or_after 2022-09-20 and (cf_income < $124,000 or net_worth < $124,000).
+  §100(a)(2)(ii) of r100 "Ten percent of the greater of the investor's annual income or net worth, not to exceed an amount sold of $124,000, if both the investor's annual income and net worth are equal to or more than $124,000"
+    is lesser of $124,000 and rounded down 10 percent of wealth if cf_day on_or_after 2022-09-20 and cf_income >= $124,000 and net_worth >= $124,000.
+  §100(a)(2)(i)(2019) of r100_2019 "The greater of $2,200 or 5 percent of the lesser of the investor's annual income or net worth if either the investor's annual income or net worth is less than $107,000"
+    is greater of $2,200 and rounded down 5 percent of wealth if cf_day before 2021-03-15 and (cf_income < $107,000 or net_worth < $107,000).
+  §100(a)(2)(ii)(2019) of r100_2019 "10 percent of the lesser of the investor's annual income or net worth, not to exceed an amount sold of $107,000, if both the investor's annual income and net worth are equal to or more than $107,000"
+    is lesser of $107,000 and rounded down 10 percent of wealth if cf_day before 2021-03-15 and cf_income >= $107,000 and net_worth >= $107,000.
+  §100(a)(2)(i)(2021) of r100_2021 "The greater of $2,200, or 5 percent of the greater of the investor's annual income or net worth, if either the investor's annual income or net worth is less than $107,000"
+    is greater of $2,200 and rounded down 5 percent of wealth if cf_day on_or_after 2021-03-15 and cf_day before 2022-09-20 and (cf_income < $107,000 or net_worth < $107,000).
+  §100(a)(2)(ii)(2021) of r100_2021 "Ten percent of the greater of the investor's annual income or net worth, not to exceed an amount sold of $107,000, if both the investor's annual income and net worth are equal to or more than $107,000"
+    is lesser of $107,000 and rounded down 10 percent of wealth if cf_day on_or_after 2021-03-15 and cf_day before 2022-09-20 and cf_income >= $107,000 and net_worth >= $107,000.
+  otherwise silent.
+
+duty stay_in_limit "the investor must stay within the crowdfunding limit" or "no crowdfunding limit applies to the investor"
+  must be done: cf_bought <= cf_limit.
+  §100(a)(2) of r100 "Where the purchaser is not an accredited investor (as defined in Rule 501 (§ 230.501 of this chapter)), the aggregate amount of securities sold to such an investor across all issuers"
+    yes if not counts_as_accredited and cf_day on_or_after 2021-03-15.
+  §100(a)(2)(2019) of r100_2019 "The aggregate amount of securities sold to any investor across all issuers in reliance on section 4(a)(6)"
+    yes if cf_day before 2021-03-15.
+  otherwise no.
+
+define cf_investor_left "the amount that the investor may still buy under the crowdfunding limit" : money.
+  §100(a)(2)(rest) of r100 "Where the purchaser is not an accredited investor (as defined in Rule 501 (§ 230.501 of this chapter)), the aggregate amount of securities sold to such an investor across all issuers"
+    is greater of [cf_limit - cf_bought] and $0 always.
+
+define cf_company_fits "the company may use Regulation Crowdfunding" or "the company may not use Regulation Crowdfunding" : yes or no.
+  §100(b)(1) of r100 "Is not organized under, and subject to, the laws of a State or territory of the United States or the District of Columbia"
+    no if not us_company.
+  §100(b)(2) of r100 "Is subject to the requirement to file reports pursuant to section 13 or section 15(d) of the Securities Exchange Act of 1934"
+    no if cf_reports_to_sec.
+  §100(b)(3) of r100 "Is an investment company, as defined in section 3 of the Investment Company Act of 1940"
+    no if cf_is_fund.
+  §100(b)(4) of r100 "as a result of a disqualification as specified in § 227.503(a)"
+    no if cf_disqualified.
+  §100(b)(5) of r100 "has not filed with the Commission and provided to investors, to the extent required, the ongoing annual reports required by this part during the two years immediately preceding the filing of the required offering statement"
+    no if cf_late_reports.
+  §100(b)(6) of r100 "Has no specific business plan or has indicated that its business plan is to engage in a merger or acquisition with an unidentified company or companies"
+    no if cf_no_plan.
+  otherwise yes.
+
+define ad_allowed "the message is allowed" or "the message is not allowed" : yes or no.
+  §204(a) of r204 "An issuer may not, directly or indirectly, advertise the terms of an offering"
+    no if ad_names_terms.
+  §204(b) of r204 "if it directs investors to the intermediary's platform and includes no more than the following information"
+    despite §204(a): yes if ad_names_terms and ad_minimal.
+  §204(c) of r204 "may communicate with investors and potential investors about the terms of the offering through communication channels provided by the intermediary on the intermediary's platform"
+    despite §204(a): yes if ad_names_terms and ad_on_platform.
+  otherwise yes.
+
+define cf_cap "the most that a company may raise by crowdfunding in twelve months" : money.
+  §100(a)(1)(2019) of r100_2019 "during the 12-month period preceding the date of such offer or sale, including the securities offered in such transaction, shall not exceed $1,070,000"
+    is $1,070,000 if cf_day before 2021-03-15.
+  §100(a)(1) of r100 "during the 12-month period preceding the date of such offer or sale, including the securities offered in such transaction, shall not exceed $5,000,000"
+    is $5,000,000 if cf_day on_or_after 2021-03-15.
+  otherwise silent.
+
+define cf_company_left "the amount that the company may still raise by crowdfunding" : money.
+  §100(a)(1)(rest) of r100 "during the 12-month period preceding the date of such offer or sale, including the securities offered in such transaction, shall not exceed $5,000,000"
+    is greater of [cf_cap - cf_sold] and $0 always.
+
+define exempt_cf "the offering is exempt under Regulation Crowdfunding" or "the offering is not exempt under Regulation Crowdfunding" : yes or no.
+  §100(a) of r100 "An issuer may offer or sell securities in reliance on section 4(a)(6) of the Securities Act of 1933"
+    yes if cf_company_fits and cf_sold <= cf_cap and on_platform and cf_disclosed and ad_allowed and not breach of stay_in_limit.
+  otherwise no.
+
+define audit_needed "the financial statements must be audited" or "the financial statements need not be audited" : yes or no.
+  §201(t)(3) of r201 "More than $618,000, financial statements of the issuer audited by a public accountant that is independent of the issuer"
+    yes if target > $618,000 and cf_day on_or_after 2022-09-20.
+  §201(t)(3)(first) of r201 "offerings that have a target offering amount of more than $618,000, but not more than $1,235,000, financial statements of the issuer reviewed by a public accountant that is independent of the issuer"
+    despite §201(t)(3): no if first_cf and target <= $1,235,000 and cf_day on_or_after 2022-09-20.
+  §201(t)(3)(2017) of r201_2021 "More than $535,000, financial statements of the issuer audited by a public accountant that is independent of the issuer"
+    yes if target > $535,000 and cf_day before 2022-09-20.
+  §201(t)(3)(first)(2017) of r201_2021 "offerings that have a target offering amount of more than $535,000, but not more than $1,070,000, financial statements of the issuer reviewed by a public accountant that is independent of the issuer"
+    despite §201(t)(3)(2017): no if first_cf and target <= $1,070,000 and cf_day before 2022-09-20.
+  otherwise no.
+
+define review_needed "the financial statements must at least be reviewed by an independent accountant" or "a certificate of the chief executive is enough for the financial statements" : yes or no.
+  §201(t)(2) of r201 "More than $124,000, but not more than $618,000, financial statements of the issuer reviewed by a public accountant that is independent of the issuer"
+    yes if target > $124,000 and cf_day on_or_after 2022-09-20.
+  §201(t)(1) of r201 "$124,000 or less, the amount of total income, taxable income and total tax, or the equivalent line items, as reported on the federal income tax returns filed by the issuer"
+    no if target <= $124,000 and cf_day on_or_after 2022-09-20.
+  §201(t)(2)(2017) of r201_2021 "More than $107,000, but not more than $535,000, financial statements of the issuer reviewed by a public accountant that is independent of the issuer"
+    yes if target > $107,000 and cf_day before 2022-09-20.
+  §201(t)(1)(2017) of r201_2021 "$107,000 or less, the amount of total income, taxable income and total tax, or the equivalent line items, as reported on the federal income tax returns filed by the issuer"
+    no if target <= $107,000 and cf_day before 2022-09-20.
+  otherwise silent.
+
+define report_due "the last day for the yearly report" : date.
+  §202(a) of r202 "120 days after the end of the fiscal year"
+    is [year_end + 120 days] always.
+
+define reports_end "the company may stop its yearly reports" or "the company must go on with its yearly reports" : yes or no.
+  §202(b)(1) of r202 "The issuer is required to file reports under section 13(a) or section 15(d) of the Exchange Act"
+    yes if cf_reports_to_sec.
+  §202(b)(2) of r202 "at least one annual report pursuant to this section and has fewer than 300 holders of record"
+    yes if reports_filed >= 1 and cf_holders < 300.
+  §202(b)(3) of r202 "for at least the three most recent years and has total assets that do not exceed $10,000,000"
+    yes if reports_filed >= 3 and cf_assets <= $10,000,000.
+  §202(b)(4) of r202 "The issuer or another party repurchases all of the securities issued in reliance on section 4(a)(6)"
+    yes if cf_bought_back.
+  otherwise no.
+
+duty yearly_report "the company must file a yearly report" or "no yearly report is due"
+  must be done: report_filed or cf_today on_or_before report_due.
+  §202(a)(duty) of r202 "must file with the Commission and post on the issuer's Web site an annual report"
+    yes if (cf_sold > $0 or not first_cf) and not reports_end and cf_today after year_end.
+  otherwise no.
+
+define cf_free_from "the first day on which the securities may be passed on to anybody" : date.
+  §501(a)(day) of r501cf "may not be transferred by any purchaser of such securities during the one-year period beginning when the securities were issued"
+    is [issued_on + 1 year] always.
+
+define may_resell "the investor may pass the securities on" or "the investor may not pass the securities on yet" : yes or no.
+  §501(a) of r501cf "may not be transferred by any purchaser of such securities during the one-year period beginning when the securities were issued"
+    no if resold_on before [issued_on + 1 year].
+  §501(a)(1) of r501cf "To the issuer of the securities"
+    despite §501(a): yes if resale_to is "the company".
+  §501(a)(2) of r501cf "To an accredited investor"
+    despite §501(a): yes if resale_to is "an accredited investor".
+  §501(a)(3) of r501cf "As part of an offering registered with the Commission"
+    despite §501(a): yes if resale_to is "a buyer in a registered offering".
+  §501(a)(4) of r501cf "To a member of the family of the purchaser or the equivalent"
+    despite §501(a): yes if resale_to is "a family member, a trust of the investor or of family, or somebody after a death or divorce".
+  otherwise yes.
+
+claim cap_binds "For a person who is not accredited and earns at most $200,000, the highest limit of $124,000 is never reached" :
+  when is_person and not accredited and cf_income <= $200,000, then cf_limit < $124,000.
+claim both_doors "A single dollar of income can double the limit" :
+  when cf_day on_or_after 2022-09-20 and cf_income = $124,000 and net_worth = $1,000,000, then cf_limit = $100,000.
+claim one_dollar_less "With that dollar less, the limit is $50,000" :
+  when cf_day on_or_after 2022-09-20 and cf_income = $123,999 and net_worth = $1,000,000, then cf_limit = $50,000.
+claim at_least_2500 "Since September 20, 2022 everybody may put at least $2,500 a year into crowdfunding" :
+  when cf_day on_or_after 2022-09-20, then cf_limit >= $2,500.
+claim house_counts "Somebody with a large house and a small income has a high limit" :
+  when cf_day on_or_after 2022-09-20 and home_value >= $2,000,000 and home_debt = $0, then cf_limit > $2,500.
+claim rich_and_poor "Until March 14, 2021 somebody with a net worth of $1,000,000 and an income of $40,000 could put $2,200 into crowdfunding a year, and a day later $50,000" :
+  when cf_income = $40,000 and net_worth = $1,000,000 and cf_day on_or_after 2021-03-14 and cf_day on_or_before 2021-03-15,
+  then (cf_day = 2021-03-14 and cf_limit = $2,200) or (cf_day = 2021-03-15 and cf_limit = $50,000).
+
+question "How much can I raise by crowdfunding?" answers exempt_cf, cf_company_fits, cf_cap.
+question "How much can I invest in crowdfunding offerings?" answers cf_limit, stay_in_limit.
+question "How much more can the company raise, and how much more can this investor buy?" answers cf_company_left, cf_investor_left.
+question "Do I need an audit to crowdfund?" answers audit_needed, review_needed.
+question "Can we post about our crowdfunding round on X?" answers ad_allowed.
+question "Do we have to report every year afterwards, and until when?" answers yearly_report, report_due, reports_end.
+question "Can I sell my crowdfunding shares, and from when to anybody?" answers may_resell, cf_free_from.
+
+omits "The relief of the pandemic: from May 4, 2020 to August 28, 2022 statements that the chief executive certified were enough up to $250,000, at first only for offerings on a fast schedule; and the wording of the rule on advertising before March 15, 2021, which named fewer terms".
+omits "Small slips that do not cost the exemption when the company tried in good faith to follow the rules (§ 227.502)".
+omits "The full content of Form C, the duties of the platform, updates on progress, and asking for interest before filing (§ 227.206)".
+omits "Crowdfunding vehicles, and shares held through them".
+omits "The efforts of the platform on which the company may rely when it checks the limit of an investor".
+omits "Liquidation, which also ends the yearly reports; and the use of reviewed or audited statements that already exist, which must then be given instead".
+omits "Whether another round at the same time counts as one offering (see two_rounds)".

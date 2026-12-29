@@ -1,0 +1,86 @@
+law de_insider_deal "Deals of a company with its own insiders: section 144" of "Delaware".
+
+source s144 "8 Del. C. § 144: interested directors, officers and controlling stockholders" url "https://delcode.delaware.gov/title8/c001/sc04/#144" file "sources/us-de/del-8-144.txt".
+
+fact insider "the insider in the deal" : one of "a director or an officer, or a business of theirs" or "a large stockholder" or "nobody from inside the company", ask "Who is on the other side of the deal, or gets a benefit from it that the others do not get? A company or fund in which a director or officer is a director, officer, partner, manager or owner, or has another financial interest, counts as theirs; holders who act together by agreement count as one large stockholder. If a director or officer also holds much stock, choose the large stockholder only if they have control (a majority of the votes, the right to name most of the board, or a third of the votes and the power to run the company); otherwise choose the director.".
+fact votes_held "the votes that the holder has" : count, ask "How many votes does that stockholder hold, with affiliates and associates (or with the others with whom it acts by agreement)?".
+fact votes_all "all votes for the election of directors" : count, ask "How many votes are there in all in the election of directors?".
+given "The holder has no more than all votes": votes_held <= votes_all and votes_all >= 1.
+fact names_board "the holder can name most of the board" or "the holder cannot name most of the board" : yes or no, ask "Does the holder have a right, by contract or otherwise, to have a majority of the board elected at its choice?".
+fact runs_company "the holder has the power to manage the company" or "the holder does not have the power to manage the company" : yes or no, ask "Does the holder also have the power to run the business, for example as chief executive, so that it is as strong as a holder of a majority?".
+fact going_private "the deal takes all or nearly all of the shares of the other holders" or "the other holders keep their shares" : yes or no, ask "Will all or substantially all of the shares of the other stockholders be bought, cancelled or converted? (for a company that is listed or reports to the SEC: is it a going-private transaction under Rule 13e-3?)".
+
+fact disclosed "the directors who decided knew the material facts" or "the directors who decided did not know all material facts" : yes or no, ask "Were the material facts about the deal and the interest of the insider, their part in starting and negotiating it included, disclosed to or already known by all members of the board or committee that decided?".
+fact careful "they decided in good faith and without gross negligence" or "they did not decide in good faith and without gross negligence" : yes or no, ask "Did they decide in good faith and without gross negligence?".
+fact most_disinterested "at least half of the board is disinterested" or "most directors are not disinterested" : yes or no, ask "Are at least half of all directors disinterested: not a party, no material interest, and no material relationship (family, money, work) with somebody who has one? That the insider nominated or elected a director is not enough to make them interested.".
+fact clean_majority "a majority of the disinterested directors who decided voted for the deal" or "no majority of the disinterested directors who decided voted for the deal" : yes or no, ask "Did a majority of all disinterested directors on the board (or on the committee) vote for the deal? (those who were absent count in the total)".
+fact committee "a committee decided" or "the board itself decided" : yes or no, ask "Did a committee of the board decide?".
+fact committee_size "the number of directors on the committee whom the board found disinterested" : count, ask "How many members does the committee have, each of whom the board determined to be disinterested?".
+fact committee_all_clean "every member of the committee was found disinterested by the board" or "some member of the committee was not found disinterested by the board" : yes or no, ask "Did the board determine that each member of the committee is disinterested?".
+fact committee_power "the committee could negotiate and say no" or "the committee could not negotiate or could not say no" : yes or no, ask "Had the board expressly given the committee the power to negotiate the deal, or to oversee the negotiation, and to reject it?".
+
+fact holders_yes "most votes cast by the disinterested stockholders were for the deal" or "there was no majority of the votes cast by the disinterested stockholders" : yes or no, ask "Did a majority of the votes cast by disinterested stockholders approve the deal? (leave out the shares of the insider and of everybody with an interest in the deal; shares that did not vote do not count at all, but in a tender offer that replaces the vote, shares not tendered count as no)".
+fact holders_informed "those stockholders were informed and not put under pressure" or "those stockholders were not informed or were put under pressure" : yes or no, ask "Were they told the material facts, and free from coercion?".
+fact conditioned "the deal depended on that vote from the time it was put to them" or "the deal did not depend on that vote" : yes or no, ask "Did the terms of the deal say, when it was submitted to the stockholders, that it needs this vote?".
+fact fair "the deal is fair to the company and its stockholders" or "the deal is not fair to the company and its stockholders" : yes or no, ask "Is the deal fair to the company and its stockholders, in how it came about and in its price? (in the end a court decides this)".
+
+define controls "the holder is a controlling stockholder" or "the holder is not a controlling stockholder" : yes or no.
+  §144(e)(2)(a) of s144 "Owns or controls a majority in voting power of the outstanding stock of the corporation entitled to vote generally in the election of directors"
+    yes if insider is "a large stockholder" and [2 * votes_held] > votes_all.
+  §144(e)(2)(b) of s144 "Has the right, by contract or otherwise, to cause the election of nominees who are selected at the discretion of such person"
+    yes if insider is "a large stockholder" and names_board.
+  §144(e)(2)(c) of s144 "in voting power of the outstanding stock of the corporation entitled to vote generally in the election of directors or in the election of directors who have a majority in voting power of the votes of all directors on the board of directors and power to exercise managerial authority over the business and affairs of the corporation"
+    yes if insider is "a large stockholder" and [3 * votes_held] >= votes_all and runs_company.
+  otherwise no.
+
+define by_directors "clean directors have approved the deal in the way the law asks" or "clean directors have not approved the deal in the way the law asks" : yes or no.
+  §144(a)(1) of s144 "authorizes the act or transaction by the affirmative votes of a majority of the disinterested directors then serving on the board of directors or such committee"
+    yes if insider is "a director or an officer, or a business of theirs" and disclosed and careful and clean_majority and most_disinterested.
+  §144(a)(1)(committee) of s144 "if a majority of the directors are not disinterested directors with respect to the act or transaction, such act or transaction shall be approved (or recommended for approval) by a committee"
+    yes if insider is "a director or an officer, or a business of theirs" and disclosed and careful and clean_majority and committee and committee_all_clean and committee_size >= 2.
+  §144(b)(1) of s144 "to which the board of directors has expressly delegated the authority to negotiate (or oversee the negotiation of) and to reject such controlling stockholder transaction"
+    yes if controls and disclosed and careful and clean_majority and committee and committee_all_clean and committee_size >= 2 and committee_power.
+  otherwise no.
+
+define by_holders "the other stockholders have approved the deal in the way the law asks" or "the other stockholders have not approved the deal in the way the law asks" : yes or no.
+  §144(a)(2) of s144 "The act or transaction is approved or ratified by an informed, uncoerced, affirmative vote of a majority of the votes cast by the disinterested stockholders"
+    yes if insider is "a director or an officer, or a business of theirs" and holders_yes and holders_informed.
+  §144(b)(2) of s144 "is conditioned, by its terms, as in effect at the time it is submitted to stockholders for their approval or ratification, on the approval of or ratification by disinterested stockholders"
+    yes if controls and holders_yes and holders_informed and conditioned.
+  otherwise no.
+
+define safe "the deal is safe from claims for this conflict of interest" or "the deal is open to claims for this conflict of interest" : yes or no.
+  §144(a) of s144 "may not be the subject of equitable relief, or give rise to an award of damages, against a director or officer of the corporation because of the foregoing circumstances"
+    yes if insider is "a director or an officer, or a business of theirs" and (by_directors or by_holders or fair).
+  §144(b) of s144 "A controlling stockholder transaction (other than any going private transaction) may not be the subject of equitable relief"
+    yes if controls and not going_private and (by_directors or by_holders or fair).
+  §144(c) of s144 "in accordance with paragraph (b)(1) of this section and approved in accordance with paragraph (b)(2) of this section"
+    yes if controls and going_private and ((by_directors and by_holders) or fair).
+  §144(d)(4) of s144 "No person shall be deemed a controlling stockholder unless such person satisfies the criteria in paragraph (e)(2) of this section"
+    yes if insider is "a large stockholder" and not controls.
+  §144(e)(3) of s144 "receives a financial or other benefit not shared with the corporation’s stockholders generally"
+    yes if insider is "nobody from inside the company".
+  otherwise no.
+
+claim one_of_two "In a buyout by a controlling holder, a clean committee alone is enough" :
+  when controls and going_private and by_directors and not by_holders and not fair, then safe.
+claim bridge "For a bridge loan from a controlling holder, a clean committee alone is enough" :
+  when controls and not going_private and by_directors, then safe.
+claim third "A chief executive with a third of the votes is treated as in control" :
+  when insider is "a large stockholder" and votes_held = 1000000 and votes_all = 3000000 and runs_company, then controls.
+claim just_under "One vote less than a third, and the holder is not in control without a right to name the board" :
+  when votes_held = 999999 and votes_all = 3000000 and not names_board, then not controls.
+claim committee_of_one "A committee of one clean director is enough for a deal with a controlling holder" :
+  when controls and not going_private and committee and committee_size = 1 and not by_holders and not fair, then safe.
+claim small_board "On a board of founders with one outside director, that director's vote is enough" :
+  when insider is "a director or an officer, or a business of theirs" and not most_disinterested and not committee and not holders_yes and not fair, then safe.
+
+question "Our investor on the board also lends us the bridge. How do we approve it?" answers safe, by_directors, by_holders.
+question "Is our founder a controlling stockholder?" answers controls.
+question "What does a buyout by the largest holder need?" answers safe.
+
+omits "Claims that have nothing to do with the conflict of interest: a decision that was not made in the right way, breach of a contract, or helping somebody else to break a duty".
+omits "Who is disinterested, which is a judgement, and the presumption for independent directors of listed companies".
+omits "What the courts asked for before the change of 2025, and the cases to which the older text still applies (85 Del. Laws, c. 6, § 3)".
+omits "The tax side of such deals, the consent rights of preferred stock, and the rules of stock exchanges".
+omits "The duties of directors in a sale of the company to an outsider".

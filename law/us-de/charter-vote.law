@@ -1,0 +1,79 @@
+law de_charter_vote "Changing the certificate of incorporation: who has to vote" of "Delaware".
+
+source s242 "8 Del. C. § 242: amendment of the certificate of incorporation" url "https://delcode.delaware.gov/title8/c001/sc08/#242" file "sources/us-de/del-8-242.txt".
+
+fact change "the change of the charter" : one of "more or fewer authorized shares of a class" or "another par value for the shares of a class" or "powers or rights of a class change to its disadvantage" or "a new name only" or "a split of the shares" or "something else", ask "What does the amendment change? (a split of the shares turns each share into more shares; the other way round is something else) (for more than one change, ask about each)".
+fact one_class "the company has only one class of stock outstanding and no series" or "the company has more than one class or series of stock outstanding" : yes or no, ask "Is only one class of stock outstanding, without any series (common stock only, no preferred)?".
+fact in_step "the authorized shares grow no more than the split needs" or "the authorized shares grow by more than the split needs" : yes or no, ask "If the shares are split: do the authorized shares grow at most in proportion to the split?".
+fact board_resolved "the board has adopted a resolution that proposes the change and calls it advisable" or "the board has not adopted such a resolution" : yes or no, ask "Has the board adopted a resolution that sets out the amendment and declares it advisable?".
+fact all_votes "the number of votes of all shares that may vote" : count, ask "How many votes do all outstanding shares have that may vote (common and preferred together, as converted)?".
+fact yes_votes "the number of votes for the change" : count, ask "How many of them were given for the amendment? (shares that abstained or did not vote stay in the number of all votes, and so work against it)".
+fact class_votes "the number of votes of the class that is affected" : count, ask "How many votes does the affected class have (for more common stock: all common stock)?".
+fact class_yes "the number of votes of that class for the change" : count, ask "How many of these were for the amendment?".
+fact charter_waives "the charter takes away the vote of the class on the number of its shares" or "the charter does not take away the vote of the class on the number of its shares" : yes or no, ask "Does the certificate say that the number of authorized shares of this class can be changed by the holders of a majority of all stock, irrespective of section 242(b)(2)?".
+fact extra_vote "the charter asks for a further vote" or "the charter asks for no further vote" : yes or no, ask "Does the certificate ask for another vote on this, such as that of the preferred stock?".
+fact extra_given "that further vote was given" or "that further vote was not given" : yes or no, ask "Was that further vote given?".
+given "Nobody has more votes than there are": yes_votes <= all_votes and class_yes <= class_votes and all_votes >= 1 and class_votes >= 1.
+
+define vote_needed "the stockholders have to vote" or "the stockholders need not vote" : yes or no.
+  §242(b)(1) of s242 "a vote of the stockholders entitled to vote thereon shall be taken for and against any proposed amendment that requires adoption by stockholders"
+    yes always.
+  §242(d)(1)(A) of s242 "No meeting or vote of stockholders shall be required to adopt an amendment"
+    despite §242(b)(1): no if change is "a new name only".
+  §242(d)(1)(B) of s242 "provided the corporation has only 1 class of stock outstanding and such class is not divided into series"
+    despite §242(b)(1): no if change is "a split of the shares" and one_class and in_step.
+
+define class_vote "the class has to approve by itself" or "the class has no vote of its own" : yes or no.
+  §242(b)(2) of s242 "if the amendment would increase or decrease the aggregate number of authorized shares of such class, increase or decrease the par value of the shares of such class, or alter or change the powers, preferences, or special rights of the shares of such class so as to affect them adversely"
+    yes if change is "more or fewer authorized shares of a class" or change is "another par value for the shares of a class" or change is "powers or rights of a class change to its disadvantage".
+  §242(b)(2)(split) of s242 "increase or decrease the aggregate number of authorized shares of such class"
+    yes if change is "a split of the shares" and vote_needed.
+  §242(b)(2)(waiver) of s242 "The number of authorized shares of any such class or classes of stock may be increased or decreased (but not below the number of shares thereof then outstanding) by the affirmative vote of the holders of a majority of the stock of the corporation entitled to vote irrespective of this subsection"
+    despite §242(b)(2), §242(b)(2)(split): no if charter_waives and (change is "more or fewer authorized shares of a class" or change is "a split of the shares").
+  otherwise no.
+
+define all_ok "a majority of all votes is for the change" or "no majority of all votes is for the change" : yes or no.
+  §242(b)(1)(majority) of s242 "a majority of the outstanding stock entitled to vote thereon"
+    yes if [2 * yes_votes] > all_votes.
+  otherwise no.
+define class_ok "a majority of the class is for the change" or "no majority of the class is for the change" : yes or no.
+  §242(b)(1)(class) of s242 "a majority of the outstanding stock of each class entitled to vote thereon as a class has been voted in favor of the amendment"
+    yes if [2 * class_yes] > class_votes.
+  otherwise no.
+
+define votes_missing "the votes of all shares that are still missing" : count.
+  §242(b)(1)(missing) of s242 "a majority of the outstanding stock entitled to vote thereon"
+    is greater of [[rounded down 1/2 of all_votes + 1] - yes_votes] and 0 if vote_needed.
+  otherwise is 0.
+define class_votes_missing "the votes of the class that are still missing" : count.
+  §242(b)(1)(class-missing) of s242 "a majority of the outstanding stock of each class entitled to vote thereon as a class has been voted in favor of the amendment"
+    is greater of [[rounded down 1/2 of class_votes + 1] - class_yes] and 0 if class_vote.
+  otherwise is 0.
+
+define adopted "the change is adopted and can be filed" or "the change is not adopted" : yes or no.
+  §242(b)(1)(adopted) of s242 "a certificate setting forth the amendment and certifying that such amendment has been duly adopted in accordance with this section shall be executed, acknowledged and filed"
+    yes if board_resolved and (not vote_needed or all_ok) and (not class_vote or class_ok) and (not extra_vote or extra_given).
+  otherwise no.
+
+claim investors_alone "Investors with most of the votes can add common stock for the option pool without the vote of the common holders" :
+  when change is "more or fewer authorized shares of a class" and board_resolved and all_ok and not class_ok and not extra_vote, then adopted.
+claim waiver "They can when the charter takes away that vote" :
+  when change is "more or fewer authorized shares of a class" and charter_waives and board_resolved and all_ok and not extra_vote, then adopted.
+claim not_the_present "Half of the votes is not enough, and shares that do not vote count against the change" :
+  when change is "more or fewer authorized shares of a class" and all_votes = 2000000 and yes_votes = 1000000, then not adopted.
+claim early_split "A young company with common stock only can split its shares with the board alone" :
+  when change is "a split of the shares" and one_class and in_step and board_resolved and not extra_vote, then adopted.
+claim late_split "After the first preferred round it still can" :
+  when change is "a split of the shares" and not one_class and board_resolved and yes_votes = 0, then adopted.
+
+question "Can we increase the option pool without asking the common holders?" answers adopted, class_vote.
+question "Which votes does this amendment need?" answers vote_needed, class_vote.
+question "How many votes are still missing?" answers votes_missing, class_votes_missing.
+question "Has the amendment passed?" answers adopted, all_ok, class_ok.
+
+omits "That the number of authorized shares can never go below the number of shares outstanding".
+omits "The easier vote for listed companies on the number of shares and on reverse splits (section 242(d)(2))".
+omits "Votes of single series of preferred stock when only that series is affected, and the protective provisions in the charter, which this file only asks about".
+omits "Whether the vote was taken in the right way: notice and record date, or written consents (see de_consent)".
+omits "Changes before the company has received any payment for stock (section 241), and restated certificates (section 245)".
+omits "Splits that leave the number of authorized shares and the par value as they are, for which the class has no vote of its own; here a split raises the number of authorized shares".

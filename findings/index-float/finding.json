@@ -1,0 +1,92 @@
+{
+ "rank": 5,
+ "provisions": [
+  [
+   "17 CFR § 240.3a55-4(a)(1)(vi)(B)",
+   "https://www.ecfr.gov/current/title-17/section-240.3a55-4"
+  ],
+  [
+   "17 CFR § 41.15(a)(1)(vi)(B)",
+   "https://www.ecfr.gov/current/title-17/section-41.15"
+  ]
+ ],
+ "kind": "number",
+ "says": "Two agencies wrote one test together for which index products each of them oversees; the published rule of one has $71 million where the other has $700 million.",
+ "fault": [
+  "conflict passes §240.3a55-4(a)(1)(vi)(B)(enough) and §41.15(a)(1)(vi)(B)(too-little)"
+ ],
+ "who": "Exchanges and funds that build products on bond indexes: an issuer between the two sizes that qualifies in no other way, for example by filing reports, passes at the SEC and fails at the CFTC.",
+ "outside": "float >= $71,000,000 and float < $700,000,000",
+ "cases": [
+  {
+   "facts": {
+    "float": "$100,000,000"
+   },
+   "answers": {
+    "passes": "contradiction"
+   }
+  },
+  {
+   "facts": {
+    "float": "$700,000,000"
+   },
+   "answers": {
+    "passes": "yes"
+   }
+  },
+  {
+   "facts": {
+    "float": "$70,000,000"
+   },
+   "answers": {
+    "passes": "no"
+   }
+  }
+ ],
+ "repair": "In 17 CFR 240.3a55-4(a)(1)(vi)(B), $700 million for $71 million.",
+ "sources": [
+  {
+   "file": "cfr-17-240.3a55-4.txt",
+   "cite": "17 CFR 240.3a55-4",
+   "url": "https://www.ecfr.gov/current/title-17/section-240.3a55-4",
+   "pieces": [
+    [
+     "(vi) Except as provided",
+     "(C) The issuer of the security"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-17-41.15.txt",
+   "cite": "17 CFR 41.15",
+   "url": "https://www.ecfr.gov/current/title-17/section-41.15",
+   "pieces": [
+    [
+     "(vi) Except as provided",
+     "(C) The issuer of the security"
+    ]
+   ]
+  },
+  {
+   "file": "fr-06-6136.txt",
+   "cite": "71 FR 39534",
+   "fr": "06-6136",
+   "url": "https://www.federalregister.gov/documents/2006/07/13/06-6136/joint-final-rules-application-of-the-definition-of-narrow-based-security-index-to-debt-securities",
+   "pieces": [
+    [
+     "For securities that are not exempted securities, CEA Rule 41.15 and",
+     "more; (3) have outstanding"
+    ],
+    [
+     "(B) The issuer of the security has a worldwide market value of its",
+     "more;"
+    ],
+    [
+     "(B) The issuer of the security has a [Worldwide market value",
+     "more;"
+    ]
+   ]
+  }
+ ],
+ "practice": "The notice of 2006 says itself that both rules require $700 million, and then prints “$71 million” in one of them, after a stray bracket ([71 FR 39534](https://www.federalregister.gov/documents/2006/07/13/06-6136/joint-final-rules-application-of-the-definition-of-narrow-based-security-index-to-debt-securities))."
+}

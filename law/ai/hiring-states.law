@@ -1,0 +1,16 @@
+law hiring_states "One hiring tool, four rule books" of "United States".
+uses ca_hiring, il_hiring, nyc_hiring, co_decisions.
+
+-- No new rule: claims about one tool that ranks applicants in California, Illinois, New York City and Colorado at once.
+
+claim same_tool "A tool that counts as one thing among others, but as more than a minor one, needs no audit in New York City, and is covered in Colorado, Illinois and California all the same" :
+  when on_day = 2027-02-01 and scores_people and weight is "one thing among others" and nyc_job and co_person and co_material and ca_person and employees >= 5 and il_employees >= 1,
+  then not audit_tool and covered_use and il_tell and ca_keep.
+claim notice_ten "A notice 10 business days before the use is early enough everywhere" :
+  when business_days >= 10 and told_before and il_told, then not breach of tell_nyc and not breach of co_tell and not breach of il_tell and not breach of ca_pre_use.
+claim human_everywhere "A real look by a person before the decision takes the company out of all four" :
+  when real_review, then not covered_use and not fair_employment and not aedt and not il_no_bias.
+
+question "We use AI to rank applicants all over the country: what must we do, and where?" answers ca_no_bias, ca_keep, ca_pre_use, ca_opt_out, il_no_bias, il_tell, il_video, audit_tool, tell_nyc, co_tell, co_explain, co_reconsider, co_keep.
+
+omits "Federal law on discrimination, which applies to most employers of 15 or more, and the laws of other States and cities, such as Maryland's on face recognition in interviews".

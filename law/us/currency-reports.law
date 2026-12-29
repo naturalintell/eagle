@@ -1,0 +1,48 @@
+law currency_reports "Reports of cash transactions" of "United States".
+
+source r311 "31 CFR § 1010.311" url "https://www.ecfr.gov/current/title-31/section-1010.311" file "sources/us/cfr-31-1010.311.txt".
+source r313 "31 CFR § 1010.313" url "https://www.ecfr.gov/current/title-31/section-1010.313" file "sources/us/cfr-31-1010.313.txt".
+source r306 "31 CFR § 1010.306" url "https://www.ecfr.gov/current/title-31/section-1010.306" file "sources/us/cfr-31-1010.306.txt".
+source s5324 "31 U.S.C. § 5324" url "https://uscode.house.gov/us/usc/t31/s5324/" file "sources/us/usc-31-5324.txt".
+
+fact casino "the institution is a casino" or "the institution is not a casino" : yes or no, ask "Is the financial institution a casino or a card club (with gaming revenue of more than $1,000,000 a year)?".
+fact largest "the largest single cash transaction of the day" : money, ask "What is the largest single cash transaction, at any branch: a deposit, a withdrawal, an exchange, or another payment or transfer in cash? (Notes and coins only, foreign ones at their dollar value; not the part paid by check or transfer.)".
+fact day_in "the cash paid in by or for one person" : money within any 1 days, ask "How much cash was paid in by or for the same person in one business day? Take everybody in turn who brought cash or for whom it was brought: add up, over all branches and accounts, what this person brought for anybody and what others brought for this person, and give the highest sum, without taking off cash paid out. (Deposits at night, on a weekend or on a holiday count on the next business day. In a table: group once by customer and once by the person who brings the cash.)".
+fact day_out "the cash paid out to or for one person" : money within any 1 days, ask "How much cash was paid out to or for the same person in one business day? Take everybody in turn who took cash or for whom it was taken: add up, over all branches and accounts, what this person took for anybody and what others took for this person, and give the highest sum, without the cash paid in. (A withdrawal on a weekend counts on the day on which the bank posts it, usually the next business day.)".
+fact known "the institution knows that the transactions are for the same person" or "the institution does not know that the transactions are for the same person" : yes or no, ask "Does the institution, with all its branches, know that these transactions are by or for the same person?".
+fact filed "a report was filed" or "no report was filed" : yes or no, ask "Has a currency transaction report been filed?".
+fact split "transactions are split up or spread over days so that no report is made" or "no transaction is split up or spread over days to avoid a report" : yes or no, ask "Does anybody arrange cash transactions in any way (their size, number, day, place or person) in order that no report has to be made, or try to or help with it? (It counts even if the sum is $10,000 or less. Small amounts for another reason, such as the takings of each day, do not.)".
+fact cash_day "the day of the cash transactions" : date, ask "On what day did the cash change hands? (Cash paid in at night, on a weekend or on a holiday counts on the next business day: give that day.)".
+usually "the institution is not a casino or a card club": not casino.
+
+duty file_report "the institution must report the transaction" or "no report is required"
+  must be done: filed.
+  §1010.311 of r311 "which involves a transaction in currency of more than $10,000"
+    yes if largest > $10,000 and not casino.
+  §1010.313(b) of r313 "multiple currency transactions shall be treated as a single transaction if the financial institution has knowledge that they are by or on behalf of any person and result in either cash in or cash out totaling more than $10,000 during any one business day"
+    yes if (day_in > $10,000 or day_out > $10,000) and known and not casino.
+  otherwise no.
+
+duty no_structuring "nobody may split up transactions to avoid a report" or "splitting up transactions is allowed"
+  must not be done: split.
+  §5324(a)(3) of s5324 "structure or assist in structuring, or attempt to structure or assist in structuring, any transaction with one or more domestic financial institutions"
+    yes always.
+  otherwise no.
+
+define report_by "the last day for the report" : date.
+  §1010.306(a)(1) of r306 "shall be filed by the financial institution within 15 days following the day on which the reportable transaction occurred"
+    is [cash_day + 15 days] always.
+
+claim fifteen_days "The report on cash of December 1 can be filed on December 16" :
+  when cash_day = 2026-12-01, then report_by = 2026-12-16.
+
+question "Do we have to report this cash?" answers file_report.
+question "By when must the report be filed?" answers report_by, file_report.
+question "May the cash be paid in over several days instead?" answers no_structuring.
+
+omits "Casinos, which have a rule of their own; exempt customers; trades and businesses that are not financial institutions".
+omits "Geographic targeting orders under 31 U.S.C. § 5326, which can require reports far below $10,000. One covers cash of $1,000 or more at money services businesses in listed ZIP codes of Texas and New Mexico until March 1, 2027".
+omits "Business days in a plan: enter cash from a night, a weekend or a holiday on the next business day".
+omits "Two companies of one owner: they count as two persons, unless they are in fact run as one (FinCEN, FIN-2012-G001). The staff of an armored car service, whose deliveries are added up by customer only (FinCEN, FIN-2013-R001)".
+omits "Transactions between a non-bank financial institution and a commercial bank, which need no report (31 CFR § 1010.315)".
+omits "Whether the last day for the report moves if it falls on a weekend: the regulation counts calendar days and says nothing about it, so file before".

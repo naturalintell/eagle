@@ -1,0 +1,9 @@
+30 CFR 75.1107-9  § 75.1107-9 Dry chemical devices; capacity; minimum requirements.
+https://www.ecfr.gov/current/title-30/section-75.1107-9
+Electronic Code of Federal Regulations, title 30, as amended through Dec. 14, 2026 (bulk file of 15 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-30/ECFR-title30.xml)
+Retrieved 2026-12-27
+
+[...]
+(5) The system shall discharge in 1 minute or less, for quantities less than 50 pounds (nominal) 1 and in less than 2 minutes for quantities more than 50 pounds;
+1 Many dry chemical systems were originally designed for sodium bicarbonate before all-purpose chemical (ammonium phosphate) was shown to be more effective. Sodium bicarbonate is denser than ammonium phosphate; hence, for example, a 50-pound system designed for the sodium bicarbonate will hold slightly more by weight than all-purpose dry chemical (ammonium phosphate) by weight. The word “nominal” is used in § 75.1107-9 to express the approximate weight in pounds of all-purpose dry chemical.
+[...]

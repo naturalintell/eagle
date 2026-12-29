@@ -1,0 +1,3 @@
+false thirty_one_days  # Waiting 31 days always keeps two rounds apart
+false thirty_days  # Waiting 30 days is enough
+false quiet_after_public  # A quiet round can open the day after a public round has ended

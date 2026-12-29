@@ -1,0 +1,1 @@
+false one_of_many  # Software that ranks applicants falls under the law as soon as it is used

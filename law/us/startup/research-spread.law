@@ -1,0 +1,93 @@
+law research_spread "Research and software costs of one year: what they bring this year and what is left" of "United States".
+
+-- One year's cost in one place, followed through the years. For a list of costs, work it out once for each year and place and add up.
+
+source old174 "26 U.S.C. § 174 as it stood for tax years before 2025" url "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVI-sec174.htm" file "sources/us/startup/usc-26-174-2024.txt".
+source s174 "26 U.S.C. § 174: foreign research costs" url "https://uscode.house.gov/us/usc/t26/s174/" file "sources/us/startup/usc-26-174.txt".
+source s174a "26 U.S.C. § 174A: domestic research costs" url "https://uscode.house.gov/us/usc/t26/s174A/" file "sources/us/startup/usc-26-174A.txt".
+source n174a "Note to 26 U.S.C. § 174A: dates and transition" url "https://uscode.house.gov/us/usc/t26/s174A/" file "sources/us/startup/usc-26-174A-notes.txt".
+
+fact cost "the research and software cost of one tax year in one place" : money, ask "How much research and software development cost was paid or incurred in that one tax year? Take the United States and foreign countries apart, and each year by itself.".
+fact abroad "the work was done abroad" or "the work was done in the United States" : yes or no, ask "Was the work done outside the United States? Puerto Rico and the other U.S. possessions count as the United States: no.".
+fact cost_year "the tax year in which the cost was paid" : count, ask "In which tax year was it paid or incurred? Give the calendar year in which that tax year began, such as 2023.".
+fact tax_year "the tax year of the deduction" : count, ask "For which tax year is the deduction asked? Give the calendar year in which it begins, such as 2026.".
+fact old_choice "the way chosen for U.S. costs of 2022 to 2024" : one of "nothing was chosen, they go on over five years" or "the rest was deducted in the first tax year after 2024" or "the rest was deducted in halves in the first two tax years after 2024" or "the old returns were amended to deduct them at once", ask "What did the company choose in 2025 for its U.S. costs of 2022 to 2024? If it chose nothing or the cost is from another year or from abroad, take the first.".
+fact spread_chosen "the company chose to spread U.S. costs of 2025 or later" or "the company did not choose to spread U.S. costs of 2025 or later" : yes or no, ask "Did the company elect to spread its U.S. costs from 2025 on over 60 months or more, or over ten years? If nobody chose that: no.".
+
+given "The cost comes before the deduction": cost_year <= tax_year.
+given "The rule on spreading began in 2022": cost_year >= 2022.
+given "Years are calendar years": tax_year <= 2100.
+usually "the company did not choose to spread its U.S. costs of 2025 or later": not spread_chosen.
+
+define spread_age "the years since the cost was paid" : count.
+  §174(a)(2)(B)(age) of s174 "beginning with the midpoint of the taxable year in which such expenditures are paid or incurred"
+    is [tax_year - cost_year] always.
+
+define older_domestic "it is a U.S. cost of 2022 to 2024" or "it is a cost from abroad or of a later year" : yes or no.
+  §70302(f)(2)(A)(years) of n174a "which are paid or incurred in taxable years beginning after December 31, 2021, and before January 1, 2025"
+    yes if not abroad and cost_year <= 2024.
+  otherwise no.
+
+define spread_deduction "the part of this cost that is deducted in the tax year" : money.
+  §174(a)(2)(B)(first) of old174 "ratably over the 5-year period (15-year period in the case of any specified research or experimental expenditures which are attributable to foreign research (within the meaning of section 41(d)(4)(F))) beginning with the midpoint of the taxable year"
+    is rounded nearest 1/10 of cost if older_domestic and (spread_age = 0 or spread_age = 5).
+  §174(a)(2)(B)(between) of old174 "ratably over the 5-year period (15-year period in the case of any specified research or experimental expenditures which are attributable to foreign research (within the meaning of section 41(d)(4)(F))) beginning with the midpoint of the taxable year"
+    is rounded nearest 1/5 of cost if older_domestic and spread_age >= 1 and spread_age <= 4.
+  §70302(f)(2)(A)(i) of n174a "to deduct any remaining unamortized amount with respect to such expenditures in the first taxable year beginning after December 31, 2024"
+    despite §174(a)(2)(B)(first), §174(a)(2)(B)(between): is rounded nearest 1/10 of [cost * [9 - [2 * [2024 - cost_year]]]] if older_domestic and tax_year = 2025 and old_choice is "the rest was deducted in the first tax year after 2024".
+  §70302(f)(2)(A)(i)(after) of n174a "to deduct any remaining unamortized amount with respect to such expenditures in the first taxable year beginning after December 31, 2024"
+    despite §174(a)(2)(B)(first), §174(a)(2)(B)(between): is $0 if older_domestic and tax_year >= 2026 and old_choice is "the rest was deducted in the first tax year after 2024".
+  §70302(f)(2)(A)(ii) of n174a "to deduct such remaining unamortized amount with respect to such expenditures ratably over the 2-taxable year period beginning with the first taxable year beginning after December 31, 2024"
+    despite §174(a)(2)(B)(first), §174(a)(2)(B)(between): is rounded nearest 1/20 of [cost * [9 - [2 * [2024 - cost_year]]]] if older_domestic and tax_year >= 2025 and tax_year <= 2026 and old_choice is "the rest was deducted in halves in the first two tax years after 2024".
+  §70302(f)(2)(A)(ii)(after) of n174a "to deduct such remaining unamortized amount with respect to such expenditures ratably over the 2-taxable year period beginning with the first taxable year beginning after December 31, 2024"
+    despite §174(a)(2)(B)(first), §174(a)(2)(B)(between): is $0 if older_domestic and tax_year >= 2027 and old_choice is "the rest was deducted in halves in the first two tax years after 2024".
+  §70302(f)(1)(A) of n174a "shall each be applied by substituting ‘December 31, 2021’ for ‘December 31, 2024’"
+    despite §174(a)(2)(B)(first), §174(a)(2)(B)(between): is cost if older_domestic and spread_age = 0 and old_choice is "the old returns were amended to deduct them at once".
+  §70302(f)(1)(A)(after) of n174a "The taxpayer shall file an amended return for each taxable year affected by such election."
+    despite §174(a)(2)(B)(first), §174(a)(2)(B)(between): is $0 if older_domestic and spread_age >= 1 and old_choice is "the old returns were amended to deduct them at once".
+  §174(a)(2)(B)(abroad) of s174 "ratably over the 15-year period beginning with the midpoint of the taxable year in which such expenditures are paid or incurred"
+    is rounded nearest 1/30 of cost if abroad and (spread_age = 0 or spread_age = 15).
+  §174(a)(2)(B)(abroad-between) of s174 "ratably over the 15-year period beginning with the midpoint of the taxable year in which such expenditures are paid or incurred"
+    is rounded nearest 1/15 of cost if abroad and spread_age >= 1 and spread_age <= 14.
+  §174A(a) of s174a "there shall be allowed as a deduction any domestic research or experimental expenditures which are paid or incurred by the taxpayer during the taxable year"
+    is cost if not abroad and cost_year >= 2025 and spread_age = 0 and not spread_chosen.
+  §174A(a)(after) of s174a "there shall be allowed as a deduction any domestic research or experimental expenditures which are paid or incurred by the taxpayer during the taxable year"
+    is $0 if not abroad and cost_year >= 2025 and spread_age >= 1 and not spread_chosen.
+  §174(a)(2)(B)(over) of old174 "ratably over the 5-year period (15-year period in the case of any specified research or experimental expenditures which are attributable to foreign research (within the meaning of section 41(d)(4)(F))) beginning with the midpoint of the taxable year"
+    is $0 if (older_domestic and spread_age >= 6) or (abroad and spread_age >= 16).
+  otherwise silent.
+
+define spread_left "what is left of this cost to deduct after the tax year" : money.
+  §174(a)(2)(B)(left) of old174 "ratably over the 5-year period (15-year period in the case of any specified research or experimental expenditures which are attributable to foreign research (within the meaning of section 41(d)(4)(F))) beginning with the midpoint of the taxable year"
+    is rounded nearest 1/10 of [cost * [9 - [2 * spread_age]]] if older_domestic and spread_age <= 4.
+  §174(a)(2)(B)(left-over) of old174 "ratably over the 5-year period (15-year period in the case of any specified research or experimental expenditures which are attributable to foreign research (within the meaning of section 41(d)(4)(F))) beginning with the midpoint of the taxable year"
+    is $0 if (older_domestic and spread_age >= 5) or (abroad and spread_age >= 15).
+  §70302(f)(2)(A)(i)(left) of n174a "to deduct any remaining unamortized amount with respect to such expenditures in the first taxable year beginning after December 31, 2024"
+    despite §174(a)(2)(B)(left): is $0 if older_domestic and tax_year >= 2025 and old_choice is "the rest was deducted in the first tax year after 2024".
+  §70302(f)(2)(A)(ii)(left) of n174a "to deduct such remaining unamortized amount with respect to such expenditures ratably over the 2-taxable year period beginning with the first taxable year beginning after December 31, 2024"
+    despite §174(a)(2)(B)(left): is rounded nearest 1/20 of [cost * [9 - [2 * [2024 - cost_year]]]] if older_domestic and tax_year = 2025 and old_choice is "the rest was deducted in halves in the first two tax years after 2024".
+  §70302(f)(2)(A)(ii)(left-after) of n174a "to deduct such remaining unamortized amount with respect to such expenditures ratably over the 2-taxable year period beginning with the first taxable year beginning after December 31, 2024"
+    despite §174(a)(2)(B)(left): is $0 if older_domestic and tax_year >= 2026 and old_choice is "the rest was deducted in halves in the first two tax years after 2024".
+  §70302(f)(1)(A)(left) of n174a "shall each be applied by substituting ‘December 31, 2021’ for ‘December 31, 2024’"
+    despite §174(a)(2)(B)(left): is $0 if older_domestic and old_choice is "the old returns were amended to deduct them at once".
+  §174(a)(2)(B)(abroad-left) of s174 "ratably over the 15-year period beginning with the midpoint of the taxable year in which such expenditures are paid or incurred"
+    is rounded nearest 1/30 of [cost * [29 - [2 * spread_age]]] if abroad and spread_age <= 14.
+  §174A(a)(left) of s174a "there shall be allowed as a deduction any domestic research or experimental expenditures which are paid or incurred by the taxpayer during the taxable year"
+    is $0 if not abroad and cost_year >= 2025 and not spread_chosen.
+  otherwise silent.
+
+claim first_year "Of $300,000 paid to engineers abroad, $10,000 is deducted in the first year and $290,000 is left" :
+  when abroad and cost = $300,000 and spread_age = 0, then spread_deduction = $10,000 and spread_left = $290,000.
+claim sixth_year "The last tenth of a U.S. cost of 2022 is deducted in 2027" :
+  when not abroad and cost = $100,000 and cost_year = 2022 and tax_year = 2027 and old_choice is "nothing was chosen, they go on over five years", then spread_deduction = $10,000 and spread_left = $0.
+claim halves "Half of what was left of a U.S. cost of 2023 is deducted in 2025 and half in 2026" :
+  when not abroad and cost = $100,000 and cost_year = 2023 and tax_year = 2025 and old_choice is "the rest was deducted in halves in the first two tax years after 2024", then spread_deduction = $35,000 and spread_left = $35,000.
+claim at_once "U.S. costs from 2025 on are gone after their year" :
+  when not abroad and cost_year = tax_year and cost_year >= 2025 and not spread_chosen, then spread_deduction = cost and spread_left = $0.
+
+question "How much of our research and software costs of earlier years can we deduct this year?" answers spread_deduction, spread_left.
+question "What is still left to deduct of the software costs that we had to spread?" answers spread_left.
+
+omits "Spreading U.S. costs of 2025 and later by choice (section 174A(c), or ten years under section 59(e)); the law research_costs has the first year of it".
+omits "Short tax years; the smaller deduction where the research credit is claimed (section 280C); sale or end of the business (section 174(d): the spreading goes on)".
+omits "Who may amend old returns (only companies under the receipts line of section 448(c), by July 4, 2026)".

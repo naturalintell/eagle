@@ -1,0 +1,39 @@
+law futa "Federal Unemployment Tax Act: the tax for a year" of "United States".
+
+source rate "26 U.S.C. § 3301: rate of tax" url "https://uscode.house.gov/us/usc/t26/s3301/" file "examples/sources/usc-26-3301.txt".
+source terms "26 U.S.C. § 3306: definitions" url "https://uscode.house.gov/us/usc/t26/s3306/" file "examples/sources/usc-26-3306.txt".
+
+fact quarter_wages "the most wages paid in one calendar quarter of this year or the last" : money, ask "What is the most that was paid in wages in one calendar quarter, this year or last year?".
+fact busy_weeks "the number of weeks of this year or the last with a day on which somebody was employed" : count, ask "In how many weeks of this year, or of last year if that is more, did somebody work for the employer on at least one day?".
+
+for each employee "the employees of the year", ask "Who worked for the employer this year, and what was each of them paid?".
+
+fact pay "the pay of the employee for the year" : money, ask "What was the employee paid this year, in cash and otherwise?".
+
+define wages "the wages of the employee that are taxed" : money.
+  §3306(b)(1) of terms "that part of the remuneration which, after remuneration (other than remuneration referred to in the succeeding paragraphs of this subsection) equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year"
+    is lesser of pay and $7,000 always.
+
+claim small "no employee adds more than $420 to the tax": then 6 percent of wages <= $420.
+
+total all_wages "the total wages of the year" : money of wages, §3301 of rate "the total wages (as defined in section 3306(b)) paid by such employer during the calendar year".
+
+define employer "the employer is subject to the tax" or "the employer is not subject to the tax" : yes or no.
+  §3306(a)(1)(A) of terms "during any calendar quarter in the calendar year or the preceding calendar year paid wages of $1,500 or more"
+    yes if quarter_wages >= $1,500.
+  §3306(a)(1)(B) of terms "on each of some 20 days during the calendar year or during the preceding calendar year, each day being in a different calendar week, employed at least one individual in employment for some portion of the day"
+    yes if busy_weeks >= 20.
+  otherwise no.
+
+define tax "the federal unemployment tax for the year" : money.
+  §3301 of rate "an excise tax, with respect to having individuals in his employ, equal to 6 percent of the total wages"
+    is rounded nearest 6 percent of all_wages if employer.
+  otherwise is $0.
+
+question "How much federal unemployment tax is due for the year?" answers tax.
+
+claim six_percent "the tax is never more than 6 percent of the total wages, but for a cent of rounding": then tax <= [6 percent of all_wages + $0.01].
+
+omits "The credit for state unemployment tax in section 3302, which often leaves 0.6 percent.".
+omits "Farm work and domestic service, which have tests of their own, and the payments that section 3306(b)(2) and later leave out.".
+omits "Work that section 3306(c) does not count, and an employer that took over a business.".

@@ -1,0 +1,57 @@
+URL: https://www.sf.gov/information--health-care-security-ordinance
+URL: https://media.api.sf.gov/documents/2027_HCSO_expenditure_rates.pdf
+URL: https://www.sf.gov/reports--august-2024--hcso-expenditure-rates
+URL: https://www.sf.gov/information--section-c-covered-employees-hcso-administrative-guidance
+Current to: rates effective January 1, 2027; guidance question 13 updated October 27, 2025
+Retrieved: 2026-12-27
+Note: In the source PDFs and pages the rate tables are laid out in columns; here each row is one line with " | " between the cells.
+
+SOURCE: https://www.sf.gov/information--health-care-security-ordinance
+Update: 2027 Health Care Expenditure Rates
+Starting January 1, 2027, the required Health Care Expenditure Rates for large businesses (100+ employees) will be $4.49 per hour. The rate for medium-sized businesses (20-99 employees) will be $2.99.
+Managerial, supervisory, and confidential employees who earn more than $131,763 per year (or $63.35 per hour) are exempt.
+Exemption Threshold: 2027 Exemption Threshold: managerial, supervisory, and confidential employees who earn more than $131,763 per year (or $63.35 per hour) are exempt.
+SOURCE: https://media.api.sf.gov/documents/2027_HCSO_expenditure_rates.pdf
+HCSO expenditure rates
+Effective January 1, 2027
+Employer size | Number of workers | 2026 expenditure rate | 2027 expenditure rate
+Large | All employers with 100 or more workers | $4.11 per hour | $4.49 per hour
+Medium | Businesses with 20 to 99 workers; Nonprofits with 50 to 99 workers | $2.74 per hour | $2.99 per hour
+Small | Businesses with 0 to 19 workers; Nonprofits with 0 to 49 workers | Exempt | Exempt
+SOURCE: https://www.sf.gov/reports--august-2024--hcso-expenditure-rates
+REPORT
+HCSO expenditure rates
+Thursday, August 1, 2024
+Office of Labor Standards Enforcement
+HCSO expenditure rates
+HCSO expenditure rates
+Employer size | Number of workers | 2024 expenditure rate | 2025 expenditure rate
+Large | All employers with 100 or more workers | $3.51 per hour | $3.85 per hour
+Medium | Businesses with 20 to 99 workers; Nonprofits with 50 to 99 workers | $2.34 per hour | $2.56 per hour
+Small | Businesses with 0 to 19 workers; Nonprofits with 0 to 49 workers | Exempt | Exempt
+SOURCE: https://www.sf.gov/information--section-c-covered-employees-hcso-administrative-guidance
+12. Who qualifies as a Manager, Supervisor, or Confidential Employee?
+These terms are defined as follows:
+Managerial employee: an employee who has authority to formulate, determine, and effectuate employer policies by expressing and making operative the decisions of the employer and who has discretion in the performance of his/her job independent of the employer's established policies.
+Supervisory employee: an employee who has authority, in the interest of the employer, to hire, transfer, suspend, lay off, recall, promote, discharge, assign, reward, or discipline other employees, or the responsibility to direct them, or to adjust their grievances, or effectively to recommend any such action, if the exercise of this authority or responsibility is not of a merely routine or clerical nature, but requires the use of independent judgment.
+Confidential employee: an employee who acts in a confidential capacity to formulate, determine, and effectuate management policies with regard to labor relations, or regularly substitutes for employees having such duties.
+Updated July 16, 2024
+13. What is the earnings requirement that goes along with the Managerial, Supervisorial, Confidential Employee exemption?
+If an employee is a Managerial, Supervisorial, or Confidential Employee and also earns the following annual or hourly rate or a higher rate for the applicable year, that employee is exempt from the HCSO:
+2026
+Annual Salary: $128,861
+Hourly Salary: $61.95
+2025
+Annual Salary: $125,405
+Hourly Salary: $60.29
+2024
+Annual Salary: $121,372
+Hourly Salary: $58.35
+2023
+Annual Salary: $114,141
+Hourly Salary: $54.88
+2022
+Annual Salary: $109,643
+Hourly Salary: $52.71
+The earnings figure represents "the regular rate of pay" as the term is defined and used by the California Labor Commissioner. In that context, the regular rate of pay includes commissions and piece rate wages, but does not include overtime wages, gifts, or most bonuses. Thus, an employee who is a manager and earns an annual base salary that is at or above this figure will be considered exempt from the HCSO even if she is not employed for the full year. Employees who are compensated on an hourly basis and fall into the managerial, supervisory, or confidential employee categories are also exempt from the HCSO if they earn more than the applicable hourly wage listed above.
+Updated October 27, 2025

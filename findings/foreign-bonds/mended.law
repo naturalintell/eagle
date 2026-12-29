@@ -1,0 +1,29 @@
+law foreign_bonds "How a bank weighs a foreign city's revenue bond, mended" of "United States".
+source fdic "12 CFR § 324.32: general risk weights, banks supervised by the FDIC" url "https://www.ecfr.gov/current/title-12/section-324.32" file "findings/foreign-bonds/cfr-12-324.32.txt".
+source occ "12 CFR § 3.32: general risk weights, national banks" url "https://www.ecfr.gov/current/title-12/section-3.32" file "findings/foreign-bonds/cfr-12-3.32.txt".
+
+fact crc "the country risk classification of the city's country" : count, ask "Which country risk classification from 0 to 7 does the country have?".
+given "classifications go from 0 to 7": crc <= 7.
+
+-- The three agencies adopted one rule together. The table of the Federal Reserve, 12 CFR § 217.32, reads like that of the OCC.
+define state_bank "the risk weight at a state bank under the FDIC" : percent.
+  §324.32(e)(table-4)(0-1) of fdic "CRC | 0-1 | 50"
+    is 50 percent if crc <= 1.
+  §324.32(e)(table-4)(2-3) of fdic "2-3 | 50"
+    is 100 percent if crc = 2 or crc = 3.
+  §324.32(e)(table-4)(4-7) of fdic "4-7 | 150"
+    is 150 percent if crc >= 4.
+  otherwise silent.
+define national_bank "the risk weight at a national bank" : percent.
+  §3.32(e)(table-4)(0-1) of occ "0-1 | 50"
+    is 50 percent if crc <= 1.
+  §3.32(e)(table-4)(2-3) of occ "2-3 | 100"
+    is 100 percent if crc = 2 or crc = 3.
+  §3.32(e)(table-4)(4-7) of occ "4-7 | 150"
+    is 150 percent if crc >= 4.
+  otherwise silent.
+
+claim same_rule "The same bond weighs the same at every bank" : then state_bank = national_bank.
+
+question "How much capital does the bond need?" answers state_bank, national_bank.
+omits "Countries without a classification, countries in default, and general obligation bonds, for which the three tables agree".

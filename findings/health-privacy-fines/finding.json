@@ -1,0 +1,66 @@
+{
+ "rank": 12,
+ "provisions": [
+  [
+   "42 U.S.C. § 1320d-5(a)(3)",
+   "https://uscode.house.gov/us/usc/t42/s1320d-5/"
+  ],
+  [
+   "45 CFR § 160.404(b)(2)",
+   "https://www.ecfr.gov/current/title-45/section-160.404"
+  ]
+ ],
+ "kind": "conflict",
+ "says": "For health privacy violations that somebody did not know about and could not have known about, the statute caps the fines of a year for one and the same requirement at $25,000 and the regulation at $1,500,000.",
+ "fault": [
+  "conflict cap §1320d–5(a)(3)(A) and §160.404(b)(2)(i)(B)",
+  "conflict cap §1320d–5(a)(3)(B) and §160.404(b)(2)(ii)(B)",
+  "conflict cap §1320d–5(a)(3)(C) and §160.404(b)(2)(iii)(B)"
+ ],
+ "who": "Hospitals, health plans and the startups that handle health data for them. The difference is sixtyfold, before inflation.",
+ "outside": "not fault is \"wilful neglect, not corrected\"",
+ "cases": [
+  {
+   "facts": {
+    "fault": "did not know"
+   },
+   "answers": {
+    "cap": "contradiction"
+   }
+  },
+  {
+   "facts": {
+    "fault": "wilful neglect, not corrected"
+   },
+   "answers": {
+    "cap": "$1,500,000"
+   }
+  }
+ ],
+ "repair": "In 45 CFR 160.404(b)(2), the four caps of the statute.",
+ "sources": [
+  {
+   "file": "usc-42-1320d-5.txt",
+   "cite": "42 USC 1320d–5",
+   "url": "https://uscode.house.gov/us/usc/t42/s1320d-5/",
+   "pieces": [
+    [
+     "(a) General penalty",
+     "may not exceed $1,500,000."
+    ]
+   ]
+  },
+  {
+   "file": "cfr-45-160.404.txt",
+   "cite": "45 CFR 160.404",
+   "url": "https://www.ecfr.gov/current/title-45/section-160.404",
+   "pieces": [
+    [
+     "(b) The amount of a civil money penalty that may be imposed",
+     "(B) In excess of $1,500,000 for identical violations during a calendar year (January 1 through the following December 31)."
+    ]
+   ]
+  }
+ ],
+ "practice": "The department saw it: in 2019 it announced that it will use the lower caps until it changes the rule ([84 FR 18151](https://www.federalregister.gov/documents/2019/04/30/2019-08530/notification-of-enforcement-discretion-regarding-hipaa-civil-money-penalties)). Before that it read a cross-reference in the statute as setting the highest cap for everybody. The regulation still has the higher number in three tiers, and its table of 2026 amounts prints $2,190,294 for them."
+}

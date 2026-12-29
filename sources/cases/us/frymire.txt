@@ -1,0 +1,10 @@
+Frymire v. Ampex Corp.
+61 F.3d 757 (10th Cir. 1995)
+United States Court of Appeals for the Tenth Circuit
+Decided 1995-07-19
+https://static.case.law/f3d/61/cases/0757-01.json
+
+Passages of the decision that Eagle relies on, word for word.
+
+[days]
+While both opinions have merit, we adopt the views of the Fifth Circuit in Dillard and agree for the reasons stated therein that damage calculations based on “work days,” rather than “calendar days,” better reflects the statutory purpose. Accordingly, we instruct the district court to reduce the level of liability in accordance with a “work days” calculus.

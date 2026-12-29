@@ -1,0 +1,84 @@
+{
+ "rank": 9,
+ "provisions": [
+  [
+   "26 U.S.C. § 401(a)(9)(C)(v)",
+   "https://uscode.house.gov/us/usc/t26/s401/"
+  ]
+ ],
+ "kind": "conflict",
+ "says": "For everybody born in 1959 the law gives two ages at which money has to come out of a retirement account, 73 and 75.",
+ "fault": [
+  "conflict applicable_age §401(a)(9)(C)(v)(I) and §401(a)(9)(C)(v)(II)"
+ ],
+ "who": "Savers born in 1959, who reach 73 in 2032; a mistake costs a tax of up to 25 percent of what should have been taken out.",
+ "outside": "born on_or_after 1959-01-01 and born on_or_before 1959-12-31",
+ "cases": [
+  {
+   "facts": {
+    "born": "1959-06-15"
+   },
+   "answers": {
+    "applicable_age": "contradiction"
+   }
+  },
+  {
+   "facts": {
+    "born": "1958-06-15"
+   },
+   "answers": {
+    "applicable_age": "73 years"
+   }
+  },
+  {
+   "facts": {
+    "born": "1960-06-15"
+   },
+   "answers": {
+    "applicable_age": "75 years"
+   }
+  }
+ ],
+ "repair": "In subclause (II), “attains age 73” for “attains age 74”.",
+ "sources": [
+  {
+   "file": "usc-26-401.txt",
+   "cite": "26 USC 401",
+   "url": "https://uscode.house.gov/us/usc/t26/s401/",
+   "pieces": [
+    [
+     "(C) Required beginning date.",
+     "is a 5-percent owner"
+    ],
+    [
+     "(v) Applicable age.",
+     "the applicable age is 75."
+    ]
+   ]
+  },
+  {
+   "file": "cfr-26-1.401(a)(9)-2.txt",
+   "cite": "26 CFR 1.401(a)(9)-2",
+   "url": "https://www.ecfr.gov/current/title-26/section-1.401(a)(9)-2",
+   "pieces": [
+    [
+     "(iv) Employees born in 1951",
+     "(vi) Employees born after 1959"
+    ]
+   ]
+  },
+  {
+   "file": "fr-2024-14543.txt",
+   "cite": "89 FR 58644",
+   "fr": "2024-14543",
+   "url": "https://www.federalregister.gov/documents/2024/07/19/2024-14543/required-minimum-distributions",
+   "pieces": [
+    [
+     "(v) Employees born in 1959",
+     "1959, the applicable age is age 73"
+    ]
+   ]
+  }
+ ],
+ "practice": "The Treasury proposed to read it as 73 ([89 FR 58644](https://www.federalregister.gov/documents/2024/07/19/2024-14543/required-minimum-distributions)) and has kept the paragraph of the final rule, 26 CFR 1.401(a)(9)-2(b)(2)(v), empty. The statute is unchanged."
+}

@@ -1,0 +1,107 @@
+law sf_sick_leave "Paid sick leave in San Francisco" of "San Francisco, California, United States".
+
+-- The City and the State both give one hour for every 30 hours worked, but they stop at different points: the City lets an
+-- employer stop at 72 hours (40 in a business of fewer than ten), the State at 80; the State lets the employer limit the use to
+-- 40 hours a year, the City does not. Both laws apply, so the employee has whichever gives more.
+
+source city "San Francisco Labor and Employment Code, Article 11" url "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_laboremployment/0-0-0-394" file "sources/us-ca-sf/sick-leave.txt".
+source state "Labor Code, sections 245 to 249" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=246." file "sources/us-ca/labor-245.txt".
+
+fact city_worked "the hours worked in the City since the hire" : count, ask "How many full hours has this person worked in San Francisco for this employer since being hired (or since the balance was last zero)? Overtime counts, time off does not. Somebody exempt from overtime: 40 a week, or their normal week if it is shorter. Rehired within a year: count from the first hire.".
+fact state_worked "the hours worked in California since the hire" : count, ask "How many full hours has this person worked in California for this employer since then, San Francisco included (counted in the same way)?".
+fact state_days "the days worked in California in the first year" : days, ask "On how many days did this person work in California for this employer within a year from the start?".
+fact sick_taken "the hours of paid sick leave taken since the hire" : count, ask "How many hours of paid sick leave has this person taken since then, in earlier years too?".
+fact sick_taken_year "the hours of paid sick leave taken this year" : count, ask "How many of those hours were taken in the current year (the employer's year for sick leave: calendar year or year of employment)?".
+fact fewer_than_ten "fewer than ten persons work for the employer" or "ten or more persons work for the employer" : yes or no, ask "Do fewer than ten people work for the employer in a week, part-timers and temps included, wherever they are?".
+fact employed_for "the days of employment so far, the first and the present day included" : days, ask "Which calendar day of the employment is it, weekends and days off included (the first day is 1)?".
+fact sick_hired "the first day of employment" : date, ask "On what day did this person start to work for the employer?".
+fact sick_asked "the hours of paid sick leave that the employee wants to take" : count, ask "How many hours of paid sick leave does the person want to take now for an allowed reason: their own illness, injury, check-up or treatment; the same for a child, parent (also of the spouse or partner), guardian or ward, spouse, domestic partner, sibling, grandparent, grandchild or a person named for this; domestic violence, sexual assault or stalking; donating an organ or bone marrow? For a holiday or an errand: 0.".
+fact sick_given "the hours of paid sick leave that the employer pays" : count, ask "How many of those hours does the employer pay?".
+fact sick_rate "the pay for one hour of sick leave" : money, ask "What is the pay for one hour of sick leave (the regular rate of that week, or total wages without overtime premiums divided by the hours of the last 90 days; for staff exempt from overtime: as for other paid leave)? Never less than the minimum wage.".
+fact sick_waived "a union agreement clearly waives the City's sick leave" or "no union agreement waives the City's sick leave" : yes or no, ask "Is there a union contract that expressly waives San Francisco's sick leave rules?".
+
+given "work in the City is work in California": city_worked <= state_worked.
+given "what was taken this year was taken since the hire": sick_taken_year <= sick_taken.
+given "nobody is paid more hours than asked for": sick_given <= sick_asked.
+usually "no union agreement waives the City's sick leave": not sick_waived.
+
+define city_cap "the balance at which the City lets the employer stop" : count.
+  §11.3(d)(small) of city "For employees of small businesses, there shall be a cap of 40 hours of accrued paid sick leave."
+    is 40 if fewer_than_ten.
+  §11.3(d) of city "For employees of other employers, there shall be a cap of 72 hours of accrued paid sick leave."
+    is 72 if not fewer_than_ten.
+  otherwise silent.
+
+define city_balance "the hours of sick leave that the City gives" : count.
+  §11.3(b) of city "For every 30 hours worked after paid sick leave begins to accrue for an employee, the employee shall accrue one hour of paid sick leave."
+    is lesser of city_cap and greater of [rounded down 1/30 of city_worked - sick_taken] and 0 always.
+  §11.9 of city "to the extent that such requirements are expressly waived in the collective bargaining agreement in clear and unambiguous terms"
+    despite §11.3(b): is 0 if sick_waived.
+
+define state_balance "the hours of sick leave that the State gives" : count.
+  §246(b)(1) of state "An employee shall accrue paid sick days at the rate of not less than one hour per every 30 hours worked"
+    is lesser of 80 and greater of [rounded down 1/30 of state_worked - sick_taken] and 0 if state_days >= 30 days.
+  otherwise is 0.
+
+define city_usable "the hours that the employee may take now under the City's rules" : count.
+  §11.4(d) of city "An employee shall be entitled to use accrued paid sick leave beginning on the 90th day of employment, after which day the employee may use paid sick leave as it is accrued."
+    is city_balance if employed_for >= 90 days.
+  otherwise is 0.
+
+define state_usable "the hours that the employee may take now under the State's rules" : count.
+  §246(d) of state "However, an employer may limit an employee’s use of accrued paid sick days to 40 hours or"
+    is lesser of state_balance and greater of [40 - sick_taken_year] and 0 if employed_for >= 90 days.
+  §246(c) of state "An employee shall be entitled to use accrued paid sick days beginning on the 90th day of employment"
+    is 0 if employed_for < 90 days.
+  otherwise silent.
+
+define usable "the hours of paid sick leave that the employee may take now" : count.
+  §11.10 of city "shall not be construed to preempt, limit, or otherwise affect the applicability of any other law, regulation, requirement, policy, or standard that provides for greater accrual or use by employees of sick leave"
+    is greater of city_usable and state_usable always.
+
+define usable_from "the first day on which sick leave can be taken" : date.
+  §11.4(d)(day) of city "An employee shall be entitled to use accrued paid sick leave beginning on the 90th day of employment"
+    is [sick_hired + 89 days] always.
+
+duty pay_sick "the employer must pay the sick leave that the employee asks for" or "the employer need not pay all the sick leave asked for"
+  must be done: sick_given >= sick_asked.
+  §246.5(c)(1) of state "An employer shall not deny an employee the right to use accrued sick days"
+    yes if sick_asked <= usable.
+  otherwise no.
+
+define sick_withheld "the hours of sick leave wrongly withheld" : count.
+  §11.8(b)(withheld) of city "the payment of any sick leave unlawfully withheld"
+    is greater of [lesser of sick_asked and usable - sick_given] and 0 always.
+
+define city_withheld "the hours withheld that the City's rules give" : count.
+  §11.8(b)(city) of city "the payment of any sick leave unlawfully withheld"
+    is greater of [lesser of sick_asked and city_usable - sick_given] and 0 always.
+
+define sick_penalty "the extra payment that the City can order for the employee" : money.
+  §11.8(b) of city "the dollar amount of paid sick leave withheld from the employee multiplied by three, or $250.00, whichever amount is greater"
+    is greater of $250 and [3 * [sick_rate * city_withheld]] if city_withheld > 0.
+  otherwise is $0.
+
+claim forty_a_year "An employer in the City may stop at 40 hours of sick leave a year, as state law allows" :
+  when sick_taken_year = 40 and employed_for >= 90 days, then usable = 0.
+claim city_is_more "The City always gives at least as much sick leave as the State" :
+  when city_worked = state_worked and not sick_waived, then city_balance >= state_balance.
+claim not_before_90 "Nobody can use sick leave in the first 89 days" :
+  when employed_for < 90 days, then usable = 0.
+claim sum_of_both "Taking the better of the two rules never gives more than 80 hours at once" :
+  then usable <= 80.
+
+question "How much paid sick leave do I have in San Francisco?" answers usable, city_balance, state_balance.
+question "From when can a new employee take paid sick leave?" answers usable_from.
+question "My employer says I used my 40 hours for the year: may it refuse more?" answers pay_sick, usable.
+question "My sick leave was not paid: what can I get?" answers sick_penalty, sick_withheld.
+
+omits "Notice to the employer, doctor's notes, and the smallest unit (one hour in the City, two hours in the State)".
+omits "Employers that give the whole amount at the start of the year or that have a general paid time off policy; they need not count hours".
+omits "The balance is exact as long as it never stood at the cap before the last leave was taken; after that it can only be lower".
+omits "The state remedies of section 248.5, the City's $50 a day for other harm, interest, retaliation (presumed within 90 days in the City), and union contracts under section 245.5".
+omits "The leave for public health emergencies in companies of 100 people or more (Article 13)".
+omits "The State counts 40 hours or five days, and 80 hours or ten days, whichever is more for the person: whoever works ten hours a day may have 50 hours a year; the State's 40 hours are a limit only if the employer sets it".
+omits "The time before January 1, 2024, when the State let an employer limit the use to 24 hours or three days a year and the balance to 48 hours or six days".
+omits "Other purposes that the State's section 246.5 takes over from Government Code section 12945.8, on leave for victims and for court".
+omits "In a lawsuit the City's law allows $50 for each hour withheld (section 11.8(c))".

@@ -1,0 +1,56 @@
+law minimum_wage "Minimum wage: federal, California and San Francisco" of "San Francisco, California, United States".
+
+source flsa206 "29 U.S.C. § 206: minimum wage" url "https://uscode.house.gov/us/usc/t29/s206/" file "examples/sources/usc-29-206.txt".
+source flsa218 "29 U.S.C. § 218: relation to other laws" url "https://uscode.house.gov/us/usc/t29/s218/" file "examples/sources/usc-29-218.txt".
+source dir "Minimum wage rates of the Department of Industrial Relations" url "https://www.dir.ca.gov/dlse/faq_minimumwage.htm" file "examples/sources/ca-minimum-wage.txt".
+source olse "Minimum wage rates of the Office of Labor Standards Enforcement" url "https://www.sf.gov/information--minimum-wage-ordinance" file "examples/sources/sf-minimum-wage-rate.txt".
+source ordinance "San Francisco Labor and Employment Code, Article 1" url "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_laboremployment/0-0-0-2" file "examples/sources/sf-minimum-wage.txt".
+
+fact work_day "the day on which the work is done" : date, ask "On what day was the work done?".
+fact in_california "the work is done in California" or "the work is not done in California" : yes or no, ask "Was the work done in California?".
+fact city_hours "the time worked in San Francisco in the week" : hours, ask "How many hours did this person work in San Francisco in that week?".
+
+dated by work_day.
+
+table federal_minimum "the federal minimum wage for one hour" : money.
+  from 2007-07-24: $5.85, §206(a)(1)(A) of flsa206 "$5.85 an hour, beginning on the 60th day after May 25, 2007".
+  from 2008-07-24: $6.55, §206(a)(1)(B) of flsa206 "$6.55 an hour, beginning 12 months after that 60th day".
+  from 2009-07-24: $7.25, §206(a)(1)(C) of flsa206 "$7.25 an hour, beginning 24 months after that 60th day".
+
+table state_minimum "the minimum wage of California for one hour" : money.
+  from 2024-01-01: $16.00, §1182.12(2024) of dir "January 1, 2024 | $16.00/hour | $16.00/hour".
+  from 2025-01-01: $16.50, §1182.12(2025) of dir "January 1, 2025 | $16.50/hour | $16.50/hour".
+  from 2026-01-01: $16.90, §1182.12(2026) of dir "January 1, 2026 | $16.90/hour | $16.90/hour".
+  from 2027-01-01, before 2028-01-01: $17.40, §1182.12(2027) of dir "January 1, 2027 | $17.40/hour | $17.40/hour".
+
+table city_minimum "the minimum wage of San Francisco for one hour" : money.
+  from 2024-07-01: $18.67, §1.4(a)(1)(E)(2024) of olse "July 1, 2024: $18.67 per hour".
+  from 2025-07-01: $19.18, §1.4(a)(1)(E)(2025) of olse "July 1, 2025: $19.18 per hour".
+  from 2026-07-01, before 2027-07-01: $19.61, §1.4(a)(1)(E)(2026) of olse "July 1, 2026: $19.61 per hour".
+
+define city_employee "the ordinance of San Francisco covers this employee" or "the ordinance of San Francisco does not cover this employee" : yes or no.
+  §1.3(a) of ordinance "In a particular week performs at least two (2) hours of work for an Employer within the geographic boundaries of the City"
+    yes if city_hours >= 2 hours.
+  otherwise no.
+
+highest minimum_wage "the lowest wage allowed for one hour" : money.
+  because §218(a) of flsa218 "No provision of this chapter or of any order thereunder shall excuse noncompliance with any Federal or State law or municipal ordinance establishing a minimum wage higher than the minimum wage established under this chapter".
+  §206(a)(1) of flsa206 "Every employer shall pay to each of his employees who in any workweek is engaged in commerce or in the production of goods for commerce"
+    is federal_minimum always.
+  §1182.12 of dir "Most employers in California are subject to both the federal and state minimum wage laws."
+    is state_minimum if in_california.
+  §1.4(a) of ordinance "Employers shall pay Employees no less than the Minimum Wage for each hour worked within the geographic boundaries of the City."
+    is city_minimum if city_employee.
+
+claim state_above_federal "The minimum wage of California is never less than the federal one" :
+  when work_day on_or_after 2024-01-01 and work_day before 2028-01-01, then state_minimum >= federal_minimum.
+claim never_below_federal "Whatever a State or a city does, nobody may be paid less than the federal minimum wage" :
+  when work_day on_or_after 2024-07-01 and work_day before 2027-07-01, then minimum_wage >= federal_minimum.
+claim city_governs "Whoever works two hours a week in San Francisco gets the minimum wage of the city" :
+  when work_day on_or_after 2024-07-01 and work_day before 2027-07-01 and city_hours >= 2 hours, then minimum_wage = city_minimum.
+
+given "San Francisco is in California": not city_hours >= 2 hours or in_california.
+
+question "What is the minimum wage?" answers minimum_wage.
+
+omits "Employees whom the ordinance leaves out for other reasons, employees who are not covered by federal law, tipped, young and disabled workers, government supported employees, fast food and health care workers, and other cities".

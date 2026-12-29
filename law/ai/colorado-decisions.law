@@ -1,0 +1,77 @@
+law co_decisions "Automated decisions about people in Colorado (SB 26-189)" of "Colorado, United States".
+uses hiring_software.
+
+-- This act replaces Colorado's AI Act of 2024 from January 1, 2027.
+
+source crs "Colorado Revised Statutes, sections 6-1-1701 to 6-1-1709 (SB 26-189)" url "https://olls.info/crs/crs2026-title-06.htm" file "sources/ai/colorado.txt".
+
+fact co_person "the decision is about somebody in Colorado, or about a chance in Colorado, and the company does business there" or "the decision has nothing to do with Colorado, or the company does no business there" : yes or no, ask "Does the company do business in Colorado, and is the decision about somebody who lives there or about a job, home, loan or service there?".
+fact other_domain "software materially influences decisions about loans, insurance, homes, schooling, health care or public benefits" or "no software influences decisions about loans, insurance, homes, schooling, health care or public benefits" : yes or no, ask "Does software influence decisions about people's loans, insurance, homes, schooling, health care or public benefits?".
+fact co_material "the software's result is more than a minor factor and affects the outcome" or "the software's result is only a minor factor, or does not affect the outcome" : yes or no, ask "Is the software's result more than a minor factor, and does it affect the outcome? (Under the State's rule 6.2 a score, rank or recommendation that somebody looks at is presumed to do so. A real review of other weighty information by a person with the time, power and knowledge for it speaks against that.)".
+fact co_explained_after "the number of days between the decision and the explanation" : count, ask "How many days after the decision did the person get an explanation of the decision and of the software's part in it? (if they got none, the days that have passed since the decision, not 0)".
+fact correction "the person can correct wrong data and ask a human to look again" or "the person cannot correct wrong data or ask a human to look again" : yes or no, ask "Can the person correct wrong data and ask for a human to reconsider the decision?".
+fact co_records "records are kept for three years" or "records are not kept for three years" : yes or no, ask "Does the company keep the records of these decisions for three years?".
+fact knowing "the violation was knowing or repeated" or "the violation was neither knowing nor repeated" : yes or no, ask "Did the company know that it broke the act, or did it break it repeatedly?".
+fact cured_after "the number of days between the Attorney General's notice and the repair" : count, ask "How many days after the Attorney General's notice was the violation repaired? (if it was not repaired, give 1000, not 0)".
+fact co_people "the number of people affected in Colorado" : count, ask "How many people in Colorado were affected?".
+
+define covered_use "the use is covered by the Colorado act" or "the use is not covered by the Colorado act" : yes or no.
+  §6-1-1701(5) of crs "means automated decision-making technology that is used to materially influence a consequential decision"
+    yes if co_person and (scores_people or judges_staff or other_domain) and co_material and on_day on_or_after 2027-01-01.
+  otherwise no.
+
+duty co_tell "the company must say before the decision that software is used in it" or "Colorado asks for no notice"
+  must be done: told_before.
+  §6-1-1704(1) of crs "the deployer shall provide a clear and conspicuous notice to a consumer that the deployer used or will use a covered ADMT"
+    yes if covered_use.
+  otherwise no.
+
+duty co_explain "the company must explain the decision within 30 days" or "Colorado asks for no explanation"
+  must be done: co_explained_after <= 30.
+  §6-1-1704(3) of crs "that results in an adverse outcome for a consumer, the deployer shall provide within thirty days after making the decision"
+    yes if covered_use and lost.
+  otherwise no.
+
+duty co_reconsider "the company must let the person correct wrong data and, as far as commercially reasonable, ask a human to look again" or "Colorado asks for no second look"
+  must be done: correction.
+  §6-1-1705(1)(a)(II) of crs "An opportunity for meaningful human review and reconsideration of the consequential decision, to the extent commercially reasonable."
+    yes if covered_use and lost.
+  otherwise no.
+
+duty co_keep "the company must keep records for three years" or "Colorado asks for no records"
+  must be done: co_records.
+  §6-1-1703 of crs "A deployer shall retain, for not less than three years after the date of a consequential decision"
+    yes if covered_use.
+  otherwise no.
+
+define co_can_repair "the company may still repair the violation within 60 days, if the Attorney General thinks that it can be repaired" or "the company has no right to repair the violation first" : yes or no.
+  §6-1-1706(3)(b) of crs "If the developer or deployer fails to cure a violation within sixty days after receipt of a notice of violation, the attorney general may bring an action"
+    yes if on_day on_or_after 2027-01-01.
+  §6-1-1706(3)(c) of crs "the attorney general is not required to provide a cure period before seeking penalties or other relief"
+    despite §6-1-1706(3)(b): no if knowing.
+  §6-1-1706(3)(f) of crs "This subsection (3) is repealed, effective January 1, 2030."
+    despite §6-1-1706(3)(b): no if on_day on_or_after 2030-01-01.
+  otherwise no.
+
+define co_penalty "the highest civil penalty in Colorado for one broken duty, if nobody affected is elderly" : money.
+  §6-1-112(1)(a) of crs "a civil penalty of not more than twenty thousand dollars for each violation"
+    is [$20,000 * co_people] if breach of co_tell or breach of co_explain or breach of co_reconsider or breach of co_keep.
+  §6-1-1706(3)(a) of crs "the attorney general shall issue a notice of violation to a developer or deployer if a cure is deemed possible"
+    despite §6-1-112(1)(a): is $0 if co_can_repair and cured_after <= 60.
+  otherwise is $0.
+
+claim repaired "Until the end of 2029 a mistake that is repaired within 60 days of the notice costs no penalty" :
+  when on_day before 2030-01-01 and not knowing and cured_after <= 60, then co_penalty = $0.
+claim last_day "The same mistake, repaired just as fast, costs up to $20,000 for each person from January 1, 2030" :
+  when on_day = 2030-01-01 and breach of co_explain and co_people = 1 and cured_after = 1, then co_penalty = $20,000.
+claim human_escape "A company escapes the act by letting a person look at every result" :
+  when real_review, then not covered_use.
+
+question "Does Colorado's AI law apply to us, and what must we do?" answers covered_use, co_tell, co_explain, co_reconsider, co_keep, co_can_repair, co_penalty.
+
+omits "What it means to influence a decision materially: the result must be more than a trifle and must affect the outcome (section 6-1-1701(13)). That is a judgement, and here a fact; rule 6.2 presumes it for a score, a rank or a recommendation, and names what speaks against it".
+omits "Duties of the developers of such software (section 6-1-1702); who pays for discrimination (section 6-1-1707)".
+omits "Exceptions: insurers under their own rules, health care providers, medical devices, creditors that send federal notices, schools under the federal student privacy act, fraud prevention, advertising, chatbots with a policy against such use".
+omits "The penalty counts one violation for each person; several broken duties add up. The Attorney General's rules 4 CCR 904-6 take effect on January 14, 2027, and the Attorney General has said that there will be no enforcement for the first three months".
+omits "What happened to the act of 2024 between June 30, 2026 and December 31, 2026: a federal court had barred its enforcement; whether that order still stands was not confirmed".
+omits "For an elderly person the penalty is up to $50,000 (section 6-1-112(1)(c))".

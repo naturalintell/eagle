@@ -1,0 +1,64 @@
+{
+ "rank": 54,
+ "provisions": [
+  [
+   "7 U.S.C. § 2013(a)(2)(B)",
+   "https://uscode.house.gov/us/usc/t7/s2013/"
+  ]
+ ],
+ "kind": "design",
+ "says": "From 2028 a State pays a share of food aid that grows with its error rate, except that the States with the most errors pay no share for the first one or two years.",
+ "fault": [
+  "claim worst_pay is false"
+ ],
+ "who": "State budgets: 15 percent of the benefits at an error rate of 10 to 13.33 percent in 2025 and 2026, nothing yet from 13.34 percent on in either year.",
+ "outside": null,
+ "cases": [
+  {
+   "facts": {
+    "rate25": "1200",
+    "rate26": "1200"
+   },
+   "answers": {
+    "share": "15 percent"
+   }
+  },
+  {
+   "facts": {
+    "rate25": "1400",
+    "rate26": "1400"
+   },
+   "answers": {
+    "share": "0 percent"
+   }
+  },
+  {
+   "facts": {
+    "rate25": "550",
+    "rate26": "700"
+   },
+   "answers": {
+    "share": "0 percent"
+   }
+  }
+ ],
+ "repair": null,
+ "sources": [
+  {
+   "file": "usc-7-2013.txt",
+   "cite": "7 USC 2013",
+   "url": "https://uscode.house.gov/us/usc/t7/s2013/",
+   "pieces": [
+    [
+     "(B) State cost share",
+     "(II) Fiscal year 2026"
+    ],
+    [
+     "If, for fiscal year 2026, the payment error rate",
+     "If, for fiscal year 2026, the payment error rate"
+    ]
+   ]
+  }
+ ],
+ "practice": "Criticized when the law was passed."
+}

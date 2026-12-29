@@ -1,0 +1,10 @@
+33 U.S.C. 1321  Oil and hazardous substance liability
+https://uscode.house.gov/us/usc/t33/s1321/
+United States Code, release point 119-162not155 (https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_uscAll@119-162not155.zip)
+Retrieved 2026-12-27
+
+[...]
+(D) Gross negligence.— In any case in which a violation of paragraph (3) was the result of gross negligence or willful misconduct of a person described in subparagraph (A), the person shall be subject to a civil penalty of not less than $100,000, and not more than $3,000 per barrel of oil or unit of reportable quantity of hazardous substance discharged.
+[...]
+(8) Determination of amount.— In determining the amount of a civil penalty under paragraphs (6) and (7), the Administrator, Secretary, or the court, as the case may be, shall consider the seriousness of the violation or violations, the economic benefit to the violator, if any, resulting from the violation, the degree of culpability involved, any other penalty for the same incident, any history of prior violations, the nature, extent, and degree of success of any efforts of the violator to minimize or mitigate the effects of the discharge, the economic impact of the penalty on the violator, and any other matters as justice may require.
+[...]

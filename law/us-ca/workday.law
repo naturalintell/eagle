@@ -1,0 +1,198 @@
+law ca_workday "One day of work in California: overtime, breaks, being sent home early or called in again" of "California, United States".
+
+-- What a day is worth: straight time, overtime, one hour of pay for a day without its meal breaks, one for a day without its rest
+-- breaks, and pay for being sent home. For a whole week see the law ca_overtime, which also has the limit of 40 hours.
+
+source labor "Labor Code, sections 510 to 558" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=512." file "sources/us-ca/labor-500.txt".
+source wo4 "Wage Order 4 of the Industrial Welfare Commission (professional, technical, clerical and similar work)" url "https://www.dir.ca.gov/IWC/IWCArticle04.pdf" file "sources/us-ca/regs/wage-order-4.txt".
+case brinker "Brinker Restaurant Corp. v. Superior Court" cited "53 Cal.4th 1004 (2012)" court "Supreme Court of California" decided 2012-04-12 url "https://static.case.law/cal-4th/53/cases/1004-01.json" file "sources/cases/ca/brinker.txt".
+case ups "United Parcel Service, Inc. v. Superior Court" cited "196 Cal.App.4th 57 (2011)" court "Court of Appeal of California, Second Appellate District" decided 2011-06-02 url "https://static.case.law/cal-app-4th/196/cases/0057-01.json" file "sources/cases/ca/ups.txt".
+case ferra "Ferra v. Loews Hollywood Hotel, LLC" cited "11 Cal.5th 858 (2021)" court "Supreme Court of California" decided 2021-07-15 url "https://www4.courts.ca.gov/opinions/archive/S259172.PDF" file "sources/cases/ca/ferra.txt".
+
+fact worked "the time worked on the day" : hours, ask "How long did you work on that day in all, a second call to work included, without unpaid meal breaks? Short paid rest breaks count as work; a shift past midnight is split where the employer's workday begins.".
+fact planned "the time that the employee was scheduled to work" : hours, ask "How many hours were you scheduled to work on that day, or do you usually work? Leave out a second call to work. (0 if you were told in time not to come and did not go)".
+fact outside_cause "the work stopped for a cause outside the employer's control" or "the work did not stop for a cause outside the employer's control" : yes or no, ask "If you were sent home early: was it because of a threat to people or property, advice of the authorities, a failure of power, water, gas or sewers, a natural disaster or another cause outside the employer's control? Few customers or little work: no.".
+fact own_wish "the employee asked to go home" or "the employee did not ask to go home" : yes or no, ask "If the day was cut short: did you yourself ask to leave, for example because you were ill? Sent home by the employer: no.".
+fact second_call "the employee had to come in a second time on the same day" or "the employee had to come in only once on the day" : yes or no, ask "Did you have to come in a second time on the same day, after you had been let go: called back to work, or to a training or a meeting? A meal break in between is no second time.".
+fact second_worked "the time worked on the second coming" : hours, ask "If you had to come in a second time on that day: how long did you work then? (It is part of the time worked on the day.)".
+fact meal_1 "the first meal break was given in time" or "the first meal break was not given in time" : yes or no, ask "Could you take 30 minutes off, free of all duty and of being on call, before the end of your fifth hour of work? Yes also if you were free to take it and chose not to; no if the break was shorter, later, interrupted by work or missing (whether one was due is for the law to say).".
+fact meal_1_waived "the employee agreed to do without the first meal break" or "the employee did not agree to do without the first meal break" : yes or no, ask "Did you and the employer agree to skip the first meal break?".
+fact meal_2 "the second meal break was given in time" or "the second meal break was not given in time" : yes or no, ask "Could you take a second 30 minutes off, free of all duty, before the end of your tenth hour of work? Yes also if you were free to take it and chose not to; no if it was shorter, later, interrupted by work or missing.".
+fact meal_2_waived "the employee agreed to do without the second meal break" or "the employee did not agree to do without the second meal break" : yes or no, ask "Did you and the employer agree to skip the second meal break?".
+fact rests "the number of paid rest breaks of ten minutes that the employer allowed" : count, ask "How many paid rest breaks of at least ten minutes could you take, free of all duty (also those that you chose not to take)? Leave out the meal breaks.".
+fact day_rate "the regular rate of pay" : money, ask "What is your regular rate of pay per hour (with bonuses that are earned by work; on a salary: the weekly salary divided by 40)?".
+fact split_shift "the shift was split by a long break without pay that the employer set for its own needs" or "the shift was not split" : yes or no, ask "Did the employer split the day with an unpaid break of more than an hour for its own needs, not at your wish and not a meal break (somebody who lives at the workplace: no)?".
+fact least_hour "the lowest wage allowed for one hour where the work is done" : money, ask "Only for a split shift: what is the minimum wage per hour on that day at the place of work (the higher of the State's and the city's)?".
+fact day_paid "the pay received for the day" : money, ask "How much were you paid for the day, before deductions, extra pay for missed breaks included, without tips and repaid expenses?".
+
+given "a day has 24 hours": worked <= 24 hours.
+given "the second part of a day is a part of it": second_worked <= worked.
+usually "you had to come in only once": not second_call.
+usually "no storm, power failure or threat stopped the work": not outside_cause.
+usually "you did not ask to go home early": not own_wish.
+usually "nobody agreed to skip the first meal break": not meal_1_waived.
+usually "nobody agreed to skip the second meal break": not meal_2_waived.
+usually "the shift was not split": not split_shift.
+
+define day_straight "the time at the ordinary rate" : hours.
+  §510(a)(day) of labor "Eight hours of labor constitutes a day’s work."
+    is lesser of worked and 8 hours always.
+
+define day_double "the time at twice the rate" : hours.
+  §510(a)(double) of labor "Any work in excess of 12 hours in one day shall be compensated at the rate of no less than twice the regular rate of pay"
+    is greater of [worked - 12 hours] and 0 hours always.
+
+define day_half "the time at one and one-half times the rate" : hours.
+  §510(a) of labor "Any work in excess of eight hours in one workday"
+    is [[worked - day_straight] - day_double] always.
+
+define meals_due "the number of meal breaks that the day requires" : count.
+  §512(a)(first) of labor "An employer shall not employ an employee for a work period of more than five hours per day without providing the employee with a meal period of not less than 30 minutes"
+    is 1 if worked > 5 hours and worked <= 10 hours.
+  §512(a)(second) of labor "An employer shall not employ an employee for a work period of more than 10 hours per day without providing the employee with a second meal period of not less than 30 minutes"
+    is 2 if worked > 10 hours.
+  §512(a)(first)(waived) of labor "except that if the total work period per day of the employee is no more than six hours, the meal period may be waived by mutual consent of both the employer and employee"
+    despite §512(a)(first): is 0 if worked > 5 hours and worked <= 6 hours and meal_1_waived.
+  §512(a)(second)(waived) of labor "except that if the total hours worked is no more than 12 hours, the second meal period may be waived by mutual consent of the employer and the employee only if the first meal period was not waived"
+    despite §512(a)(second): is 1 if worked > 10 hours and worked <= 12 hours and meal_2_waived and not meal_1_waived.
+  otherwise is 0.
+
+define rests_due "the number of rest breaks that the day requires" : count.
+  §12(A) of wo4 "However, a rest period need not be authorized for employees whose total daily work time is less than three and one-half (3½) hours."
+    is 0 if worked < 210 minutes.
+  §12(A)(1) of brinker "10 minutes for shifts lasting more than two hours up to six hours"
+    is 1 if worked >= 210 minutes and worked <= 6 hours.
+  §12(A)(2) of brinker "20 minutes for shifts lasting more than six hours up to 10 hours, and so on"
+    is 2 if worked > 6 hours and worked <= 10 hours.
+  §12(A)(3) of brinker "rounded down if the fractional part is half or less than half and up if it is more"
+    is 3 if worked > 10 hours and worked <= 14 hours.
+  §12(A)(4) of brinker "the number of hours worked divided by four, rounded down if the fractional part is half or less than half and up if it is more"
+    is 4 if worked > 14 hours and worked <= 18 hours.
+  §12(A)(5) of brinker "defines the rest time that must be permitted as the number of hours worked divided by four"
+    is 5 if worked > 18 hours and worked <= 22 hours.
+  §12(A)(6) of brinker "the number of hours worked divided by four, rounded down"
+    is 6 if worked > 22 hours.
+  otherwise silent.
+
+define meal_missed "a meal break was missing" or "no meal break was missing" : yes or no.
+  §226.7(c)(meal) of labor "If an employer fails to provide an employee a meal or rest or recovery period in accordance with a state law"
+    yes if (meals_due >= 1 and not meal_1) or (meals_due = 2 and not meal_2).
+  otherwise no.
+
+define rest_missed "a rest break was missing" or "no rest break was missing" : yes or no.
+  §226.7(c)(rest) of labor "If an employer fails to provide an employee a meal or rest or recovery period in accordance with a state law"
+    yes if rests < rests_due.
+  otherwise no.
+
+define premium_hours "the hours of extra pay for missing breaks" : count.
+  §226.7(both) of ups "allowed up to two premium payments per workday"
+    is 2 if meal_missed and rest_missed.
+  §226.7(c) of labor "the employer shall pay the employee one additional hour of pay at the employee’s regular rate of compensation for each workday that the meal or rest or recovery period is not provided"
+    is 1 if (meal_missed and not rest_missed) or (rest_missed and not meal_missed).
+  otherwise is 0.
+
+define first_worked "the time worked on the first coming" : hours.
+  §5(B)(first) of wo4 "If an employee is required to report for work a second time in any one workday"
+    is greater of [worked - second_worked] and 0 hours if second_call.
+  otherwise is worked.
+
+define first_short "the hours paid without work for being sent home early the first time" : hours.
+  §5(A) of wo4 "the employee shall be paid for half the usual or scheduled day’s work, but in no event for less than two (2) hours nor more than four (4) hours"
+    is rounded nearest greater of [lesser of 4 hours and greater of 2 hours and 1/2 of planned - first_worked] and 0 hours if first_worked < 1/2 of planned.
+  §5(C) of wo4 "The foregoing reporting time pay provisions are not applicable when"
+    despite §5(A): is 0 hours if outside_cause.
+  §5(A)(furnished) of wo4 "is not put to work or is furnished less than half said employee’s usual or scheduled day’s work"
+    despite §5(A): is 0 hours if own_wish.
+  otherwise is 0 hours.
+
+define second_short "the hours paid without work because the second call to work was shorter than two hours" : hours.
+  §5(B) of wo4 "is furnished less than two (2) hours of work on the second reporting, said employee shall be paid for two (2) hours at the employee’s regular rate of pay"
+    is [2 hours - second_worked] if second_call and second_worked < 2 hours.
+  §5(C) of wo4 "The foregoing reporting time pay provisions are not applicable when"
+    despite §5(B): is 0 hours if outside_cause.
+  §5(B)(furnished) of wo4 "is furnished less than two (2) hours of work on the second reporting"
+    despite §5(B): is 0 hours if own_wish.
+  otherwise is 0 hours.
+
+define reporting_hours "the hours of reporting time pay" : hours.
+  §5(A)(sum) of wo4 "Each workday an employee is required to report for work and does report"
+    is [first_short + second_short] always.
+
+define paid_hours "the hours to be paid for the day, worked or not" : hours.
+  §5(A)(all) of wo4 "Each workday an employee is required to report for work and does report"
+    is [worked + reporting_hours] always.
+
+define premium_pay "the extra pay for missing breaks" : money.
+  §226.7(rate) of ferra "encompasses all nondiscretionary payments, not just hourly wages"
+    is [day_rate * premium_hours] always.
+
+define meal_premium "the extra pay for missing meal breaks, one hour of pay for the day" : money.
+  §226.7(c)(day) of labor "the employer shall pay the employee one additional hour of pay at the employee’s regular rate of compensation for each workday that the meal or rest or recovery period is not provided"
+    is day_rate if meal_missed.
+  otherwise is $0.
+
+define rest_premium "the extra pay for missing rest breaks, one hour of pay for the day" : money.
+  §226.7(c)(day) of labor "the employer shall pay the employee one additional hour of pay at the employee’s regular rate of compensation for each workday that the meal or rest or recovery period is not provided"
+    is day_rate if rest_missed.
+  otherwise is $0.
+
+define work_pay "the pay for the hours of the day" : money.
+  §510(a)(rates) of labor "shall be compensated at the rate of no less than one and one-half times the regular rate of pay for an employee"
+    is rounded nearest [[day_rate * number of hours in [day_straight + reporting_hours]] + [3/2 of [day_rate * number of hours in day_half] + [[2 * day_rate] * number of hours in day_double]]] always.
+
+define first_pay "the pay for the first coming to work" : money.
+  §510(a)(first) of labor "shall be compensated at the rate of no less than one and one-half times the regular rate of pay for an employee"
+    is rounded nearest [[day_rate * number of hours in [lesser of first_worked and 8 hours + first_short]] + [3/2 of [day_rate * number of hours in [lesser of first_worked and 12 hours - lesser of first_worked and 8 hours]] + [[2 * day_rate] * number of hours in [first_worked - lesser of first_worked and 12 hours]]]] always.
+
+define second_pay "the pay for the second call to work, on top of the pay for the first" : money.
+  §5(B)(pay) of wo4 "said employee shall be paid for two (2) hours at the employee’s regular rate of pay"
+    is [work_pay - first_pay] always.
+
+define day_due "the pay due for the day" : money.
+  §226.7(c)(sum) of labor "the employer shall pay the employee one additional hour of pay at the employee’s regular rate of compensation"
+    is [work_pay + premium_pay] always.
+
+define day_short "the pay still owed for the day" : money.
+  §510(a)(short) of labor "shall be compensated at the rate of no less than one and one-half times the regular rate of pay for an employee"
+    is greater of [day_due - day_paid] and $0 always.
+
+define split_premium "the extra pay for a split shift, on top of the pay due for the day" : money.
+  §4(C) of wo4 "one (1) hour’s pay at the minimum wage shall be paid in addition to the minimum wage for that workday"
+    is greater of [rounded nearest [least_hour * number of hours in [worked + 1 hour]] - work_pay] and $0 if split_shift.
+  otherwise is $0.
+
+duty pay_the_day "the employer must pay what is due for the day"
+  must be done: day_paid >= day_due.
+  §510(a)(duty) of labor "shall be compensated at the rate of no less than one and one-half times the regular rate of pay for an employee"
+    yes always.
+
+claim eleven_hours "Eleven hours at $60 without a second meal break are worth $810" :
+  when worked = 11 hours and planned <= 11 hours and not second_call and day_rate = $60 and meal_1 and not meal_1_waived and not meal_2 and not meal_2_waived and rests >= 3, then day_due = $810.
+claim two_at_most "However many breaks are missing, the extra is never more than two hours of pay a day" :
+  then premium_pay <= [2 * day_rate].
+claim no_waiver_of_long "On a day of more than twelve hours nobody can agree away the second meal break" :
+  when worked > 12 hours and meal_2_waived, then meals_due = 2.
+claim one_minute "The minute after ten hours adds a meal break and a rest break to the day" :
+  when worked >= 10 hours and worked <= 601 minutes and not meal_2_waived and not meal_1_waived,
+  then (worked = 10 hours and meals_due = 1 and rests_due = 2) or (worked > 10 hours and meals_due = 2 and rests_due = 3).
+claim sent_home "Whoever is sent home after an hour of an eight-hour day is paid for four hours" :
+  when worked = 1 hour and planned = 8 hours and not outside_cause and not own_wish and not second_call, then paid_hours = 4 hours.
+claim called_back "Whoever is sent home after an hour of an eight-hour day and called back for eight hours the same day is paid for twelve hours, not nine" :
+  when worked = 9 hours and second_worked = 8 hours and planned = 8 hours and second_call and not outside_cause and not own_wish, then paid_hours = 12 hours.
+claim evening_meeting "Half an hour of training in the evening after eight hours of work at $30 is worth $67.50: the half hour at $45 an hour and an hour and a half without work at $30" :
+  when worked = 510 minutes and second_worked = 30 minutes and planned = 8 hours and second_call and not outside_cause and not own_wish and day_rate = $30, then second_pay = $67.50.
+
+question "I worked 11 hours yesterday: what am I owed?" answers day_due, work_pay, premium_pay, day_short.
+question "I had a split shift: do I get extra pay?" answers split_premium.
+question "I had no lunch break: what do I get?" answers meal_premium, rest_premium, meals_due, rests_due.
+question "I was sent home early, after less than half of my shift: what do I get (reporting time pay)?" answers reporting_hours, day_due.
+question "I had to come back the same day for a meeting, a training or more work (called back, second shift): what do I get for it?" answers second_pay, reporting_hours, day_due.
+
+omits "Who is exempt (the law ca_exempt); the 40 hours of the week and the seventh day (the law ca_overtime); alternative workweeks; health care, bakeries, film, drivers and guards, which have their own rules on breaks".
+omits "From January 1, 2027 the rules on meal breaks do not reach some stationary engineers under a union contract (section 512, AB 2078, Stats. 2026, Ch. 287)".
+omits "On-duty meal breaks by written agreement; whether an employer that offers a break must see to it that it is taken (Brinker: it need not, but it may not discourage breaks)".
+omits "Time records that show no break raise a presumption that none was given, and may not be rounded (Donohue v. AMN Services, 2021)".
+omits "Extra pay for breaks counts as wages: paid late, it brings waiting-time penalties and wrong wage statements (Naranjo v. Spectrum Security, 2022 and 2024); see the laws final_pay and ca_wage_statement".
+omits "The rest breaks and the pay for being sent home or called in again are those of Wage Order 4; section 5 stands in the same words in Wage Order 5 (restaurants, hotels) and Wage Order 7 (shops)".
+omits "A split shift: whoever earns enough above the minimum wage gets nothing extra, since the pay for the day already covers the minimum wage for one more hour; what counts as split is for the wage order (section 2(Q)) and the courts".
+omits "Paid standby time (Wage Order 4, section 5(D)); being called in a third time".

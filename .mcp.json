@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "eagle": {
+      "command": ".lake/build/bin/eagle",
+      "args": ["mcp"]
+    }
+  }
+}

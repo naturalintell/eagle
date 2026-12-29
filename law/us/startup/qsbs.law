@@ -1,0 +1,199 @@
+law qsbs "Qualified small business stock: tax-free gain under section 1202" of "United States".
+
+source s1202 "26 U.S.C. § 1202: gain from small business stock" url "https://uscode.house.gov/us/usc/t26/s1202/" file "sources/us/startup/usc-26-1202.txt".
+source n1202 "Notes to 26 U.S.C. § 1202: amendments and their dates" url "https://uscode.house.gov/us/usc/t26/s1202/" file "sources/us/startup/usc-26-1202-notes.txt".
+source r1202 "26 CFR § 1.1202-2: redemptions" url "https://www.ecfr.gov/current/title-26/section-1.1202-2" file "sources/us/startup/cfr-26-1.1202-2.txt".
+source rp2026 "Rev. Proc. 2026-35: amounts for 2027" url "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" file "sources/us/startup/rev-proc-2026-35.txt".
+
+-- The holder and the stock
+fact is_corporation "the seller is a corporation" or "the seller is a person, a trust or an estate" : yes or no, ask "Is the seller of the stock a corporation?".
+fact acquired "the date on which the stock was acquired" : date, ask "On which date was the stock acquired? (options: the day of the exercise; unvested founder stock: the day it was received if an 83(b) election was made, and the day it vested if not; stock from converted preferred stock: the day the preferred stock was acquired; a gift or an inheritance: the day the giver acquired it)".
+fact sold "the date of the sale" : date, ask "On which date is the stock sold?".
+fact original "the stock came from the company itself for money, property or work" or "the stock was bought from another holder" : yes or no, ask "Did the seller get the stock from the company itself, for money, other property or work (or by gift or inheritance from somebody who did)? Buying from a founder or another holder is no; giving other stock for it is no, unless qualified stock of the same company was converted.".
+fact gain "the gain from the sale" : money, ask "What is the gain from the sale: the price less what the stock cost?".
+fact cost "the original cost of the stock that is sold" : money, ask "What did the stock that is sold cost originally? (for property put into the company: its value at that time; for stock got for work or through an option: the price paid plus the amount taxed as income; money added later without new stock does not count)".
+fact used_before "the gain from this company that the rule already covered in earlier years" : money, ask "How much gain on stock of this same company did this rule already cover in earlier years? (count all of the covered gain, also when only 50 or 75 percent of it was free of tax; of a joint return, each spouse counts half)".
+fact used_same_year "the gain on older stock of this company that is left out of income in the same year" : money, ask "If the stock was acquired after July 4, 2025: how much gain on stock of this company acquired on or before that day is left out in the same tax year?".
+fact limit_was_reached "the limit was already exceeded in an earlier year" or "the limit was never exceeded in an earlier year" : yes or no, ask "Did the gain on newer stock of this company already go over the dollar limit in an earlier year?".
+fact files_separately "the seller is married and files a separate return" or "the seller is single or files a joint return" : yes or no, ask "Is the seller married and filing a separate return?".
+fact limit_published "the dollar limit that the IRS publishes for the year of the sale" : money, ask "If the sale is in 2028 or later: what dollar limit has the IRS published for that year? (it was $15,480,000 for 2027 and rises with prices; leave this out if it is not published yet)".
+fact assets_published "the limit on gross assets that the IRS publishes for the year of the issue" : money, ask "If the stock was issued in 2028 or later: what limit on gross assets has the IRS published for that year? (it was $77,390,000 for 2027; leave this out if it is not published yet)".
+given "The published amounts never fall below those of the law": limit_published >= $15,000,000 and assets_published >= $75,000,000.
+given "The stock is not older than the present rule": acquired after 2010-09-27 and sold on_or_after acquired.
+usually "the seller is a person": not is_corporation.
+usually "the seller is single or files a joint return": not files_separately.
+usually "the limit was never exceeded before": not limit_was_reached.
+usually "no more than ten percent of the assets are idle": not idle_property.
+usually "the company bought no stock back from the seller or their family": not bought_back_own.
+usually "the company bought back no stock around the issue": buyback_share = 0 percent.
+
+-- The company
+fact c_corporation "the company is a domestic C corporation and was one all the time" or "the company is not a domestic C corporation or was not one all the time" : yes or no, ask "Is the company a U.S. corporation taxed as a C corporation, and was it one during substantially all the time the stock was held? An LLC taxed as a partnership, an S corporation, a REIT, a mutual fund, a REMIC, a cooperative and a DISC are not; a time as an LLC before the stock was issued does no harm.".
+fact gross_assets "the highest gross assets of the company up to the round and right after it" : money, ask "What was the highest amount of cash plus the tax basis of other property (for property put in for stock: its value on that day) that the company, its predecessors and its group (parents and subsidiaries held by more than 50 percent) ever had at one time, up to and right after the issue of this stock, with the money raised in it? (neither the valuation nor the sum of all rounds)".
+fact field "the field of the business" : one of "software, hardware, biotech, manufacturing, retail or another field that the law does not exclude" or "health, law, engineering, architecture, accounting, actuarial science, performing arts, consulting, athletics, financial services or brokerage" or "a business whose main asset is the reputation or skill of its people" or "banking, insurance, financing, leasing, investing or the like" or "farming, oil, gas or mining" or "a hotel, a motel, a restaurant or the like", ask "What does the company itself do for its customers? A company that sells software or goods to doctors, lawyers or banks is in the first option; one that provides the medical, legal or financial service itself is not.".
+fact active_share "the share of the assets that is used in the business" : percent, ask "During nearly all the time the stock was held, what percentage of the value of the company's assets was used in running the business (counting research for a future business, and cash it needs or will spend within 2 years on research or growth; after the first 2 years that cash can make up at most half of all assets)?".
+fact idle_property "more than ten percent of the assets are idle real estate or shares in companies that are not subsidiaries" or "no more than ten percent of the assets are idle real estate or shares in companies that are not subsidiaries" : yes or no, ask "Is more than 10 percent of the assets real estate that the business does not use (rented out or held to trade), or is more than 10 percent, after debts, stock or securities of companies that are not subsidiaries? Each is measured by itself; money kept as working capital or for research and growth within 2 years does not count.".
+
+-- Buybacks
+fact bought_back_own "the company bought back more than a trifle of stock from the holder or their family within two years before or after the issue" or "the company bought back no more than a trifle from the holder or their family within two years before or after the issue" : yes or no, ask "In the two years before and the two years after the stock was issued: did the company buy stock from the seller or a related person for more than $10,000 and more than 2 percent of what they held? (not counting stock bought back because an employee or director stopped working, or after death, disability or divorce; for a contractor who stops there is no exception)".
+fact buyback_share "the share of the company that it bought back within one year before or after the issue" : percent, ask "In the year before and the year after the issue: what percentage of the value of all its stock did the company buy back, from anybody, all purchases added up and measured against the value at the start of these two years? (0 if it paid at most $10,000 or bought at most 2 percent; not counting stock bought back because an employee or director, but not a contractor, stopped working, or after death, disability or divorce)".
+
+define newer "the newer rules for stock acquired after July 4, 2025 apply" or "the older rules for stock acquired on or before July 4, 2025 apply" : yes or no.
+  §1202(a)(6)(A) of s1202 "means the date of the enactment of this paragraph"
+    yes if acquired after 2025-07-04.
+  otherwise no.
+
+define assets_limit "the most gross assets that the company could have" : money.
+  §1202(d)(1)(old) of n1202 "Subsec. (d)(1)(A), (B). Pub. L. 119-21, § 70431(c)(1), substituted"
+    is $50,000,000 if not newer.
+  §1202(d)(1)(A) of s1202 "before the issuance did not exceed $75,000,000"
+    is $75,000,000 if newer and acquired before 2027-01-01.
+  §1202(b)(4)(2027) of rp2026 "the $75,000,000 amount referred to in the introductory clause in § 1202(b)(4) is adjusted to $77,390,000"
+    is $77,390,000 if acquired on_or_after 2027-01-01 and acquired before 2028-01-01.
+  §1202(b)(4)(later) of s1202 "In the case of any taxable year beginning after 2026, the $75,000,000 amounts in paragraphs (1)(A) and (1)(B) shall each be increased by an amount equal to"
+    is assets_published if acquired on_or_after 2028-01-01.
+  otherwise silent.
+
+define small_enough "the company was small enough when it issued the stock" or "the company was too large when it issued the stock" : yes or no.
+  §1202(d)(1)(B) of s1202 "immediately after the issuance (determined by taking into account amounts received in the issuance)"
+    yes if gross_assets <= assets_limit.
+  otherwise no.
+
+define good_field "the business is of a kind that qualifies" or "the business is of a kind that is excluded" : yes or no.
+  §1202(e)(3)(A) of s1202 "any trade or business involving the performance of services in the fields of health, law, engineering, architecture, accounting, actuarial science, performing arts, consulting, athletics, financial services, brokerage services"
+    no if field is "health, law, engineering, architecture, accounting, actuarial science, performing arts, consulting, athletics, financial services or brokerage".
+  §1202(e)(3)(A)(skill) of s1202 "the principal asset of such trade or business is the reputation or skill of 1 or more of its employees"
+    no if field is "a business whose main asset is the reputation or skill of its people".
+  §1202(e)(3)(B) of s1202 "any banking, insurance, financing, leasing, investing, or similar business"
+    no if field is "banking, insurance, financing, leasing, investing or the like".
+  §1202(e)(3)(C) of s1202 "any farming business (including the business of raising or harvesting trees)"
+    no if field is "farming, oil, gas or mining".
+  §1202(e)(3)(E) of s1202 "any business of operating a hotel, motel, restaurant, or similar business"
+    no if field is "a hotel, a motel, a restaurant or the like".
+  otherwise yes.
+
+define active "the company used its assets in an active business" or "the company did not use its assets in an active business" : yes or no.
+  §1202(e)(1)(A) of s1202 "at least 80 percent (by value) of the assets of such corporation are used by such corporation in the active conduct of 1 or more qualified trades or businesses"
+    yes if good_field and active_share >= 80 percent.
+  §1202(e)(7) of s1202 "more than 10 percent of the total value of its assets consists of real property which is not used in the active conduct of a qualified trade or business"
+    despite §1202(e)(1)(A): no if idle_property.
+  otherwise no.
+
+define qualified "the stock is qualified small business stock" or "the stock is not qualified small business stock" : yes or no.
+  §1202(c)(1) of s1202 "such stock is acquired by the taxpayer at its original issue (directly or through an underwriter)"
+    yes if original and small_enough and active and c_corporation.
+  §1.1202-2(a) of r1202 "the issuing corporation purchases (directly or indirectly) more than a de minimis amount of its stock from the taxpayer or from a person related"
+    despite §1202(c)(1): no if bought_back_own.
+  §1.1202-2(b) of r1202 "exceeding 5 percent of the aggregate value of all of the issuing corporation's stock as of the beginning of such 2-year period"
+    despite §1202(c)(1): no if buyback_share > 5 percent.
+  otherwise no.
+
+define fifty "the first step of the exclusion is reached" or "the first step of the exclusion is not reached" : yes or no.
+  §1202(a)(1)(B) of s1202 "acquired after the applicable date and held for at least 3 years"
+    yes if newer and sold on_or_after [acquired + 3 years].
+  otherwise no.
+define seventy_five "the second step of the exclusion is reached" or "the second step of the exclusion is not reached" : yes or no.
+  §1202(a)(5) of s1202 "The applicable percentage under paragraph (1) shall be determined under the following table"
+    yes if newer and sold on_or_after [acquired + 4 years].
+  otherwise no.
+define full "the whole gain can be left out" or "the whole gain cannot be left out" : yes or no.
+  §1202(a)(4) of s1202 "In the case of qualified small business stock acquired after the date of the enactment of the Creating Small Business Jobs Act of 2010 and on or before the applicable date"
+    yes if not newer and sold after [acquired + 5 years].
+  §1202(a)(5)(five) of s1202 "The applicable percentage under paragraph (1) shall be determined under the following table"
+    yes if newer and sold on_or_after [acquired + 5 years].
+  otherwise no.
+
+define first_free_sale "the first day for a sale with a part of the gain free of tax" : date.
+  §1202(a)(1)(B)(day) of s1202 "acquired after the applicable date and held for at least 3 years"
+    is [acquired + 3 years] if newer.
+  §1202(a)(4)(day) of s1202 "In the case of qualified small business stock acquired after the date of the enactment of the Creating Small Business Jobs Act of 2010 and on or before the applicable date"
+    is [acquired + 5 years + 1 day] if not newer.
+  otherwise silent.
+define full_free_sale "the first day for a sale with the whole gain free of tax up to the limit" : date.
+  §1202(a)(5)(day) of s1202 "The applicable percentage under paragraph (1) shall be determined under the following table"
+    is [acquired + 5 years] if newer.
+  §1202(a)(4)(full-day) of s1202 "In the case of qualified small business stock acquired after the date of the enactment of the Creating Small Business Jobs Act of 2010 and on or before the applicable date"
+    is [acquired + 5 years + 1 day] if not newer.
+  otherwise silent.
+
+define full_limit "the full dollar limit for newer stock in the year of the sale" : money.
+  §1202(b)(4)(B) of s1202 "if such stock was acquired by the taxpayer after the applicable date, $15,000,000, reduced by the sum of"
+    is $15,000,000 if sold before 2027-01-01.
+  §1202(b)(5) of rp2026 "the $15,000,000 amount referred to in § 1202(b)(4)(B) is adjusted to $15,480,000"
+    is $15,480,000 if sold on_or_after 2027-01-01 and sold before 2028-01-01.
+  §1202(b)(5)(A) of s1202 "In the case of any taxable year beginning after 2026, the $15,000,000 amount in paragraph (4)(B) shall be increased by an amount equal to"
+    is limit_published if sold on_or_after 2028-01-01.
+  otherwise silent.
+define half_limit "half of that limit" : money.
+  §1202(b)(3)(A)(ii) of s1202 "shall be applied by substituting one-half of the dollar amount in effect under such paragraph for the taxable year for the amount so in effect"
+    is rounded down 1/2 of full_limit always.
+
+define dollar_limit "the dollar limit for this company in this year" : money.
+  §1202(b)(4)(A) of s1202 "if such stock was acquired by the taxpayer on or before the applicable date, $10,000,000, reduced by the aggregate amount of eligible gain taken into account by the taxpayer under subsection (a) for prior taxable years"
+    is greater of [$10,000,000 - used_before] and $0 if not newer and not files_separately.
+  §1202(b)(3)(A)(i) of s1202 "In the case of a separate return by a married individual for any taxable year"
+    is greater of [$5,000,000 - used_before] and $0 if not newer and files_separately.
+  §1202(b)(4)(B)(rest) of s1202 "the aggregate amount of eligible gain taken into account by the taxpayer under subsection (a) for the taxable year and attributable to dispositions of stock issued by such corporation and acquired by the taxpayer on or before the applicable date"
+    is greater of [full_limit - [used_before + used_same_year]] and $0 if newer and not files_separately and not limit_was_reached.
+  §1202(b)(3)(A)(ii)(rest) of s1202 "one-half of the dollar amount in effect under such paragraph for the taxable year"
+    is greater of [half_limit - [used_before + used_same_year]] and $0 if newer and files_separately and not limit_was_reached.
+  §1202(b)(5)(B) of s1202 "the applicable dollar limit for such subsequent taxable year shall be zero"
+    is $0 if newer and limit_was_reached.
+  otherwise silent.
+
+define eligible_limit "the most gain that the rule can cover" : money.
+  §1202(b)(1) of s1202 "10 times the aggregate adjusted bases of qualified small business stock issued by such corporation and disposed of by the taxpayer during the taxable year"
+    is greater of dollar_limit and [10 * cost] always.
+define spread_limit "the most gain that the rule can cover if the stock is sold over several years" : money.
+  §1202(b)(1)(years) of s1202 "10 times the aggregate adjusted bases of qualified small business stock issued by such corporation and disposed of by the taxpayer during the taxable year"
+    is [dollar_limit + [10 * cost]] always.
+define covered_gain "the gain that the rule covers" : money.
+  §1202(b)(1)(cap) of s1202 "which may be taken into account under subsection (a) for the taxable year shall not exceed the greater of"
+    is lesser of gain and eligible_limit if qualified and not is_corporation and (full or fifty).
+  otherwise is $0.
+
+define tax_free "the gain that is free of federal income tax" : money.
+  §1202(a)(1) of s1202 "gross income shall not include"
+    is covered_gain if qualified and not is_corporation and full.
+  §1202(a)(5)(four) of s1202 "The applicable percentage under paragraph (1) shall be determined under the following table"
+    is rounded down 75 percent of covered_gain if qualified and not is_corporation and seventy_five and not full.
+  §1202(a)(5)(three) of s1202 "The applicable percentage under paragraph (1) shall be determined under the following table"
+    is rounded down 50 percent of covered_gain if qualified and not is_corporation and fifty and not seventy_five.
+  otherwise is $0.
+define taxed "the gain that is taxed" : money.
+  §1202(a)(1)(rest) of s1202 "gross income shall not include"
+    is [gain - tax_free] always.
+
+claim july_4 "Stock acquired on July 4, 2025 and sold after four and a half years gives no tax-free gain" :
+  when acquired = 2025-07-04 and sold = 2030-01-04, then tax_free = $0.
+claim july_5 "The same stock acquired one day later gives 75 percent" :
+  when acquired = 2025-07-05 and sold = 2030-01-04 and qualified and not is_corporation and gain = $1,000,000 and cost = $0 and not limit_was_reached and used_before = $0 and used_same_year = $0 and not files_separately, then tax_free = $750,000.
+claim ten_times "An investor who put in $5,000,000 can take out a gain of $50,000,000 free of tax after five years" :
+  when qualified and not is_corporation and acquired = 2026-06-01 and sold = 2031-06-01 and cost = $5,000,000 and gain = $50,000,000, then taxed = $0.
+claim founder_cap "A founder who paid $100 and sells in 2027 for a gain of $50,000,000 pays tax on at least $34,520,000" :
+  when sold before 2028-01-01 and cost = $100 and gain = $50,000,000, then taxed >= $34,520,000.
+claim round_counts "A round of $20,000,000 on top of $60,000,000 in the bank gives no such stock to anybody" :
+  when acquired = 2026-06-01 and gross_assets = $80,000,000, then tax_free = $0.
+claim big_buyback "A tender offer for 6 percent of the company in the year after a round spoils the stock of everybody in that round" :
+  when buyback_share = 6 percent, then not qualified.
+claim old_and_new "Whoever used the old limit of $10,000,000 in earlier years has at least $5,000,000 left for newer stock" :
+  when newer and used_before = $10,000,000 and used_same_year = $0 and not files_separately and not limit_was_reached, then dollar_limit >= $5,000,000.
+claim year_by_year "Whoever holds both founder shares and shares that were paid for gains nothing by selling them in different years" :
+  when qualified and dollar_limit = $10,000,000 and cost = $1,000,000, then spread_limit <= eligible_limit.
+claim everything_taxed "The part taxed and the part free of tax are the whole gain" :
+  then [taxed + tax_free] = gain.
+
+question "Is my stock QSBS?" answers qualified, small_enough, active.
+question "How much of my gain is tax free?" answers tax_free, taxed, eligible_limit.
+question "Should I wait before I sell, and until when?" answers first_free_sale, full_free_sale, fifty, seventy_five, full.
+question "I have cheap founder shares and shares that I paid for. Does it matter in which years I sell them?" answers spread_limit, eligible_limit, dollar_limit.
+question "How large can the company be?" answers assets_limit, small_enough.
+
+omits "The limit is tested for each year and each holder: the dollar amount is used up over the years, but ten times the cost of the shares that are sold in a year is a new limit for that year. So the most is covered by selling shares of little cost in one year, up to the dollar amount, and the shares that were paid for in a later one (spread_limit; the cost of the first shares does not count in it). Sold in the same year, only the larger of the two counts".
+omits "What the taxed part is taxed at: gain on newer stock that is not left out after three or four years can be taxed at up to 28 percent, not 20 percent, and the net investment income tax may come on top".
+omits "State income tax: some States, California among them, do not follow this exclusion".
+omits "Whether a SAFE or a convertible note counts as stock from the day it is signed: the law does not say, and a note does not".
+omits "Stock acquired before September 28, 2010, with lower percentages".
+omits "Which year decides the asset limit when the fiscal year of the company does not begin in January: this file uses the calendar year of the issue".
+omits "Holding through a fund, a partnership or an S corporation; exchanges in a merger; hedging; and stock given to several persons or trusts".
+omits "Contracts and records of the company, reports to the IRS, and the detail of what makes a business active, on which most disputes turn".

@@ -1,0 +1,53 @@
+{
+ "rank": 52,
+ "provisions": [
+  [
+   "8 U.S.C. § 1182(n)(3)(A)",
+   "https://uscode.house.gov/us/usc/t8/s1182/"
+  ]
+ ],
+ "kind": "design",
+ "says": "A company with 50 employees may have 12 on H-1B visas without extra duties; if it hires one more American it becomes “H-1B-dependent”, because from 51 employees on 15 percent is enough, which is 8.",
+ "fault": [
+  "claim growth is false"
+ ],
+ "who": "Startups that grow from 50 to 51 employees with 8 to 12 of them on H-1B visas. The duties do not apply if all the visas are for workers with a master's degree or $60,000 of pay.",
+ "outside": "staff >= 50 and visas >= 8 and visas <= 12 and [100 * visas] >= [15 * staff]",
+ "cases": [
+  {
+   "facts": {
+    "staff": "50",
+    "visas": "10"
+   },
+   "answers": {
+    "dependent": "no",
+    "dependent_after": "yes"
+   }
+  },
+  {
+   "facts": {
+    "staff": "50",
+    "visas": "7"
+   },
+   "answers": {
+    "dependent": "no",
+    "dependent_after": "no"
+   }
+  }
+ ],
+ "repair": "From 51 employees on, ask for more than 12 visa holders as well.",
+ "sources": [
+  {
+   "file": "usc-8-1182.txt",
+   "cite": "8 USC 1182",
+   "url": "https://uscode.house.gov/us/usc/t8/s1182/",
+   "pieces": [
+    [
+     "(A) For purposes of this subsection, the term “H–1B-dependent employer”",
+     "(I) has at least 51 full-time"
+    ]
+   ]
+  }
+ ],
+ "practice": "Guides for employers mention it."
+}

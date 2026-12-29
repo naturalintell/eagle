@@ -1,0 +1,6 @@
+URL: https://www.ca4.uscourts.gov/Opinions/Published/111201.P.pdf
+Case: WEC Carolina Energy Solutions LLC v. Miller, 687 F.3d 199 (4th Cir. 2012), decided July 26, 2012
+Retrieved: 2026-12-27
+Note: extracts from the official text; words that were divided at the end of a line are joined.
+
+Thus, we reject an interpretation of the CFAA that imposes liability on employees who violate a use policy, choosing instead to limit such liability to individuals who access computers without authorization or who obtain or alter information beyond the bounds of their authorized access.

@@ -1,0 +1,68 @@
+{
+ "rank": 56,
+ "provisions": [
+  [
+   "26 U.S.C. § 280G(b)(2)",
+   "https://uscode.house.gov/us/usc/t26/s280G/"
+  ],
+  [
+   "26 U.S.C. § 4999(a)",
+   "https://uscode.house.gov/us/usc/t26/s4999/"
+  ]
+ ],
+ "kind": "design",
+ "says": "An executive whose payment on the sale of a company reaches three times the usual pay owes 20 percent on everything above one year's pay, so that the last dollar costs $400,000 at a yearly pay of $1 million.",
+ "fault": [
+  "claim just_below is false"
+ ],
+ "who": "Officers and highly paid employees of listed companies. Small and unlisted companies can be exempt.",
+ "outside": null,
+ "cases": [
+  {
+   "facts": {
+    "base": "$1,000,000",
+    "payment": "$3,000,000"
+   },
+   "answers": {
+    "tax": "$400,000",
+    "kept": "$2,600,000"
+   }
+  },
+  {
+   "facts": {
+    "base": "$1,000,000",
+    "payment": "$2,999,999"
+   },
+   "answers": {
+    "tax": "$0",
+    "kept": "$2,999,999"
+   }
+  }
+ ],
+ "repair": null,
+ "sources": [
+  {
+   "file": "usc-26-280G.txt",
+   "cite": "26 USC 280G",
+   "url": "https://uscode.house.gov/us/usc/t26/s280G/",
+   "pieces": [
+    [
+     "(b) Excess parachute payment",
+     "(ii) the aggregate present value of the payments"
+    ]
+   ]
+  },
+  {
+   "file": "usc-26-4999.txt",
+   "cite": "26 USC 4999",
+   "url": "https://uscode.house.gov/us/usc/t26/s4999/",
+   "pieces": [
+    [
+     "(a) Imposition of tax",
+     "There is hereby imposed on any person"
+    ]
+   ]
+  }
+ ],
+ "practice": "Contracts often cut the payment to one dollar below the line."
+}

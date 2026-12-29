@@ -1,0 +1,114 @@
+law ca_worker_status "Employee or contractor in California" of "California, United States".
+
+-- Three layers. The rule is the ABC test: an employee, unless the company shows all three parts. A few relationships are taken out
+-- of it (one business for another, some professions, people who give feedback); for them the older test of Borello decides, where a
+-- court weighs factors. The third layer is federal: the law employee_status holds the Fifth Circuit's cases on the federal test.
+
+source abc "Labor Code, sections 2775 to 2787" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=2775." file "sources/us-ca/labor-2775.txt".
+source l226_8 "Labor Code, section 226.8" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=226.8." file "sources/us-ca/labor-226.8.txt".
+case ws_dynamex "Dynamex Operations West, Inc. v. Superior Court" cited "4 Cal.5th 903 (2018)" court "Supreme Court of California" decided 2018-04-30 url "https://www4.courts.ca.gov/opinions/archive/S222732.PDF" file "sources/cases/ca/dynamex.txt".
+case bo_tieberg "Tieberg v. Unemployment Insurance Appeals Board" cited "2 Cal.3d 943 (1970)" court "Supreme Court of California" decided 1970-07-30 url "https://static.case.law/cal-3d/2/cases/0943-01.json" file "sources/cases/ca/borello/tieberg.txt".
+case bo_johnson_wcab "Johnson v. Workmen’s Compensation Appeals Board" cited "41 Cal.App.3d 318 (1974)" court "Court of Appeal of California" decided 1974-08-23 url "https://static.case.law/cal-app-3d/41/cases/0318-01.json" file "sources/cases/ca/borello/johnson_wcab.txt".
+case bo_truesdale "Truesdale v. Workers’ Compensation Appeals Board" cited "190 Cal.App.3d 608 (1987)" court "Court of Appeal of California" decided 1987-03-23 url "https://static.case.law/cal-app-3d/190/cases/0608-01.json" file "sources/cases/ca/borello/truesdale.txt".
+case bo_borello "S. G. Borello & Sons, Inc. v. Department of Industrial Relations" cited "48 Cal.3d 341 (1989)" court "Supreme Court of California" decided 1989-03-23 url "https://static.case.law/cal-3d/48/cases/0341-01.json" file "sources/cases/ca/borello/borello.txt".
+case bo_berkofsky "Johnson v. Berkofsky-Barret Productions, Inc." cited "211 Cal.App.3d 1067 (1989)" court "Court of Appeal of California" decided 1989-06-26 url "https://static.case.law/cal-app-3d/211/cases/1067-01.json" file "sources/cases/ca/borello/berkofsky.txt".
+case bo_santacruz "Santa Cruz Transportation, Inc. v. Unemployment Insurance Appeals Board" cited "235 Cal.App.3d 1363 (1991)" court "Court of Appeal of California" decided 1991-10-11 url "https://static.case.law/cal-app-3d/235/cases/1363-01.json" file "sources/cases/ca/borello/santacruz.txt".
+case bo_torres "Torres v. Reardon" cited "3 Cal.App.4th 831 (1992)" court "Court of Appeal of California" decided 1992-02-19 url "https://static.case.law/cal-app-4th/3/cases/0831-01.json" file "sources/cases/ca/borello/torres.txt".
+case bo_brown "State Compensation Insurance Fund v. Brown" cited "32 Cal.App.4th 188 (1995)" court "Court of Appeal of California" decided 1995-01-27 url "https://static.case.law/cal-app-4th/32/cases/0188-01.json" file "sources/cases/ca/borello/brown.txt".
+case bo_gonzalez "Gonzalez v. Workers’ Compensation Appeals Board" cited "46 Cal.App.4th 1584 (1996)" court "Court of Appeal of California" decided 1996-06-28 url "https://static.case.law/cal-app-4th/46/cases/1584-01.json" file "sources/cases/ca/borello/gonzalez.txt".
+case bo_southwest "Southwest Research Institute v. Unemployment Insurance Appeals Board" cited "81 Cal.App.4th 705 (2000)" court "Court of Appeal of California" decided 2000-06-01 url "https://static.case.law/cal-app-4th/81/cases/0705-01.json" file "sources/cases/ca/borello/southwest.txt".
+case bo_varisco "Varisco v. Gateway Science & Engineering, Inc." cited "166 Cal.App.4th 1099 (2008)" court "Court of Appeal of California" decided 2008-09-15 url "https://static.case.law/cal-app-4th/166/cases/1099-01.json" file "sources/cases/ca/borello/varisco.txt".
+case bo_jackson "Jackson v. AEG Live, LLC" cited "233 Cal.App.4th 1156 (2015)" court "Court of Appeal of California" decided 2015-01-30 url "https://static.case.law/cal-app-4th/233/cases/1156-01.json" file "sources/cases/ca/borello/jackson.txt".
+
+fact free_hand "the worker is free from the company's control" or "the company controls the work" : yes or no, ask "Is the worker free from the company's control and direction in how the work is done, both in the contract and in fact?".
+fact outside_business "the work is outside the usual business of the company" or "the work is part of the usual business of the company" : yes or no, ask "Is the work outside the company's usual business (a plumber for a software company: yes; a software developer for a software company: no)?".
+fact own_trade "the worker has an established business of the same kind" or "the worker has no established business of the same kind" : yes or no, ask "Does the worker already run an independent business of this kind (own clients, advertising, a license or a company)? Being allowed to start one, or a contract that calls them independent: not enough.".
+fact relation "the kind of relationship" : one of "a business for another business" or "a listed professional service" or "feedback for a data aggregator" or "none of these", ask "Is it a contract between two businesses (a sole proprietor counts); a listed professional service (creative marketing, human resources administration, travel agent, graphic design, grant writing, fine art, enrolled tax agent, payment processing agent, photography or video but not for films, writing, translating, editing, illustrating, content for publications, licensed beauty work, a master class, appraisal, forestry; not software); personal feedback on products or ideas for a data aggregator; or none of these? If two fit, take the one whose conditions are met.".
+fact b2b_all "all twelve conditions for a contract between businesses are met" or "not all twelve conditions for a contract between businesses are met" : yes or no, ask "Are all twelve conditions met: no control; services to the company itself, not to its customers (unless staff of the other business do the work under its own name and it regularly has other clients); a written contract with the price and the day of payment; a business license if the city requires one; a place of business of its own (a home counts); an established business of the same kind; free to serve others; advertised to the public; own tools; negotiates rates; sets hours and place; no contractor's license needed for the work?".
+fact six_all "all conditions for this professional service are met" or "not all conditions for this professional service are met" : yes or no, ask "Are all six conditions met: a place of business of their own (a home counts); a business license if required; sets or negotiates rates; sets hours; does such work for others or offers it; uses independent judgment? Photographers, writers, editors and content creators also need a written contract with the rate and the time of payment (for all but photographers also the rights to the work), must not replace an employee who did the same work at the same volume, must not work mainly at the company's place, and must be free to work for others. Marketing must be original and creative, human resources work intellectual and varied.".
+fact feedback_free "the person giving feedback is free in its content, uses own judgment and may refuse tasks without a penalty" or "the person giving feedback is not free in its content or is penalized for refusing" : yes or no, ask "Is the person free in what the feedback says, does it need their own judgment, and may they refuse tasks without any penalty?".
+fact only_tasks "the person works only to complete individual tasks" or "the person gives individual feedback on products or ideas" : yes or no, ask "Is the person there only to complete individual tasks (labelling, rating by a rule book), and not to give personal feedback?".
+fact bo_control "the right to control how the work is done" : one of "points to a contractor" or "neutral" or "points to an employee", ask "Who has the right to control how the work is done? (the company: points to an employee)".
+fact bo_distinct "the worker's own occupation" : one of "points to a contractor" or "neutral" or "points to an employee", ask "Is the worker in a distinct occupation or business of their own (contractor), or not (employee)?".
+fact bo_regular "the place of the work in the company's business" : one of "points to a contractor" or "neutral" or "points to an employee", ask "Is the work part of the regular business of the company (employee), or not (contractor)?".
+fact bo_tools "the ownership of tools and place" : one of "points to a contractor" or "neutral" or "points to an employee", ask "Who provides the tools and the place of work: the company (employee) or the worker (contractor)?".
+fact bo_payment "the way of payment" : one of "points to a contractor" or "neutral" or "points to an employee", ask "Is the worker paid by time (employee) or by the job (contractor)?".
+
+fact wilful_count "the number of workers whom the company knowingly treated as contractors though they were employees" : count, ask "How many workers in this position did the company treat as contractors although it knew that they were employees (0 if it did not know)?".
+fact pattern "there is a pattern or practice of such violations" or "there is no pattern or practice of such violations" : yes or no, ask "Is this a pattern or practice: done again and again or as a policy, not once or by chance?".
+
+define abc_met "the company passes the ABC test" or "the company fails the ABC test" : yes or no.
+  §2775(b)(1) of abc "a person providing labor or services for remuneration shall be considered an employee rather than an independent contractor unless the hiring entity demonstrates that all of the following"
+    yes if free_hand and outside_business and own_trade.
+  otherwise no.
+
+define old_test "the older test of Borello decides" or "the ABC test decides" : yes or no.
+  §2776(a) of abc "shall be governed by Borello, if the contracting business demonstrates that all of the following criteria are satisfied"
+    yes if relation is "a business for another business" and b2b_all.
+  §2778(a) of abc "shall be governed by Borello if the hiring entity demonstrates that all of the following factors are satisfied"
+    yes if relation is "a listed professional service" and six_all.
+  §2782(a) of abc "Section 2775 and the holding in Dynamex do not apply to the relationship between a data aggregator and a research subject"
+    yes if relation is "feedback for a data aggregator" and feedback_free.
+  §2782(b)(2) of abc "and does not engage solely for the purposes of completing individual tasks, except as the tasks relate to providing such feedback"
+    despite §2782(a): no if relation is "feedback for a data aggregator" and only_tasks.
+  otherwise no.
+
+judge borello_employee "a court would find an employee under Borello" or "a court would find a contractor under Borello" : yes or no.
+  §holding of bo_borello "We therefore hold as a matter of law that Borello has failed to demonstrate the cucumber sharefarmers are independent contractors excluded from coverage under the Act.".
+  weighs bo_control up, bo_distinct up, bo_regular up, bo_tools up, bo_payment up.
+  past bo_tieberg: "points to an employee", "points to a contractor", "points to an employee", "neutral", "points to a contractor"; gives yes.
+  past bo_johnson_wcab: "neutral", "points to an employee", "points to an employee", "points to an employee", "points to an employee"; gives yes.
+  past bo_truesdale: "points to an employee", "points to an employee", "points to an employee", "points to an employee", "points to an employee"; gives yes.
+  past bo_borello: "points to an employee", "points to an employee", "points to an employee", "points to an employee", "points to an employee"; gives yes.
+  past bo_berkofsky: "points to an employee", "neutral", "points to an employee", "points to an employee", "points to an employee"; gives yes.
+  past bo_santacruz: "points to an employee", "points to an employee", "points to an employee", "points to an employee", "neutral"; gives yes.
+  past bo_torres: "points to a contractor", "points to a contractor", "points to a contractor", "points to a contractor", "points to a contractor"; gives no.
+  past bo_brown: "points to a contractor", "points to a contractor", "neutral", "points to a contractor", "points to a contractor"; gives no.
+  past bo_gonzalez: "points to an employee", "points to an employee", "points to an employee", "points to an employee", "points to an employee"; gives yes.
+  past bo_southwest: "points to a contractor", "points to a contractor", "points to an employee", "neutral", "points to a contractor"; gives no.
+  past bo_varisco: "points to a contractor", "points to a contractor", "points to an employee", "points to a contractor", "neutral"; gives no.
+  past bo_jackson: "points to a contractor", "points to a contractor", "points to a contractor", "points to a contractor", "neutral"; gives no.
+
+define ca_employee "the worker is an employee under the Labor Code" or "the worker is an independent contractor under the Labor Code" : yes or no.
+  §2775(b)(1)(rule) of abc "a person providing labor or services for remuneration shall be considered an employee rather than an independent contractor"
+    yes if not old_test and not abc_met.
+  §2775(b)(1)(shown) of abc "The person is customarily engaged in an independently established trade, occupation, or business of the same nature as that involved in the work performed."
+    no if not old_test and abc_met.
+  §2776(borello) of abc "the determination of employee or independent contractor status of the business services provider shall be governed by Borello"
+    yes if old_test and borello_employee.
+  otherwise no.
+
+define misclass_least "the lowest civil penalty for knowingly treating these employees as contractors" : money.
+  §226.8(b)(least) of l226_8 "a civil penalty of not less than five thousand dollars ($5,000) and not more than fifteen thousand dollars ($15,000) for each violation"
+    is [$5,000 * wilful_count] if ca_employee and not pattern.
+  §226.8(c)(least) of l226_8 "a civil penalty of not less than ten thousand dollars ($10,000) and not more than twenty-five thousand dollars ($25,000) for each violation"
+    is [$10,000 * wilful_count] if ca_employee and pattern.
+  otherwise is $0.
+
+define misclass_most "the highest civil penalty for knowingly treating these employees as contractors" : money.
+  §226.8(b) of l226_8 "a civil penalty of not less than five thousand dollars ($5,000) and not more than fifteen thousand dollars ($15,000) for each violation"
+    is [$15,000 * wilful_count] if ca_employee and not pattern.
+  §226.8(c) of l226_8 "a civil penalty of not less than ten thousand dollars ($10,000) and not more than twenty-five thousand dollars ($25,000) for each violation"
+    is [$25,000 * wilful_count] if ca_employee and pattern.
+  otherwise is $0.
+
+claim no_dev_contractors "A software company can take on a freelance developer for its product under the ABC test if the developer is free and has other clients" :
+  when relation is "none of these" and free_hand and own_trade and not outside_business, then not ca_employee.
+claim one_missing "One missing condition out of twelve sends a contract between businesses back to the ABC test" :
+  when relation is "a business for another business" and not b2b_all, then not old_test.
+claim labellers "People who only label data one task at a time fall under the ABC test" :
+  when relation is "feedback for a data aggregator" and only_tasks, then not old_test.
+claim control_flips "With an occupation of their own, work in the company's regular business and pay by the job, control alone decides" :
+  when bo_distinct is "points to a contractor" and bo_regular is "points to an employee" and bo_tools is "neutral" and bo_payment is "points to a contractor" and bo_control is not "neutral",
+  then (bo_control is "points to an employee" and borello_employee) or (bo_control is "points to a contractor" and not borello_employee).
+
+question "Am I an employee or a contractor in California?" answers ca_employee, abc_met, old_test.
+question "Can our startup pay this developer as a contractor?" answers ca_employee, abc_met.
+question "What can it cost to treat employees as contractors in California?" answers misclass_most, misclass_least, ca_employee.
+question "Are our data labellers employees?" answers ca_employee, old_test.
+
+omits "The other exceptions of sections 2777 to 2784 (referral agencies, entertainment, licensed doctors, lawyers, engineers and accountants, direct sales, construction, newspapers, single events) and the drivers of app companies under Proposition 22".
+omits "How a court counts the factors of Borello is not a formula: the Supreme Court says that they cannot be applied mechanically. The bounds rest on 12 decisions in which a court of appeal decided the question itself; 8 more, which only accepted the finding of a trial court or board, are kept in the case table and not used".
+omits "Some of the grades are a reading of the report and not the words of the court; sources/cases/ca/borello.json marks them".
+omits "The penalty for wilful misclassification counts here one violation for each worker; unpaid overtime, breaks, expenses and pay stubs come on top and have laws of their own; a notice on the website for a year (section 226.8(e))".
+omits "Joint employers, and the tests for federal wage, tax and pension law".

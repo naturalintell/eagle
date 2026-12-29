@@ -1,0 +1,8 @@
+26 U.S.C. 402  Taxability of beneficiary of employees’ trust (editorial notes)
+https://uscode.house.gov/us/usc/t26/s402/
+United States Code, release point 119-162not155 (https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_uscAll@119-162not155.zip)
+Retrieved 2026-12-27
+
+[...]
+Subsec. (g)(1)(C). Pub. L. 117–328, § 603(b)(1), struck out subpar. (C). Text read as follows: “In addition to subparagraph (A), in the case of an eligible participant (as defined in section 414(v)), gross income shall not include elective deferrals in excess of the applicable dollar amount under subparagraph (B) to the extent that the amount of such elective deferrals does not exceed the applicable dollar amount under section 414(v)(2)(B)(i) for the taxable year (without regard to the treatment of the elective deferrals by an applicable employer plan under section 414(v)).”
+[...]

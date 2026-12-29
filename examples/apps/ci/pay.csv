@@ -1,0 +1,7 @@
+job,treated_as_exempt,weekly_guarantee,paid_by_day,guarantee_related,annual_pay,management,directs_two,hires,office_work,week_from
+Store manager,yes,1350,no,,70200,yes,yes,yes,yes,2026-12-21
+Assistant manager,yes,640,no,,33280,yes,yes,yes,yes,2026-12-21
+Tool pusher,yes,0,yes,no,231000,yes,yes,yes,no,2026-12-21
+Sales director,yes,2400,no,,148000,no,yes,no,yes,2026-12-21
+Cashier,no,0,yes,no,31200,no,no,no,no,2026-12-21
+Site lead,yes,1100,no,,57200,yes,yes,,yes,2026-12-21

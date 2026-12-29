@@ -1,0 +1,61 @@
+{
+ "rank": 19,
+ "provisions": [
+  [
+   "14 CFR § 135.271(h)",
+   "https://www.ecfr.gov/current/title-14/section-135.271"
+  ]
+ ],
+ "kind": "gap",
+ "says": "After an assignment at a hospital of less than 48 hours a helicopter ambulance pilot must rest 12 hours, and after one of more than 48 hours 16; for exactly 48 hours, two full days, the rule gives no answer.",
+ "fault": [
+  "gap rest"
+ ],
+ "who": "Pilots who are assigned to a hospital for days at a time, and their employers. The ten hours of rest before the next assignment hold in any case.",
+ "outside": "shift = 48 hours",
+ "cases": [
+  {
+   "facts": {
+    "shift": "48 hours"
+   },
+   "answers": {
+    "rest": "silent"
+   }
+  },
+  {
+   "facts": {
+    "shift": "47 hours"
+   },
+   "answers": {
+    "rest": "12 hours"
+   }
+  },
+  {
+   "facts": {
+    "shift": "49 hours"
+   },
+   "answers": {
+    "rest": "16 hours"
+   }
+  }
+ ],
+ "repair": "“48 hours or more” in paragraph (h)(2).",
+ "sources": [
+  {
+   "file": "cfr-14-135.271.txt",
+   "cite": "14 CFR 135.271",
+   "url": "https://www.ecfr.gov/current/title-14/section-135.271",
+   "pieces": [
+    [
+     "(e) A HEMES assignment",
+     "(e) A HEMES assignment"
+    ],
+    [
+     "(h) Each pilot must be given",
+     "(2) At least 16 consecutive hours"
+    ]
+   ]
+  }
+ ],
+ "practice": ""
+}

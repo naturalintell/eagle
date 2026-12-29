@@ -1,0 +1,2 @@
+gap  # the last day for a notice, where none is owed
+false federal_is_enough  # Whoever owes no notice under the federal act owes none in California

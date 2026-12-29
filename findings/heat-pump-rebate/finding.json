@@ -1,0 +1,59 @@
+{
+ "rank": 22,
+ "provisions": [
+  [
+   "42 U.S.C. § 18795a(c)(4), (d)(4)",
+   "https://uscode.house.gov/us/usc/t42/s18795a/"
+  ]
+ ],
+ "kind": "promise",
+ "says": "The law sets the largest heat pump rebate for households up to and including 150 percent of the area median income, but its income test admits only those below 150 percent.",
+ "fault": [
+  "claim reach is false"
+ ],
+ "who": "Households at exactly 150 percent of the median that have not qualified through another federal program; a rebate of up to $8,000 for a heat pump.",
+ "outside": "income = 150 percent",
+ "cases": [
+  {
+   "facts": {
+    "income": "150 percent"
+   },
+   "answers": {
+    "share": "50 percent",
+    "eligible": "no"
+   }
+  },
+  {
+   "facts": {
+    "income": "149 percent"
+   },
+   "answers": {
+    "share": "50 percent",
+    "eligible": "yes"
+   }
+  }
+ ],
+ "repair": "In the definition, “not greater than 150 percent”.",
+ "sources": [
+  {
+   "file": "usc-42-18795a.txt",
+   "cite": "42 USC 18795a",
+   "url": "https://uscode.house.gov/us/usc/t42/s18795a/",
+   "pieces": [
+    [
+     "(4) Limitations",
+     "(ii) 100 percent of the cost"
+    ],
+    [
+     "(1) Eligible entity",
+     "(A) a low- or moderate"
+    ],
+    [
+     "(4) Low- or moderate-income household",
+     "The term “low- or moderate-income household” means"
+    ]
+   ]
+  }
+ ],
+ "practice": ""
+}

@@ -1,0 +1,57 @@
+{
+ "rank": 31,
+ "provisions": [
+  [
+   "30 CFR § 75.1107-9(a)(5)",
+   "https://www.ecfr.gov/current/title-30/section-75.1107-9"
+  ]
+ ],
+ "kind": "gap",
+ "says": "A dry-chemical fire system on machines in a coal mine must empty itself within one minute if it holds less than 50 pounds and in less than two if it holds more; for 50 pounds, the size that the footnote takes as its example, the rule says nothing.",
+ "fault": [
+  "gap minutes_allowed"
+ ],
+ "who": "Coal miners and the makers of the systems.",
+ "outside": "pounds = 50",
+ "cases": [
+  {
+   "facts": {
+    "pounds": "50"
+   },
+   "answers": {
+    "minutes_allowed": "silent"
+   }
+  },
+  {
+   "facts": {
+    "pounds": "49"
+   },
+   "answers": {
+    "minutes_allowed": "1"
+   }
+  },
+  {
+   "facts": {
+    "pounds": "51"
+   },
+   "answers": {
+    "minutes_allowed": "2"
+   }
+  }
+ ],
+ "repair": "“50 pounds or more” for the longer time.",
+ "sources": [
+  {
+   "file": "cfr-30-75.1107-9.txt",
+   "cite": "30 CFR 75.1107-9",
+   "url": "https://www.ecfr.gov/current/title-30/section-75.1107-9",
+   "pieces": [
+    [
+     "(5) The system shall discharge",
+     "1 Many dry chemical systems"
+    ]
+   ]
+  }
+ ],
+ "practice": "The sizes are nominal, and the footnote may be read as putting a 50-pound system below 50."
+}

@@ -1,0 +1,72 @@
+{
+ "rank": 11,
+ "provisions": [
+  [
+   "26 U.S.C. § 6041(a)",
+   "https://uscode.house.gov/us/usc/t26/s6041/"
+  ],
+  [
+   "26 CFR § 1.6041-1(a)(1)(i)(A)",
+   "https://www.ecfr.gov/current/title-26/section-1.6041-1"
+  ]
+ ],
+ "kind": "stale",
+ "says": "The statute asks a business to report a contractor to the tax office from $2,000 a year on; the regulation still says $600.",
+ "fault": [
+  "conflict report §6041(a)(below) and §1.6041-1(a)(1)(i)(A)"
+ ],
+ "who": "Every business that pays a contractor between $600 and $2,000 in 2026; the forms are due in early 2027.",
+ "outside": "paid >= $600 and paid < $2,000",
+ "cases": [
+  {
+   "facts": {
+    "paid": "$1,000"
+   },
+   "answers": {
+    "report": "contradiction"
+   }
+  },
+  {
+   "facts": {
+    "paid": "$2,000"
+   },
+   "answers": {
+    "report": "yes"
+   }
+  },
+  {
+   "facts": {
+    "paid": "$599"
+   },
+   "answers": {
+    "report": "no"
+   }
+  }
+ ],
+ "repair": "In the regulation and its heading, “the dollar amount in effect under section 6041(a)” for $600.",
+ "sources": [
+  {
+   "file": "usc-26-6041.txt",
+   "cite": "26 USC 6041",
+   "url": "https://uscode.house.gov/us/usc/t26/s6041/",
+   "pieces": [
+    [
+     "All persons engaged in a trade",
+     "All persons engaged in a trade"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-26-1.6041-1.txt",
+   "cite": "26 CFR 1.6041-1",
+   "url": "https://www.ecfr.gov/current/title-26/section-1.6041-1",
+   "pieces": [
+    [
+     "(A) Salaries, wages",
+     "(A) Salaries, wages"
+    ]
+   ]
+  }
+ ],
+ "practice": "The Treasury proposed the new number in April 2026 ([91 FR 20599](https://www.federalregister.gov/documents/2026/04/17/2026-07519/increase-in-threshold-for-requiring-information-reporting-with-respect-to-certain-payees-extension)); the regulation in force is unchanged. The statute controls."
+}

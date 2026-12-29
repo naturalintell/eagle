@@ -1,0 +1,1 @@
+false volunteering  # If the applicant volunteers past pay, the company may use it to decide whether to hire

@@ -1,0 +1,13 @@
+17 CFR 240.18a-1  § 240.18a-1 Net capital requirements for security-based swap dealers for which there is not a prudential regulator.
+https://www.ecfr.gov/current/title-17/section-240.18a-1
+Electronic Code of Federal Regulations, title 17, as amended through Dec. 9, 2026 (bulk file of 17 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-17/ECFR-title17.xml)
+Retrieved 2026-12-27
+
+[...]
+(ii) Counterparty concentration charge. A concentration charge by counterparty in an amount equal to the sum of the following:
+(A) For each counterparty with a credit risk weight of 20 percent or less, 5 percent of the amount of the current exposure to the counterparty in excess of 5 percent of the tentative net capital of the security-based swap dealer;
+(B) For each counterparty with a credit risk weight of greater than 20 percent but less than 50 percent, 20 percent of the amount of the current exposure to the counterparty in excess of 5 percent of the tentative net capital of the security-based swap dealer; and
+(C) For each counterparty with a credit risk weight of greater than 50 percent, 50 percent of the amount of the current exposure to the counterparty in excess of 5 percent of the tentative net capital of the security-based swap dealer;
+[...]
+(F) Credit risk weights of counterparties. A security-based swap dealer that computes its deductions for credit risk pursuant to this paragraph (e)(2) shall apply a credit risk weight for transactions with a counterparty of either 20 percent, 50 percent, or 150 percent based on an internal credit rating the security-based swap dealer determines for the counterparty.
+[...]

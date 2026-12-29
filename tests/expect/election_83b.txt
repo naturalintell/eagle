@@ -1,0 +1,5 @@
+gap  #  the law does not say what the day after which the time of holding runs is in this situation
+false full_price  # Whoever paid the full value for unvested shares needs no election
+false month  # The last day for the election is one month after the shares
+false bad_bet  # Whoever leaves and loses the shares gets a loss for the income that was taxed on the election
+false options_too  # An election protects somebody who holds options

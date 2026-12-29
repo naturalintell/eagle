@@ -1,0 +1,86 @@
+law ca_expenses "Expenses that the employer must repay" of "California, United States".
+
+source labor "Labor Code, section 2802" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=2802." file "sources/us-ca/labor-2802.txt".
+source ccp "Code of Civil Procedure, section 685.010" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=685.010." file "sources/us-ca/ccp-685.010.txt".
+case cochran "Cochran v. Schwan’s Home Service, Inc." cited "228 Cal.App.4th 1137 (2014)" court "Court of Appeal of California, Second Appellate District" decided 2014-08-12 url "https://www4.courts.ca.gov/opinions/archive/B247160.PDF" file "sources/cases/ca/cochran.txt".
+case thai "Thai v. International Business Machines Corp." cited "93 Cal.App.5th 364 (2023)" court "Court of Appeal of California, First Appellate District" decided 2023-07-11 url "https://www4.courts.ca.gov/opinions/archive/A165390.PDF" file "sources/cases/ca/thai.txt".
+
+source irs "Internal Revenue Service, standard mileage rates" url "https://www.irs.gov/tax-professionals/standard-mileage-rates" file "sources/us/irs-mileage.txt".
+case gattuso "Gattuso v. Harte-Hanks Shoppers, Inc." cited "42 Cal.4th 554 (2007)" court "Supreme Court of California" decided 2007-11-05 url "https://static.case.law/cal-4th/42/cases/0554-01.json" file "sources/cases/ca/gattuso.txt".
+
+fact spent "the amount that the employee spent" : money, ask "How much did you spend yourself, or lose as a direct result of the work (for a phone or internet plan: the whole bill for the months in question, even if the work cost nothing extra)? Leave out what the employer paid directly, and trips in your own car that are paid by the mile: they have a question of their own.".
+fact for_work "the expense was necessary for the work" or "the expense was not necessary for the work" : yes or no, ask "Did you need it to do the job or to follow the employer's directions (not only: was it handy)? The daily way between home and a fixed workplace does not count; trips during the work do.".
+fact miles "the number of miles driven for the work in the employee's own car" : count, ask "How many miles did you drive for the work in your own car (whole miles: add up the trips first and round the sum; 0 if this is about something else)? The daily way between home and the usual workplace does not count; trips between workplaces, to customers or on errands do. Take together only trips with the same rate: 2024, 2025, January to June 2026, July to December 2026.".
+fact private_too "the thing is also used in private" or "the thing is used only for work" : yes or no, ask "Do you also use it in private, like your own phone or internet at home?".
+fact work_percent "the share used for work in percent" : count, ask "What share of the use is for work, in percent?".
+fact spent_on "the day of the expense" : date, ask "On what day did you pay it (for trips in your own car: the day of the trip)?".
+fact repaid_on "the day of the repayment" : date, ask "On what day did the employer repay it (or today's date)?".
+fact repaid "the amount that the employer repaid" : money, ask "How much did the employer repay for this expense, or for these miles ($0 if nothing)?".
+
+given "a share is at most 100 percent": work_percent <= 100.
+given "the repayment comes after the expense": spent_on on_or_before repaid_on.
+usually "no trip in the employee's own car is in question": miles = 0.
+
+define owed "the amount that the employer must repay" : money.
+  §2802(a) of labor "An employer shall indemnify his or her employee for all necessary expenditures or losses incurred by the employee in direct consequence of the discharge of his or her duties"
+    is spent if for_work and not private_too.
+  §2802(a)(phone) of cochran "Whether the employees have cell phone plans with unlimited minutes or limited minutes, the reimbursement owed is a reasonable percentage of their cell phone bills."
+    is rounded nearest 1/100 of [spent * work_percent] if for_work and private_too.
+  otherwise is $0.
+
+define mileage_rate "the pay for 1,000 miles at the rate of the Internal Revenue Service on that day" : money.
+  §2023 of irs "2023 | 65.5"
+    is $655 if spent_on on_or_after 2023-01-01 and spent_on before 2024-01-01.
+  §2024 of irs "2024 | 67"
+    is $670 if spent_on on_or_after 2024-01-01 and spent_on before 2025-01-01.
+  §2025 of irs "2025 | 70"
+    is $700 if spent_on on_or_after 2025-01-01 and spent_on before 2026-01-01.
+  §2026(first) of irs "2026 (Jan. 1 – June 30) | 72.5"
+    is $725 if spent_on on_or_after 2026-01-01 and spent_on before 2026-07-01.
+  §2026(second) of irs "2026 (July 1 – Dec. 31) | 76"
+    is $760 if spent_on on_or_after 2026-07-01 and spent_on before 2027-01-01.
+  otherwise silent.
+
+define mileage_pay "the pay for the miles at the rate of the Internal Revenue Service" : money.
+  §2802(a)(miles) of gattuso "both parties agree that section 2802 permits use of the IRS mileage rate to calculate automobile expense reimbursement under the mileage reimbursement method."
+    is rounded nearest 1/1000 of [miles * mileage_rate] if miles > 0.
+  otherwise is $0.
+
+define mileage_short "the amount by which the repayment stays below the rate for the miles" : money.
+  §2802(a)(short) of gattuso "the employer must make up the difference"
+    is greater of [mileage_pay - repaid] and $0 if miles > 0.
+  otherwise is $0.
+
+define order_excuses "a government order frees the employer from repaying" or "a government order does not free the employer from repaying" : yes or no.
+  §2802(a)(order) of thai "But that inserts into the analysis a tort-like causation inquiry that is not rooted in the statutory language."
+    no always.
+
+define interest_rate "the yearly interest in percent" : count.
+  §685.010(a)(1) of ccp "interest accrues at the rate of 10 percent per annum on the principal amount of a money judgment remaining unsatisfied"
+    is 10 always.
+
+define owed_interest "the interest on the amount, if a court or the Labor Commissioner awards it" : money.
+  §2802(b) of labor "shall carry interest at the same rate as judgments in civil actions. Interest shall accrue from the date on which the employee incurred the necessary expenditure"
+    is rounded nearest 1/36500 of [[owed * interest_rate] * number of days in [repaid_on - spent_on]] always.
+
+duty repay_expense "the employer must repay the expense" or "the employer need not repay the expense"
+  must be done: repaid >= owed.
+  §2802(a)(duty) of labor "An employer shall indemnify his or her employee for all necessary expenditures"
+    yes if owed > $0.
+  otherwise no.
+
+claim unlimited_plan "Somebody with a flat-rate phone plan is owed nothing, since the calls cost nothing extra" :
+  when for_work and private_too and spent = $80 and work_percent = 40, then owed = $0.
+claim year_late "A laptop of $2,000 repaid a year late costs $200 of interest" :
+  when spent = $2,000 and for_work and not private_too and spent_on = 2026-01-02 and repaid_on = 2027-01-02, then owed_interest = $200.
+
+question "Does my employer have to pay for my phone and my internet at home?" answers owed, repay_expense, order_excuses.
+question "What does my employer owe me for driving my own car for work?" answers mileage_pay, mileage_short, mileage_rate.
+question "They paid me back a year late: what am I owed?" answers owed, owed_interest.
+
+omits "What is necessary, and what share is reasonable, are judgements; Cochran leaves the way of counting to the court".
+omits "The rate of the Internal Revenue Service is not the law: it counts as reasonable, an employer that pays less must show that the car really cost less, and an employee who can show higher real costs gets those (Gattuso). The rate for 2027 was not published when this file was written. Tolls and parking come on top. Interest on miles: enter the amount as spent".
+omits "Lawyers' fees for enforcing the right (section 2802(c)), penalties under the Private Attorneys General Act, and uniforms and tools under the wage orders".
+omits "An agreement to give up this right is void (section 2804)".
+omits "Fixed allowances and higher wages in place of repayment: they must cover what was really spent".
+omits "The rule of a reasonable share comes from a case on phones; how it applies to other things used for work and in private is not settled (Thai left it open)".

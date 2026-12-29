@@ -1,0 +1,28 @@
+law h1b_dependent "When an employer depends on H-1B workers" of "United States".
+source act "8 U.S.C. § 1182: inadmissible aliens" url "https://uscode.house.gov/us/usc/t8/s1182/" file "findings/h1b-dependent/usc-8-1182.txt".
+
+fact staff "the number of full-time employees in the United States" : count, ask "How many full-time employees does the company have in the United States?".
+fact visas "the number of employees on H-1B visas" : count, ask "How many of them are on H-1B visas?".
+given "the visa holders are employees": visas <= staff.
+
+define dependent "the employer is H-1B-dependent" or "the employer is not H-1B-dependent" : yes or no.
+  §1182(n)(3)(A)(i) of act "has 25 or fewer full-time equivalent employees who are employed in the United States; and (II) employs more than 7 H–1B nonimmigrants"
+    yes if staff <= 25 and visas > 7.
+  §1182(n)(3)(A)(ii) of act "has at least 26 but not more than 50 full-time equivalent employees who are employed in the United States; and (II) employs more than 12 H–1B nonimmigrants"
+    yes if staff >= 26 and staff <= 50 and visas > 12.
+  §1182(n)(3)(A)(iii) of act "has at least 51 full-time equivalent employees who are employed in the United States; and (II) employs H–1B nonimmigrants in a number that is equal to at least 15 percent of the number of such full-time equivalent employees"
+    yes if staff >= 51 and [100 * visas] >= [15 * staff].
+  otherwise no.
+define dependent_after "the employer would be H-1B-dependent" or "the employer would not be H-1B-dependent" : yes or no.
+  §1182(n)(3)(A)(i)(one-more) of act "has 25 or fewer full-time equivalent employees who are employed in the United States; and (II) employs more than 7 H–1B nonimmigrants"
+    yes if [staff + 1] <= 25 and visas > 7.
+  §1182(n)(3)(A)(ii)(one-more) of act "has at least 26 but not more than 50 full-time equivalent employees who are employed in the United States; and (II) employs more than 12 H–1B nonimmigrants"
+    yes if [staff + 1] >= 26 and [staff + 1] <= 50 and visas > 12.
+  §1182(n)(3)(A)(iii)(one-more) of act "has at least 51 full-time equivalent employees who are employed in the United States; and (II) employs H–1B nonimmigrants in a number that is equal to at least 15 percent of the number of such full-time equivalent employees"
+    yes if [staff + 1] >= 51 and [100 * visas] >= [15 * [staff + 1]].
+  otherwise no.
+
+claim growth "Hiring one more worker who needs no visa never makes an employer H-1B-dependent" : when not dependent, then not dependent_after.
+
+question "Is my company H-1B-dependent?" answers dependent, dependent_after.
+omits "The rule for part-time staff, groups that count as one employer, and what follows: the promises on recruiting and layoffs in § 1182(n)(1)(E) to (G), from which workers with a master's degree or $60,000 of pay are exempt".

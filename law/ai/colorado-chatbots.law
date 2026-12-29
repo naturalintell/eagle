@@ -1,0 +1,58 @@
+law co_chatbots "Conversational artificial intelligence services in Colorado" of "Colorado, United States".
+uses chatbot.
+
+source crs "Colorado Revised Statutes, sections 6-1-1701 and 6-1-1710 (HB 26-1263)" url "https://olls.info/crs/crs2026-title-06.htm" file "sources/ai/colorado.txt".
+
+fact mainly_talk "the service is open to the public and mainly simulates human conversation" or "the service is not open to the public or does not mainly simulate human conversation" : yes or no, ask "Is the service open to the general public, and is its main purpose to talk like a human?".
+fact always_visible "a notice that it is artificial intelligence stays visible during the whole conversation" or "no notice stays visible during the whole conversation" : yes or no, ask "Does a notice that it is artificial intelligence stay visible during the whole conversation?".
+fact claims_license "the chatbot or its advertising says that its answers equal those of a doctor, lawyer, therapist or dietitian" or "nothing says that the answers equal those of a doctor, lawyer, therapist or dietitian" : yes or no, ask "Does the chatbot, or its advertising, say that its answers come from, or are as good as, those of a licensed doctor, lawyer, therapist or dietitian?".
+fact variable_rewards "the chatbot gives points or rewards at unpredictable moments" or "the chatbot gives no points or rewards at unpredictable moments" : yes or no, ask "Does the chatbot give points or similar rewards at unpredictable moments to keep the user engaged?".
+fact co_consumers "the number of users affected in Colorado" : count, ask "How many users in Colorado were affected?".
+
+define co_service "the chatbot is a conversational artificial intelligence service under Colorado law" or "the chatbot is not a conversational artificial intelligence service under Colorado law" : yes or no.
+  §6-1-1701(4.5)(a) of crs "an artificial intelligence system that is accessible to the general public and that primarily simulates human conversation and interaction"
+    yes if in_co and mainly_talk and on_day on_or_after 2027-01-01.
+  §6-1-1701(4.5)(b) of crs "Is primarily designed to provide commerce-related or transactional assistance"
+    despite §6-1-1701(4.5)(a): no if business_tool or internal_only.
+  otherwise no.
+
+duty co_say_machine "the chatbot must say at the start of each day, and every three hours or all the time, that it is artificial intelligence under Colorado law" or "Colorado does not ask for this notice"
+  must be done: says_at_start and (reminder <= 3 hours or always_visible).
+  §6-1-1710(3) of crs "an operator shall clearly and conspicuously disclose to a user that a conversational artificial intelligence service is artificial intelligence"
+    yes if co_service.
+  otherwise no.
+
+duty co_protocol "the chatbot must have a protocol for talk of suicide and self-harm under Colorado law" or "Colorado asks for no such protocol"
+  must be done: protocol.
+  §6-1-1710(4) of crs "an operator shall implement a protocol for a conversational artificial intelligence service to respond to a user prompt regarding suicidal ideation or self-harm"
+    yes if co_service.
+  otherwise no.
+
+duty co_no_license "nobody may say that the chatbot's answers equal those of a doctor, lawyer, therapist or dietitian" or "Colorado's chatbot rules do not forbid that claim here"
+  must not be done: claims_license.
+  §6-1-1710(5) of crs "states that any output data provided by the conversational artificial intelligence service is being provided by, endorsed by, or equivalent to services provided by"
+    yes if co_service.
+  otherwise no.
+
+duty co_no_rewards "the chatbot must not give a minor rewards at unpredictable moments" or "Colorado does not forbid such rewards here"
+  must not be done: variable_rewards.
+  §6-1-1710(2)(b) of crs "points or similar rewards at unpredictable intervals with the intent to encourage increased engagement"
+    yes if co_service and age is "child".
+  otherwise no.
+
+define co_chat_fine "the highest civil penalty in Colorado, if nobody affected is elderly" : money.
+  §6-1-112(1)(a) of crs "a civil penalty of not more than twenty thousand dollars for each violation"
+    is [$20,000 * co_consumers] if breach of co_say_machine or breach of co_protocol or breach of co_no_license or breach of co_no_rewards.
+  otherwise is $0.
+
+claim hundred_users "A missing notice to a hundred users can cost $2 million" :
+  when breach of co_say_machine and co_consumers = 100, then co_chat_fine = $2,000,000.
+
+question "What must our chatbot do in Colorado?" answers co_service, co_say_machine, co_protocol, co_no_license, co_no_rewards.
+
+omits "The other rules for minors: measures against sexual content, dependence and romantic play, tools for privacy and for parents; the yearly report to the Attorney General from July 1, 2027; methods to estimate age; the Attorney General's rules 4 CCR 904-6".
+omits "The penalty is counted once for each user; the act counts each violated provision separately, so the true ceiling can be higher; whether the 60 days for repair reach operators of chatbots is not clear (the text speaks of developers and deployers)".
+omits "The rest of the twelve exceptions in section 6-1-1701(4.5)(b), such as games, theme parks, health care and school tools".
+omits "For an elderly person the penalty is up to $50,000 (section 6-1-112(1)(c)); minors get a stricter notice (section 6-1-1710(2)(a))".
+omits "Another section forbids any artificial intelligence, not only chatbots, to claim that it equals psychotherapy (section 6-1-1705.2)".
+omits "Colorado asks what a tool is mainly designed for: a business tool that people also use for other things may still be left out, although this file says that it is covered".

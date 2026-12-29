@@ -1,0 +1,61 @@
+law nyc_hiring "Automated employment decision tools in New York City (Local Law 144)" of "New York City, New York, United States".
+uses hiring_software.
+
+source ll144 "Administrative Code, sections 20-870 to 20-874 (Local Law 144 of 2021)" url "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=4344524&GUID=B051915D-A9AC-451E-81F8-6596032FA3F9" file "sources/ai/nyc-local-law-144.txt".
+source rule "Rules of the City of New York, title 6, sections 5-300 to 5-304" url "https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/" file "sources/ai/nyc-dcwp-rule.txt".
+
+fact nyc_job "the job is in New York City" or "the job is not in New York City" : yes or no, ask "Is the job, or the office that it belongs to, in New York City?".
+fact nyc_resident "the person lives in New York City" or "the person does not live in New York City" : yes or no, ask "Does the applicant or employee live in New York City?".
+fact bias_audit_on "the day of the last bias audit" : date, ask "On what day was the last bias audit: a test by an independent auditor of whether the software works against a sex, race or ethnic group? (independent: did not help to make, sell or use the software, and has no job with or financial interest in the employer or the vendor)".
+fact posted "the results of the audit are on the employer's website" or "the results of the audit are not on the employer's website" : yes or no, ask "Before the use, were the date and a summary of the latest audit's results, and the day on which the employer began to use the software, on the jobs page of the employer's website, or behind a clearly named link there?".
+fact business_days "the number of business days between the notice and the use of the software" : count, ask "How many business days before the use was notice given that the software would be used, which qualifications and traits it looks at, and how to ask for another process or an accommodation (0 if not at all)? It may be given by mail or email, in the job posting, on the employer's jobs page (applicants), or in a written policy (employees). Count the day of the use but not the day of the notice; in a table: workdays(notice + 1, use).".
+fact use_days "the number of days on which the software was used" : count, ask "On how many days was the software used without an audit from the last year, or without its results on the website?".
+fact not_told "the number of people who got no proper notice" : count, ask "How many applicants, and employees up for promotion, who live in the City got no proper notice at least 10 business days before the use?".
+
+given "an audit lies in the past": bias_audit_on on_or_before on_day.
+
+define aedt "the software is an automated employment decision tool under the City's law" or "the software is not an automated employment decision tool under the City's law" : yes or no.
+  §5-300 of rule "to use a simplified output as one of a set of criteria where the simplified output is weighted more than any other criterion in the set"
+    yes if nyc_job and scores_people and (weight is "above any other single thing" or weight is "the only thing") and on_day on_or_after 2023-01-01.
+  §5-300(iii) of rule "to use a simplified output to overrule conclusions derived from other factors including human decision-making"
+    yes if nyc_job and scores_people and weight is "one thing among others that can overrule the people" and on_day on_or_after 2023-01-01.
+  otherwise no.
+
+define audit_good_until "the last day on which the tool may be used on the strength of this audit" : date.
+  §20-871(a)(1)(day) of ll144 "Such tool has been the subject of a bias audit conducted no more than one year prior to the use of such tool"
+    is [bias_audit_on + 1 year] always.
+
+duty audit_tool "the tool must have passed through a bias audit within the last year, with the results on the website" or "the City asks for no bias audit"
+  must be done: on_day on_or_before [bias_audit_on + 1 year] and posted.
+  §20-871(a)(1) of ll144 "Such tool has been the subject of a bias audit conducted no more than one year prior to the use of such tool"
+    yes if aedt.
+  §20-871(a)(2) of ll144 "has been made publicly available on the website of the employer or employment agency prior to the use of such tool"
+    yes if aedt.
+  otherwise no.
+
+duty tell_nyc "the employer must tell the person at least 10 business days before the use" or "the City asks for no notice"
+  must be done: business_days >= 10.
+  §20-871(b)(1) of ll144 "Such notice shall be made no less than ten business days before such use"
+    yes if aedt and nyc_resident.
+  otherwise no.
+
+define nyc_most "the highest penalty for these days and people" : money.
+  §20-872(a) of ll144 "not less than $500 nor more than $1,500 for each subsequent violation"
+    is greater of $0 and [[$1,500 * [use_days + not_told]] - $1,000] if breach of audit_tool and breach of tell_nyc.
+  §20-872(b) of ll144 "Each day on which an automated employment decision tool is used in violation of this section shall give rise to a separate violation"
+    is greater of $0 and [[$1,500 * use_days] - $1,000] if breach of audit_tool and not breach of tell_nyc.
+  §20-872(c) of ll144 "Failure to provide any notice to a candidate or an employee in violation of paragraphs 1, 2 or 3 of subdivision b of section 20-871 shall constitute a separate violation."
+    is greater of $0 and [[$1,500 * not_told] - $1,000] if breach of tell_nyc and not breach of audit_tool.
+  otherwise is $0.
+
+claim one_of_many "Software that ranks applicants falls under the law as soon as it is used" :
+  when nyc_job and scores_people and on_day on_or_after 2023-07-05, then aedt.
+claim thousand "A thousand applicants without notice can cost nearly $1.5 million" :
+  when breach of tell_nyc and not breach of audit_tool and not_told = 1000, then nyc_most = $1,499,000.
+
+question "May we use software to rank applicants in New York City?" answers aedt, audit_tool, tell_nyc, nyc_most, audit_good_until.
+
+omits "The first violation, and others on the same day, cost at most $500 each; this file counts $500 for one only, so the ceiling is a little too high when many violations fall on the first day".
+omits "What the notice and the audit must contain; the alternative process that a person may ask for but the employer need not offer (rule 5-304(a)); 30 days to answer a question about the data; the auditor's independence; categories below 2 percent of the data".
+omits "The text is that of 2021 as enacted; the City's code publisher does not let programs read the current code, so later changes could not be ruled out. The law took effect on January 1, 2023; the City began to enforce it on July 5, 2023".
+omits "An employer that gives the software less weight than another single thing, and does not let it overrule people, is outside the City's rule, but not outside the laws against discrimination".

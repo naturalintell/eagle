@@ -1,0 +1,23 @@
+law gambling_losses "Tax on gambling" of "United States".
+
+source s165 "26 U.S.C. § 165: losses" url "https://uscode.house.gov/us/usc/t26/s165/" file "findings/gambling-losses/usc-26-165.txt".
+source s61 "26 U.S.C. § 61: gross income defined" url "https://uscode.house.gov/us/usc/t26/s61/" file "findings/gambling-losses/usc-26-61.txt".
+
+fact won "the gains from wagering in the year" : money, ask "How much did the person win in the year, all winning bets together?".
+fact lost "the losses from wagering in the year" : money, ask "How much did the person lose in the year, all losing bets together?".
+
+define deduction "the wagering losses that may be deducted" : money.
+  §165(d)(1) of s165 "shall be equal to 90 percent of the amount of such losses during such taxable year"
+    is lesser of [rounded nearest 90 percent of lost] and won always.
+
+define taxed "the income from gambling that is taxed" : money.
+  §61(a) of s61 "gross income means all income from whatever source derived"
+    is [won - deduction] always.
+
+claim only_gains "Whoever loses as much as they win pays no tax on gambling" :
+  when lost >= won, then taxed = $0.
+
+question "On how much gambling income do I pay tax?" answers taxed, deduction.
+
+omits "That the deduction is open only to those who itemize or gamble as a business, and what counts as one transaction".
+omits "The limit on itemized deductions for people in the highest bracket, 26 U.S.C. § 68".

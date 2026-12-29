@@ -1,0 +1,3 @@
+[mcp_servers.eagle]
+command = "/bin/sh"
+args = ["-c", "exec \"$HOME/.eagle/bin/eagle-law\" mcp"]

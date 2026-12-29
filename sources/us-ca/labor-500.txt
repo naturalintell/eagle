@@ -1,0 +1,123 @@
+URL: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=510. (text from https://downloads.leginfo.legislature.ca.gov/pubinfo_2027.zip, LAW_SECTION_TBL)
+Current to: December 20, 2026 (Legislative Counsel bulk file pubinfo_2027.zip of that date; sections marked active)
+Retrieved: 2026-12-27
+
+510.
+(a) Eight hours of labor constitutes a day’s work. Any work in excess of eight hours in one workday and any work in excess of 40 hours in any one workweek and the first eight hours worked on the seventh day of work in any one workweek shall be compensated at the rate of no less than one and one-half times the regular rate of pay for an employee. Any work in excess of 12 hours in one day shall be compensated at the rate of no less than twice the regular rate of pay for an employee. In addition, any work in excess of eight hours on any seventh day of a workweek shall be compensated at the rate of no less than twice the regular rate of pay of an employee. Nothing in this section requires an employer to combine more than one rate of overtime compensation in order to calculate the amount to be paid to an employee for any hour of overtime work. The requirements of this section do not apply to the payment of overtime compensation to an employee working pursuant to any of the following:
+(1) An alternative workweek schedule adopted pursuant to Section 511.
+(2) An alternative workweek schedule adopted pursuant to a collective bargaining agreement pursuant to Section 514.
+(3) An alternative workweek schedule to which this chapter is inapplicable pursuant to Section 554.
+(b) Time spent commuting to and from the first place at which an employee’s presence is required by the employer shall not be considered to be a part of a day’s work, when the employee commutes in a vehicle that is owned, leased, or subsidized by the employer and is used for the purpose of ridesharing, as defined in Section 522 of the Vehicle Code.
+(c) This section does not affect, change, or limit an employer’s liability under the workers’ compensation law.
+(Amended by Stats. 1999, Ch. 134, Sec. 4. Effective January 1, 2000.)
+
+511.
+(a) Upon the proposal of an employer, the employees of an employer may adopt a regularly scheduled alternative workweek that authorizes work by the affected employees for no longer than 10 hours per day within a 40-hour workweek without the payment to the affected employees of an overtime rate of compensation pursuant to this section. A proposal to adopt an alternative workweek schedule shall be deemed adopted only if it receives approval in a secret ballot election by at least two-thirds of affected employees in a readily identifiable work unit. The regularly scheduled alternative workweek proposed by an employer for adoption by employees may be a single work schedule that would become the standard schedule for workers in the work unit, or a menu
+of work schedule options, from which each employee in the unit would be entitled to choose. Notwithstanding subdivision (c) of Section 500, the menu of work schedule options may include a regular schedule of eight-hour days that are compensated in accordance with subdivision (a) of Section 510. Employees who adopt a menu of work schedule options may, with employer consent, move from one schedule option to another on a weekly basis.
+(b) An affected employee working longer than eight hours but not more than 12 hours in a day pursuant to an alternative workweek schedule adopted pursuant to this section shall be paid an overtime rate of compensation of no less than one and one-half times the regular rate of pay of the employee for any work in excess of the regularly scheduled hours established by the alternative workweek agreement and for any work in excess of 40 hours per week. An overtime rate of compensation of no less than double the regular
+rate of pay of the employee shall be paid for any work in excess of 12 hours per day and for any work in excess of eight hours on those days worked beyond the regularly scheduled workdays established by the alternative workweek agreement. Nothing in this section requires an employer to combine more than one rate of overtime compensation in order to calculate the amount to be paid to an employee for any hour of overtime work.
+(c) An employer shall not reduce an employee’s regular rate of hourly pay as a result of the adoption, repeal, or nullification of an alternative workweek schedule.
+(d) An employer shall make a reasonable effort to find a work schedule not to exceed eight hours in a workday, in order to accommodate any affected employee who was eligible to vote in an election authorized by this section and who is unable to work the alternative schedule hours established as the
+result of that election. An employer shall be permitted to provide a work schedule not to exceed eight hours in a workday to accommodate any employee who was hired after the date of the election and who is unable to work the alternative schedule established as the result of that election. An employer shall explore any available reasonable alternative means of accommodating the religious belief or observance of an affected employee that conflicts with an adopted alternative workweek schedule, in the manner provided by subdivision (j) of Section 12940 of the Government Code.
+(e) The results of any election conducted pursuant to this section shall be reported by an employer to the Division of Labor Standards Enforcement within 30 days after the results are final.
+(f) Any type of alternative workweek schedule that is authorized by this code and that was in effect on January 1, 2000,
+may be repealed by the affected employees pursuant to this section. Any alternative workweek schedule that was adopted pursuant to Wage Order Number 1, 4, 5, 7, or 9 of the Industrial Welfare Commission is null and void, except for an alternative workweek providing for a regular schedule of no more than 10 hours’ work in a workday that was adopted by a two-thirds vote of affected employees in a secret ballot election pursuant to wage orders of the Industrial Welfare Commission in effect prior to 1998. This subdivision does not apply to exemptions authorized pursuant to Section 515.
+(g) Notwithstanding subdivision (f), an alternative workweek schedule in the health care industry adopted by a two-thirds vote of affected employees in a secret ballot election pursuant to Wage Order Numbers 4 and 5 in effect prior to 1998 that provided for workdays exceeding 10 hours but not exceeding 12 hours in a day without the payment of overtime compensation
+shall be valid until July 1, 2000. An employer in the health care industry shall make a reasonable effort to accommodate any employee in the health care industry who is unable to work the alternative schedule established as the result of a valid election held in accordance with provisions of Wage Order Number 4 or 5 that were in effect prior to 1998.
+(h) Notwithstanding subdivision (f), if an employee is voluntarily working an alternative workweek schedule providing for a regular work schedule of not more than 10 hours’ work in a workday as of July 1, 1999, an employee may continue to work that alternative workweek schedule without the entitlement of the payment of daily overtime compensation for the hours provided in that schedule if the employer approves a written request of the employee to work that schedule.
+(i) For purposes of this section, “work unit” includes a division, a
+department, a job classification, a shift, a separate physical location, or a recognized subdivision thereof. A work unit may consist of an individual employee as long as the criteria for an identifiable work unit in this section is met.
+(Amended by Stats. 2012, Ch. 46, Sec. 88. (SB 1038) Effective June 27, 2012.)
+
+512.
+(a) An employer shall not employ an employee for a work period of more than five hours per day without providing the employee with a meal period of not less than 30 minutes, except that if the total work period per day of the employee is no more than six hours, the meal period may be waived by mutual consent of both the employer and employee. An employer shall not employ an employee for a work period of more than 10 hours per day without providing the employee with a second meal period of not less than 30 minutes, except that if the total hours worked is no more than 12 hours, the second meal period may be waived by mutual consent of the employer and the employee only if the first meal period was not waived.
+(b) (1) Notwithstanding subdivision (a), the Industrial Welfare Commission may adopt a working condition order permitting a meal period to commence after six hours of work if the commission determines that the order is consistent with the health and welfare of the affected employees.
+(2) Notwithstanding paragraph (1), a commercial driver employed by a motor carrier transporting nutrients and byproducts from a commercial feed manufacturer subject to Section 15051 of the Food and Agricultural Code to a customer located in a remote rural location may commence a meal period after six hours of work, if the regular rate of pay of the driver is no less than one and one-half times the state minimum wage and the driver receives overtime compensation in accordance with Section 510.
+(c) Subdivision (a) does not apply to an employee in the wholesale baking industry who is subject to an Industrial Welfare Commission wage order and who is covered by a valid collective bargaining agreement that provides for a 35-hour workweek consisting of five 7-hour days, payment of one and one-half times the regular rate of pay for time worked in excess of seven hours per day, and a rest period of not less than 10 minutes every two hours.
+(d) If an employee in the motion picture industry or the broadcasting industry, as those industries are defined in Industrial Welfare Commission Wage Order Numbers 11 and 12, is covered by a valid collective bargaining agreement that provides for meal periods and includes a monetary remedy if the employee does not receive a meal period required by the agreement, then the terms, conditions,
+and remedies of the agreement pertaining to meal periods apply in lieu of the applicable provisions pertaining to meal periods of subdivision (a) of this section, Section 226.7, and Industrial Welfare Commission Wage Order Numbers 11 and 12.
+(e) Subdivisions (a) and (b) do not apply to an employee specified in subdivision (f) if both of the following conditions are satisfied:
+(1) The employee is covered by a valid collective bargaining agreement.
+(2) The valid collective bargaining agreement expressly provides for the wages, hours of work, and working conditions of employees, and expressly provides for meal periods for those employees, final and binding arbitration of disputes concerning application of its meal period
+provisions, premium wage rates for all overtime hours worked, and a regular hourly rate of pay of not less than 30 percent more than the state minimum wage rate.
+(f) Subdivision (e) applies to each of the following employees:
+(1) An employee employed in a construction occupation.
+(2) An employee employed as a commercial driver.
+(3) An employee employed in the security services industry as a security officer who is registered pursuant to Chapter 11.5 (commencing with Section 7580) of Division 3 of the Business and Professions Code, and who is employed by a private patrol operator registered pursuant to that chapter.
+(4) An employee employed by an electrical corporation, a gas corporation, a water corporation, or a local publicly owned electric utility.
+(5) An employee who performs building maintenance work as a stationary engineer.
+(g) The following definitions apply for the purposes of this section:
+(1) “Commercial driver” means an employee who operates a vehicle described in Section 260 or 462 of, or subdivision (b) of Section 15210 of, the Vehicle Code.
+(2) “Construction occupation” means all job classifications associated with construction by Article 2 (commencing with Section 7025) of Chapter 9 of Division 3 of the Business and Professions
+Code, including work involving alteration, demolition, building, excavation, renovation, remodeling, maintenance, improvement, and repair, and any other similar or related occupation or trade.
+(3) “Electrical corporation” has the same meaning as provided in Section 218 of the Public Utilities Code.
+(4) “Gas corporation” has the same meaning as provided in Section 222 of the Public Utilities Code.
+(5) “Local publicly owned electric utility” has the same meaning as provided in Section 224.3 of the Public Utilities Code.
+(6) “Stationary engineer” means a skilled tradesperson located in a fixed facility who operates, maintains, monitors, and repairs stationary mechanical equipment and building systems, including those involving boilers, chillers, heating, ventilation, and air conditioning systems, pumps, compressors, power generation equipment, and other critical plant machinery and whose occupation has a state-registered apprenticeship program that was established on or before December 31, 1964, and includes the name “Stationary Engineer” in the program’s occupation.
+(7) “Water corporation” has the same meaning as provided in Section 241 of the Public Utilities Code.
+(Amended by Stats. 2026, Ch. 287, Sec. 1. (AB 2078) Effective January 1, 2027.)
+
+515.
+(a) The Industrial Welfare Commission may establish exemptions from the requirement that an overtime rate of compensation be paid pursuant to Sections 510 and 511 for executive, administrative, and professional employees, if the employee is primarily engaged in the duties that meet the test of the exemption, customarily and regularly exercises discretion and independent judgment in performing those duties, and earns a monthly salary equivalent to no less than two times the state minimum wage for full-time employment. The commission shall conduct a review of the duties that meet the test of the exemption. The commission may, based upon this review, convene a public hearing to adopt or modify regulations at that hearing pertaining to duties that meet the test of the exemption without convening
+wage boards. Any hearing conducted pursuant to this subdivision shall be concluded not later than July 1, 2000.
+(b) Except as otherwise provided in this section and in subdivision (g) of Section 511, nothing in this section requires the commission to alter an exemption from provisions regulating hours of work that was contained in a valid wage order in effect in 1997. Except as otherwise provided in this division, the commission may review, retain, or eliminate an exemption from provisions regulating hours of work that was contained in a valid wage order in effect in 1997.
+(c) For the purposes of subdivision (a), “full-time employment” means employment in which an employee is employed for 40 hours
+per week.
+(d) (1) For the purpose of computing the overtime rate of compensation required to be paid to a nonexempt full-time salaried employee, the employee’s regular hourly rate shall be 1/40th of the employee’s weekly salary.
+(2) Payment of a fixed salary to a nonexempt employee shall be deemed to provide compensation only for the employee’s regular, nonovertime hours, notwithstanding any private agreement to the contrary.
+(e) For the purposes of this section, “primarily” means more than one-half of the employee’s worktime.
+(f) (1) In addition to the requirements of subdivision (a), a registered
+nurse employed to engage in the practice of nursing shall not be exempted from coverage under the orders of the Industrial Welfare Commission, unless he or she individually meets the criteria for exemptions established for executive or administrative employees.
+(2) This subdivision does not apply to any of the following:
+(A) A certified nurse midwife who is primarily engaged in performing duties for which certification is required pursuant to Article 2.5 (commencing with Section 2746) of Chapter 6 of Division 2 of the Business and Professions Code.
+(B) A certified nurse anesthetist who is primarily engaged in performing duties for which certification is required pursuant to Article 7 (commencing with Section 2825) of Chapter 6 of Division 2 of the Business and Professions Code.
+(C) A certified nurse practitioner who is primarily engaged in performing duties for which certification is required pursuant to Article 8 (commencing with Section 2834) of Chapter 6 of Division 2 of the Business and Professions Code.
+(D) Nothing in this paragraph shall exempt the occupations set forth in subparagraphs (A), (B), and (C) from meeting the requirements of subdivision (a).
+(Amended by Stats. 2012, Ch. 820, Sec. 2. (AB 2103) Effective January 1, 2013.)
+
+515.5.
+(a) Except as provided in subdivision (b), an employee in the computer software field shall be exempt from the requirement that an overtime rate of compensation be paid pursuant to Section 510 if all of the following apply:
+(1) The employee is primarily engaged in work that is intellectual or creative and that requires the exercise of discretion and independent judgment.
+(2) The employee is primarily engaged in duties that consist of one or more of the following:
+(A) The application of systems analysis techniques and procedures, including consulting with
+users, to determine hardware, software, or system functional specifications.
+(B) The design, development, documentation, analysis, creation, testing, or modification of computer systems or programs, including prototypes, based on and related to user or system design specifications.
+(C) The documentation, testing, creation, or modification of computer programs related to the design of software or hardware for computer operating systems.
+(3) The employee is highly skilled and is proficient in the theoretical and practical application of highly specialized information to computer systems analysis, programming, or software engineering. A job title shall not be determinative of the applicability of this exemption.
+(4) The employee’s hourly rate of pay is not
+less than thirty-six dollars ($36.00) or, if the employee is paid on a salaried basis, the employee earns an annual salary of not less than seventy-five thousand dollars ($75,000) for full-time employment, which is paid at least once a month and in a monthly amount of not less than six thousand two hundred fifty dollars ($6,250). The department shall adjust both the hourly pay rate and the salary level described in this paragraph on October 1 of each year to be effective on January 1 of the following year by an amount equal to the percentage increase in the California Consumer Price Index for Urban Wage Earners and Clerical Workers.
+(b) The exemption provided in subdivision (a) does not apply to an employee if any of the following apply:
+(1) The employee is a trainee or employee in an entry-level position who is learning to become proficient in the theoretical and practical
+application of highly specialized information to computer systems analysis, programming, and software engineering.
+(2) The employee is in a computer-related occupation but has not attained the level of skill and expertise necessary to work independently and without close supervision.
+(3) The employee is engaged in the operation of computers or in the manufacture, repair, or maintenance of computer hardware and related equipment.
+(4) The employee is an engineer, drafter, machinist, or other professional whose work is highly dependent upon or facilitated by the use of computers and computer software programs and who is skilled in computer-aided design software, including CAD/CAM, but who is not engaged in computer systems analysis, programming, or any other similarly skilled computer-related occupation.
+(5) The employee is a writer engaged in writing material, including box labels, product descriptions, documentation, promotional material, setup and installation instructions, and other similar written information, either for print or for onscreen media or who writes or provides content material intended to be read by customers, subscribers, or visitors to computer-related media such as the World Wide Web or CD-ROMs.
+(6) The employee is engaged in any of the activities set forth in subdivision (a) for the purpose of creating imagery for effects used in the motion picture, television, or theatrical industry.
+(Amended by Stats. 2012, Ch. 46, Sec. 89. (SB 1038) Effective June 27, 2012.)
+
+226.7.
+(a) As used in this section, “recovery period” means a cooldown period afforded an employee to prevent heat illness.
+(b) An employer shall not require an employee to work during a meal or rest or recovery period mandated pursuant to an applicable statute, or applicable regulation, standard, or order of the Industrial Welfare Commission, the Occupational Safety and Health Standards Board, or the Division of Occupational Safety and Health.
+(c) If an employer fails to provide an employee a meal or rest or recovery period in accordance with a state law, including, but not limited to, an applicable statute or
+applicable regulation, standard, or order of the Industrial Welfare Commission, the Occupational Safety and Health Standards Board, or the Division of Occupational Safety and Health, the employer shall pay the employee one additional hour of pay at the employee’s regular rate of compensation for each workday that the meal or rest or recovery period is not provided.
+(d) A rest or recovery period mandated pursuant to a state law, including, but not limited to, an applicable statute, or applicable regulation, standard, or order of the Industrial Welfare Commission, the Occupational Safety and Health Standards Board, or the Division of Occupational Safety and Health, shall be counted as hours worked, for which there shall be no deduction from wages. This subdivision is declaratory of existing law.
+(e) This section shall not apply to an employee who is exempt from meal or rest or recovery period requirements pursuant to other state laws, including, but not limited to, a statute or regulation, standard, or order of the Industrial Welfare Commission.
+(f) This section shall be operative on January 1, 2027.
+(Repealed (in Sec. 2) and added by Stats. 2020, Ch. 343, Sec. 3. (AB 1512) Effective September 30, 2020. Section operative January 1, 2027, by its own provisions.)
+
+558.
+(a) Any employer or other person acting on behalf of an employer who violates, or causes to be violated, a section of this chapter or any provision regulating hours and days of work in any order of the Industrial Welfare Commission shall be subject to a civil penalty as follows:
+(1) For any initial violation, fifty dollars ($50) for each underpaid employee for each pay period for which the employee was underpaid in addition to an amount sufficient to recover underpaid wages.
+(2) For each subsequent violation, one hundred dollars ($100) for each underpaid employee for each pay period for which
+the employee was underpaid in addition to an amount sufficient to
+recover underpaid wages.
+(3) Wages recovered pursuant to this section shall be paid to the affected employee.
+(b) If upon inspection or investigation the Labor Commissioner determines that a person had paid or caused to be paid a wage for overtime work in violation of any provision of this chapter, any provision regulating hours and days of work in any order of the Industrial Welfare Commission, or any applicable local overtime law, the Labor Commissioner may issue a citation. The procedures for issuing, contesting, and enforcing judgments for citations or civil penalties issued by the Labor Commissioner for a violation of this chapter shall be the same as those set out in Section 1197.1.
+(c) In a
+jurisdiction where a local entity has the legal authority to issue a citation against an employer for a violation of any applicable local overtime law, the Labor Commissioner, pursuant to a request from the local entity, may issue a citation against an employer for a violation of any applicable local overtime law if the local entity has not cited the employer for the same violation. If the Labor Commissioner issues a citation, the local entity shall not cite the employer for the same violation.
+(d) The civil penalties provided for in this section are in addition to any other civil or criminal penalty provided by law.
+(e) This
+section
+does not change the applicability of local overtime wage laws to any entity.
+(Amended by Stats. 2015, Ch. 783, Sec. 1. (AB 970) Effective January 1, 2016.)

@@ -1,0 +1,76 @@
+law il_frontier "The Artificial Intelligence Safety Measures Act of Illinois" of "Illinois, United States".
+uses frontier_model.
+
+source act "Artificial Intelligence Safety Measures Act (Public Act 104-0538)" url "https://www.ilga.gov/documents/legislation/PublicActs/104/104-0538.htm" file "sources/ai/illinois-ai-safety-measures-act.txt".
+
+fact in_illinois "a frontier model of the company is developed, offered or in use in Illinois" or "no frontier model of the company is developed, offered or in use in Illinois" : yes or no, ask "Is any of your frontier models developed, deployed or operated, in whole or in part, in Illinois?".
+fact large_since "the day on which the company first became a large developer" : date, ask "On what day did the company first become a large frontier developer (more than 10^26 operations and more than $500 million of group revenue the year before)?".
+fact il_framework "a framework that meets the Illinois act is on the company's website and is followed" or "no framework that meets the Illinois act is on the company's website, or it is not followed" : yes or no, ask "Has the company published a frontier AI framework, and does it follow it? It must say in detail how the company uses recognized standards, sets thresholds for catastrophic risk, limits such risk, reviews this before a release or wide internal use, uses outside assessors, updates the framework, secures unreleased model weights, handles safety incidents, enforces all this inside the company, and manages the risks of its own internal use.".
+fact il_report "a transparency report for Illinois is published no later than the release" or "no transparency report for Illinois is published by the time of the release" : yes or no, ask "Is a transparency report published before or with the release: website, a way to contact the company, release date, languages, kinds of output, intended uses, and limits on use? (a large developer adds summaries of its assessments of catastrophic risk, their results, the part of outside evaluators, and other steps under its framework; a system card or model card may contain all this)".
+fact il_audit "an independent auditor is retained for this year's audit" or "no independent auditor is retained for this year's audit" : yes or no, ask "Has the company retained an independent third party for this year's audit of its compliance? (competent, with no financial interest in the company or the other way round, and with pay that does not depend on the result)".
+fact il_statement "a current disclosure statement is filed with Illinois and the fee is paid" or "no current disclosure statement is filed with Illinois, or the fee is not paid" : yes or no, ask "Is a disclosure statement on file with the Illinois emergency management agency, renewed within one year and after any change of the model's owner or of important facts in it, and the fee paid?".
+
+define il_on "the Illinois act is in force" or "the Illinois act is not in force yet" : yes or no.
+  §99 of act "This Act takes effect January 1, 2027."
+    yes if on_day on_or_after 2027-01-01.
+  otherwise no.
+
+duty il_publish_framework "the company must publish and follow a framework for the risks of its frontier models under Illinois law" or "Illinois asks for no framework yet"
+  must be done: il_framework.
+  §10(a) of act "Beginning January 1, 2028, a large frontier developer shall write, implement, comply with, and clearly and conspicuously publish on its website a frontier AI framework"
+    yes if on_day on_or_after 2028-01-01 and large_developer.
+  otherwise no.
+
+duty il_publish_report "the company must publish a transparency report with the release under Illinois law" or "Illinois asks for no transparency report"
+  must be done: il_report.
+  §10(c)(1) of act "a frontier developer shall clearly and conspicuously publish on its website a transparency report"
+    yes if il_on and frontier_developer and deploying.
+  otherwise no.
+
+define il_audit_from "the first day of the duty to be audited" : date.
+  §10(d) of act "Beginning on January 1, 2028 or 90 days after a developer first qualifies as a large frontier developer, whichever is later"
+    is greater of 2028-01-01 and [large_since + 90 days] always.
+
+duty il_get_audit "the company must retain an independent auditor every year" or "the company needs no independent audit now"
+  must be done: il_audit.
+  §10(d)(duty) of act "a large frontier developer shall annually retain a third party to perform an independent audit of compliance with the requirements of this Section"
+    yes if large_developer and on_day on_or_after il_audit_from.
+  otherwise no.
+
+define il_report_time "the time for the first report of the incident in Illinois" : hours.
+  §15(c) of act "within 72 hours of the frontier developer learning facts sufficient to establish a reasonable belief that a critical safety incident has occurred"
+    is 72 hours always.
+  §15(c)(imminent) of act "the frontier developer shall disclose that incident within 24 hours to an authority"
+    despite §15(c): is 24 hours if imminent.
+
+duty il_report_incident "the company must report the incident in time under Illinois law" or "Illinois asks for no report"
+  must be done: report_after <= il_report_time.
+  §15(c)(duty) of act "A frontier developer shall report any critical safety incident pertaining to one or more of its frontier models to the Agency and the Attorney General"
+    yes if il_on and frontier_developer and incident.
+  otherwise no.
+
+duty il_file "the company must have a disclosure statement on file in Illinois" or "Illinois asks for no disclosure statement"
+  must be done: il_statement.
+  §18(a) of act "beginning January 1, 2027, no large frontier developer may develop, deploy, or operate a frontier model, in whole or in part in this State, without having a current disclosure statement"
+    yes if il_on and large_developer and in_illinois.
+  otherwise no.
+
+define il_frontier_fine "the highest civil penalty for one violation in Illinois" : money.
+  §25(a) of act "does not exceed $1,000,000 for the first violation"
+    is $1,000,000 if il_on and large_developer and earlier_violations = 0.
+  §25(a)(later) of act "the civil penalty may not exceed $3,000,000 per violation"
+    is $3,000,000 if il_on and large_developer and earlier_violations > 0.
+  otherwise is $0.
+
+claim il_audit_wait "Whoever becomes a large developer on December 1, 2027 needs an auditor only from February 29, 2028" :
+  when large_since = 2027-12-01, then il_audit_from = 2028-02-29.
+claim il_first "In 2027 Illinois wants the disclosure statement, but not the framework" :
+  when on_day = 2027-06-01 and large_developer and in_illinois, then il_file and not il_publish_framework and not il_get_audit.
+
+question "Does the Illinois AI safety act apply to us?" answers il_on, il_publish_framework, il_publish_report, il_get_audit, il_file, il_frontier_fine.
+question "From when do we need an independent audit of our frontier model?" answers il_audit_from, il_get_audit.
+
+omits "What the framework, the reports and the audit must contain; summaries in a machine-readable format; publication of the audit within 30 days; summaries of internal risk every three months; whistleblowers (section 20); $1,000 for each day without a disclosure statement".
+omits "Apart from the disclosure statement the act does not say what tie to Illinois a developer must have; this file reads it as applying to every frontier developer".
+omits "Another way to comply through a federal rule that the agency designates (section 17)".
+omits "In imminent danger two reports are due: to an authority within 24 hours, and to the agency and the Attorney General within 72; the ban on false statements; the yearly review and the 30 days to publish a change of the framework".

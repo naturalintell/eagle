@@ -1,0 +1,99 @@
+law de_consent "Decisions without a meeting in a Delaware corporation" of "Delaware".
+
+source s228 "8 Del. C. § 228: consent of stockholders" url "https://delcode.delaware.gov/title8/c001/sc07/#228" file "sources/us-de/del-8-228.txt".
+source s211 "8 Del. C. § 211: meetings of stockholders" url "https://delcode.delaware.gov/title8/c001/sc07/#211" file "sources/us-de/del-8-211.txt".
+source s141 "8 Del. C. § 141: board of directors" url "https://delcode.delaware.gov/title8/c001/sc04/#141" file "sources/us-de/del-8-141.txt".
+
+-- Stockholders
+fact forbidden "the certificate of incorporation forbids consents of the stockholders" or "the certificate of incorporation does not forbid consents of the stockholders" : yes or no, ask "Does the certificate of incorporation forbid the stockholders to act by written consent (common in listed companies)?".
+fact electing "the stockholders elect directors in place of the yearly meeting" or "the stockholders decide something else" : yes or no, ask "Is it the yearly election of directors? (filling a single empty seat between yearly meetings is not)".
+fact seats_empty "all seats that a yearly meeting could fill are empty and are filled by the consent" or "some seat that a yearly meeting could fill is still held" : yes or no, ask "Are all the seats that could be filled at an annual meeting vacant, and does the consent fill all of them?".
+fact votes_all "the number of votes of all shares that may vote" : count, ask "How many votes do all outstanding shares have that may vote on this?".
+fact votes_needed "the number of votes that a meeting would need if everybody came" : count, ask "How many votes would the decision need at a meeting at which every share is present and votes? (for most matters one more than half of all votes, not of those who answered)".
+fact votes_signed "the number of votes of those who signed" : count, ask "How many votes do the holders of record have who signed the consent? (Whoever took it back before enough consents had reached the company does not count.)".
+fact first_delivered "the date on which the first consent reached the company" : date, ask "On which date did the first signed consent reach the company: its registered office in Delaware, its main office, the officer or agent who keeps the minutes, or an electronic system that it named for this?".
+fact enough_delivered "the date on which enough consents had reached the company" : date, ask "On which date had enough signed consents reached the company?".
+fact dated_ahead "the consent is to take effect later" or "the consent takes effect at once" : yes or no, ask "Does the consent say that it takes effect at a later time or event?".
+fact given_on "the date on which the instruction for the later time was given" : date, ask "On which date was that instruction given?".
+fact effective_on "the date on which the consent takes effect" : date, ask "On which date does the consent take effect?".
+fact others_told "the holders who did not sign have been told promptly" or "the holders who did not sign have not been told promptly" : yes or no, ask "Has prompt notice gone to the stockholders who did not sign?".
+given "Nobody votes twice": votes_signed <= votes_all and votes_needed <= votes_all and votes_needed >= 1.
+given "The first consent does not come after the last": first_delivered on_or_before enough_delivered.
+
+-- The board
+fact board_forbidden "the charter or the bylaws restrict board decisions without a meeting" or "the charter and the bylaws do not restrict board decisions without a meeting" : yes or no, ask "Do the certificate or the bylaws restrict written consents of the board?".
+fact directors "the number of directors in office" : count, ask "How many directors are in office? (for a decision of a committee: how many members does it have)".
+fact directors_signed "the number of directors who consented" : count, ask "How many of them consented in writing or by email or an e-signature?".
+given "There is a board": directors >= 1 and directors_signed <= directors.
+usually "the consent takes effect at once": not dated_ahead.
+
+define everybody "every vote signed" or "not every vote signed" : yes or no.
+  §228(e)(less) of s228 "by less than unanimous consent"
+    yes if votes_signed = votes_all.
+  otherwise no.
+define enough "enough votes signed" or "not enough votes signed" : yes or no.
+  §228(a)(votes) of s228 "having not less than the minimum number of votes that would be necessary to authorize or take such action at a meeting at which all shares entitled to vote thereon were present and voted"
+    yes if votes_signed >= votes_needed.
+  otherwise no.
+define votes_missing "the votes that still have to sign" : count.
+  §228(a)(missing) of s228 "having not less than the minimum number of votes that would be necessary to authorize or take such action at a meeting"
+    is greater of [votes_needed - votes_signed] and 0 always.
+define last_effective "the last day on which a consent for later can take effect" : date.
+  §228(c)(last) of s228 "occurring not later than 60 days after such instruction is given or such provision is made"
+    is [given_on + 60 days] always.
+define last_delivery "the last day for the other consents" : date.
+  §228(c) of s228 "within 60 days of the first date on which a consent is so delivered to the corporation"
+    is [first_delivered + 60 days] always.
+define in_window "the consents came in time" or "the consents did not come in time" : yes or no.
+  §228(c)(window) of s228 "No consent shall be effective to take the corporate action referred to therein unless consents signed by a sufficient number of holders or members to take action are delivered to the corporation"
+    yes if enough_delivered on_or_before last_delivery and not dated_ahead.
+  §228(c)(later) of s228 "occurring not later than 60 days after such instruction is given or such provision is made"
+    yes if enough_delivered on_or_before last_delivery and dated_ahead and effective_on on_or_before [given_on + 60 days].
+  otherwise no.
+
+define decided "the stockholders have decided" or "the stockholders have not decided" : yes or no.
+  §228(a) of s228 "may be taken without a meeting, without prior notice and without a vote"
+    yes if enough and in_window.
+  §228(a)(charter) of s228 "Unless otherwise provided in the certificate of incorporation"
+    despite §228(a): no if forbidden.
+  §211(b) of s211 "such action by written consent may be in lieu of holding an annual meeting only if all of the directorships to which directors could be elected at an annual meeting held at the effective time of such action are vacant and are filled by such action"
+    despite §228(a): no if electing and not everybody and not seats_empty.
+  otherwise no.
+
+duty tell_others "the company must promptly tell those who did not sign" or "the company need not tell anybody"
+  must be done: others_told.
+  §228(e) of s228 "prompt notice of the taking of the action by consent shall be given to those stockholders or members as of the record date for the action by consent who have not consented"
+    yes if decided and not everybody.
+  otherwise no.
+
+define board_decided "the board has decided" or "the board has not decided" : yes or no.
+  §141(f) of s141 "may be taken without a meeting if all members of the board or committee, as the case may be, consent thereto in writing, or by electronic transmission"
+    yes if directors_signed = directors.
+  §141(f)(restricted) of s141 "Unless otherwise restricted by the certificate of incorporation or bylaws"
+    despite §141(f): no if board_forbidden.
+  otherwise no.
+
+claim four_of_five "Four signatures of five directors decide nothing without a meeting" :
+  when directors = 5 and directors_signed = 4, then not board_decided.
+claim majority "Holders of a bare majority can decide without asking the others" :
+  when votes_all = 1000001 and votes_needed = 500001 and votes_signed = 500001 and first_delivered = enough_delivered and not dated_ahead and not forbidden and not electing, then decided.
+claim surprise "The others need not be told" :
+  when decided and votes_signed < votes_all, then not tell_others.
+claim new_board "A majority can always elect the board by consent" :
+  when electing and enough and in_window and not forbidden, then decided.
+claim slow "Signatures that come in over 61 days are not enough" :
+  when enough_delivered = [first_delivered + 61 days], then not decided.
+
+question "Can we approve this by written consent?" answers decided, enough, in_window.
+question "How many votes are still missing?" answers votes_missing.
+question "Until when can we date the consent ahead?" answers last_effective.
+question "Do we have to tell the stockholders who did not sign?" answers tell_others.
+question "Is our board resolution by email valid?" answers board_decided.
+question "By when must the signatures be in?" answers last_delivery.
+
+omits "Consents of directors that take effect later, up to 60 days after they are given".
+omits "Who may sign: holders on the record date (8 Del. C. § 213), proxies, and how a consent is delivered".
+omits "Votes that a class or the charter asks for on top, such as those of the preferred stock".
+omits "Rights in investor agreements, the disclosure that the holders are owed before they sign, and appraisal rights in a merger".
+omits "Repairing a decision that was not valid (8 Del. C. §§ 204 and 205); nonstock corporations; and limited liability companies".
+omits "The laws of other States: California applies some of its own rules to companies that are mostly there".

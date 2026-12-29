@@ -1,0 +1,2 @@
+false crowd_never_counts  # However many people bought in crowdfunding, they alone never force a company to register
+false two_thousand  # A company with fewer than 2,000 holders never has to register

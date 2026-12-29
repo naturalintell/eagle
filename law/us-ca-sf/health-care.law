@@ -1,0 +1,166 @@
+law sf_health_care "Health Care Security Ordinance" of "San Francisco, California, United States".
+uses company.
+
+-- A company with 20 or more people must spend a fixed amount on health care for every hour that somebody works in the City.
+-- The amount jumps twice: at 20 people and at 100. Everybody counts for the size, wherever they work.
+
+source hcso "San Francisco Labor and Employment Code, Article 21" url "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_laboremployment/0-0-0-774" file "sources/us-ca-sf/health-care-security.txt".
+source rules "Rules of the Office of Labor Standards Enforcement, October 29, 2017" url "https://media.api.sf.gov/documents/280._HCSO_Rules_Final.pdf" file "sources/us-ca-sf/health-care-security-rules.txt".
+source rates "Expenditure rates of the Office of Labor Standards Enforcement" url "https://www.sf.gov/information--health-care-security-ordinance" file "sources/us-ca-sf/health-care-security-rates.txt".
+source earlier "Expenditure rates of the Office of Labor Standards Enforcement for 2019 to 2024" url "https://media.api.sf.gov/documents/35_4Zr8Mld._HCSO_Administrative_Guidance_Sept_2024.pdf" file "sources/us-ca-sf/health-care-security-rates-earlier.txt".
+
+given "this file has the rates for 2019 to 2027": on_day on_or_after 2019-01-01 and on_day before 2028-01-01.
+
+fact weekly_persons "the average number of persons who work for the company in a week of the quarter, everywhere" : count, ask "How many people work for the company in an average week of the quarter? Count everybody everywhere: part-timers, temps, managers, owners who are paid for work, and people of companies in the same group.".
+fact nonprofit "the company is a nonprofit corporation" or "the company is not a nonprofit corporation" : yes or no, ask "Is it a nonprofit corporation?".
+fact city_hours_week "the time that the employee works in the City in a week" : hours, ask "How many hours a week does this person work in San Francisco, on average over the part of the quarter in which they were employed? Work from their own home in the City and trips with stops there count; work from a home elsewhere and driving through do not.".
+fact days_since_hire "the days since the employee was hired" : days, ask "How many calendar days had passed from the hire to the end of the quarter in question? Earlier time counts if they came back within a year.".
+fact month_1 "the paid time in the City in the first month of the quarter" : hours, ask "For how many hours in San Francisco was this person paid in the first month of the quarter (full time on a salary: 40 a week; of vacation, holidays and sick leave the same share as of the work in the City)? Leave out all hours before the first day of the month that begins 90 days or more after the hire.".
+fact month_2 "the paid time in the City in the second month of the quarter" : hours, ask "For how many hours in San Francisco was this person paid in the second month of the quarter (count as for the first month; 0 if it lies before that day)?".
+fact month_3 "the paid time in the City in the third month of the quarter" : hours, ask "For how many hours in San Francisco was this person paid in the third month of the quarter (count as for the first month; 0 if it lies before that day)?".
+fact quarter_ends "the last day of the quarter" : date, ask "On what day does the quarter end (March 31, June 30, September 30 or December 31)?".
+fact manages "the employee is a manager, a supervisor or a confidential employee" or "the employee is not a manager, a supervisor or a confidential employee" : yes or no, ask "Does this person make company policy at their own discretion; hire, discipline, assign or direct staff with independent judgment, not as routine; or handle labor relations policy in confidence? A title alone, or carrying out policy: no.".
+fact yearly_pay "the yearly pay of the employee" : money, ask "What is this person's yearly pay, commissions included, without overtime, gifts and bonuses that the employer is free to give (for part of a year: the pay for a whole year)?".
+fact on_medicare "the employee can get Medicare or TRICARE" or "the employee cannot get Medicare or TRICARE" : yes or no, ask "Is this person eligible for Medicare or TRICARE (enrolled or not)? Medi-Cal does not count.".
+fact waived_care "the employee has health care through another employer and signed a voluntary waiver" or "the employee signed no waiver of health care" : yes or no, ask "Does this person get health care through another employer (their own second job, or as a spouse, domestic partner, child or dependent), and did they freely sign the City's own waiver form, which lasts one year and which they have not taken back? Insurance bought privately, Medi-Cal or a county program: no.".
+fact care_spent "the money irrevocably spent on health care for the employee in the quarter" : money, ask "How much did the company spend on this person's health care for the quarter (its part of medical, dental and vision premiums, payments to a health savings account or to the City)? Leave out money that it can get back, the employee's part, extra wages or cash for declining, insurance that was offered and declined, workers' compensation, Medicare and other payments the law requires, and its own administration.".
+usually "the company is not a nonprofit corporation": not nonprofit.
+usually "the employee signed no waiver of health care": not waived_care.
+
+define care_large "the company is a large business" or "the company is not a large business" : yes or no.
+  §21.1(b)(large) of hcso "means an Employer for which an average of one hundred (100) or more persons per week perform work for compensation during a quarter."
+    yes if weekly_persons >= 100.
+  otherwise no.
+
+define care_medium "the company is a medium-sized business" or "the company is not a medium-sized business" : yes or no.
+  §21.1(b)(medium) of hcso "means an Employer for which an average of between twenty (20) and ninety-nine (99) persons per week perform work for compensation during a quarter."
+    yes if weekly_persons >= 20 and weekly_persons < 100.
+  §21.1(b)(nonprofit) of hcso "in the case of a nonprofit corporation, an Employer for which an average of fifty (50) or more persons per week perform work for compensation during a quarter"
+    despite §21.1(b)(medium): no if nonprofit and weekly_persons < 50.
+  otherwise no.
+
+define manager_figure "the yearly pay above which managers are left out" : money.
+  §21.1(b)(2)(2019) of earlier "2019 Exemption Threshold: managerial, supervisory, and confidential employees who earn more than $100,796"
+    is $100,796 if on_day on_or_after 2019-01-01 and on_day before 2020-01-01.
+  §21.1(b)(2)(2020) of earlier "2020 Exemption Threshold: managerial, supervisory, and confidential employees who earn more than $104,761"
+    is $104,761 if on_day on_or_after 2020-01-01 and on_day before 2021-01-01.
+  §21.1(b)(2)(2021) of earlier "2021 | $107,991 | $51.92"
+    is $107,991 if on_day on_or_after 2021-01-01 and on_day before 2022-01-01.
+  §21.1(b)(2)(2022) of earlier "2022 | $109,643 | $52.71"
+    is $109,643 if on_day on_or_after 2022-01-01 and on_day before 2023-01-01.
+  §21.1(b)(2)(2023) of earlier "2023 | $114,141 | $54.88"
+    is $114,141 if on_day on_or_after 2023-01-01 and on_day before 2024-01-01.
+  §21.1(b)(2)(2024) of earlier "2024 | $121,372 | $58.35"
+    is $121,372 if on_day on_or_after 2024-01-01 and on_day before 2025-01-01.
+  §21.1(b)(2)(2025) of rates "2025 Annual Salary: $125,405"
+    is $125,405 if on_day on_or_after 2025-01-01 and on_day before 2026-01-01.
+  §21.1(b)(2)(2026) of rates "2026 Annual Salary: $128,861"
+    is $128,861 if on_day on_or_after 2026-01-01 and on_day before 2027-01-01.
+  §21.1(b)(2)(2027) of rates "managerial, supervisory, and confidential employees who earn more than $131,763 per year (or $63.35 per hour) are exempt"
+    is $131,763 if on_day on_or_after 2027-01-01.
+  otherwise silent.
+
+define care_covered "the employee is covered by the health care ordinance" or "the employee is not covered by the health care ordinance" : yes or no.
+  §rule-3.1 of rules "An employee who regularly works eight hours or more per week in San Francisco is a Covered Employee under the HCSO."
+    yes if city_hours_week >= 8 hours and days_since_hire >= 90 days.
+  §21.1(b)(2) of hcso "shall not include persons who are managerial, supervisorial, or confidential employees, unless such employees earn annually under"
+    despite §rule-3.1: no if manages and yearly_pay >= manager_figure.
+  §21.1(b)(3) of hcso "shall not include those persons who are eligible to receive benefits under Medicare or TRICARE/ CHAMPUS"
+    despite §rule-3.1: no if on_medicare.
+  §21.1(b)(6) of hcso "provided that the Employer obtains from those persons a voluntary written waiver of the Health Care Expenditure requirements of this Article and that such waiver is revocable by those persons at any time"
+    despite §rule-3.1: no if waived_care.
+  otherwise no.
+
+define care_rate "the health care spending for one paid hour" : money.
+  §21.1(b)(large)(2019) of earlier "All employers w/ 100+ workers | $2.83 per hour payable | $2.93 per hour payable"
+    is $2.93 if care_large and on_day on_or_after 2019-01-01 and on_day before 2020-01-01.
+  §21.1(b)(large)(2020) of earlier "All employers w/ 100+ workers | $2.93 per hour payable | $3.08 per hour payable"
+    is $3.08 if care_large and on_day on_or_after 2020-01-01 and on_day before 2021-01-01.
+  §21.1(b)(large)(2021) of earlier "2021 | $2.12 / hour | $3.18 / hour"
+    is $3.18 if care_large and on_day on_or_after 2021-01-01 and on_day before 2022-01-01.
+  §21.1(b)(large)(2022) of earlier "2022 | $2.20 / hour | $3.30 / hour"
+    is $3.30 if care_large and on_day on_or_after 2022-01-01 and on_day before 2023-01-01.
+  §21.1(b)(large)(2023) of earlier "2023 | $2.27 / hour | $3.40 / hour"
+    is $3.40 if care_large and on_day on_or_after 2023-01-01 and on_day before 2024-01-01.
+  §21.1(b)(large)(2024) of rates "Large | All employers with 100 or more workers | $3.51 per hour | $3.85 per hour"
+    is $3.51 if care_large and on_day on_or_after 2024-01-01 and on_day before 2025-01-01.
+  §21.1(b)(large)(2025) of rates "Large | All employers with 100 or more workers | $3.51 per hour | $3.85 per hour"
+    is $3.85 if care_large and on_day on_or_after 2025-01-01 and on_day before 2026-01-01.
+  §21.1(b)(large)(2026) of rates "Large | All employers with 100 or more workers | $4.11 per hour | $4.49 per hour"
+    is $4.11 if care_large and on_day on_or_after 2026-01-01 and on_day before 2027-01-01.
+  §21.1(b)(large)(2027) of rates "the required Health Care Expenditure Rates for large businesses (100+ employees) will be $4.49 per hour"
+    is $4.49 if care_large and on_day on_or_after 2027-01-01.
+  §21.1(b)(medium)(2019) of earlier "Businesses w/ 20-99 workers; Nonprofits w/ 50-99 workers | $1.89 per hour payable | $1.95 per hour payable"
+    is $1.95 if care_medium and on_day on_or_after 2019-01-01 and on_day before 2020-01-01.
+  §21.1(b)(medium)(2020) of earlier "Businesses w/ 20-99 workers; Nonprofits w/ 50-99 workers | $1.95 per hour payable | $2.05 per hour payable"
+    is $2.05 if care_medium and on_day on_or_after 2020-01-01 and on_day before 2021-01-01.
+  §21.1(b)(medium)(2021) of earlier "2021 | $2.12 / hour | $3.18 / hour"
+    is $2.12 if care_medium and on_day on_or_after 2021-01-01 and on_day before 2022-01-01.
+  §21.1(b)(medium)(2022) of earlier "2022 | $2.20 / hour | $3.30 / hour"
+    is $2.20 if care_medium and on_day on_or_after 2022-01-01 and on_day before 2023-01-01.
+  §21.1(b)(medium)(2023) of earlier "2023 | $2.27 / hour | $3.40 / hour"
+    is $2.27 if care_medium and on_day on_or_after 2023-01-01 and on_day before 2024-01-01.
+  §21.1(b)(medium)(2024) of rates "Medium | Businesses with 20 to 99 workers; Nonprofits with 50 to 99 workers | $2.34 per hour | $2.56 per hour"
+    is $2.34 if care_medium and on_day on_or_after 2024-01-01 and on_day before 2025-01-01.
+  §21.1(b)(medium)(2025) of rates "Medium | Businesses with 20 to 99 workers; Nonprofits with 50 to 99 workers | $2.34 per hour | $2.56 per hour"
+    is $2.56 if care_medium and on_day on_or_after 2025-01-01 and on_day before 2026-01-01.
+  §21.1(b)(medium)(2026) of rates "Medium | Businesses with 20 to 99 workers; Nonprofits with 50 to 99 workers | $2.74 per hour | $2.99 per hour"
+    is $2.74 if care_medium and on_day on_or_after 2026-01-01 and on_day before 2027-01-01.
+  §21.1(b)(medium)(2027) of rates "The rate for medium-sized businesses (20-99 employees) will be $2.99."
+    is $2.99 if care_medium and on_day on_or_after 2027-01-01.
+  otherwise is $0.
+
+define payable_hours "the paid time that counts in the quarter" : hours.
+  §21.1(b)(hours) of hcso "including paid vacation hours and paid sick leave hours, but not exceeding 172 hours in a single month"
+    is [[lesser of month_1 and 172 hours + lesser of month_2 and 172 hours] + lesser of month_3 and 172 hours] always.
+
+define care_due "the health care spending required for the employee in the quarter" : money.
+  §21.3(a) of hcso "The quarterly Required Health Care Expenditure shall be calculated by multiplying the number of Hours Payable to the Covered Employee during the quarter by the applicable Health Care Expenditure Rate."
+    is rounded nearest [care_rate * number of hours in payable_hours] if care_covered.
+  otherwise is $0.
+
+define spend_by "the last day for the health care spending of the quarter" : date.
+  §rule-5.2 of rules "The required health care expenditure must be made regularly, and no later than 30 days after the end of the preceding quarter."
+    is [quarter_ends + 30 days] always.
+
+duty spend_on_care "the company must spend the required amount on health care for the employee" or "the company need not spend anything on health care for the employee under the ordinance"
+  must be done: care_spent >= care_due.
+  §21.3(a)(duty) of hcso "Covered Employers shall make Required Health Care Expenditures to or on behalf of each Covered Employee each quarter."
+    yes if care_covered and (care_large or care_medium).
+  otherwise no.
+
+define care_missing "the health care spending that is missing for the quarter" : money.
+  §21.4(e)(1)(missing) of hcso "OLSE shall enforce the obligations of Covered Employers under this Article 21, including requiring restitution to employees where appropriate"
+    is greater of [care_due - care_spent] and $0 always.
+
+define care_penalty "the most that the City can fine the company for this employee and quarter" : money.
+  §21.4(e)(1) of hcso "in any event the total penalty for this violation shall not exceed $100 for each Covered Employee for each quarter"
+    is lesser of $100 and rounded nearest 3/2 of care_missing always.
+
+define full_house "the spending for a quarter if everybody works full time in the City" : money.
+  §21.3(a)(all) of hcso "means the sum total of Required Health Care Expenditures that a Covered Employer must make for all of its Covered Employees."
+    is [[516 * care_rate] * weekly_persons] always.
+
+claim twentieth_person "In 2027 the twentieth person costs a company in the City $30,856.80 a quarter in health care, and with nineteen it owes nothing" :
+  when on_day on_or_after 2027-01-01 and not nonprofit and weekly_persons <= 20,
+  then (weekly_persons < 20 and full_house = $0) or (weekly_persons = 20 and full_house = $30,856.80).
+claim hundredth_person "In 2027 the hundredth person raises the bill from $152,741.16 to $231,684 a quarter" :
+  when on_day on_or_after 2027-01-01 and weekly_persons >= 99 and weekly_persons <= 100,
+  then (weekly_persons = 99 and full_house = $152,741.16) or (weekly_persons = 100 and full_house = $231,684).
+claim part_time "Somebody who works seven hours a week in the City is not covered" :
+  when city_hours_week = 7 hours, then care_due = $0.
+claim fine_is_small "Whoever skips $1,500 of spending for an employee pays a fine of at most $100, besides the $1,500" :
+  when care_due = $1,500 and care_spent = $0, then care_penalty = $100 and care_missing = $1,500.
+
+question "How much must we spend on an employee's health care in San Francisco?" answers care_due, care_rate, care_covered, spend_by.
+question "Did we spend enough on health care?" answers spend_on_care, care_missing, care_penalty.
+question "What does it cost to grow from 99 to 100 people?" answers full_house, care_rate.
+
+omits "The way to spend the money: insurance, the City Option, plans that pay benefits themselves; and the notice, record and yearly report duties with their own fines (section 21.4(e)(2))".
+omits "Trainees at nonprofits, employees under the Health Care Accountability Ordinance, telework outside the City, and tips and surcharges".
+omits "An average such as 99.5 persons: the ordinance calls 20 to 99 medium and 100 or more large, and says nothing about the space between; this file counts whole persons".
+omits "Cutting jobs to get below a size: the company must show that it was not done to escape the ordinance (section 21.4(c))".
+omits "Federal rules on health coverage, which apply on their own from 50 full-time employees".
+omits "An employer with one health plan for everybody may count the average spending under rule 5.8, so that a cheap premium for a young employee is not by itself a breach".
+omits "Money spent after its last day; the fine needs five more business days; the rates before 2019 and after 2027".
+omits "The notices of the City exempt managers who earn more than the figure, its rules (3.6.3) those at or above it; this file follows the rules and the ordinance".

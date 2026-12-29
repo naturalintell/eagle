@@ -1,0 +1,352 @@
+{
+ "ecfr/title1.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-1/ECFR-title1.xml",
+  "fetched": "2026-12-27",
+  "published": "Tue, 11 Aug 2026 20:55:31 GMT",
+  "bytes": 484392,
+  "sha256": "82b20b348c0b4b19dc270bed494eb10fca01c5408b5f282ec91087aa34609306"
+ },
+ "ecfr/title2.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-2/ECFR-title2.xml",
+  "fetched": "2026-12-27",
+  "published": "Mon, 21 Dec 2026 22:06:02 GMT",
+  "bytes": 2962002,
+  "sha256": "63a98beec21354cc9b844ce06f5e43ac5ddf864516fca782cbc6a52e37defe52"
+ },
+ "ecfr/title3.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-3/ECFR-title3.xml",
+  "fetched": "2026-12-27",
+  "published": "Mon, 20 May 2024 17:04:43 GMT",
+  "bytes": 32603,
+  "sha256": "7bec4fd7320a81094dee378118c64be1eb67857c25f15efc7d9d14f729350a00"
+ },
+ "ecfr/title4.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-4/ECFR-title4.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 25 Nov 2026 21:19:38 GMT",
+  "bytes": 416271,
+  "sha256": "4045385d2c14f909f7b9c11bcf6c444f74ab71d2829de6606c847be006dd7063"
+ },
+ "ecfr/title5.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-5/ECFR-title5.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 16 Dec 2026 21:55:06 GMT",
+  "bytes": 11927567,
+  "sha256": "25854aac8f510ce7383e7e9bce1f76963d7c26d72645ebad5a1b59245ed167c7"
+ },
+ "ecfr/title6.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-6/ECFR-title6.xml",
+  "fetched": "2026-12-27",
+  "published": "Tue, 22 Dec 2026 22:16:07 GMT",
+  "bytes": 2008421,
+  "sha256": "86406634c19e54be2cd66dffd6fa495cec59e4a08334ece9a8e373c8512272d6"
+ },
+ "ecfr/title7.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-7/ECFR-title7.xml",
+  "fetched": "2026-12-27",
+  "published": "Tue, 22 Dec 2026 22:18:45 GMT",
+  "bytes": 41270517,
+  "sha256": "d1ccc0c1ca8248fa09a74bb8aaf64acd7cca74faafa36752ffb03676521b18d4"
+ },
+ "ecfr/title8.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-8/ECFR-title8.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 23 Dec 2026 22:09:24 GMT",
+  "bytes": 5455769,
+  "sha256": "9faac034f3482cd809f627d5a9c8b8cab56f36f608d2f45ba5a09a92887971c3"
+ },
+ "ecfr/title9.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-9/ECFR-title9.xml",
+  "fetched": "2026-12-27",
+  "published": "Tue, 24 Nov 2026 21:51:31 GMT",
+  "bytes": 7570841,
+  "sha256": "1faf11f15f95cfdeec434e3fb16b106785d8be25e03b8e5033f66bf9b35dbf81"
+ },
+ "ecfr/title10.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-10/ECFR-title10.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 23 Dec 2026 22:19:51 GMT",
+  "bytes": 20898445,
+  "sha256": "5de848c465f528738b700e2924ffa8b72df53f26d0ca97b1d436250bd42b9ddb"
+ },
+ "ecfr/title11.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-11/ECFR-title11.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 04 Nov 2026 22:08:59 GMT",
+  "bytes": 1673481,
+  "sha256": "e88f013550dc5aa47481ac9e09c49c08f873d9364ebfa8dc828fc83218c0a039"
+ },
+ "ecfr/title12.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-12/ECFR-title12.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 23 Dec 2026 22:20:32 GMT",
+  "bytes": 39427494,
+  "sha256": "38791891d6cbbd79460ea13b297e91e8c3ce5d26e0bf8d1c799ef1578d25aa28"
+ },
+ "ecfr/title13.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-13/ECFR-title13.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 18 Nov 2026 22:00:20 GMT",
+  "bytes": 4069657,
+  "sha256": "87d1e44db80d496d12e5046fc0394d632cb5609306263015f73a16ff9f87b07c"
+ },
+ "ecfr/title14.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-14/ECFR-title14.xml",
+  "fetched": "2026-12-27",
+  "published": "Mon, 14 Dec 2026 22:21:26 GMT",
+  "bytes": 16142409,
+  "sha256": "47ee070d4b22e7190aa08dba125001cb874d17f2423a42ea818d4ec024504647"
+ },
+ "ecfr/title15.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-15/ECFR-title15.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 23 Dec 2026 22:13:25 GMT",
+  "bytes": 13667327,
+  "sha256": "c62854a29c70aef3406d0af588bb16c9089328e7dacff38fce1d9b609f11a14f"
+ },
+ "ecfr/title16.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-16/ECFR-title16.xml",
+  "fetched": "2026-12-27",
+  "published": "Thu, 19 Nov 2026 22:12:31 GMT",
+  "bytes": 6737357,
+  "sha256": "5f723b7bcb84906c7c9f423dfbb0d4aef98f5b2cdea63c7e3757357257941c88"
+ },
+ "ecfr/title17.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-17/ECFR-title17.xml",
+  "fetched": "2026-12-27",
+  "published": "Thu, 17 Dec 2026 22:08:29 GMT",
+  "bytes": 17371241,
+  "sha256": "ac8518e14539eb84d5b0f3ce17ec13b85e291cf8af1f403026e04e2e2b23f0e6"
+ },
+ "ecfr/title18.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-18/ECFR-title18.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 16 Dec 2026 22:00:15 GMT",
+  "bytes": 7312830,
+  "sha256": "da2218bcceebc420cc2bd8747ec77ccff4bd8914dc4ca79b5c08e475dd6fa8cd"
+ },
+ "ecfr/title19.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-19/ECFR-title19.xml",
+  "fetched": "2026-12-27",
+  "published": "Mon, 14 Dec 2026 22:17:59 GMT",
+  "bytes": 10713584,
+  "sha256": "6dbc84ca5f153d834ba269f497071e169f71831615d5435e6ee3c5d40e19c383"
+ },
+ "ecfr/title20.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-20/ECFR-title20.xml",
+  "fetched": "2026-12-27",
+  "published": "Mon, 14 Dec 2026 22:18:00 GMT",
+  "bytes": 14684295,
+  "sha256": "a9d955c072453cff39b3171573f1f4e34f8c674d99d6a352a8009160a79cf271"
+ },
+ "ecfr/title21.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-21/ECFR-title21.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 23 Dec 2026 22:14:37 GMT",
+  "bytes": 21872046,
+  "sha256": "fad82cfb90640c79313f7d753d7c5e62e970633d3f4c4e10530a91de1967212b"
+ },
+ "ecfr/title22.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-22/ECFR-title22.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 23 Dec 2026 22:14:21 GMT",
+  "bytes": 6790045,
+  "sha256": "0add978f3aa376c5043fe84a78e76abb8ff70ef80522e1d4868a3d7a98c1b92c"
+ },
+ "ecfr/title23.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-23/ECFR-title23.xml",
+  "fetched": "2026-12-27",
+  "published": "Thu, 24 Sep 2026 22:25:22 GMT",
+  "bytes": 3281139,
+  "sha256": "fde388c9baa38b43c5bc60c8293f93641521635f4af4092b80ccd5f2c70964bb"
+ },
+ "ecfr/title24.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-24/ECFR-title24.xml",
+  "fetched": "2026-12-27",
+  "published": "Tue, 15 Dec 2026 22:58:04 GMT",
+  "bytes": 12497067,
+  "sha256": "b74d775fcd21ff757a0986003d5f9ccedb7edbd19462f84378a7260613814e39"
+ },
+ "ecfr/title25.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-25/ECFR-title25.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 28 Oct 2026 21:33:43 GMT",
+  "bytes": 6127375,
+  "sha256": "f72b29de61d8b6619aab641c4d044a6ffc6c2a45b54f06cc6e80b5222d48caf1"
+ },
+ "ecfr/title26.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-26/ECFR-title26.xml",
+  "fetched": "2026-12-27",
+  "published": "Mon, 21 Dec 2026 22:10:59 GMT",
+  "bytes": 88213868,
+  "sha256": "6c8a013c406d5404faa9ad06cf54ae16cbe1883d990a304cf05998ac6bc27b01"
+ },
+ "ecfr/title27.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-27/ECFR-title27.xml",
+  "fetched": "2026-12-27",
+  "published": "Tue, 08 Dec 2026 22:19:45 GMT",
+  "bytes": 7351884,
+  "sha256": "234af69f7fc09920e2bcb958f34650df04174ac68e449fb54780efec9f882d5a"
+ },
+ "ecfr/title28.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-28/ECFR-title28.xml",
+  "fetched": "2026-12-27",
+  "published": "Tue, 15 Dec 2026 22:58:14 GMT",
+  "bytes": 10912643,
+  "sha256": "256320858672738fda76281887222dcf5192f7566c1d0fc558e35d589504a0f4"
+ },
+ "ecfr/title29.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-29/ECFR-title29.xml",
+  "fetched": "2026-12-27",
+  "published": "Mon, 14 Dec 2026 22:22:17 GMT",
+  "bytes": 28903277,
+  "sha256": "94ac8e65b39b65e1192f0a798cf1fcb230f062e292330b4d3a6a4913faecf588"
+ },
+ "ecfr/title30.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-30/ECFR-title30.xml",
+  "fetched": "2026-12-27",
+  "published": "Tue, 15 Dec 2026 22:58:05 GMT",
+  "bytes": 10356094,
+  "sha256": "0e37173ea998a2d3b08bd409a7d30d89385f4ea669c6ac2466b6d619a2b775e4"
+ },
+ "ecfr/title31.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-31/ECFR-title31.xml",
+  "fetched": "2026-12-27",
+  "published": "Mon, 21 Dec 2026 22:08:58 GMT",
+  "bytes": 9877589,
+  "sha256": "cc6ba618a65aa3f96c1fd562c0558af2f5edc95f3e5a9a07e41b4cecf9030738"
+ },
+ "ecfr/title32.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-32/ECFR-title32.xml",
+  "fetched": "2026-12-27",
+  "published": "Fri, 18 Dec 2026 22:06:28 GMT",
+  "bytes": 12922438,
+  "sha256": "01cb88172290c353a6020d3e261b69723b9997ea1fe64bccbf413a08753be160"
+ },
+ "ecfr/title33.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-33/ECFR-title33.xml",
+  "fetched": "2026-12-27",
+  "published": "Fri, 18 Dec 2026 22:06:33 GMT",
+  "bytes": 12151764,
+  "sha256": "a10d4ac661eee62ab0154eb018fd346cfe1e3fd1a5c60f6fdf19264c79b85afe"
+ },
+ "ecfr/title34.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-34/ECFR-title34.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 09 Dec 2026 22:06:16 GMT",
+  "bytes": 9412964,
+  "sha256": "14672a384f0395e8d1816f29bebd886166734ba7b347db971cda9ede0267634f"
+ },
+ "ecfr/title36.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-36/ECFR-title36.xml",
+  "fetched": "2026-12-27",
+  "published": "Tue, 22 Dec 2026 22:18:09 GMT",
+  "bytes": 8100967,
+  "sha256": "72c35dd704b65fa1ee6b192e6dc6b45e57657b033da93edd6a9f86ea805908a5"
+ },
+ "ecfr/title37.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-37/ECFR-title37.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 23 Dec 2026 22:12:39 GMT",
+  "bytes": 4689269,
+  "sha256": "fb912a3c5c373673ea1988531fe963e3a0a5b04fb951e78c7b1d4d45bce44230"
+ },
+ "ecfr/title38.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-38/ECFR-title38.xml",
+  "fetched": "2026-12-27",
+  "published": "Fri, 28 Aug 2026 21:24:33 GMT",
+  "bytes": 9821997,
+  "sha256": "0aba070ea0adb504b18374f0beb3cba5af449a01822c77d8706c63e814d630ab"
+ },
+ "ecfr/title39.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-39/ECFR-title39.xml",
+  "fetched": "2026-12-27",
+  "published": "Thu, 05 Nov 2026 21:56:04 GMT",
+  "bytes": 2288874,
+  "sha256": "f7fdfe3e9c5544c450c84f318035fa701c891bdeef175271fbe7c568aa4f4bae"
+ },
+ "ecfr/title40.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-40/ECFR-title40.xml",
+  "fetched": "2026-12-27",
+  "published": "Tue, 22 Dec 2026 23:09:45 GMT",
+  "bytes": 161620901,
+  "sha256": "a4cc4d4f9d56021cb2111fbfafd21568ef91eae664f65e346f0b36c5fee8af68"
+ },
+ "ecfr/title41.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-41/ECFR-title41.xml",
+  "fetched": "2026-12-27",
+  "published": "Tue, 22 Dec 2026 22:22:19 GMT",
+  "bytes": 3803796,
+  "sha256": "c5940be37b96e4c509aa54870a7c6b6a761a660092773e4a42a9003d3199ffc1"
+ },
+ "ecfr/title42.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-42/ECFR-title42.xml",
+  "fetched": "2026-12-27",
+  "published": "Tue, 08 Dec 2026 22:22:06 GMT",
+  "bytes": 23385659,
+  "sha256": "274a1a1f8dc53fa1706e80c4c1d19e7dd08a1a261e9aea9e1d2b173b60eba5d1"
+ },
+ "ecfr/title43.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-43/ECFR-title43.xml",
+  "fetched": "2026-12-27",
+  "published": "Tue, 22 Dec 2026 22:22:27 GMT",
+  "bytes": 9068242,
+  "sha256": "9197ac6a1999c041dadcbb13cc605e8cb03677dfa9a3d1b3089e8dc6cdefad72"
+ },
+ "ecfr/title44.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-44/ECFR-title44.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 24 Jun 2026 14:49:05 GMT",
+  "bytes": 2381401,
+  "sha256": "aa17793e2507ef7d129b3ba6b5e2739a2d915c062ead1eeb8697433f594adf83"
+ },
+ "ecfr/title45.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-45/ECFR-title45.xml",
+  "fetched": "2026-12-27",
+  "published": "Mon, 21 Dec 2026 22:23:37 GMT",
+  "bytes": 13458673,
+  "sha256": "5288ba06ff8253ce0b6a409e7620d03ee77ca16d18ff47a2ff6010ec5563e7b8"
+ },
+ "ecfr/title46.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-46/ECFR-title46.xml",
+  "fetched": "2026-12-27",
+  "published": "Thu, 17 Dec 2026 22:25:22 GMT",
+  "bytes": 15907401,
+  "sha256": "8c9633af132a40bdedafb8fd711c1896646b34b14940f99dda280b90a632b9a6"
+ },
+ "ecfr/title47.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-47/ECFR-title47.xml",
+  "fetched": "2026-12-27",
+  "published": "Mon, 21 Dec 2026 22:24:59 GMT",
+  "bytes": 19998186,
+  "sha256": "0ecca834e53a1e89f2a6a3c259116418d9cffe582413393512d73a720b387f29"
+ },
+ "ecfr/title48.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-48/ECFR-title48.xml",
+  "fetched": "2026-12-27",
+  "published": "Fri, 20 Nov 2026 22:22:34 GMT",
+  "bytes": 20432952,
+  "sha256": "eb9bc506fea9527ba67bed3e99ad70f596d4b8b211dc19b75f9f095e38307371"
+ },
+ "ecfr/title49.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-49/ECFR-title49.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 23 Dec 2026 22:26:39 GMT",
+  "bytes": 33404689,
+  "sha256": "4881be937f0d15af5b5ed157ba1415a910d2e6e4d2b3a2be888ba4bbf475ffee"
+ },
+ "ecfr/title50.xml": {
+  "url": "https://www.govinfo.gov/bulkdata/ECFR/title-50/ECFR-title50.xml",
+  "fetched": "2026-12-27",
+  "published": "Wed, 23 Dec 2026 22:49:58 GMT",
+  "bytes": 30256186,
+  "sha256": "9adda1f2f08f9e60a13c0a381d83a49e929f1a5b92acaac8aecc1ee1c555dda0"
+ },
+ "usc/xml_uscAll@119-162not155.zip": {
+  "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_uscAll@119-162not155.zip",
+  "fetched": "2026-12-27",
+  "published": "Thu, 17 Dec 2026 16:25:10 GMT",
+  "bytes": 108778152,
+  "sha256": "8f51ac316a793c2a532ade2bbd9895cbe85e3fee2c53154c0000cac516ffa91a"
+ }
+}

@@ -1,0 +1,25 @@
+Gray v. Killick Group, L.L.C.
+113 F.4th 543 (5th Cir. 2024)
+United States Court of Appeals for the Fifth Circuit
+Decided 2024-08-28
+https://www.courtlistener.com/opinion/10094262/gray-v-killick-group/
+
+Passages of the decision that Eagle relies on, word for word.
+
+[holding]
+We conclude Gray is an independent contractor outside the purview of the FLSA.
+
+[control]
+We conclude this first factor supports Gray’s independent contractor status because he controlled “a meaningful part of the business” and “has a viable economic status that can be traded to other . . . companies.”
+
+[investment]
+Based on these analogous facts, we conclude this second factor weighs slightly in favor of independent contractor status because Gray paid for his own certifications and exams and used his own vehicle and various supplies.
+
+[opportunity]
+Based on the foregoing, we conclude this third factor favors independent contract status.
+
+[skill]
+Gray’s “specialized skill weighs heavily in our analysis and persuades us to hold this factor leans in favor of [independent contractor] status.”
+
+[permanency]
+This last factor also supports independent contractor status.

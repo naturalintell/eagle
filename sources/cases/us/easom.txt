@@ -1,0 +1,10 @@
+Easom v. US Well Services, Inc.
+37 F.4th 238 (5th Cir. 2022)
+United States Court of Appeals for the Fifth Circuit
+Decided 2022-06-15
+https://www.ca5.uscourts.gov/opinions/pub/21/21-20202-CV0.pdf
+
+Passages of the decision that Eagle relies on, word for word.
+
+[rule]
+we hold that the COVID-19 pandemic is not a natural disaster under the WARN Act and that the natural-disaster exception incorporates proximate causation

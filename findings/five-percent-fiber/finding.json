@@ -1,0 +1,76 @@
+{
+ "rank": 2,
+ "provisions": [
+  [
+   "15 U.S.C. § 70b(b)(1)",
+   "https://uscode.house.gov/us/usc/t15/s70b/"
+  ],
+  [
+   "16 CFR § 303.3(a)",
+   "https://www.ecfr.gov/current/title-16/section-303.3"
+  ]
+ ],
+ "kind": "conflict",
+ "says": "If a garment is exactly 5 percent of one fiber, the statute says that the label must name the fiber and that the label must not name it.",
+ "fault": [
+  "conflict named §70b(b)(1) and §70b(b)(1)(proviso)"
+ ],
+ "who": "Makers and sellers of clothes: 95/5 is a common blend, and a label that breaks the statute is a deceptive practice. A fiber with a definite function, as elastane has, may be named at any share, so this touches the others, such as 5 percent of rayon.",
+ "outside": "share = 5 percent and not works",
+ "cases": [
+  {
+   "facts": {
+    "share": "5 percent",
+    "works": "no"
+   },
+   "answers": {
+    "named": "contradiction",
+    "named_by_rule": "yes"
+   }
+  },
+  {
+   "facts": {
+    "share": "6 percent",
+    "works": "no"
+   },
+   "answers": {
+    "named": "yes"
+   }
+  },
+  {
+   "facts": {
+    "share": "4 percent",
+    "works": "no"
+   },
+   "answers": {
+    "named": "no"
+   }
+  }
+ ],
+ "repair": "In the provisos of paragraphs (1) and (2), “less than 5 per centum” for “5 per centum or less”.",
+ "sources": [
+  {
+   "file": "usc-15-70b.txt",
+   "cite": "15 USC 70b",
+   "url": "https://uscode.house.gov/us/usc/t15/s70b/",
+   "pieces": [
+    [
+     "(1) The constituent fiber",
+     "(1) The constituent fiber"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-16-303.3.txt",
+   "cite": "16 CFR 303.3",
+   "url": "https://www.ecfr.gov/current/title-16/section-303.3",
+   "pieces": [
+    [
+     "(a) Except as permitted",
+     "4 percent Spandex"
+    ]
+   ]
+  }
+ ],
+ "practice": "The Federal Trade Commission draws the line at less than 5 percent, 16 CFR 303.3(a), so in practice the fiber is named. If somebody says that the second half of the sentence, a proviso, wins, then the statute forbids the name that the Commission allows."
+}

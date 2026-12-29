@@ -1,0 +1,3 @@
+false post_kills  # A post about the round on X takes the exemption away
+false ticked_box  # A public round sold only to accredited investors is exempt, even if they only ticked a box
+false limit_per_round  # A quiet round with at most 35 informed and able buyers without accreditation is always within the limit

@@ -1,0 +1,189 @@
+law ai_laws "Which AI laws apply to my company?" of "United States".
+uses frontier_states, chatbot_states, hiring_states, ca_generative_ai, texas_ai, utah_ai.
+
+-- One question over the laws in this library: seven places, frontier models, chatbots, generated media, training data and hiring.
+-- What each law asks for is in its own file; this one says which of them reach the company on a given day, and counts them.
+
+source sb53 "Business and Professions Code, section 22757.11 (SB 53)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22757.11." file "sources/us-ca/bpc-22757.10.txt".
+source raise "New York General Business Law, article 44-B" url "https://legislation.nysenate.gov/pdf/bills/2025/S8828" file "sources/ai/new-york-raise-act.txt".
+source ilsafe "Illinois Artificial Intelligence Safety Measures Act" url "https://www.ilga.gov/documents/legislation/PublicActs/104/104-0538.htm" file "sources/ai/illinois-ai-safety-measures-act.txt".
+source sb942 "Business and Professions Code, sections 22757 to 22757.6" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22757.6." file "sources/us-ca/bpc-22757.txt".
+source ab2013 "Civil Code, section 3111 (AB 2013)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=3111." file "sources/us-ca/civ-3110.txt".
+source sb243 "Business and Professions Code, section 22601 (SB 243)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22601." file "sources/us-ca/bpc-22601.txt".
+source a48 "New York General Business Law, articles 47 and 48" url "https://legislation.nysenate.gov/pdf/bills/2025/S9051B" file "sources/ai/new-york-ai-companion-minors.txt".
+source crs "Colorado Revised Statutes, title 6, article 1, part 17" url "https://olls.info/crs/crs2026-title-06.htm" file "sources/ai/colorado.txt".
+source crd "California Code of Regulations, title 2, section 11008" url "https://calcivilrights.ca.gov/wp-content/uploads/sites/32/2025/06/Final-Text-regulations-automated-employment-decision-systems.pdf" file "sources/us-ca/regs/crd-ads.txt".
+source hra "Illinois Human Rights Act, 775 ILCS 5/2-102(L)" url "https://www.ilga.gov/Legislation/ILCS/Articles?ActID=2266&ChapterID=64" file "sources/ai/illinois-human-rights-act.txt".
+source ll144 "New York City Administrative Code, section 20-871" url "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=4344524&GUID=B051915D-A9AC-451E-81F8-6596032FA3F9" file "sources/ai/nyc-local-law-144.txt".
+source bc "Texas Business and Commerce Code, section 551.002" url "https://statutes.capitol.texas.gov/Docs/BC/htm/BC.551.htm" file "sources/ai/texas.txt".
+source ut "Utah Code, section 13-77-103" url "https://le.utah.gov/xcode/Title13/Chapter77/13-77.html" file "sources/ai/utah.txt".
+
+fact makes_or_uses_ai "the company makes or uses artificial intelligence" or "the company neither makes nor uses artificial intelligence" : yes or no, ask "Does the company make or use artificial intelligence at all?".
+usually "the company makes or uses artificial intelligence": makes_or_uses_ai.
+
+define ca_frontier_applies "California's frontier act SB 53 applies" or "California's frontier act SB 53 does not apply" : yes or no.
+  §22757.11(h) of sb53 "means a person who has trained, or initiated the training of, a frontier model"
+    yes if ca_frontier_on and frontier_developer.
+  otherwise no.
+
+define ny_frontier_applies "New York's frontier act RAISE applies" or "New York's frontier act RAISE does not apply" : yes or no.
+  §1425 of raise "This article shall only apply to frontier models that are developed, deployed, or operating in whole or in part in New York state."
+    yes if ny_on.
+  otherwise no.
+
+define il_frontier_applies "Illinois's frontier act applies" or "Illinois's frontier act does not apply" : yes or no.
+  §99 of ilsafe "This Act takes effect January 1, 2027."
+    yes if il_on and frontier_developer.
+  otherwise no.
+
+define ca_marks_applies "the California AI Transparency Act applies" or "the California AI Transparency Act does not apply" : yes or no.
+  §22757.6 of sb942 "This chapter shall become operative on August 2, 2026."
+    yes if provider or show_origin.
+  otherwise no.
+
+define ca_training_applies "California's act AB 2013 on training data applies" or "California's act AB 2013 on training data does not apply" : yes or no.
+  §3111 of ab2013 "On or before January 1, 2026, and before each time thereafter that a generative artificial intelligence system or service"
+    yes if describe_training.
+  otherwise no.
+
+define ca_companions_applies "California's acts SB 243 and SB 1119 on companion chatbots apply" or "California's acts SB 243 and SB 1119 on companion chatbots do not apply" : yes or no.
+  §22601(e) of sb243 "means a person who makes a companion chatbot platform available to a user in the state."
+    yes if ca_companion and on_day on_or_after 2026-01-01.
+  otherwise no.
+
+define ny_companions_applies "New York's acts on AI companions apply" or "New York's acts on AI companions do not apply" : yes or no.
+  §1805 of a48 "This article shall apply to conduct that occurs in whole or in part in the state of New York."
+    yes if ny_covered or (ny_companion and on_day on_or_after 2025-11-05).
+  otherwise no.
+
+define co_chatbots_applies "Colorado's act on chatbots applies" or "Colorado's act on chatbots does not apply" : yes or no.
+  §6-1-1701(15.5) of crs "Offers a conversational artificial intelligence service to a consumer."
+    yes if co_service.
+  otherwise no.
+
+define co_decisions_applies "Colorado's act SB 26-189 on automated decisions applies" or "Colorado's act SB 26-189 on automated decisions does not apply" : yes or no.
+  §6-1-1701(7) of crs "means a person doing business in Colorado that deploys a covered ADMT"
+    yes if covered_use.
+  otherwise no.
+
+define ca_hiring_applies "California's rules on software in hiring apply" or "California's rules on software in hiring do not apply" : yes or no.
+  §11008(e) of crd "Any person or individual engaged in any business or enterprise regularly employing five or more individuals"
+    yes if fair_employment or admt_rules.
+  otherwise no.
+
+define il_hiring_applies "Illinois's rules on artificial intelligence in employment apply" or "Illinois's rules on artificial intelligence in employment do not apply" : yes or no.
+  §2-102(L) of hra "for an employer to use artificial intelligence that has the effect of subjecting employees to discrimination"
+    yes if il_no_bias or il_video.
+  otherwise no.
+
+define nyc_hiring_applies "New York City's law on hiring tools applies" or "New York City's law on hiring tools does not apply" : yes or no.
+  §20-871(a) of ll144 "it shall be unlawful for an employer or an employment agency to use an automated employment decision tool to screen a candidate or employee"
+    yes if aedt.
+  otherwise no.
+
+define texas_applies "the Texas act TRAIGA applies" or "the Texas act TRAIGA does not apply" : yes or no.
+  §551.002 of bc "This subtitle applies only to a person who:"
+    yes if tx_on and makes_or_uses_ai.
+  otherwise no.
+
+define utah_applies "Utah's act on generative artificial intelligence applies" or "Utah's act on generative artificial intelligence does not apply" : yes or no.
+  §13-77-103 of ut "A supplier that uses generative artificial intelligence to interact with an individual in connection with a consumer transaction"
+    yes if in_utah and on_day on_or_after 2025-05-07.
+  otherwise no.
+
+define n_ca_frontier "one for California's frontier act SB 53, if it applies" : count.
+  §22757.11(h)(count) of sb53 "means a person who has trained, or initiated the training of, a frontier model"
+    is 1 if ca_frontier_applies.
+  otherwise is 0.
+
+define n_ny_frontier "one for New York's frontier act RAISE, if it applies" : count.
+  §1425(count) of raise "This article shall only apply to frontier models that are developed, deployed, or operating in whole or in part in New York state."
+    is 1 if ny_frontier_applies.
+  otherwise is 0.
+
+define n_il_frontier "one for Illinois's frontier act, if it applies" : count.
+  §99(count) of ilsafe "This Act takes effect January 1, 2027."
+    is 1 if il_frontier_applies.
+  otherwise is 0.
+
+define n_ca_marks "one for the California AI Transparency Act, if it applies" : count.
+  §22757.6(count) of sb942 "This chapter shall become operative on August 2, 2026."
+    is 1 if ca_marks_applies.
+  otherwise is 0.
+
+define n_ca_training "one for California's act AB 2013 on training data, if it applies" : count.
+  §3111(count) of ab2013 "On or before January 1, 2026, and before each time thereafter that a generative artificial intelligence system or service"
+    is 1 if ca_training_applies.
+  otherwise is 0.
+
+define n_ca_companions "one for California's acts SB 243 and SB 1119 on companion chatbots, if it applies" : count.
+  §22601(e)(count) of sb243 "means a person who makes a companion chatbot platform available to a user in the state."
+    is 1 if ca_companions_applies.
+  otherwise is 0.
+
+define n_ny_companions "one for New York's acts on AI companions, if it applies" : count.
+  §1805(count) of a48 "This article shall apply to conduct that occurs in whole or in part in the state of New York."
+    is 1 if ny_companions_applies.
+  otherwise is 0.
+
+define n_co_chatbots "one for Colorado's act on chatbots, if it applies" : count.
+  §6-1-1701(15.5)(count) of crs "Offers a conversational artificial intelligence service to a consumer."
+    is 1 if co_chatbots_applies.
+  otherwise is 0.
+
+define n_co_decisions "one for Colorado's act SB 26-189 on automated decisions, if it applies" : count.
+  §6-1-1701(7)(count) of crs "means a person doing business in Colorado that deploys a covered ADMT"
+    is 1 if co_decisions_applies.
+  otherwise is 0.
+
+define n_ca_hiring "one for California's rules on software in hiring, if it applies" : count.
+  §11008(e)(count) of crd "Any person or individual engaged in any business or enterprise regularly employing five or more individuals"
+    is 1 if ca_hiring_applies.
+  otherwise is 0.
+
+define n_il_hiring "one for Illinois's rules on artificial intelligence in employment, if it applies" : count.
+  §2-102(L)(count) of hra "for an employer to use artificial intelligence that has the effect of subjecting employees to discrimination"
+    is 1 if il_hiring_applies.
+  otherwise is 0.
+
+define n_nyc_hiring "one for New York City's law on hiring tools, if it applies" : count.
+  §20-871(a)(count) of ll144 "it shall be unlawful for an employer or an employment agency to use an automated employment decision tool to screen a candidate or employee"
+    is 1 if nyc_hiring_applies.
+  otherwise is 0.
+
+define n_texas "one for the Texas act TRAIGA, if it applies" : count.
+  §551.002(count) of bc "This subtitle applies only to a person who:"
+    is 1 if texas_applies.
+  otherwise is 0.
+
+define n_utah "one for Utah's act on generative artificial intelligence, if it applies" : count.
+  §13-77-103(count) of ut "A supplier that uses generative artificial intelligence to interact with an individual in connection with a consumer transaction"
+    is 1 if utah_applies.
+  otherwise is 0.
+
+define how_many "the number of these AI laws that apply" : count.
+  §6-1-1709(2) of crs "does not excuse noncompliance with any applicable law"
+    is [[[[[[[[[[[[n_ca_frontier + n_ny_frontier] + n_il_frontier] + n_ca_marks] + n_ca_training] + n_ca_companions] + n_ny_companions] + n_co_chatbots] + n_co_decisions] + n_ca_hiring] + n_il_hiring] + n_nyc_hiring] + n_texas] + n_utah always.
+claim nothing_small "A startup of ten people with a general chatbot and less than $1 million of revenue is below every threshold" :
+  when on_day = 2027-01-01 and employees = 10 and group_revenue < $1,000,000 and makes_genai and not only_games and not special_use and released = 2026-12-01 and in_ny and not narrow and not internal_only,
+  then how_many = 0.
+claim new_years_eve "On December 31, 2026 five of these AI laws apply to a startup with a chatbot that people in California, New York, Colorado, Texas and Utah talk with" :
+  when compute = 0 and makes_or_uses_ai and makes_genai and not only_games and not special_use and released = 2026-11-01 and sites_users = 0
+    and in_ca and in_ny and in_co and social and not narrow and not business_tool and not internal_only and mainly_talk and not asks_feelings and in_texas and in_utah
+    and not scores_people and not judges_staff and not other_domain and not recorded and on_day = 2026-12-31,
+  then how_many = 5.
+claim new_year "A day later, on New Year's Day 2027, seven apply to it" :
+  when compute = 0 and makes_or_uses_ai and makes_genai and not only_games and not special_use and released = 2026-11-01 and sites_users = 0
+    and in_ca and in_ny and in_co and social and not narrow and not business_tool and not internal_only and mainly_talk and not asks_feelings and in_texas and in_utah
+    and not scores_people and not judges_staff and not other_domain and not recorded and on_day = 2027-01-01,
+  then how_many = 7.
+claim size_free "No number of employees or users keeps the makers of a general chatbot outside of all these laws" :
+  when makes_genai and not special_use and on_day on_or_after 2026-01-01 and released on_or_after 2022-01-01, then how_many >= 1.
+
+question "Which AI laws apply to my company, from when, and what must I do?" answers how_many, ca_frontier_applies, ny_frontier_applies, il_frontier_applies, ca_marks_applies, ca_training_applies, ca_companions_applies, ny_companions_applies, co_chatbots_applies, co_decisions_applies, ca_hiring_applies, il_hiring_applies, nyc_hiring_applies, texas_applies, utah_applies.
+
+omits "Laws that are not in this library: other States and cities (deepfakes, health care, insurance, pricing, facial recognition), the European Union, and general laws that reach artificial intelligence as well, such as those on privacy, copyright, consumer protection and discrimination".
+omits "California's rules on software that disciplines or dismisses employees (from July 1, 2027) are in the law ca_workplace_ai, those on privacy in ca_privacy and ca_privacy_audits".
+omits "From when: ask for two days, or follow a plan with dates; the answer changes on January 1, 2026, August 2, 2026, January 1, 2027, July 1, 2027, January 1, 2028 and January 1, 2029".
+omits "Federal law. An executive order of December 2025 tells the Attorney General to challenge state laws on artificial intelligence; no act or judgment that displaces one of these laws was found up to December 27, 2026".
+omits "The California AI Transparency Act is counted for makers of systems that write only text too; most of what it asks for concerns pictures, video and sound".

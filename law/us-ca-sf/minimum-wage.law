@@ -1,0 +1,118 @@
+law sf_minimum_wage "Minimum wage in San Francisco" of "San Francisco, California, United States".
+
+source ord "San Francisco Labor and Employment Code, Article 1" url "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_laboremployment/0-0-0-2" file "sources/us-ca-sf/minimum-wage.txt".
+source rate "Minimum wage rates of the Office of Labor Standards Enforcement" url "https://www.sf.gov/information--minimum-wage-ordinance" file "sources/us-ca-sf/minimum-wage-rate.txt".
+source state "Minimum wage rates of the Department of Industrial Relations" url "https://www.dir.ca.gov/dlse/faq_minimumwage.htm" file "sources/us-ca/regs/minimum-wage.txt".
+source labor "Labor Code, sections 1182.12 to 1197.1" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=1194.2." file "sources/us-ca/labor-1182.12.txt".
+
+fact wage_day "the day of the work" : date, ask "On what day was the work done? The City's rate changes every July 1 and the State's every January 1: ask separately for work before and after such a day.".
+fact few_employees "the employer has 25 or fewer employees" or "the employer has more than 25 employees" : yes or no, ask "If the work was done before 2023: did the employer have 25 or fewer employees then? (The State's minimum wage was lower for them until the end of 2022.)".
+fact city_week "the time worked in the City in the week" : hours, ask "How many hours did this person work in San Francisco in that week, at home in the City included (two hours are enough for the City's rate)?".
+fact wage_hours "the time of the work in question" : hours, ask "How many hours of work is it about (all hours paid at this rate too low; parts such as 7.5 are fine)? If the person worked two hours or more in San Francisco in that week, count only the hours in the City: hours elsewhere do not get the City's rate.".
+fact wage_paid "the pay received for one hour" : money, ask "How much was paid per hour? Leave out tips and overtime premiums; for a salary or a day rate, divide the pay by the hours really worked.".
+fact wage_good_faith "the employer had good reasons to believe that it paid enough" or "the employer had no good reasons to believe that it paid enough" : yes or no, ask "Did the employer act in good faith, and did it have reasonable grounds to believe that it paid enough? Both are needed.".
+fact days_unpaid "the days since the wages were due" : days, ask "For how many calendar days were these wages overdue: from the day after the payday to the day before they were paid in full (or to today, if they still are not)?".
+
+given "this file has the rates from January 1, 2019 to June 30, 2027": wage_day on_or_after 2019-01-01 and wage_day before 2027-07-01.
+
+define state_minimum "the State's minimum wage" : money.
+  §1182.12(2019)(small) of state "January 1, 2019 | $11.00/hour | $12.00/hour"
+    is $11 if few_employees and wage_day on_or_after 2019-01-01 and wage_day before 2020-01-01.
+  §1182.12(2019) of state "January 1, 2019 | $11.00/hour | $12.00/hour"
+    is $12 if not few_employees and wage_day on_or_after 2019-01-01 and wage_day before 2020-01-01.
+  §1182.12(2020)(small) of state "January 1, 2020 | $12.00/hour | $13.00/hour"
+    is $12 if few_employees and wage_day on_or_after 2020-01-01 and wage_day before 2021-01-01.
+  §1182.12(2020) of state "January 1, 2020 | $12.00/hour | $13.00/hour"
+    is $13 if not few_employees and wage_day on_or_after 2020-01-01 and wage_day before 2021-01-01.
+  §1182.12(2021)(small) of state "January 1, 2021 | $13.00/hour | $14.00/hour"
+    is $13 if few_employees and wage_day on_or_after 2021-01-01 and wage_day before 2022-01-01.
+  §1182.12(2021) of state "January 1, 2021 | $13.00/hour | $14.00/hour"
+    is $14 if not few_employees and wage_day on_or_after 2021-01-01 and wage_day before 2022-01-01.
+  §1182.12(2022)(small) of state "January 1, 2022 | $14.00/hour | $15.00/hour"
+    is $14 if few_employees and wage_day on_or_after 2022-01-01 and wage_day before 2023-01-01.
+  §1182.12(2022) of state "January 1, 2022 | $14.00/hour | $15.00/hour"
+    is $15 if not few_employees and wage_day on_or_after 2022-01-01 and wage_day before 2023-01-01.
+  §1182.12(2023) of state "January 1, 2023 | $15.50/hour | $15.50/hour"
+    is $15.50 if wage_day on_or_after 2023-01-01 and wage_day before 2024-01-01.
+  §1182.12(2024) of state "January 1, 2024 | $16.00/hour | $16.00/hour"
+    is $16 if wage_day on_or_after 2024-01-01 and wage_day before 2025-01-01.
+  §1182.12(2025) of state "January 1, 2025 | $16.50/hour | $16.50/hour"
+    is $16.50 if wage_day on_or_after 2025-01-01 and wage_day before 2026-01-01.
+  §1182.12(2026) of state "January 1, 2026 | $16.90/hour | $16.90/hour"
+    is $16.90 if wage_day on_or_after 2026-01-01 and wage_day before 2027-01-01.
+  §1182.12(2027) of state "Effective January 1, 2027, the minimum wage is $17.40 per hour for all employers"
+    is $17.40 if wage_day on_or_after 2027-01-01 and wage_day before 2028-01-01.
+  otherwise silent.
+
+define city_minimum "the City's minimum wage" : money.
+  §1.4(a)(1)(E)(2018) of rate "July 1, 2018: $15.00 per hour"
+    is $15 if wage_day on_or_after 2018-07-01 and wage_day before 2019-07-01.
+  §1.4(a)(1)(E)(2019) of rate "July 1, 2019: $15.59 per hour"
+    is $15.59 if wage_day on_or_after 2019-07-01 and wage_day before 2020-07-01.
+  §1.4(a)(1)(E)(2020) of rate "July 1, 2020: $16.07 per hour"
+    is $16.07 if wage_day on_or_after 2020-07-01 and wage_day before 2021-07-01.
+  §1.4(a)(1)(E)(2021) of rate "July 1, 2021: $16.32 per hour"
+    is $16.32 if wage_day on_or_after 2021-07-01 and wage_day before 2022-07-01.
+  §1.4(a)(1)(E)(2022) of rate "July 1, 2022: $16.99 per hour"
+    is $16.99 if wage_day on_or_after 2022-07-01 and wage_day before 2023-07-01.
+  §1.4(a)(1)(E)(2023) of rate "July 1, 2023: $18.07 per hour"
+    is $18.07 if wage_day on_or_after 2023-07-01 and wage_day before 2024-07-01.
+  §1.4(a)(1)(E)(2024) of rate "July 1, 2024: $18.67 per hour"
+    is $18.67 if wage_day on_or_after 2024-07-01 and wage_day before 2025-07-01.
+  §1.4(a)(1)(E)(2025) of rate "July 1, 2025: $19.18 per hour"
+    is $19.18 if wage_day on_or_after 2025-07-01 and wage_day before 2026-07-01.
+  §1.4(a)(1)(E)(2026) of rate "July 1, 2026: $19.61 per hour"
+    is $19.61 if wage_day on_or_after 2026-07-01 and wage_day before 2027-07-01.
+  otherwise silent.
+
+define minimum "the lowest wage allowed for one hour" : money.
+  §1.3(a) of ord "In a particular week performs at least two (2) hours of work for an Employer within the geographic boundaries of the City"
+    is city_minimum if city_week >= 2 hours.
+  §1197 of labor "is the minimum wage to be paid to employees, and the payment of a lower wage than the minimum so fixed is unlawful"
+    is state_minimum if city_week < 2 hours.
+  otherwise silent.
+
+duty pay_minimum "the employer must pay at least the minimum wage"
+  must be done: wage_paid >= minimum.
+  §1.4(a) of ord "Employers shall pay Employees no less than the Minimum Wage for each hour worked within the geographic boundaries of the City."
+    yes always.
+
+define wage_short "the wages still owed" : money.
+  §1194 of labor "is entitled to recover in a civil action the unpaid balance of the full amount of this minimum wage or overtime compensation"
+    is rounded nearest [greater of [minimum - wage_paid] and $0 * number of hours in wage_hours] always.
+
+define wage_double "the same amount again as damages" : money.
+  §1197.1(a) of labor "a wage less than the minimum fixed by an applicable state or local law, or by an order of the commission, shall be subject to a civil penalty, restitution of wages, liquidated damages payable to the employee"
+    is wage_short if not wage_good_faith.
+  §1194.2(b) of labor "may, as a matter of discretion, refuse to award liquidated damages or award any amount of liquidated damages not exceeding the amount specified in subdivision (a)"
+    is $0 if wage_good_faith.
+  otherwise silent.
+
+define wage_fine "the penalty that the City can add for the employee, before its yearly adjustment for inflation" : money.
+  §1.7(c)(2) of ord "the payment of an additional sum as an administrative penalty in the amount of $50 to each Employee or person whose rights under this Article were violated for each day that the violation occurred or continued"
+    is [$50 * number of days in days_unpaid] if wage_short > $0 and city_week >= 2 hours.
+  otherwise is $0.
+
+define wage_total "what the employee can get in all: the wages, the same amount again, and the City's penalty" : money.
+  §1.7(c)(2)(total) of ord "the payment of an additional sum as an administrative penalty in the amount of $50 to each Employee or person whose rights under this Article were violated"
+    is [[wage_short + wage_double] + wage_fine] always.
+
+claim city_above_state "The City's minimum is always above the State's" :
+  when wage_day on_or_after 2019-01-01 and wage_day before 2027-07-01, then city_minimum > state_minimum.
+claim new_year "On January 1, 2027 the State's raise changes nothing for work in the City" :
+  when wage_day on_or_after 2026-12-31 and wage_day on_or_before 2027-01-01 and city_week >= 2 hours, then minimum = $19.61.
+claim cents "One hour paid a cent too little and left unpaid for a year can bring $18,250 in penalties, before the adjustment for inflation" :
+  when wage_day = 2026-10-01 and city_week >= 2 hours and wage_paid = $19.60 and wage_hours = 1 hour and days_unpaid = 365 days, then wage_fine = $18,250 and wage_short = $0.01.
+
+question "What is the minimum wage in San Francisco?" answers minimum.
+question "I was paid too little: what can I get?" answers wage_short, wage_double, wage_fine, wage_total.
+question "Are we paying enough?" answers pay_minimum, minimum.
+
+omits "Until the City moved it into the Labor and Employment Code the ordinance stood in chapter 12R of the Administrative Code; the wording quoted here is that of today. How long one can go back for unpaid wages is not worked out here".
+omits "Rates after June 30, 2027 in the City and after December 31, 2027 in the State, which are not announced yet".
+omits "Higher minimum wages for fast food, health care, some farm work and city contracts; the lower rate for government supported employees; learners; outside sales and family members".
+omits "Work with less than two hours in the City in a week falls under the State's rate, or the rate of the other city where it is done".
+omits "Interest, civil penalties to the State (section 1197.1) and the City's fines of $500 and $1,000; with good reasons the court may still award some damages; this file then counts none".
+omits "The $50 a day of section 1.7(c)(2) is adjusted for inflation every year; the present amount is not in this library".
+omits "Double damages for pay between the State's and the City's rate rest on section 1197.1(a), which names local law; section 1194.2(a) names only orders and statutes".
+omits "A union contract can waive the City's rate (section 1.8)".

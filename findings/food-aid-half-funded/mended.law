@@ -1,0 +1,14 @@
+law food_aid_half_funded "Food aid for households that already receive a service paid from TANF, mended" of "United States".
+source rule "7 CFR § 273.2: office operations and application processing" url "https://www.ecfr.gov/current/title-7/section-273.2" file "findings/food-aid-half-funded/cfr-7-273.2.txt".
+
+fact funded "the share of the program that is paid with TANF money" : percent, ask "What share of the program is paid with federal TANF money or State money that counts for it?".
+
+define must_accept "the State must accept the household" or "the State may choose to accept the household" : yes or no.
+  §273.2(j)(2)(i)(B) of rule "receive or are authorized to receive non-cash or in-kind benefits or services from a program that is more than 50 percent funded with State money counted for MOE purposes under Title IV-A or Federal money under Title IV-A"
+    yes if funded > 50 percent.
+  §273.2(j)(2)(ii)(A) of rule "receive or are authorized to receive non-cash or in-kind services from a program that is less than 50 percent funded with State money counted for MOE purposes under Title IV-A or Federal money under Title IV-A"
+    no if funded <= 50 percent.
+  otherwise silent.
+question "Does the service make the household eligible?" answers must_accept.
+omits "Cash benefits, which give eligibility at any share, and the other conditions on the purpose of the program".
+omits "The statute, 7 U.S.C. § 2014(a), which makes households eligible that receive benefits under a State program funded under TANF, without a percentage".

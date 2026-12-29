@@ -1,0 +1,78 @@
+{
+ "rank": 25,
+ "provisions": [
+  [
+   "29 CFR § 1915.11(b)",
+   "https://www.ecfr.gov/current/title-29/section-1915.11"
+  ],
+  [
+   "29 CFR § 1915.12(a)(2)",
+   "https://www.ecfr.gov/current/title-29/section-1915.12"
+  ]
+ ],
+ "kind": "conflict",
+ "says": "At exactly 22.0 percent of oxygen a ship's tank meets the oxygen test for “Safe for Hot Work” and must carry the sign “Not Safe for Hot Work”.",
+ "fault": [
+  "conflict hot_work §1915.11(safe-for-hot-work) and §1915.12(a)(2)"
+ ],
+ "who": "Shipyard workers and the people who test the air.",
+ "outside": "oxygen = 220",
+ "cases": [
+  {
+   "facts": {
+    "oxygen": "220"
+   },
+   "answers": {
+    "hot_work": "contradiction",
+    "may_enter": "yes"
+   }
+  },
+  {
+   "facts": {
+    "oxygen": "219"
+   },
+   "answers": {
+    "hot_work": "yes"
+   }
+  },
+  {
+   "facts": {
+    "oxygen": "221"
+   },
+   "answers": {
+    "hot_work": "no",
+    "may_enter": "no"
+   }
+  }
+ ],
+ "repair": "In the definition of oxygen-enriched and in § 1915.12(a)(2), more than 22.0 percent; the guidance in appendix A says that the standard permits 22 percent.",
+ "sources": [
+  {
+   "file": "cfr-29-1915.11.txt",
+   "cite": "29 CFR 1915.11",
+   "url": "https://www.ecfr.gov/current/title-29/section-1915.11",
+   "pieces": [
+    [
+     "Oxygen-enriched atmosphere means",
+     "Oxygen-enriched atmosphere means"
+    ],
+    [
+     "Safe for Hot Work denotes",
+     "(1) The oxygen content of the atmosphere does not exceed"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-29-1915.12.txt",
+   "cite": "29 CFR 1915.12",
+   "url": "https://www.ecfr.gov/current/title-29/section-1915.12",
+   "pieces": [
+    [
+     "(2) If the space to be entered contains an oxygen",
+     "(3) An employee may not enter"
+    ]
+   ]
+  }
+ ],
+ "practice": ""
+}

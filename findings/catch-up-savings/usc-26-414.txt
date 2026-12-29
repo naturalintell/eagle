@@ -1,0 +1,23 @@
+26 U.S.C. 414  Definitions and special rules
+https://uscode.house.gov/us/usc/t26/s414/
+United States Code, release point 119-162not155 (https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_uscAll@119-162not155.zip)
+Retrieved 2026-12-27
+
+[...]
+(v) Catch-up contributions for individuals age 50 or over
+(1) In general
+An applicable employer plan shall not be treated as failing to meet any requirement of this title solely because the plan permits an eligible participant to make additional elective deferrals in any plan year.
+(2) Limitation on amount of additional deferrals
+(A) In general A plan shall not permit additional elective deferrals under paragraph (1) for any year in an amount greater than the lesser of—
+(i) the applicable dollar amount, or
+(ii) the excess (if any) of—
+(I) the participant’s compensation (as defined in section 415(c)(3)) for the year, over
+(II) any other elective deferrals of the participant for such year which are made without regard to this subsection.
+(B) Applicable dollar amount For purposes of this paragraph—
+[...]
+(3) Treatment of contributions In the case of any contribution to a plan under paragraph (1)—
+(A) such contribution shall not, with respect to the year in which the contribution is made—
+(i) be subject to any otherwise applicable limitation contained in sections 401(a)(30), 402(h), 403(b), 408, 415(c), and 457(b)(2) (determined without regard to section 457(b)(3)), or
+(ii) be taken into account in applying such limitations to other contributions or benefits under such plan or any other such plan, and
+(B) except as provided in paragraph (4), such plan shall not be treated as failing to meet the requirements of section 401(a)(4), 401(k)(3), 401(k)(11), 403(b)(12), 408(k), 410(b), or 416 by reason of the making of (or the right to make) such contribution.
+[...]

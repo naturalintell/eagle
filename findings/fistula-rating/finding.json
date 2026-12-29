@@ -1,0 +1,63 @@
+{
+ "rank": 20,
+ "provisions": [
+  [
+   "38 CFR § 4.114, code 7335",
+   "https://www.ecfr.gov/current/title-38/section-4.114"
+  ]
+ ],
+ "kind": "gap",
+ "says": "A veteran with three draining, painful fistulas with abscesses that respond to treatment falls into no row of the rating table, while one with one or two gets 40 percent.",
+ "fault": [
+  "gap rating"
+ ],
+ "who": "Veterans who are rated under diagnostic code 7335.",
+ "outside": "fistulas > 2 and abscess and not refractory",
+ "cases": [
+  {
+   "facts": {
+    "fistulas": "3",
+    "abscess": "yes",
+    "refractory": "no"
+   },
+   "answers": {
+    "rating": "silent"
+   }
+  },
+  {
+   "facts": {
+    "fistulas": "2",
+    "abscess": "yes",
+    "refractory": "no"
+   },
+   "answers": {
+    "rating": "40 percent"
+   }
+  },
+  {
+   "facts": {
+    "fistulas": "3",
+    "abscess": "no",
+    "refractory": "no"
+   },
+   "answers": {
+    "rating": "20 percent"
+   }
+  }
+ ],
+ "repair": "In the row of 40 percent, take in more than two fistulas that do not meet the row of 60 percent.",
+ "sources": [
+  {
+   "file": "cfr-38-4.114.txt",
+   "cite": "38 CFR 4.114",
+   "url": "https://www.ecfr.gov/current/title-38/section-4.114",
+   "pieces": [
+    [
+     "7335 Ano, fistula in",
+     "One fistula with drainage and pain"
+    ]
+   ]
+  }
+ ],
+ "practice": "A rater can choose the nearest row under 38 CFR 4.7 and 4.21, or give nothing under 38 CFR 4.31."
+}

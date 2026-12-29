@@ -1,0 +1,10 @@
+46 CFR 171.105  § 171.105 Double bottoms.
+https://www.ecfr.gov/current/title-46/section-171.105
+Electronic Code of Federal Regulations, title 46, as amended through Oct. 26, 2026 (bulk file of 17 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-46/ECFR-title46.xml)
+Retrieved 2026-12-27
+
+[...]
+(b) Each vessel over 165 feet (50 meters) and under 200 feet (61 meters) in LBP must have a double bottom that extends from the forward end of the machinery space to the fore peak bulkhead.
+(c) Each vessel over 200 feet (61 meters) and under 249 feet (76 meters) in LBP must have a double bottom that extends from the fore peak bulkhead to the forward end of the machinery space and a double bottom that extends from the aft peak bulkhead to the aft end of the machinery space.
+(d) Each vessel 249 feet (76 meters) in LBP and upward must have a double bottom that extends from the fore to the aft peak bulkhead.
+[...]

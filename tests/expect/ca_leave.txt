@@ -1,0 +1,2 @@
+gap  # the last protected day, where no leave is protected
+false startup_exempt  # A startup with fewer than 50 people need not hold a job for a new parent

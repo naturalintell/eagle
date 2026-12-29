@@ -1,0 +1,57 @@
+law leave_left "Family leave in weeks, days and hours: what is left of the twelve weeks" of "United States".
+
+source fmla "29 U.S.C. § 2612 (Family and Medical Leave Act)" url "https://www.govinfo.gov/content/pkg/USCODE-2024-title29/html/USCODE-2024-title29-chap28-subchapI-sec2612.htm" file "sources/us-ca/federal/usc-29-2612.txt".
+source reg "29 CFR §§ 825.200 and 825.205: amount and increments of leave" url "https://www.ecfr.gov/current/title-29/section-825.200" file "sources/us/cfr-29-825.txt".
+
+fact week_hours "the hours of a normal week" : hours, ask "How many hours does this person work in a normal week (five days of eight hours: 40)? If it changes from week to week: the average of the last 12 months.".
+fact full_weeks "the whole weeks taken" : count, ask "How many whole weeks were taken in the 12 months that count? (Counted backward: the 12 months before the day that you ask about. With the calendar year or another fixed year: since that year began. Forward: since the first leave of that year.) A week that was taken off completely is a whole week, even if a holiday fell into it: Monday to Friday of two weeks in a row are 2.".
+fact part_hours "the hours taken beside the whole weeks" : hours, ask "How many hours were taken in the same 12 months beside those whole weeks, as single days or parts of a day (a day of eight hours: 8)? In such weeks holidays and days on which the company was closed do not count.".
+fact oldest_day "the first day of the oldest leave that counts" : date, ask "If the leave year is counted backward from each day of leave: on what day did the oldest leave in the last 12 months begin?".
+
+fact week_days "the working days of a normal week" : count, ask "On how many days does this person work in a normal week?".
+fact single_days "the single days taken beside the whole weeks" : count, ask "How many whole days were taken in the same 12 months beside the whole weeks? (Holidays and days on which the company was closed do not count. For parts of a day give the hours instead and ask for the hours that are left.)".
+fact year_began "the first day of the leave year" : date, ask "If the 12 months are not counted backward: on what day did this leave year begin (January 1, the day of the fixed year, or the first day of the first leave)?".
+usually "a normal week has five working days": week_days = 5.
+
+define leave_whole "the hours in twelve weeks" : hours.
+  §2612(a)(1) of fmla "an eligible employee shall be entitled to a total of 12 workweeks of leave during any 12-month period"
+    is [12 * week_hours] always.
+
+define leave_used "the leave used, in hours" : hours.
+  §825.200(h) of reg "the week is counted as a week of FMLA leave"
+    is [[full_weeks * week_hours] + part_hours] always.
+
+define leave_hours "the leave that is left, in hours" : hours.
+  §825.205(b)(1) of reg "The actual workweek is the basis of leave entitlement."
+    is greater of [leave_whole - leave_used] and 0 hours always.
+
+define days_come_back "the first day on which old leave comes back" : date.
+  §825.200(c) of reg "the employee would recoup (and be entitled to use) one additional day of FMLA leave each day for four weeks, commencing February 1, 2009"
+    is [oldest_day + 12 months] always.
+
+define leave_days "the leave that is left, in working days" : count.
+  §2612(a)(1)(days) of fmla "an eligible employee shall be entitled to a total of 12 workweeks of leave during any 12-month period"
+    is greater of [[[12 - full_weeks] * week_days] - single_days] and 0 always.
+
+define new_weeks_on "the first day of twelve new weeks" : date.
+  §825.200(c)(fixed) of reg "An employee could, therefore, take 12 weeks of leave at the end of the year and 12 weeks at the beginning of the following year"
+    is [year_began + 12 months] always.
+
+claim regulation_day "Whoever works 40 hours a week and takes off eight has used a fifth of a week" :
+  when week_hours = 40 hours and full_weeks = 0 and part_hours = 8 hours, then leave_hours = 472 hours.
+claim regulation_years "Leave that began on February 1, 2008 comes back from February 1, 2009" :
+  when oldest_day = 2008-02-01, then days_come_back = 2009-02-01.
+claim holiday "A holiday in a whole week off does not save a day" :
+  when week_hours = 40 hours and full_weeks = 2 and part_hours = 0 hours, then leave_used = 80 hours.
+claim twelve_days "Two weeks and three single days leave 47 days of a five-day week" :
+  when week_days = 5 and full_weeks = 2 and single_days = 3, then leave_days = 47.
+
+question "How many days of family leave do I have left?" answers leave_hours, leave_used.
+question "How many working days of family leave are left?" answers leave_days.
+question "When do twelve new weeks begin, if the leave year is not counted backward?" answers new_weeks_on.
+question "When do I get days of leave back?" answers days_come_back.
+
+omits "Whether the person has a right to the leave at all: the law ca_leave for California".
+omits "California's Family Rights Act has the same twelve workweeks; the State's own regulation on counting them was not read".
+omits "A closing of the company for a week or more, which does not count at all; airline crews and schools; care for a service member (26 weeks)".
+omits "Which of the four ways of counting the 12 months applies: the employer chooses one for everybody, and if it has chosen none, the way that is best for the employee counts (29 CFR § 825.200(b) and (e)). In the first day on which old leave comes back the count is backward from each day; in the first day of twelve new weeks it is a fixed year or forward from the first leave".

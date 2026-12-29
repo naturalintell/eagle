@@ -1,0 +1,19 @@
+law index_float "Bond issuers that an index may hold without becoming a security-based product, mended" of "United States".
+source sec "17 CFR § 240.3a55-4: exclusion from definition of narrow-based security index for indexes composed of debt securities" url "https://www.ecfr.gov/current/title-17/section-240.3a55-4" file "findings/index-float/cfr-17-240.3a55-4.txt".
+source cftc "17 CFR § 41.15: exclusion from definition of narrow-based security index for indexes composed of debt securities" url "https://www.ecfr.gov/current/title-17/section-41.15" file "findings/index-float/cfr-17-41.15.txt".
+
+fact float "the worldwide market value of the common equity held by non-affiliates" : money, ask "What is the worldwide market value of the issuer's common equity held by non-affiliates?".
+
+define passes "the issuer passes the test on the size of its float" or "the issuer fails the test on the size of its float" : yes or no.
+  §240.3a55-4(a)(1)(vi)(B)(enough) of sec "The issuer of the security has a [Worldwide market value of its outstanding common equity held by non-affiliates of $71 million or more;"
+    yes if float >= $700,000,000.
+  §240.3a55-4(a)(1)(vi)(B)(too-little) of sec "one of the following criteria is satisfied"
+    no if float < $700,000,000.
+  §41.15(a)(1)(vi)(B)(enough) of cftc "The issuer of the security has a worldwide market value of its outstanding common equity held by non-affiliates of $700 million or more;"
+    yes if float >= $700,000,000.
+  §41.15(a)(1)(vi)(B)(too-little) of cftc "one of the following criteria is satisfied"
+    no if float < $700,000,000.
+  otherwise silent.
+
+question "Is the issuer large enough?" answers passes.
+omits "The other ways in which an issuer can pass, such as filing reports with the SEC or having $1 billion of debt outstanding, and the other conditions on the index".

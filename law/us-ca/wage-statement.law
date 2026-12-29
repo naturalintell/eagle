@@ -1,0 +1,69 @@
+law ca_wage_statement "Pay stubs and payroll records" of "California, United States".
+
+source l226 "Labor Code, section 226" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=226." file "sources/us-ca/labor-226.txt".
+source file_law "Labor Code, section 1198.5" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=1198.5." file "sources/us-ca/labor-1198.5.txt".
+case naranjo "Naranjo v. Spectrum Security Services, Inc." cited "15 Cal.5th 1056 (2024)" court "Supreme Court of California" decided 2024-05-06 url "https://www4.courts.ca.gov/opinions/archive/S279397.PDF" file "sources/cases/ca/naranjo-2024.txt".
+
+fact bad_stubs "the number of pay periods in the last year with a missing or wrong pay stub" : count, ask "For how many pay periods in the last year (count back from the day of the claim, for this one employee) was the pay stub missing, or was one of these missing or wrong: gross and net pay; total hours (not needed for exempt staff on a salary); each hourly rate with its hours; piece rates and units; deductions; the dates of the period; the employee's name and the last four digits of the Social Security number or an employee number; the employer's legal name and address?".
+fact hard_to_tell "the pay stub is missing, or the right figures cannot be told promptly and easily from it" or "the right figures can be told promptly and easily from the pay stub" : yes or no, ask "Was there no stub, or could a reasonable person not work out the right figures from the stub alone?".
+fact knowing "the employer knew of the facts that made it wrong" or "it was an isolated clerical mistake" : yes or no, ask "Did the employer know the facts that made the stubs wrong (rather than an isolated clerical mistake)?".
+fact good_faith "the employer reasonably and in good faith believed that the stubs complied with the law" or "the employer had no reasonable good-faith belief that the stubs complied with the law" : yes or no, ask "Did the employer have a reasonable, good-faith belief that its pay stubs complied with the law?".
+fact actual_damages "the actual damage from the wrong pay stubs" : money, ask "How much did the wrong stubs cost the employee ($0 if nothing can be shown)?".
+fact records_kind "the records that the employee asked for" : one of "payroll records" or "personnel file", ask "Did the employee ask for payroll records (pay, hours, pay stubs: 21 days) or for the personnel file (performance, training, grievances: 30 days)? If for both, ask Eagle once for each.".
+fact file_days "the days that both sides agreed on in writing for the personnel file" : days, ask "Only for a personnel file: if both sides agreed in writing on a later day, how many calendar days after the request is it (30 without such an agreement; more than 35 does not count)?".
+fact records_asked "the day on which the employee asked for the records" : date, ask "On what day did the employer get the request? For payroll records it can be oral or in writing; for the personnel file it must be in writing.".
+fact records_given "the day on which the records were given" : date, ask "On what day were they given (or today's date, if they still are not)? Eagle counts calendar days, not working days, and does not count the day of the request.".
+
+given "records are given after they are asked for": records_asked on_or_before records_given.
+usually "the records are payroll records": records_kind is "payroll records".
+usually "nobody agreed on more than 30 days for the personnel file": file_days = 30 days.
+
+define stub_penalty "the penalty owed to the employee for wrong pay stubs" : money.
+  §226(e)(1) of l226 "is entitled to recover the greater of all actual damages or fifty dollars ($50) for the initial pay period in which a violation occurs and one hundred dollars ($100) per employee for each violation in a subsequent pay period, not to exceed an aggregate penalty of four thousand dollars ($4,000)"
+    is greater of actual_damages and lesser of [[$100 * bad_stubs] - $50] and $4,000 if bad_stubs >= 1 and hard_to_tell and knowing.
+  §holding of naranjo "is reasonably read to excuse intentional acts or omissions that are based on a reasonable, good faith mistake about what compliance with the law requires"
+    despite §226(e)(1): is $0 if good_faith.
+  otherwise is $0.
+
+define records_due "the last day to give the records" : date.
+  §226(c)(day) of l226 "no later than 21 calendar days from the date of the request"
+    is [records_asked + 21 days] if records_kind is "payroll records".
+  §1198.5(b)(1) of file_law "not later than 30 calendar days from the date the employer receives a written request"
+    is [records_asked + lesser of 35 days and greater of 30 days and file_days] if records_kind is "personnel file".
+  otherwise silent.
+
+define records_late "the days by which the records came too late" : days.
+  §226(c)(late) of l226 "no later than 21 calendar days from the date of the request"
+    is greater of [records_given - records_due] and 0 days always.
+
+duty give_records "the employer must give the payroll records within 21 days" or "no payroll records were asked for"
+  must be done: records_given on_or_before [records_asked + 21 days].
+  §226(c) of l226 "shall comply with the request as soon as practicable, but no later than 21 calendar days from the date of the request"
+    yes if records_kind is "payroll records".
+  otherwise no.
+
+duty give_file "the employer must give the personnel file within 30 days or the days agreed on" or "no personnel file was asked for"
+  must be done: records_given on_or_before records_due.
+  §1198.5(b)(1)(duty) of file_law "not later than 30 calendar days from the date the employer receives a written request"
+    yes if records_kind is "personnel file".
+  otherwise no.
+
+define records_penalty "the penalty for giving the records late" : money.
+  §226(f) of l226 "entitles the current or former employee or the Labor Commissioner to recover a seven-hundred-fifty-dollar ($750) penalty from the employer"
+    is $750 if breach of give_records.
+  §1198.5(k) of file_law "may recover a penalty of seven hundred fifty dollars ($750) from the employer"
+    is $750 if breach of give_file.
+  otherwise is $0.
+
+claim forty_one "After 41 wrong pay stubs in a year the penalty stops growing" :
+  when bad_stubs >= 41 and actual_damages = $0, then stub_penalty <= $4,000.
+claim biweekly "Somebody paid every two weeks does not reach the cap of $4,000 within a year" :
+  when bad_stubs <= 26 and actual_damages = $0, then stub_penalty < $4,000.
+
+question "My pay stubs are wrong: what am I owed?" answers stub_penalty.
+question "How long do they have to give me my payroll records?" answers records_due, give_records, records_penalty, records_late.
+question "How long do they have to show me my personnel file?" answers records_due, give_file, records_penalty.
+
+omits "Lawyers' fees and orders of a court; public employers; household employees; who counts as an exempt employee whose hours need not be shown (subdivision (j))".
+omits "Limits of the right to the personnel file: one request a year after the job has ended, at most 50 requests a month by representatives, no right during a lawsuit about the job, letters of reference and criminal investigations left out, some union contracts (section 1198.5(d), (h), (n), (p), (q)). Records of education and training belong to the file since January 1, 2026".
+omits "The year within which a claim must be made; penalties under the Private Attorneys General Act, which are in the law ca_paga".

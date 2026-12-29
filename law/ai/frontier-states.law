@@ -1,0 +1,41 @@
+law frontier_states "One frontier model, three States" of "United States".
+uses ca_frontier, ny_frontier, il_frontier.
+
+-- What the three acts ask for together. Each act says that its duties come on top of other law, so the shortest clock decides.
+
+source raise "New York General Business Law, section 1424" url "https://legislation.nysenate.gov/pdf/bills/2025/S8828" file "sources/ai/new-york-raise-act.txt".
+
+define shortest_clock "the time in which every report of the incident is on time" : hours.
+  §1424 of raise "are cumulative with any other duties or obligations imposed under other law"
+    is ca_report_time if on_day on_or_before 2026-12-31.
+  §1424(all) of raise "shall not be construed to relieve any party from any other duties or obligations"
+    is lesser of ca_report_time and il_report_time if on_day on_or_after 2027-01-01 and not ny_on.
+  §1424(new_york) of raise "do not limit any rights or remedies under existing law"
+    is lesser of ca_report_time and lesser of il_report_time and ny_report_time if on_day on_or_after 2027-01-01 and ny_on.
+  otherwise silent.
+
+define silent_total "the highest penalties in the three States together for one incident that nobody reported" : money.
+  §1424(sum) of raise "The duties and obligations imposed by this article are cumulative"
+    is [ca_frontier_fine + ny_frontier_fine + il_frontier_fine] always.
+
+claim fifteen_days "A report on the fifteenth day satisfies California and breaks the other two acts" :
+  when on_day on_or_after 2027-01-01 and frontier_developer and in_new_york and not college and incident and not imminent and report_after = 360 hours,
+  then not breach of ca_report_incident and breach of ny_report_incident and breach of il_report_incident.
+claim three_days "A report within 72 hours satisfies all three when nobody is in danger" :
+  when not imminent and report_after <= 72 hours, then not breach of ca_report_incident and not breach of ny_report_incident and not breach of il_report_incident.
+claim no_teeth "A small company that trained a frontier model has duties in three States and faces a civil penalty in none" :
+  when on_day on_or_after 2027-01-01 and frontier_developer and not large_developer and in_new_york and not college and deploying,
+  then ca_publish_report and ny_publish_report and il_publish_report and silent_total = $0.
+claim new_year_flip "On New Year's Day 2027 the time for reporting an incident falls from 15 days to 3" :
+  when not imminent and on_day = 2027-01-01, then shortest_clock = 72 hours.
+claim before_flip "Until then it is 15 days" :
+  when not imminent and on_day = 2026-12-31, then shortest_clock = 360 hours.
+claim seven_million "An incident hidden for the second time can cost up to $7 million in penalties" :
+  when on_day on_or_after 2027-01-01 and large_developer and in_new_york and not college and earlier_violations = 1, then silent_total = $7,000,000.
+
+question "Our model had a safety incident: how long do we have to report it?" answers shortest_clock, ca_report_incident, ny_report_incident, il_report_incident, silent_total.
+question "Which frontier AI laws apply to our model, and what must we publish?" answers frontier_developer, large_developer, ca_publish_framework, ny_publish_framework, il_publish_framework, ca_publish_report, ny_publish_report, il_publish_report, il_get_audit, ny_file, il_file.
+
+omits "Whether federal law displaces these acts. No federal act or court decision that does so was found up to December 27, 2026; Executive Order 14365 of December 2025 tells the Attorney General to challenge state laws in court, which changes none of them by itself".
+omits "The clocks do not start with the same words: California counts from discovering the incident, New York and Illinois from facts that support a reasonable belief. This file counts one time from one moment".
+omits "Laws of other States and countries, among them the European Union's rules on general-purpose models".

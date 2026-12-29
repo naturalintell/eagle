@@ -1,0 +1,57 @@
+{
+ "rank": 34,
+ "provisions": [
+  [
+   "49 CFR § 192.187(a), (b)",
+   "https://www.ecfr.gov/current/title-49/section-192.187"
+  ]
+ ],
+ "kind": "gap",
+ "says": "Underground gas vaults above 200 cubic feet need two ducts, and those between 75 and 200 may be sealed, vented or ventilated; for exactly 200 cubic feet no paragraph applies.",
+ "fault": [
+  "gap ducts"
+ ],
+ "who": "Gas pipeline operators.",
+ "outside": "volume = 200",
+ "cases": [
+  {
+   "facts": {
+    "volume": "200"
+   },
+   "answers": {
+    "ducts": "silent"
+   }
+  },
+  {
+   "facts": {
+    "volume": "201"
+   },
+   "answers": {
+    "ducts": "yes"
+   }
+  },
+  {
+   "facts": {
+    "volume": "199"
+   },
+   "answers": {
+    "ducts": "no"
+   }
+  }
+ ],
+ "repair": "“200 cubic feet or less” in paragraph (b).",
+ "sources": [
+  {
+   "file": "cfr-49-192.187.txt",
+   "cite": "49 CFR 192.187",
+   "url": "https://www.ecfr.gov/current/title-49/section-192.187",
+   "pieces": [
+    [
+     "Each underground vault",
+     "(b) When the internal volume"
+    ]
+   ]
+  }
+ ],
+ "practice": "The rule adds “(5.7 cubic meters)”, and 200 cubic feet are 5.66, so by the metric figure the vault is in the smaller class."
+}

@@ -1,0 +1,75 @@
+{
+ "rank": 23,
+ "provisions": [
+  [
+   "13 CFR § 121.406(d)(1)",
+   "https://www.ecfr.gov/current/title-13/section-121.406"
+  ],
+  [
+   "13 CFR § 125.6(a)(2)(ii)(A)",
+   "https://www.ecfr.gov/current/title-13/section-125.6"
+  ]
+ ],
+ "kind": "conflict",
+ "says": "If small manufacturers make exactly half of an order, one rule says that the supplier needs no waiver and another says that the supplier breaks the limit without one.",
+ "fault": [
+  "claim lawful is false"
+ ],
+ "who": "Suppliers on federal contracts that are set aside for small business.",
+ "outside": "small = 50 percent",
+ "cases": [
+  {
+   "facts": {
+    "small": "50 percent"
+   },
+   "answers": {
+    "waiver": "no",
+    "kept": "no"
+   }
+  },
+  {
+   "facts": {
+    "small": "51 percent"
+   },
+   "answers": {
+    "waiver": "no",
+    "kept": "yes"
+   }
+  },
+  {
+   "facts": {
+    "small": "49 percent"
+   },
+   "answers": {
+    "waiver": "yes",
+    "kept": "no"
+   }
+  }
+ ],
+ "repair": "“At least 50%” in 13 CFR 125.6(a)(2)(ii)(A).",
+ "sources": [
+  {
+   "file": "cfr-13-121.406.txt",
+   "cite": "13 CFR 121.406",
+   "url": "https://www.ecfr.gov/current/title-13/section-121.406",
+   "pieces": [
+    [
+     "(d) Multiple item acquisitions",
+     "(2) If more than 50%"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-13-125.6.txt",
+   "cite": "13 CFR 125.6",
+   "url": "https://www.ecfr.gov/current/title-13/section-125.6",
+   "pieces": [
+    [
+     "(A) For a multiple item procurement where a waiver",
+     "(A) For a multiple item procurement where a waiver"
+    ]
+   ]
+  }
+ ],
+ "practice": "An example in the second rule treats exactly half as enough."
+}

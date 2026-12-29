@@ -1,0 +1,80 @@
+law small_offering "Small offerings under Rule 504" of "United States".
+uses form_d.
+
+source r504 "17 CFR § 230.504: exemption for limited offerings" url "https://www.ecfr.gov/current/title-17/section-230.504" file "sources/us/startup/cfr-17-230.504.txt".
+source r504_2021 "17 CFR § 230.504, as in force until March 14, 2021" url "https://www.ecfr.gov/on/2021-01-15/title-17/section-230.504" file "sources/us/startup/cfr-17-230.504-2021.txt".
+source r502 "17 CFR § 230.502: general conditions of Regulation D" url "https://www.ecfr.gov/current/title-17/section-230.502" file "sources/us/startup/cfr-17-230.502.txt".
+
+fact this_offering "the amount of this offering" : money, ask "How much does the company get in this offering in all: cash, and the value of property, services, notes and cancelled debt?".
+fact counted_before "the amount sold under Rule 504 or unlawfully in the twelve months before" : money, ask "How much did the company sell under Rule 504, or in breach of the registration rule, in the 12 months before this offering began and during it? (sales under Rule 506, Rule 701 or Regulation Crowdfunding do not count)".
+fact reports_to_sec "the company files reports with the SEC" or "the company does not file reports with the SEC" : yes or no, ask "Does the company have to file reports with the SEC under the Exchange Act?".
+fact is_fund "the company is an investment company" or "the company is not an investment company" : yes or no, ask "Is the company an investment company under the Investment Company Act? (a fund that relies on section 3(c)(1) or 3(c)(7) is not)".
+fact no_plan "the company has no business plan, or only plans to merge with a company it has not named" or "the company has a business plan of its own" : yes or no, ask "Is the company a shell: no specific plan, or only a plan to merge with some company not yet named?".
+fact bad_actor_present "somebody in the round is disqualified for a past conviction or order" or "nobody in the round is disqualified for a past conviction or order" : yes or no, ask "Is anybody who counts disqualified for a past securities conviction or order? Count the company, predecessors and affiliated issuers, directors, executive officers and other officers who take part, general partners and managing members, holders of 20 percent of the votes, promoters, paid finders, and a fund's manager. (work it out with the law bad_actor)".
+fact offered_publicly "the offering is made by general solicitation" or "the offering is made without general solicitation" : yes or no, ask "Is the offering made in public (posts, ads, press, open web pages, open events)? Filing Form D is not public, and neither is a demo day that keeps the limits of Rule 148.".
+fact resale_care "the company took reasonable care that the buyers do not buy in order to resell" or "the company did not take care that the buyers do not buy in order to resell" : yes or no, ask "Did the company ask the investors whether they buy for themselves, tell them in writing that resale is restricted, and put a legend on the securities?".
+fact state_way "the way in which State law is followed" : one of "registered in every State of sale, with a disclosure document delivered before the sale" or "registered in at least one State, with that document delivered to every buyer before the sale, also in States without such a procedure" or "a State exemption that allows public offers, with sales to accredited investors only" or "none of these", ask "How does the offering follow State law?".
+usually "the company does not file reports with the SEC": not reports_to_sec.
+usually "the company is not an investment company": not is_fund.
+
+define cap_504 "the most that a company may raise under Rule 504 in twelve months" : money.
+  §504(b)(2)(2017) of r504_2021 "The aggregate offering price for an offering of securities under this § 230.504, as defined in § 230.501(c), shall not exceed $5,000,000"
+    is $5,000,000 if first_sale before 2021-03-15.
+  §504(b)(2)(cap) of r504 "shall not exceed $10,000,000"
+    is $10,000,000 if first_sale on_or_after 2021-03-15.
+  otherwise silent.
+
+define limit_left "the amount that Rule 504 still allows" : money.
+  §504(b)(2) of r504 "shall not exceed $10,000,000, less the aggregate offering price for all securities sold within the 12 months before the start of and during the offering of securities under this § 230.504 or in violation of section 5(a) of the Securities Act"
+    is greater of [cap_504 - counted_before] and $0 always.
+
+define may_go_public "the offering may be made in public" or "the offering may not be made in public" : yes or no.
+  §504(b)(1)(i) of r504 "Exclusively in one or more states that provide for the registration of the securities, and require the public filing and delivery to investors of a substantive disclosure document before sale"
+    yes if state_way is "registered in every State of sale, with a disclosure document delivered before the sale".
+  §504(b)(1)(ii) of r504 "if the securities have been registered in at least one state that provides for such registration, public filing and delivery before sale"
+    yes if state_way is "registered in at least one State, with that document delivered to every buyer before the sale, also in States without such a procedure".
+  §504(b)(1)(iii) of r504 "Exclusively according to state law exemptions from registration that permit general solicitation and general advertising so long as sales are made only to"
+    yes if state_way is "a State exemption that allows public offers, with sales to accredited investors only".
+  §502(c) of r502 "Except as provided in § 230.504(b)(1) or § 230.506(c), neither the issuer nor any person acting on its behalf shall offer or sell the securities by any form of general solicitation or general advertising"
+    no if state_way is "none of these".
+  otherwise silent.
+
+define company_fits "the company may use Rule 504" or "the company may not use Rule 504" : yes or no.
+  §504(a)(1) of r504 "Subject to the reporting requirements of section 13 or 15(d) of the Exchange Act"
+    no if reports_to_sec.
+  §504(a)(2) of r504 "An investment company"
+    no if is_fund.
+  §504(a)(3) of r504 "either has no specific business plan or purpose or has indicated that its business plan is to engage in a merger or acquisition with an unidentified company"
+    no if no_plan.
+  §504(b)(3) of r504 "No exemption under this section shall be available for the securities of any issuer if such issuer would be subject to disqualification under § 230.506(d)"
+    no if bad_actor_present.
+  §507(a) of r507 "No exemption under § 230.504 or § 230.506 shall be available for an issuer"
+    no if barred_for_filing.
+  otherwise yes.
+
+define exempt_504 "the offering is exempt under Rule 504" or "the offering is not exempt under Rule 504" : yes or no.
+  §504(b)(1) of r504 "To qualify for exemption under this § 230.504, offers and sales must satisfy the terms and conditions of §§ 230.501 and 230.502 (a), (c) and (d)"
+    yes if company_fits and this_offering <= limit_left and (may_go_public or (resale_care and not offered_publicly)).
+  otherwise no.
+
+define resale_free "the buyers may resell without the limits of Regulation D" or "the buyers hold restricted securities" : yes or no.
+  §502(d) of r502 "Except as provided in § 230.504(b)(1), securities acquired in a transaction under Regulation D shall have the status of securities acquired in a transaction under section 4(a)(2) of the Act and cannot be resold without registration under the Act or an exemption therefrom"
+    yes if exempt_504 and may_go_public.
+  otherwise no.
+
+claim ten_million "A company that sold $10,000,000 under Rule 504 has to wait a year before it can use the rule again" :
+  when counted_before >= $10,000,000 and this_offering > $0, then not exempt_504.
+claim under_limit "An offering of at most $10,000,000 always fits the limit" :
+  when this_offering <= $10,000,000 and company_fits and not offered_publicly and resale_care, then exempt_504.
+claim no_cap_on_buyers "Without public offers, and with care about resale, the limit on the amount is the only limit on the round itself" :
+  when company_fits and not offered_publicly and resale_care and this_offering <= limit_left, then exempt_504.
+
+question "Can we raise money from many people who are not accredited, without going public?" answers exempt_504, limit_left.
+question "How much can we still raise under Rule 504?" answers limit_left.
+question "May we advertise a small offering?" answers may_go_public.
+question "Must we file Form D for it?" answers file_form_d, form_due.
+
+omits "Offerings that ran across March 15, 2021, when the limit went from $5,000,000 to $10,000,000: this file goes by the day of the first sale; and first sales before January 20, 2017, when the limit was lower".
+omits "State registration, which federal law does not remove for Rule 504: every State in which a buyer lives must allow the sale (in California, its own exemptions)".
+omits "Written descriptions of old events that would disqualify somebody (see bad_actor), and small slips that § 230.508 forgives".
+omits "Whether two offerings close in time count as one (see two_rounds)".

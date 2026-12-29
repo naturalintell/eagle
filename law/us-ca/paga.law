@@ -1,0 +1,82 @@
+law ca_paga "Private Attorneys General Act: civil penalties and their caps" of "California, United States".
+
+-- The 2024 reform (AB 2288, SB 92) in numbers: the default penalty, its reductions, the two caps and the cure.
+-- An employer with an aggravated violation that cures is read as “any other employer” in subdivision (j), because the caps
+-- of (g) and (h) are closed to it.
+
+source paga "Labor Code, sections 2699 and 2699.3" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=2699." file "sources/us-ca/labor-2699.txt".
+
+fact affected_periods "the pay periods with the violation in the year before the notice, added up over the employees" : count, ask "In how many pay periods did the violation happen, added up over all employees? 40 employees with 26 pay periods each are 1,040; from a list, the sum of its column. Only the year before the notice counts, and the time after it until the violation stopped. If some are paid weekly and others are not, or one part was an isolated event, work out each group by itself and add up.".
+fact found_before "an agency or a court found the same practice unlawful within the last five years" or "no agency or court found the same practice unlawful within the last five years" : yes or no, ask "In the five years before the violation, did the state agency or a court find, in a decision issued to this employer, that this practice is unlawful? A complaint, a notice or a settlement: no.".
+fact malicious "the court finds the conduct malicious, fraudulent or oppressive" or "the court does not find the conduct malicious, fraudulent or oppressive" : yes or no, ask "Would a court find that the employer acted with malice, fraud or oppression?".
+fact isolated "it was a single event of no more than 30 days in a row or four pay periods in a row" or "it was not a single short event" : yes or no, ask "Was it one isolated event that did not come back, and that lasted no longer than 30 days in a row and no longer than four pay periods in a row (with weekly pay: four weeks)?".
+fact stub_only "it is only a flaw in pay stubs from which the employee could still easily tell the right figures" or "it is more than a harmless flaw in pay stubs" : yes or no, ask "Is it only a flaw in the pay stubs, where the employee could promptly and easily tell the right figures from the stub alone (for a wrong employer name: was not misled about the employer)? No if there was no stub at all for any of these pay periods.".
+fact stub_law "it is a violation of the rules on what a pay stub shows" or "it is not a violation of the rules on what a pay stub shows" : yes or no, ask "Is it a violation of section 226(a): a pay stub missing, or wrong or silent about pay, hours, rates, piece units, deductions, dates, the employee, or the employer's name and address?".
+fact weekly_pay "the employees are paid every week" or "the employees are paid every two weeks or twice a month" : yes or no, ask "Are the employees paid weekly?".
+fact steps_before "the employer took all reasonable steps to comply before the notice and before any request for records" or "the employer did not take all reasonable steps to comply before the notice" : yes or no, ask "Before the notice or any request for payroll records, had the employer taken all reasonable steps to comply (such as regular audits followed by action, lawful written policies, training and correcting supervisors)? That a violation still happened does not make it no.".
+fact steps_after "the employer took all reasonable steps within 60 days after the notice" or "the employer did not take all reasonable steps within 60 days after the notice" : yes or no, ask "Within 60 days after getting the notice, did the employer take all reasonable steps to comply from now on (such as starting an audit, lawful policies, training or correcting supervisors)?".
+fact cured "the employer cured the violation and paid what was owed" or "the employer did not cure the violation" : yes or no, ask "Did the employer cure the violation: does it now comply, and did it pay every affected employee the wages owed for the three years before the notice, with 7 percent interest, any liquidated damages and lawyers' fees? For pay stubs: free corrected stubs for each period of those three years (for a wrong employer name or address: a written notice of the right one).".
+
+given "a harmless flaw in a pay stub is a violation of the rules on pay stubs": stub_law or not stub_only.
+
+define aggravated "the penalty for repeated or malicious violations applies" or "the penalty for repeated or malicious violations does not apply" : yes or no.
+  §2699(f)(2)(B)(i) of paga "Within the five years preceding the alleged violation, the agency or any court issued a finding or determination to the employer that its policy or practice giving rise to the violation was unlawful."
+    yes if found_before.
+  §2699(f)(2)(B)(ii) of paga "The court determines that the employer’s conduct giving rise to the violation was malicious, fraudulent, or oppressive."
+    yes if malicious.
+  otherwise no.
+
+define rate "the penalty for one employee and one pay period" : money.
+  §2699(f)(2)(A) of paga "One hundred dollars ($100) for each aggrieved employee per pay period, except that:"
+    is $100 always.
+  §2699(f)(2)(A)(ii) of paga "The civil penalty is fifty dollars ($50) for each aggrieved employee per pay period if the alleged violation resulted from an isolated, nonrecurring event"
+    despite §2699(f)(2)(A): is $50 if isolated.
+  §2699(f)(2)(B) of paga "The civil penalty is two hundred dollars ($200) for each aggrieved employee per pay period if either of the following are met:"
+    despite §2699(f)(2)(A), §2699(f)(2)(A)(ii): is $200 if aggravated.
+  §2699(f)(2)(A)(i) of paga "the only civil penalty applicable under this part is twenty-five dollars ($25) for each aggrieved employee per pay period if the employee"
+    despite §2699(f)(2)(A), §2699(f)(2)(A)(ii), §2699(f)(2)(B): is $25 if stub_only.
+
+define sought "the penalty before any cap" : money.
+  §2699(f)(2) of paga "If, at the time of the alleged violation, the person employs one or more employees, the civil penalty is as follows:"
+    is [rate * affected_periods] always.
+  §2699(o) of paga "the penalty recovered pursuant to this part shall be reduced by one-half if the employees’ regular pay period is weekly rather than biweekly or semimonthly"
+    despite §2699(f)(2): is rounded nearest 1/2 of [rate * affected_periods] if weekly_pay.
+
+define most "the most that a court would normally award" : money.
+  §2699(f) of paga "there is established a civil penalty"
+    is sought always.
+  §2699(h)(1) of paga "shall not be more than 30 percent of the penalty sought under subdivision (a) or (f)"
+    despite §2699(f): is rounded down 30 percent of sought if steps_after and (not aggravated or stub_only).
+  §2699(g)(1) of paga "shall not be more than 15 percent of the penalty sought under subdivision (a) or (f)"
+    despite §2699(f), §2699(h)(1): is rounded down 15 percent of sought if steps_before and (not aggravated or stub_only).
+  §2699(j)(other) of paga "Any other employer shall pay a civil penalty of no more than fifteen dollars ($15) per employee per pay period"
+    despite §2699(f): is lesser of sought and [$15 * affected_periods] if cured and not weekly_pay and (aggravated or (not steps_before and not steps_after)).
+  §2699(o)(other) of paga "the penalty recovered pursuant to this part shall be reduced by one-half if the employees’ regular pay period is weekly rather than biweekly or semimonthly"
+    despite §2699(f): is lesser of sought and [$7.50 * affected_periods] if cured and weekly_pay and (aggravated or (not steps_before and not steps_after)).
+  §2699(j)(stub) of paga "An employer who cures a violation of subdivision (a) of Section 226 as set forth above shall not be required to pay a civil penalty for that violation."
+    despite §2699(f), §2699(h)(1), §2699(g)(1), §2699(j)(other), §2699(o)(other): is $0 if cured and stub_law.
+  §2699(j) of paga "An employer who satisfies subdivision (g) or (h) and cures a violation shall not be required to pay a civil penalty for that violation."
+    despite §2699(f), §2699(h)(1), §2699(g)(1): is $0 if cured and (steps_before or steps_after) and not aggravated.
+
+define to_employees "the share of the penalty that goes to the employees" : money.
+  §2699(m) of paga "and 35 percent to the aggrieved employees"
+    is rounded nearest 35 percent of most always.
+
+claim before "An employer that took all reasonable steps before the first complaint pays at most 15 percent" :
+  when steps_before and not found_before and not malicious, then most <= 15 percent of sought.
+claim after "Acting within 60 days of the notice and curing brings the penalty to nothing" :
+  when steps_after and cured and not found_before and not malicious, then most = $0.
+claim always_cure "Whoever cures owes nothing" :
+  when cured, then most = $0.
+claim warned "Whoever was told within five years that the practice is unlawful cannot use either cap" :
+  when found_before and not cured and not stub_only, then most = sought.
+
+question "What could this violation cost us under PAGA?" answers most, sought, to_employees.
+question "What do the employees get of a PAGA penalty?" answers to_employees, most.
+
+omits "Labor Code provisions with a civil penalty of their own, to which the same caps apply but not these amounts".
+omits "A court may award less, or go over the caps, where the result would otherwise be unjust, arbitrary and oppressive, or confiscatory (subdivision (e)(2))".
+omits "Extra penalties for the same unpaid wages under sections 201 to 204 and 226 that are barred (subdivision (i)); employers without employees; lawyers' fees".
+omits "The notice to the state, the 65 days of waiting, the $75 fee, small employers' cure through the state and early evaluation (section 2699.3)".
+omits "Cases with a notice from before June 19, 2024, which follow the older text: $100 for each employee and pay period for a first violation and $200 for each later one, without the caps for employers who took reasonable steps, and 75 percent for the State and 25 percent for the employees".
+omits "No action under this law for rules on posting, notices to agencies, reports or filings, except on payroll and injuries (subdivision (k)(2))".

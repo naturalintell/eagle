@@ -1,0 +1,80 @@
+law sf_flexible_work "Flexible work for caregivers in San Francisco" of "San Francisco, California, United States".
+uses company.
+
+source ff "San Francisco Labor and Employment Code, Article 32" url "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_laboremployment/0-0-0-1064" file "sources/us-ca-sf/family-friendly.txt".
+
+fact care_for "the employee is a main carer for a child, a seriously ill relative or a relative of 65 or older" or "the employee is not a main carer" : yes or no, ask "Is this person a main carer for a child under 18 for whom they have parental responsibility; or for a spouse, domestic partner, child, parent, sibling, grandparent or grandchild who is 65 or older or has a serious health condition (hospital care or continuing treatment)? An aunt, cousin or friend: no.".
+fact flex_hours "the time that the employee works in the City or remotely for the office there in a week" : hours, ask "How many hours a week does this person work in San Francisco, counting remote work if the employer has an office there?".
+fact served "the time that the employee has worked for the employer" : months, ask "How many months had this person worked for the employer on the day of the request?".
+fact asked_on "the day of the request" : date, ask "On what day did this person ask for the arrangement (orally or in writing)?".
+fact answered_on "the day of the written answer" : date, ask "On what day did the employer answer in writing (or today's date, if it has not)? A talk or an oral answer does not count.".
+fact granted "the employer agreed to the arrangement" or "the employer refused the arrangement" : yes or no, ask "Did the employer agree to the arrangement?".
+fact talked "the employer looked for another arrangement together with the employee" or "the employer did not look for another arrangement together with the employee" : yes or no, ask "Before refusing or withdrawing, did the employer look for another arrangement together with this person, in good faith?".
+fact hardship "the arrangement would be an undue hardship for the employer" or "the arrangement would not be an undue hardship for the employer" : yes or no, ask "Would the arrangement cause significant expense or operational difficulty, given the employer's size and resources: costs (lost productivity, hiring, retraining, transfers), harm to customers, work that colleagues cannot take over, or too little work at the times or places asked for? A mere preference for people in the office: no.".
+fact review_asked_on "the day on which the employee asked for a review of the refusal" : date, ask "On what day did the employee ask in writing for the refusal to be reconsidered?".
+fact met_on "the day of the meeting about the review" : date, ask "On what day did both sides meet about the request to reconsider?".
+fact revoke_notice "the notice before the arrangement is withdrawn" : days, ask "How many days of written notice did the employer give before withdrawing an arrangement?".
+
+define flex_right "the employee has a right to a flexible or predictable arrangement" or "the employee has no right to a flexible arrangement under the ordinance" : yes or no.
+  §32.4(a) of ff "a person who has been an Employee of an Employer for six months or more shall be permitted a Flexible or Predictable Working Arrangement to assist with caregiving responsibilities"
+    yes if employees >= 20 and flex_hours >= 8 hours and served >= 6 months and care_for.
+  otherwise no.
+
+define answer_by "the last day for the written answer" : date.
+  §32.5(b)(day) of ff "An Employer must respond in writing within 21 days of the Employee’s oral or written notice under Section 32.4."
+    is [asked_on + 21 days] always.
+
+define answer_late_days "the days by which the written answer came too late" : days.
+  §32.5(b)(late) of ff "An Employer must respond in writing within 21 days of the Employee’s oral or written notice under Section 32.4."
+    is greater of [answered_on - answer_by] and 0 days if flex_right.
+  otherwise is 0 days.
+
+define review_by "the last day for the employee to ask for a review of the refusal" : date.
+  §32.6(a) of ff "may submit a request for reconsideration to the Employer in writing within 30 days of the decision"
+    is [answered_on + 30 days] if flex_right and not granted.
+  otherwise silent.
+
+define meet_by "the last day for the meeting about the review" : date.
+  §32.6(b) of ff "the Employer must arrange a meeting to discuss said request to take place within 21 days after receiving the request"
+    is [review_asked_on + 21 days] if flex_right and not granted.
+  otherwise silent.
+
+define decide_by "the last day for the final written decision after the meeting" : date.
+  §32.6(c) of ff "the Employer must inform the Employee of the Employer’s final decision in writing within 14 days after the meeting"
+    is [met_on + 14 days] if flex_right and not granted.
+  otherwise silent.
+
+duty answer_in_time "the employer must answer in writing within 21 days" or "the employer need not answer within 21 days"
+  must be done: answered_on on_or_before answer_by.
+  §32.5(b) of ff "An Employer must respond in writing within 21 days of the Employee’s oral or written notice under Section 32.4."
+    yes if flex_right.
+  otherwise no.
+
+duty grant_or_show "the employer may refuse only after a search for another arrangement and only for undue hardship" or "the employer may refuse without a reason under the ordinance"
+  must be done: granted or (talked and hardship).
+  §32.5(c)(3) of ff "only if granting such an arrangement would cause the Employer undue hardship by causing the Employer significant expense or operational difficulty"
+    yes if flex_right.
+  otherwise no.
+
+duty warn_before_end "the employer may withdraw the arrangement only for undue hardship, after a search for another one, and with 14 days of written notice" or "the ordinance says nothing about withdrawing an arrangement here"
+  must be done: hardship and talked and revoke_notice >= 14 days.
+  §32.5(d) of ff "an Employer may revoke the existing Flexible or Predictable Working Arrangement after the interactive process with 14 days written notice to the Employee"
+    yes if flex_right and granted.
+  otherwise no.
+
+claim inconvenient "An employer may refuse remote work to a parent because it prefers people in the office" :
+  when flex_right and not granted and not hardship, then not breach of grant_or_show.
+claim twenty "An employer with 19 people can always say no" :
+  when employees = 19, then not breach of grant_or_show.
+claim remote_from_elsewhere "Somebody who works from home far from the City is covered if the office is in the City" :
+  when employees >= 20 and flex_hours = 40 hours and served >= 6 months and care_for, then flex_right.
+
+question "I have a small child: can my employer refuse remote work?" answers grant_or_show, flex_right.
+question "By when must we answer a request for flexible hours?" answers answer_by, answer_in_time, answer_late_days.
+question "My request was refused: how do I get a review, and by when?" answers review_by, meet_by, decide_by.
+
+omits "Whether something is an undue hardship is a judgement about cost, customers, colleagues and the size of the business; here it is a fact".
+omits "The meeting that the employer may ask for, and longer deadlines by agreement".
+omits "Protection from retaliation, notices, records, fines and exemptions by a union contract".
+omits "Leave, disability accommodation and discrimination law, which may give more".
+omits "The City may exempt some jobs in public health and safety (section 32.11)".

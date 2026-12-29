@@ -1,0 +1,25 @@
+Parrish v. Premier Directional Drilling, L.P.
+917 F.3d 369 (5th Cir. 2019)
+United States Court of Appeals for the Fifth Circuit
+Decided 2019-02-28
+https://www.courtlistener.com/opinion/4595267/parrish-v-premier-directional-drilling-lp/
+
+Passages of the decision that Eagle relies on, word for word.
+
+[holding]
+Because, as discussed infra , plaintiffs were ICs, it is not necessary to reach the damages issue.
+
+[control]
+Based on our de novo review, the control factor favors IC status.
+
+[investment]
+The district court concluded "this factor favors ... employee status" in this instance. 280 F.Supp.3d at 965. We reach the same conclusion, but, in this instance accord this factor little weight, in the light of the nature of the industry and the work involved.
+
+[opportunity]
+In short, plaintiffs did have enough control over their profits and losses to have this factor support IC status.
+
+[skill]
+Plaintiffs' specialized skill weighs heavily in our analysis and persuades us to hold this factor leans in favor of IC status.
+
+[permanency]
+The district court concluded the "factor weighs in favor of [IC] status". 280 F.Supp.3d at 968. Based on our de novo review, we reach the same conclusion.

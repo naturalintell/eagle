@@ -1,0 +1,46 @@
+law drug_premises_fine "The largest civil fine for keeping a place where drugs are used, mended" of "United States".
+source n2020 "85 FR 37004: adjustment of civil penalties for 2020" url "https://www.federalregister.gov/documents/2020/06/19/2020-10905/civil-monetary-penalties-inflation-adjustment" file "findings/drug-premises-fine/fr-2020-10905.txt".
+source n2021 "86 FR 70740: adjustment of civil penalties for 2021" url "https://www.federalregister.gov/documents/2021/12/13/2021-26817/civil-monetary-penalties-inflation-adjustment-for-2021" file "findings/drug-premises-fine/fr-2021-26817.txt".
+source n2022 "87 FR 27513: adjustment of civil penalties for 2022" url "https://www.federalregister.gov/documents/2022/05/09/2022-09928/civil-monetary-penalties-inflation-adjustments-for-2022" file "findings/drug-premises-fine/fr-2022-09928.txt".
+source n2023 "88 FR 5776: adjustment of civil penalties for 2023" url "https://www.federalregister.gov/documents/2023/01/30/2023-01704/civil-monetary-penalties-inflation-adjustments-for-2023" file "findings/drug-premises-fine/fr-2023-01704.txt".
+source n2024 "89 FR 9764: adjustment of civil penalties for 2024" url "https://www.federalregister.gov/documents/2024/02/12/2024-02829/civil-monetary-penalties-inflation-adjustments-for-2024" file "findings/drug-premises-fine/fr-2024-02829.txt".
+source n2025 "90 FR 29445: adjustment of civil penalties for 2025" url "https://www.federalregister.gov/documents/2025/07/03/2025-12494/civil-monetary-penalties-inflation-adjustments-for-2025" file "findings/drug-premises-fine/fr-2025-12494.txt".
+source rule "28 CFR § 85.5: adjustments to penalties" url "https://www.ecfr.gov/current/title-28/section-85.5" file "findings/drug-premises-fine/cfr-28-85.5.txt".
+
+-- All amounts are whole dollars, because the Department rounds each year to the nearest dollar.
+define fine_2018 "the fine of 2018 in dollars" : count.
+  §856(d)(2018) of n2020 "333,328...........  374,763."
+    is 333328 always.
+define with_2018 "the fine of 2018 adjusted by the factor that was missed in 2019" : count.
+  §note-85.5(2019-factor) of n2020 "instructs that the applicable inflation factor was 1.02522."
+    is rounded nearest 102522/100000 of fine_2018 always.
+define due_2020 "the fine of 2020 by the formula in dollars" : count.
+  §note-85.5(2020-factor) of n2020 "instructs that the applicable inflation factor is 1.01764."
+    is rounded nearest 101764/100000 of with_2018 always.
+define printed_2020 "the fine of 2020 as printed in dollars" : count.
+  §856(d)(2020) of n2020 "333,328...........  374,763."
+    is 347763 always.
+define due_2021 "the fine of 2021 by the formula in dollars" : count.
+  §note-85.5(2021-factor) of n2021 "factor for this adjustment is 1.01182"
+    is rounded nearest 101182/100000 of due_2020 always.
+define due_2022 "the fine of 2022 by the formula in dollars" : count.
+  §note-85.5(2022-factor) of n2022 "inflation factor for this adjustment is 1.06222"
+    is rounded nearest 106222/100000 of due_2021 always.
+define due_2023 "the fine of 2023 by the formula in dollars" : count.
+  §note-85.5(2023-factor) of n2023 "applicable inflation factor for this adjustment is 1.07745"
+    is rounded nearest 107745/100000 of due_2022 always.
+define due_2024 "the fine of 2024 by the formula in dollars" : count.
+  §note-85.5(2024-factor) of n2024 "factor for this adjustment is 1.03241"
+    is rounded nearest 103241/100000 of due_2023 always.
+define due_2025 "the fine of 2025 by the formula in dollars" : count.
+  §note-85.5(2025-factor) of n2025 "inflation factor for this adjustment is 1.02598"
+    is rounded nearest 102598/100000 of due_2024 always.
+define printed_now "the fine in force as printed in dollars" : count.
+  §85.5(856-d) of rule "21 U.S.C. 856(d) | Illicit Drug Anti-Proliferation Act of 2003; Maintaining drug-involved premises 10 | 448,047 | 459,687"
+    is 426570 always.
+
+claim in_2020 "The fine printed in 2020 is the fine that the formula gives" : then printed_2020 = due_2020.
+claim today "The fine in force is the fine that the formula gives" : then printed_now = due_2025.
+
+question "How high can the fine be?" answers printed_now, due_2025.
+omits "The other ceiling in 21 U.S.C. § 856(d)(1), twice the gross receipts, which applies if it is higher".

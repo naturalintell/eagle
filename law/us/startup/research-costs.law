@@ -1,0 +1,105 @@
+law research_costs "Research and software costs: what can be deducted" of "United States".
+
+source s174a "26 U.S.C. § 174A: domestic research costs" url "https://uscode.house.gov/us/usc/t26/s174A/" file "sources/us/startup/usc-26-174A.txt".
+source n174a "Note to 26 U.S.C. § 174A: dates and transition" url "https://uscode.house.gov/us/usc/t26/s174A/" file "sources/us/startup/usc-26-174A-notes.txt".
+source s174 "26 U.S.C. § 174: foreign research costs" url "https://uscode.house.gov/us/usc/t26/s174/" file "sources/us/startup/usc-26-174.txt".
+source s172 "26 U.S.C. § 172: net operating losses" url "https://uscode.house.gov/us/usc/t26/s172/" file "sources/us/startup/usc-26-172.txt".
+source s448 "26 U.S.C. § 448: gross receipts test" url "https://uscode.house.gov/us/usc/t26/s448/" file "sources/us/startup/usc-26-448.txt".
+source rp2024 "Rev. Proc. 2024-40: amounts for 2025" url "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf" file "sources/us/startup/rev-proc-2024-40.txt".
+source rp2026 "Rev. Proc. 2026-35: amounts for 2027" url "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" file "sources/us/startup/rev-proc-2026-35.txt".
+source rp2025 "Rev. Proc. 2025-32: amounts for 2026" url "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" file "sources/us/startup/rev-proc-2025-32.txt".
+
+fact year_begins "the first day of the tax year" : date, ask "On which date did the company's tax year begin?".
+given "The tax year begins in 2025, 2026 or 2027": year_begins on_or_after 2025-01-01 and year_begins before 2028-01-01.
+fact receipts "the receipts of the year" : money, ask "What did the company take in during the year?".
+fact other_costs "the other costs that can be deducted" : money, ask "What did the company spend on everything other than research and software development (rent, sales, administration)?".
+fact domestic_costs "the cost of research and software development in the United States" : money, ask "What did research and software development done in the United States (Puerto Rico and the other possessions included) cost, engineers' pay included? It counts where the work is done, not where the contractor or the company has its seat. Developing any software counts; of land, buildings and equipment only the yearly depreciation counts.".
+fact foreign_costs "the cost of research and software development abroad" : money, ask "What did research and software development done outside the United States cost, employees and contractors included? (also when a U.S. firm is paid for work that its people do abroad)".
+fact spread_domestic "the company chooses to spread its domestic costs" or "the company deducts its domestic costs at once" : yes or no, ask "Does the company elect to spread its U.S. research costs over 60 months instead of deducting them at once?".
+fact months_used "the months of the year since the research began to be of use" : count, ask "If it spreads them over 60 months: how many months of this year count, from the month in which the research was first of use?".
+given "A year has twelve months": months_used <= 12.
+fact old_unamortized "the domestic costs of 2022 to 2024 that were not deducted by the start of the first tax year after 2024" : money, ask "How much U.S. research cost from tax years 2022 to 2024 was still on the books and not deducted when the first tax year after 2024 began? (the same amount in the second year; $0 if the returns of those years were amended to deduct it)".
+fact catch_up "the way chosen for those older costs" : one of "all in the first year after 2024" or "half in each of the first two years after 2024" or "go on as before", ask "What did the company choose for those older costs?".
+fact go_on_amount "the part of those older costs that this year brings when nothing is chosen" : money, ask "If it goes on as before: how much of those older costs does this year bring under the old schedule (the law research_spread works that out from the costs of each year)?".
+fact is_first_year "this is the first tax year after 2024" or "this is a later tax year" : yes or no, ask "Is this the first tax year that began after December 31, 2024?".
+fact is_second_year "this is the second tax year after 2024" or "this is not the second tax year after 2024" : yes or no, ask "Is this the second such year?".
+given "One year cannot be both": not is_first_year or not is_second_year.
+fact carried_losses "the losses carried from earlier years" : money, ask "How much net operating loss (from years after 2017) does the company carry into this year, as far as no other limit applies?".
+fact average_receipts "the average yearly receipts of the three years before" : money, ask "What were the company's average yearly gross receipts, less returns, in the three tax years before this one? Companies under common control count together, and so does a predecessor; if it is younger than three years, take only the years it existed, and scale a short year up to 12 months.".
+usually "the company deducts its domestic costs at once": not spread_domestic.
+
+define domestic_deduction "the deduction for domestic research" : money.
+  §174A(a) of s174a "there shall be allowed as a deduction any domestic research or experimental expenditures which are paid or incurred by the taxpayer during the taxable year"
+    is domestic_costs if not spread_domestic.
+  §174A(c)(1)(B) of s174a "ratably over such period of not less than 60 months as may be selected by the taxpayer (beginning with the month in which the taxpayer first realizes benefits from such expenditures)"
+    is rounded nearest 1/60 of [domestic_costs * months_used] if spread_domestic.
+  otherwise silent.
+
+define foreign_deduction "the deduction for foreign research in the year in which it is paid" : money.
+  §174(a)(2)(B) of s174 "ratably over the 15-year period beginning with the midpoint of the taxable year in which such expenditures are paid or incurred"
+    is rounded nearest 1/30 of foreign_costs always.
+
+define older_deduction "the deduction for older domestic costs" : money.
+  §70302(f)(2)(A)(i) of n174a "to deduct any remaining unamortized amount with respect to such expenditures in the first taxable year beginning after December 31, 2024"
+    is old_unamortized if catch_up is "all in the first year after 2024" and is_first_year.
+  §70302(f)(2)(A)(ii) of n174a "to deduct such remaining unamortized amount with respect to such expenditures ratably over the 2-taxable year period beginning with the first taxable year beginning after December 31, 2024"
+    is rounded nearest 1/2 of old_unamortized if catch_up is "half in each of the first two years after 2024" and (is_first_year or is_second_year).
+  §70302(f)(2)(A) of n174a "a taxpayer may elect"
+    is go_on_amount if catch_up is "go on as before".
+  otherwise is $0.
+
+define cash_result "what is left in cash before tax" : money.
+  §174A(a)(cash) of s174a "paid or incurred by the taxpayer during the taxable year"
+    is [[receipts - other_costs] - [domestic_costs + foreign_costs]] always.
+
+define income_before_losses "the taxable income before older losses" : money.
+  §174(a)(1) of s174 "no deduction shall be allowed for such expenditures"
+    is [[receipts - other_costs] - [[domestic_deduction + foreign_deduction] + older_deduction]] always.
+
+define positive_income "the taxable income if it is above zero" : money.
+  §172(a)(2)(B)(ii)(excess) of s172 "the excess (if any) of"
+    is greater of income_before_losses and $0 always.
+define loss_room "the most of the income that older losses can cover" : money.
+  §172(a)(2)(B)(ii) of s172 "80 percent of the excess (if any) of"
+    is rounded down 80 percent of positive_income always.
+define losses_used "the older losses used this year" : money.
+  §172(a)(2)(B) of s172 "taxable income computed without regard to the deductions under this section and sections 199A and 250"
+    is lesser of carried_losses and loss_room always.
+define taxable_income "the taxable income" : money.
+  §172(a) of s172 "There shall be allowed as a deduction for the taxable year"
+    is [positive_income - losses_used] always.
+
+define receipts_line "the average receipts up to which a company meets the receipts test" : money.
+  §448(c)(1)(2025) of rp2024 "for the 3-taxable-year period ending with the taxable year which precedes such taxable year does not exceed $31,000,000"
+    is $31,000,000 if year_begins before 2026-01-01.
+  §448(c)(1)(2026) of rp2025 "for the 3-taxable-year period ending with the taxable year which precedes such taxable year does not exceed $32,000,000"
+    is $32,000,000 if year_begins on_or_after 2026-01-01 and year_begins before 2027-01-01.
+  §448(c)(1)(2027) of rp2026 "for the 3-taxable-year period ending with the taxable year which precedes such taxable year does not exceed $33,000,000"
+    is $33,000,000 if year_begins on_or_after 2027-01-01 and year_begins before 2028-01-01.
+  otherwise silent.
+define small_taxpayer "the company meets the receipts test of the year" or "the company does not meet the receipts test of the year" : yes or no.
+  §448(c)(1) of s448 "A corporation or partnership meets the gross receipts test of this subsection for any taxable year if the average annual gross receipts"
+    yes if average_receipts <= receipts_line.
+  otherwise no.
+
+claim abroad "A company that pays $1,000,000 to engineers abroad can deduct $33,333.33 of it in that year" :
+  when foreign_costs = $1,000,000, then foreign_deduction = $33,333.33.
+claim phantom "A company with $1,000,000 of receipts and $1,000,000 of engineers abroad has no money left and $966,666.67 of taxable income" :
+  when receipts = $1,000,000 and other_costs = $0 and domestic_costs = $0 and foreign_costs = $1,000,000 and old_unamortized = $0 and go_on_amount = $0, then cash_result = $0 and income_before_losses = $966,666.67.
+claim at_home "With the same engineers in the United States there is nothing to tax" :
+  when receipts = $1,000,000 and other_costs = $0 and domestic_costs = $1,000,000 and foreign_costs = $0 and old_unamortized = $0 and go_on_amount = $0 and not spread_domestic, then income_before_losses = $0.
+claim losses_cover "Large losses from earlier years bring the taxable income to nothing" :
+  when carried_losses >= $100,000,000 and income_before_losses = $1,000,000, then taxable_income = $0.
+
+question "Can I deduct what I pay my engineers?" answers domestic_deduction, foreign_deduction.
+question "Why do we owe tax when we made no profit?" answers income_before_losses, cash_result, taxable_income.
+question "What about our research costs of 2022 to 2024?" answers older_deduction.
+question "How much of our losses can we use?" answers losses_used, loss_room.
+
+omits "Spreading domestic costs over more than 60 months, which the company may also choose".
+omits "What counts as research: development of any software does, other work has a definition of its own; and land, buildings and equipment".
+omits "Later years of the foreign costs, which bring one fifteenth each and the rest in the sixteenth year".
+omits "The tax years that began in 2022, 2023 and 2024, in which domestic research had to be spread over five years, and those before 2022, in which it could be deducted at once".
+omits "Amending the returns of 2022 to 2024, which small companies could choose until July 6, 2026".
+omits "The reduction of the deduction by the research credit (26 U.S.C. § 280C(c); deduction_cut in research_credit has the amount, to be taken off the domestic costs), the limit on losses after a change of owners (see loss_limit), interest limits, and State tax".
+omits "Short tax years, losses from years before 2018, and foreign research done for or by a related company".

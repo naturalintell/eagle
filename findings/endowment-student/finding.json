@@ -1,0 +1,48 @@
+{
+ "rank": 55,
+ "provisions": [
+  [
+   "26 U.S.C. § 4968(b)",
+   "https://uscode.house.gov/us/usc/t26/s4968/"
+  ]
+ ],
+ "kind": "design",
+ "says": "If one student leaves, the tax rate on a university's endowment can double from 4 to 8 percent.",
+ "fault": [
+  "claim small_step is false"
+ ],
+ "who": "Universities whose endowment is close to $2,000,000 for each full-time student; at $750,000 the rate goes from 1.4 to 4 percent.",
+ "outside": null,
+ "cases": [
+  {
+   "facts": {
+    "assets": "$8,000,000,000",
+    "students": "4000",
+    "income": "$500,000,000"
+   },
+   "answers": {
+    "tax": "$20,000,000",
+    "tax_after": "$40,000,000"
+   }
+  }
+ ],
+ "repair": null,
+ "sources": [
+  {
+   "file": "usc-26-4968.txt",
+   "cite": "26 USC 4968",
+   "url": "https://uscode.house.gov/us/usc/t26/s4968/",
+   "pieces": [
+    [
+     "(a) Tax imposed",
+     "(4) which is not described"
+    ],
+    [
+     "(d) Student adjusted endowment",
+     "(2) the number of students"
+    ]
+   ]
+  }
+ ],
+ "practice": "A step that Congress chose."
+}

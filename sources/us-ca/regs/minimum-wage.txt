@@ -1,0 +1,124 @@
+URL: https://www.dir.ca.gov/dlse/faq_minimumwage.htm
+URL: https://www.dir.ca.gov/Iwc/MW-2027.pdf
+URL: https://www.dir.ca.gov/DIRNews/2026/2026-66.html
+Current to: FAQ page dated December 2026; Minimum Wage Order MW-2027, effective January 1, 2027; news release 2026-66
+Retrieved: 2026-12-27
+Note: Tables are laid out in columns in the sources; here each row is one line with " | " between the cells.
+
+SOURCE: https://www.dir.ca.gov/dlse/faq_minimumwage.htm
+Minimum Wage Frequently Asked Questions
+1. What is the minimum wage in California?
+Effective January 1, 2027, the minimum wage is $17.40 per hour for all employers, not otherwise covered by a higher minimum wage specific to an industry or a locality.
+There is a higher minimum wage for Fast Food Workers, effective April 1, 2024, and a higher minimum wage for certain Health Care Workers. Starting January 1, 2027, there is also a higher minimum wage for certain agricultural employees.
+Also,some cities and counties have higher minimum wages than the state’s rate. Here is a list of City and County minimum wages in California maintained by UC Berkeley.
+Please look here: What amount are Sheepherders owed as a result of AB 1066’s Overtime Phase-In? (ca.gov)
+For REQUIRED MINIMUM MONTHLY COMPENSATION, INCLUDING REQUIRED OVERTIME PAY, FOR SHEEPHERDERS AND GOAT HERDERS WORKING REGULARLY SCHEDULED 24 HOUR SHIFTS, SEVEN DAYS A WEEK
+Starting in 2017, California started a phase-in schedule to reach the $15 minimum wage for all employers. Read more about the $15 phase-in.
+Date | Minimum Wage for Employers with 25 Employees or Less | Minimum Wage for Employers with 26 Employees or More
+January 1, 2017 | $10.00/hour | $10.50/hour
+January 1, 2018 | $10.50/hour | $11.00/hour
+January 1, 2019 | $11.00/hour | $12.00/hour
+January 1, 2020 | $12.00/hour | $13.00/hour
+January 1, 2021 | $13.00/hour | $14.00/hour
+January 1, 2022 | $14.00/hour | $15.00/hour
+January 1, 2023 | $15.50/hour | $15.50/hour
+January 1, 2024 | $16.00/hour | $16.00/hour
+January 1, 2025 | $16.50/hour | $16.50/hour
+January 1, 2026 | $16.90/hour | $16.90/hour
+January 1, 2027 | $17.40/hour | $17.40/hour
+2. How are increases to the state minimum wage be determined after the minimum wage reached $15 an hour?
+After the state minimum wage reached $15 an hour, the rate is adjusted annually for inflation based on the national consumer price index for urban wage earners and clerical workers (CPI-W). However, the minimum wage cannot be lowered, even if there is a negative CPI, and the highest raise allowed in any one year is 3.5 percent. Also, the Governor is no longer able to pause a scheduled increase, and the first adjusted increases may be accelerated if the adjusted CPI-W exceeded seven percent in that first year.
+3. What is the difference between the local, state and federal minimum wage?
+Most employers in California are subject to both the federal and state minimum wage laws. Also, local entities (cities and counties) are allowed to enact minimum wage rates and several cities have recently adopted ordinances which establish a higher minimum wage rate for employees working within their local jurisdiction. See the list of City and County minimum wages in California maintained by UC Berkeley.
+The effect of this multiple coverage by different government sources is that when there are conflicting requirements in the laws, the employer must follow the stricter standard; that is, the one that is the most beneficial to the employee. Thus, since California's current law requires a higher minimum wage rate than does the federal law, all employers in California who are subject to both laws must pay the state minimum wage rate unless their employees are exempt under California law. Similarly, if a local entity (city or county) has adopted a higher minimum wage, employees must be paid the local wage where it is higher than the state or federal minimum wage rates.
+4. What are some exceptions to paying at least the minimum wage per hour?
+There are some employees who are exempt from the minimum wage law, such as outside salespersons, individuals who are the parent, spouse, or child of the employer, and apprentices regularly indentured under the State Division of Apprenticeship Standards.
+Minimum Wage Order (MW-2026)
+There is an exception for learners, regardless of age, who may be paid not less than 85 percent of the minimum wage rounded to the nearest nickel during their first 160 hours of employment in occupations in which they have no previous similar or related experience.
+There are also exceptions for employees who are mentally or physically disabled, or both, and for nonprofit organizations such as sheltered workshops or rehabilitation facilities that employ disabled workers. Such individuals with licenses may have their licenses renewed and organizations may be issued a special license by the Division of Labor Standards Enforcement authorizing employment at a wage less than the legal minimum wage but only until January 1, 2025. Labor Code Sections 1191 and 1191.5
+5. May an employee agree to work for less than the minimum wage?
+No. The minimum wage is an obligation of the employer and cannot be waived by any agreement, including collective bargaining agreements. Any remedial legislation written for the protection of employees may not be violated by agreement between the employer and employee. Civil Code Sections 1668 and 3513
+6. Is the minimum wage the same for both adult and minor employees?
+Yes. There is no distinction made between adults and minors when it comes to payment of the minimum wage.
+7. Does an employer have to pay the minimum wage if they only have one employee?
+Yes. Unless another exemption applies as detailed in question 4, employers must pay all employees at least the minimum wage per hour.
+8. If a worker also gets paid tips, can an employer use the tips as a credit toward the obligation to pay the minimum wage?
+No. An employer may not use an employee's tips as a credit toward its obligation to pay the minimum wage per hour.
+9. What can a worker do if their employer does not pay at least the minimum wage?
+An employee who has not been paid the minimum wage can bring a legal claim to recover wages due and possibly related damages and penalties. Generally speaking, there are three ways to present such a claim - through the Labor Commissioner, through an alternative dispute resolution system such as arbitration (if required or allowed under an employment agreement), or through a lawsuit in court. Employees pursuing the first option can file an individual wage claim with the Labor Commissioner's Wage Claim Adjudication Unit, or they can file a Report of Labor Law Violation with the Labor Commissioner's Bureau of Field Enforcement, which does not pursue individual claims, but may investigate and cite the employer. More information about wage claims and employee rights in general is available on the Labor Commissioner's website or any of the Labor Commissioner's local offices.
+10. What is the procedure that is followed after a wage claim is filed?
+After a wage claim is completed and filed with a local office of the Division of Labor Standards Enforcement (DLSE), it will be assigned to a Deputy Labor Commissioner who will determine, based upon the circumstances of the claim and information presented, how best to proceed. Initial action taken regarding the claim can be referral to a conference or hearing, or dismissal of the claim.
+If the decision is to hold a conference, the parties will be notified by mail of the date, time and place of the conference. The purpose of the conference is to determine the validity of the claim, and to see if the claim can be resolved without a hearing. If the claim is not resolved at the conference, the next step usually is to refer the matter to a hearing or dismiss it for lack of evidence.
+At the hearing the parties and witnesses testify under oath, and the proceeding is recorded. After the hearing, an Order, Decision, or Award (ODA) of the Labor Commissioner will be served on the parties.
+Either party may appeal the ODA to a civil court of competent jurisdiction. The court will set the matter for trial, with each party having the opportunity to present evidence and witnesses. The evidence and testimony presented at the Labor Commissioner's hearing will not be the basis for the court's decision. In the case of an appeal by the employer, DLSE may represent an employee who is financially unable to afford counsel in the court proceeding.
+Read more about how to file a wage claim.
+11. What can a worker do if they prevail at the hearing and the employer does not pay or appeal the Order, Decision, or Award?
+When the Order, Decision, or Award (ODA) is in the employee's favor and there is no appeal, and the employer does not pay the ODA, the Division of Labor Standards Enforcement (Labor Commissioner’s Office) will have the court enter the ODA as a judgment against the employer. This judgment has the same force and effect as any other money judgment entered by the court. Consequently, workers may either try to collect the judgment themself or it can be assigned the Labor Commissioner’s Office. Read more about the Judgment Enforcement Unit.
+12. What can a worker do if their employer retaliates against them because they asked about not being paid the minimum wage?
+If an employer discriminates or retaliates against a worker in any manner whatsoever, for example, fires the worker because they asked why they were not being paid the minimum wage, or because they filed a claim or threaten to file a claim with the Labor Commissioner, the worker may have rights to protection from retaliation. Learn about filing a discrimination/retaliation complaint with the Labor Commissioner's Office. Alternatively, workers can file a lawsuit in court against their employer.
+* The UC Berkeley Labor Center keeps a detailed national list of local minimum wage ordinances. The Department of Industrial Relations does not monitor or verify this list but includes it here as a reference for the public: UC Berkeley Labor Center Inventory of US City and County Minimum Wage Ordinances
+December 2026
+Labor Commissioner's Office
+SOURCE: https://www.dir.ca.gov/Iwc/MW-2027.pdf
+PLEASE POST NEXT TO YOUR IWC INDUSTRY OR OCCUPATION ORDER
+Amends General
+OFFICIAL NOTICE
+California Minimum Wage
+MW-2027
+Every employer, regardless of the number of employees, shall pay to each employee wages not less than the following:
+Effective January 1, 2027, Minimum Wage: $17.40 per hour *See Sec. 2 below
+PREVIOUS YEARS
+Effective January 1, 2026, Minimum Wage: $16.90 per hour
+Effective January 1, 2025, Minimum Wage: $16.50 per hour
+Effective January 1, 2024, Minimum Wage: $16.00 per hour
+*Employees treated as employed by a single qualified taxpayer pursuant to Revenue and Taxation Code section 23626 are treated as employees of that single taxpayer. To employers and representatives of persons working in industries and occupations in the State of California:
+SUMMARY OF ACTIONS
+TAKE NOTICE that on April 4, 2016, the Governor of California signed legislation passed by the California Legislature, raising the minimum wage for all industries. (SB 3, Stats of 2016, amending section 1182.12. of the California Labor Code.) In 2023, signed legislation raised the minimum wage payable by certain Fast Food Restaurant employers (AB 1228, Stats. 2023) and Healthcare Facility employers (SB 525, Stats. 2023; SB 828, Stats. 2024; and SB 159, Stats. 2024); and in 2026, signed legislation set the minimum wage payable to certain agricultural employees (AB 2646, Stats. 2026). Pursuant to its authority under Labor Code section 1182.13, the Department of Industrial Relations amends and republishes Sections 2, 3, and 5 of the General Minimum Wage Order, MW-2027. Section 1, Applicability, and Section 4, Separability, have not been changed. Consistent with these enactments, amendments are made to the minimum wage, and the meals and lodging credits sections of all of the IWC's industry and occupation orders.
+This summary must be made available to employees in accordance with the IWC's wage orders. Copies of the full text of the amended wage orders may be obtained by downloading online at https://www.dir.ca.gov/iwc/WageOrderIndustries.htm or by contacting your local Division of Labor Standards Enforcement office.
+1. APPLICABILITY
+The provisions of this Order shall not apply to outside salespersons and individuals who are the parent, spouse, or children of the employer previously contained in this Order and the IWC's industry and occupation orders. Exceptions and modifications provided by statute or in Section 1, Applicability, and in other sections of the IWC's industry and occupation orders may be used where such provisions are enforceable and applicable to the employer.
+2. MINIMUM WAGES
+Every employer shall pay to each employee wages not less than those stated above, on each effective date, per hour for all hours worked, except the following who shall pay no less than the specified minimum wage to each employee: Fast Food Restaurant employers under Part 4.5.5, of Division 2 of the Labor Code (commencing with Labor Code section 1474), effective April 1, 2024; Healthcare Facility employers under Labor Code section 1182.14, effective October 16, 2024; and employers of certain agricultural workers under Labor Code section 1208. Note: Supplements to this order containing minimum wage rates applicable for Fast Food Restaurant employees, Healthcare Facility employees, and certain Agricultural employees, respectively, are available online at the website address in the Summary of Actions above.
+3. MEALS AND LODGING CREDITS - TABLE
+Meals or lodging may not be credited against the minimum wage without a voluntary written agreement between the employer and the employee. When credit for meals or lodging is used to meet part of the employer's minimum wage obligation, the amounts so credited pursuant to a voluntary written agreement may not be more than the following:
+EFFECTIVE: | JANUARY 1, 2024 | JANUARY 1, 2025 | JANUARY 1, 2026 | JANUARY 1, 2027
+For All Employers regardless of the number of Employees:
+LODGING
+Room occupied alone | $75.23/week | $77.58/week | $79.46/week | $81.81/week
+Room shared | $62.10/week | $64.04/week | $65.59/week | $67.53/week
+Apartment – two thirds (2/3) of the ordinary rental value, and in no event more than: | $903.60/month | $931.88/month | $954.43/month | $982.68/month
+Where a couple are both employed by the employer, two thirds (2/3) of the ordinary rental value, and in no event more than: | $1,336.65/month | $1,378.49/month | $1,411.85/month | $1,453.64/month
+MEALS
+Breakfast | $5.78 | $5.96 | $6.10 | $6.28
+Lunch | $7.97 | $8.22 | $8.42 | $8.67
+Dinner | $10.68 | $11.01 | $11.28 | $11.61
+4. SEPARABILITY
+If the application of any provision of this Order, or any section, subsection, subdivision, sentence, clause, phrase, word or portion of this Order should be held invalid, unconstitutional, unauthorized, or prohibited by statute, the remaining provisions thereof shall not be affected thereby, but shall continue to be given full force and effect as if the part so held invalid or unconstitutional had not been included herein.
+5. AMENDED PROVISIONS
+This Order amends the minimum wage and meals and lodging credits in MW-2026, as well as in the IWC’s industry and occupation orders. (See Orders 1-15, Secs. 4 and 10; and Order 16, Secs. 4 and 9.) This Order makes no other changes to the IWC’s industry and occupation orders.
+These Amendments to the Wage Orders shall be in effect as of January 1, 2027.
+SOURCE: https://www.dir.ca.gov/DIRNews/2026/2026-66.html
+NEWS RELEASE
+Release Number: 2026-66
+Date: August 13, 2026
+ICYMI: California’s minimum wage set to increase to $17.40 per hour on January 1, 2027
+OAKLAND—Beginning January 1, 2027, California’s statewide minimum wage will increase to $17.40 per hour, helping wages keep pace with inflation and providing greater economic support to workers across the state.
+The California Labor Commissioner’s Office (LCO) is reminding workers and employers to prepare for this increase and understand the related wage, salary threshold and workplace posting requirements.
+State law requires that most California workers be paid at least the minimum wage, including those paid on a piece-rate basis. Workers who are paid less than the minimum wage are encouraged to document the issue and raise it with their employer. If the matter is not corrected, workers may contact the LCO location in their area to file a wage claim.
+Minimum salary requirement for exempt employees
+The minimum wage increase also affects the minimum salary an employee must earn to meet part of the test for exemption from overtime requirements.
+$17.40 x 2 x 40 hours per week x 52 weeks per year = $72,384
+Beginning January 1, 2027, an employee must earn an annual salary of at least $72,384 to meet the salary threshold for exemption. Employees must also satisfy the duties and other requirements applicable to the specific exemption.
+California law adjusts the statewide minimum wage annually based on inflation. On July 31, 2026, the Department of Finance certified the minimum wage increase for 2027, which was later announced by Governor Gavin Newsom.
+Employers must post the statewide minimum wage order and the industry-specific wage order applicable to their workplace in an area accessible to employees. These notices are available to download and print from the California Department of Industrial Relations’(DIR’s) workplace postings webpage.
+Employers must also list employees' wage rates on their pay stubs and ensure that all employees receive at least the applicable minimum wage. Some California cities and counties have local minimum wage rates that are higher than the state rate. When applicable, employers must comply with the higher local rate.
+Employers who do not comply with minimum wage laws may be liable for back wages, penalties and liquidated damages.
+About the Labor Commissioner’s Office
+The LCO combats wage theft and unfair competition by investigating allegations of illegal and unfair business practices.
+In 2020, the LCO launched “Reaching Every Californian,” a multi-pronged outreach campaign that raises awareness of basic workplace protections and connects affected populations with information about their rights, employers’ obligations and the LCO’s enforcement procedures.
+New worker protections that took effect in 2026 include the Workplace Know Your Rights Act. In addition to maintaining required workplace postings, employers must provide workers with an annual notice intended to increase awareness of workplace rights and protections.
+California labor laws protect workers in most industries regardless of immigration status. Workers are not required to disclose their immigration status when filing wage claims or retaliation complaints or exercising other rights under California labor laws. The LCO does not ask about the immigration status of any individual seeking assistance or protection under California labor law.
+Workers who have questions about labor laws enforced by the LCO can visit wagetheftisacrime.com or call the Labor Commissioner’s helpline in English or Spanish at 833-LCO-INFO (833-526-4636) from 8 a.m. to 5 p.m. Monday through Friday.
+The LCO is a division of DIR.
+Californians can follow the Labor Commissioner on Facebook, Instagram and X.
+Employers with questions on requirements may contact: MakeItFair@dir.ca.gov

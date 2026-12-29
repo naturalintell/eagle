@@ -1,0 +1,97 @@
+law bad_actor "Bad actor disqualification in private rounds" of "United States".
+
+source r506 "17 CFR § 230.506: Rule 506 of Regulation D" url "https://www.ecfr.gov/current/title-17/section-230.506" file "sources/us/startup/cfr-17-230.506.txt".
+
+fact role "the part of this person in the round" : one of "the company itself, or a predecessor or an affiliated company" or "a director, an executive officer, a general partner or a managing member" or "another officer who takes part in the offering" or "a shareholder" or "a promoter" or "the manager of an investment fund that sells, or one of its people" or "somebody paid to find investors, or one of their people" or "none of these", ask "What is this person's part in the round? (Say that it is a shareholder only if no other part fits. An affiliated company counts only if it issues securities too. A promoter is somebody who took the lead in founding the company. The people of a fund manager or of a paid finder are their directors, executive officers, general partners, managing members and officers who take part in the offering. Ordinary employees and advisers: none of these.)".
+fact voting_power "the share of the voting power that this person holds" : percent, ask "What percentage of the votes in the company does this person hold, also through others? (Go by votes and not by the number of shares.)".
+fact event "the event in the past of this person" : one of "a conviction about securities, a false filing with the SEC or the business of a securities professional" or "a court order that forbids conduct about securities" or "an order of a state or federal regulator that bars the person" or "a final order of a regulator for fraud or deception" or "an SEC order that suspends, limits or bars a broker or an adviser" or "an SEC order to cease and desist from fraud or from unregistered sales" or "a suspension or expulsion from a securities exchange or a self-regulatory body" or "a stop order against a registration statement or a Regulation A offering" or "a false representation order of the Postal Service" or "none of these", ask "Which of these has happened to this person? (Convictions and court orders count only if they are about buying or selling securities, false filings with the SEC, or the business of a broker, dealer, adviser or paid finder. Regulators are the State authorities for securities, banks and insurance, the federal banking agencies, the CFTC and the credit union agency. A cease-and-desist order counts only for intentional fraud or unregistered sales. Charges, investigations, private lawsuits and other crimes: none of these. If several fit, ask about each one.)".
+fact event_on "the date of the conviction or order" : date, ask "On which date was the conviction or the order entered? (Not the day of the acts or of the charge.)".
+fact in_force "the order still binds the person on the day of the sale" or "the order no longer binds the person on the day of the sale" : yes or no, ask "Does that order, bar or suspension still bind the person on the day of the sale?".
+fact sold_on "the date of the sale to investors" : date, ask "On which date are the securities sold? (With several closings: ask about each one.)".
+fact excused "the SEC or the authority that made the order has said that it should not disqualify" or "nobody has said that the order should not disqualify" : yes or no, ask "Has the SEC waived the disqualification, or has the court or regulator advised in writing that its order should not disqualify?".
+fact could_not_know "the company did not know, and could not have known with reasonable care" or "the company knew, or would have known with reasonable care" : yes or no, ask "Did the company ask everybody concerned, and still not know and have no way to know?".
+fact told_buyers "every buyer got a written description of the old event before the sale" or "not every buyer got a written description of the old event before the sale" : yes or no, ask "Did each buyer get a written description of that event a reasonable time before buying?".
+given "The event came before the sale": event_on on_or_before sold_on.
+usually "nobody has said that the order should not disqualify": not excused.
+
+define covered "the rule looks at this person" or "the rule does not look at this person" : yes or no.
+  §506(d)(1) of r506 "any director, executive officer, other officer participating in the offering, general partner or managing member of the issuer"
+    yes if role is not "none of these" and role is not "a shareholder".
+  §506(d)(1)(owners) of r506 "any beneficial owner of 20% or more of the issuer's outstanding voting equity securities, calculated on the basis of voting power"
+    yes if voting_power >= 20 percent.
+  otherwise no.
+
+define conviction_counts_until "the last day on which a conviction counts" : date.
+  §506(d)(1)(i)(issuers) of r506 "(or five years, in the case of issuers, their predecessors and affiliated issuers)"
+    is [event_on + 5 years] if role is "the company itself, or a predecessor or an affiliated company".
+  §506(d)(1)(i)(others) of r506 "Has been convicted, within ten years before such sale"
+    is [event_on + 10 years] if role is not "the company itself, or a predecessor or an affiliated company".
+  otherwise silent.
+
+define event_counts_until "the last day on which the event can close the exemption, for events that fade with time" : date.
+  §506(d)(1)(i)(day) of r506 "Has been convicted, within ten years before such sale"
+    is conviction_counts_until if event is "a conviction about securities, a false filing with the SEC or the business of a securities professional".
+  §506(d)(1)(iii)(B)(day) of r506 "entered within ten years before such sale"
+    is [event_on + 10 years] if event is "a final order of a regulator for fraud or deception".
+  §506(d)(1)(ii)(day) of r506 "entered within five years before such sale, that, at the time of such sale, restrains or enjoins such person"
+    is [event_on + 5 years] if event is "a court order that forbids conduct about securities" or event is "an SEC order to cease and desist from fraud or from unregistered sales" or event is "a stop order against a registration statement or a Regulation A offering" or event is "a false representation order of the Postal Service".
+  otherwise silent.
+
+define triggering "the event is of a kind and an age that disqualifies" or "the event is not of a kind and an age that disqualifies" : yes or no.
+  §506(d)(1)(i) of r506 "Has been convicted, within ten years before such sale (or five years, in the case of issuers, their predecessors and affiliated issuers), of any felony or misdemeanor"
+    yes if event is "a conviction about securities, a false filing with the SEC or the business of a securities professional" and sold_on on_or_before conviction_counts_until.
+  §506(d)(1)(ii) of r506 "entered within five years before such sale, that, at the time of such sale, restrains or enjoins such person from engaging or continuing to engage in any conduct or practice"
+    yes if event is "a court order that forbids conduct about securities" and in_force and sold_on on_or_before [event_on + 5 years].
+  §506(d)(1)(iii)(A) of r506 "At the time of such sale, bars the person from"
+    yes if event is "an order of a state or federal regulator that bars the person" and in_force.
+  §506(d)(1)(iii)(B) of r506 "Constitutes a final order based on a violation of any law or regulation that prohibits fraudulent, manipulative, or deceptive conduct entered within ten years before such sale"
+    yes if event is "a final order of a regulator for fraud or deception" and sold_on on_or_before [event_on + 10 years].
+  §506(d)(1)(iv) of r506 "Suspends or revokes such person's registration as a broker, dealer, municipal securities dealer or investment adviser"
+    yes if event is "an SEC order that suspends, limits or bars a broker or an adviser" and in_force.
+  §506(d)(1)(v) of r506 "Is subject to any order of the Commission entered within five years before such sale that, at the time of such sale, orders the person to cease and desist from committing or causing a violation or future violation"
+    yes if event is "an SEC order to cease and desist from fraud or from unregistered sales" and in_force and sold_on on_or_before [event_on + 5 years].
+  §506(d)(1)(vi) of r506 "Is suspended or expelled from membership in, or suspended or barred from association with a member of, a registered national securities exchange"
+    yes if event is "a suspension or expulsion from a securities exchange or a self-regulatory body" and in_force.
+  §506(d)(1)(vii) of r506 "within five years before such sale, was the subject of a refusal order, stop order, or order suspending the Regulation A exemption"
+    yes if event is "a stop order against a registration statement or a Regulation A offering" and sold_on on_or_before [event_on + 5 years].
+  §506(d)(1)(viii) of r506 "Is subject to a United States Postal Service false representation order entered within five years before such sale"
+    yes if event is "a false representation order of the Postal Service" and in_force and sold_on on_or_before [event_on + 5 years].
+  otherwise no.
+
+define disqualified "this person closes the exemption to the company" or "this person does not close the exemption to the company" : yes or no.
+  §506(d)(1)(rule) of r506 "No exemption under this section shall be available for a sale of securities if the issuer"
+    yes if covered and triggering.
+  §506(d)(2)(i) of r506 "With respect to any conviction, order, judgment, decree, suspension, expulsion or bar that occurred or was issued before September 23, 2013"
+    despite §506(d)(1)(rule): no if event_on before 2013-09-23.
+  §506(d)(2)(iii) of r506 "advises in writing (whether contained in the relevant judgment, order or decree or separately to the Commission or its staff) that disqualification under paragraph (d)(1) of this section should not arise"
+    despite §506(d)(1)(rule): no if excused.
+  §506(d)(2)(iv) of r506 "If the issuer establishes that it did not know and, in the exercise of reasonable care, could not have known that a disqualification existed"
+    despite §506(d)(1)(rule): no if could_not_know.
+  otherwise no.
+
+duty tell_old_events "the company must tell every buyer about the old event" or "the company has no old event to tell buyers about"
+  must be done: told_buyers.
+  §506(e) of r506 "a description in writing of any matters that would have triggered disqualification under paragraph (d)(1) of this section but occurred before September 23, 2013"
+    yes if covered and triggering and event_on before 2013-09-23.
+  otherwise no.
+
+claim old_events "An event before September 23, 2013 never closes the exemption" :
+  when event_on before 2013-09-23, then not disqualified.
+claim ten_years "A conviction of a director or a promoter that is more than ten years old never closes the exemption" :
+  when role is not "the company itself, or a predecessor or an affiliated company" and event is "a conviction about securities, a false filing with the SEC or the business of a securities professional" and sold_on after [event_on + 10 years], then not disqualified.
+claim bars_expire "After ten years no order closes the exemption any more" :
+  when sold_on after [event_on + 10 years], then not disqualified.
+claim small_holder "Somebody who only holds shares, with less than 20 percent of the votes, never closes the exemption" :
+  when role is "a shareholder" and voting_power < 20 percent, then not disqualified.
+
+question "Does somebody's past stop us from raising money under Rule 506?" answers disqualified, covered, triggering.
+question "Is this shareholder a problem for our round?" answers covered, disqualified.
+question "Until when does this event count? (A bar, a suspension or an expulsion counts as long as it is in force.)" answers event_counts_until.
+question "Do we have to tell investors about something that happened before 2013?" answers tell_old_events.
+
+omits "Not telling buyers about an old event, which can itself cost the exemption unless the company did not know of the event and could not have known".
+omits "Whether an order of the Postal Service that has ended still counts: the rule says is subject to, and this file asks for an order in force".
+omits "Convictions and orders outside the United States, which the rule does not name; and investigations that have not led to an order".
+omits "Proceedings that are still pending, such as an open investigation about a stop order or a temporary restraining order for the Postal Service".
+omits "The connection to securities, filings or securities professionals that each conviction or order must have in detail".
+omits "Events at an affiliated company from before it became affiliated, and the parallel lists for Regulation A and Regulation Crowdfunding".

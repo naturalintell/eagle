@@ -1,0 +1,134 @@
+law research_credit "The research credit, and payroll tax for startups" of "United States".
+
+source s41 "26 U.S.C. § 41: credit for increasing research activities" url "https://uscode.house.gov/us/usc/t26/s41/" file "sources/us/startup/usc-26-41.txt".
+
+source s280c "26 U.S.C. § 280C: expenses for which credits are allowable" url "https://uscode.house.gov/us/usc/t26/s280C/" file "sources/us/startup/usc-26-280C.txt".
+source s11 "26 U.S.C. § 11: tax on corporations" url "https://uscode.house.gov/us/usc/t26/s11/" file "sources/us/startup/usc-26-11.txt".
+
+fact year_begins "the first day of the tax year" : date, ask "On which date did the company's tax year begin?".
+given "the credit can be used against payroll tax since the tax years after 2015": year_begins on_or_after 2016-01-01.
+fact wages "the wages for qualified research" : money, ask "What did the company pay in wages (Form W-2, box 1) for people who did, directly supervised or directly supported qualified research in the United States? Count only the part of their time spent on it, but the whole wage of somebody who spent at least 80 percent on it. Qualified research is experimenting to make a product, process or software new or better in function; not work after commercial production began, adapting to one customer, copying, routine tests, market research, style, or work that a customer or a grant pays for, and mostly not software for internal use.".
+fact supplies "the cost of supplies and rented computers for that research" : money, ask "What did it spend on supplies used in that research, and on cloud computers rented for it? (no equipment, land or buildings)".
+fact contractors "the payments to outsiders for that research" : money, ask "What did it pay to contractors and firms for such research done in the United States (without your employees)? Give the full amount: the law itself counts only 65 percent of it.".
+fact spent_before "the qualified costs of the three years before" : money, ask "What were the qualified research costs of the three tax years before this one, all together (the sum, not the average; payments to contractors at 65 percent)?".
+fact gap_year "one of the three years before had no qualified costs" or "each of the three years before had qualified costs" : yes or no, ask "Was there any year among the last three without qualified research costs (also because the company did not exist yet)?".
+fact average_receipts_4 "the average yearly receipts of the four years before" : money, ask "What were the company's average yearly gross receipts in the four tax years before this one?".
+fact early_years "the company is in its first five years with research costs" or "the company has had research costs for more than five years" : yes or no, ask "Is this one of the company's first five tax years with qualified research costs? (years without such costs do not count)".
+fact simple_method "the company chooses the simplified method" or "the company uses the regular method" : yes or no, ask "Does the company choose the simplified method (Form 6765, section B)?".
+
+fact lower_credit "the company chooses the lower credit and keeps its whole deduction" or "the company takes the whole credit" : yes or no, ask "Does the company elect the reduced credit of section 280C(c) on its return (on time; it cannot be taken back)? The credit is then smaller by the corporate tax rate, 21 percent, and the deduction for research costs is not cut.".
+usually "the company does not choose the lower credit": not lower_credit.
+fact receipts_year "the gross receipts of the year" : money, ask "What are the company's gross receipts for this tax year? (interest from the bank counts too, and so do the receipts of companies under common control)".
+fact receipts_long_ago "the company had receipts before the last five tax years" or "the company had no receipts before the last five tax years" : yes or no, ask "Did the company have any gross receipts, even a little interest, in a tax year before the five-year period that ends with this year? (for tax year 2026: in 2021 or earlier)".
+fact elections_before "the number of earlier years with this choice" : count, ask "In how many earlier years did the company, or one that counts as one with it, already use the credit against payroll tax?".
+fact is_corporation_c "the company is a C corporation" or "the company is a partnership or an S corporation" : yes or no, ask "Is the company a C corporation?".
+fact credit_unused "the part of the credit that the income tax of the year does not use" : money, ask "How much of the credit is left after the income tax of this year (all of it if the company owes no income tax)?".
+
+define contract_part "the part of the payments to outsiders that counts" : money.
+  §41(b)(3)(A) of s41 "65 percent of any amount paid or incurred by the taxpayer to any person (other than an employee of the taxpayer) for qualified research"
+    is rounded down 65 percent of contractors always.
+define qualified_costs "the qualified research costs" : money.
+  §41(b)(1) of s41 "means the sum of the following amounts which are paid or incurred by the taxpayer during the taxable year in carrying on any trade or business of the taxpayer"
+    is [[wages + supplies] + contract_part] always.
+
+define half_of_costs "half of the costs of the year" : money.
+  §41(c)(2) of s41 "In no event shall the base amount be less than 50 percent of the qualified research expenses for the credit year"
+    is rounded up 50 percent of qualified_costs always.
+define receipts_base "three percent of the average receipts" : money.
+  §41(c)(3)(B)(ii)(I) of s41 "3 percent for each of the taxpayer’s 1st 5 taxable years beginning after December 31, 1993, for which the taxpayer has qualified research expenses"
+    is rounded nearest 3 percent of average_receipts_4 always.
+define base_amount "the base amount" : money.
+  §41(c)(1) of s41 "the average annual gross receipts of the taxpayer for the 4 taxable years preceding the taxable year for which the credit is being determined"
+    is greater of half_of_costs and receipts_base if early_years.
+  otherwise silent.
+define regular_excess "the costs above the base amount" : money.
+  §41(a)(1)(excess) of s41 "the qualified research expenses for the taxable year, over"
+    is greater of [qualified_costs - base_amount] and $0 always.
+define regular_credit "the credit by the regular method" : money.
+  §41(a)(1) of s41 "20 percent of the excess (if any) of"
+    is rounded nearest 20 percent of regular_excess always.
+define simple_base "half of the average costs of the three years before" : money.
+  §41(c)(4)(A)(base) of s41 "50 percent of the average qualified research expenses for the 3 taxable years preceding the taxable year"
+    is rounded nearest 1/6 of spent_before always.
+define simple_excess "the costs above that half" : money.
+  §41(c)(4)(A)(excess) of s41 "so much of the qualified research expenses for the taxable year as exceeds 50 percent"
+    is greater of [qualified_costs - simple_base] and $0 always.
+define simple_credit "the credit by the simplified method" : money.
+  §41(c)(4)(A) of s41 "shall be equal to 14 percent of so much of the qualified research expenses for the taxable year as exceeds 50 percent of the average qualified research expenses for the 3 taxable years preceding the taxable year for which the credit is being determined"
+    is rounded nearest 14 percent of simple_excess if not gap_year.
+  §41(c)(4)(B)(ii) of s41 "shall be equal to 6 percent of the qualified research expenses for the taxable year"
+    is rounded nearest 6 percent of qualified_costs if gap_year.
+  otherwise silent.
+define whole_credit "the research credit before the choice of a lower one" : money.
+  §41(a)(whole) of s41 "the research credit determined under this section for the taxable year"
+    is regular_credit if not simple_method.
+  §41(c)(4)(whole) of s41 "At the election of the taxpayer, the credit determined under subsection (a)(1) shall be equal to"
+    is simple_credit if simple_method.
+  otherwise silent.
+define credit_given_up "the part of the credit that the choice of the lower one costs" : money.
+  §280C(c)(2)(B)(ii) of s280c "the maximum rate of tax under section 11(b)"
+    is rounded nearest 21 percent of whole_credit if year_begins on_or_after 2018-01-01.
+  §11(b)(1)(D)(before-2018) of s11 "35 percent of so much of the taxable income as exceeds $10,000,000"
+    is rounded nearest 35 percent of whole_credit if year_begins before 2018-01-01.
+  otherwise silent.
+define credit "the research credit" : money.
+  §41(a) of s41 "the research credit determined under this section for the taxable year"
+    is whole_credit if not lower_credit.
+  §280C(c)(2)(B) of s280c "the amount of credit determined under section 41(a) without regard to this paragraph, over"
+    is [whole_credit - credit_given_up] if lower_credit.
+  otherwise silent.
+
+define deduction_cut "the research costs that cannot be deducted because of the credit in tax years from 2025 on" : money.
+  §280C(c)(1) of s280c "shall be reduced by the amount of the credit allowed under section 41(a)"
+    is whole_credit if year_begins on_or_after 2025-01-01 and not lower_credit.
+  otherwise is $0.
+
+define may_offset "the company may use the credit against payroll tax" or "the company may not use the credit against payroll tax" : yes or no.
+  §41(h)(3)(A)(i) of s41 "of such entity for the taxable year is less than $5,000,000"
+    yes if receipts_year < $5,000,000.
+  §41(h)(3)(A)(i)(II) of s41 "such entity did not have gross receipts (as so determined) for any taxable year preceding the 5-taxable-year period ending with such taxable year"
+    despite §41(h)(3)(A)(i): no if receipts_long_ago.
+  §41(h)(4)(B)(ii) of s41 "has made an election under this subsection for 5 or more preceding taxable years"
+    despite §41(h)(3)(A)(i): no if elections_before >= 5.
+  otherwise no.
+
+define credit_left "the credit that is left after income tax" : money.
+  §41(h)(2)(C) of s41 "the amount of the business credit carryforward under section 39 carried from the taxable year"
+    is lesser of credit and credit_unused if is_corporation_c.
+  otherwise is credit.
+define offset_cap "the most credit that can be used against payroll tax in a year" : money.
+  §41(h)(4)(B)(i)(I) of s41 "The amount specified in any election made under this subsection shall not exceed $250,000."
+    is $250,000 if year_begins before 2023-01-01.
+  §41(h)(4)(B)(i)(II) of s41 "In the case of taxable years beginning after December 31, 2022, the amount in subclause (I) shall be increased by $250,000"
+    is $500,000 if year_begins on_or_after 2023-01-01.
+  otherwise silent.
+define payroll_offset "the credit that can be used against payroll tax" : money.
+  §41(h)(2) of s41 "is the least of—"
+    is lesser of offset_cap and credit_left if may_offset.
+  otherwise is $0.
+
+claim ten_percent "By the regular method, a startup gets at most 10 percent of its costs" :
+  when early_years, then regular_credit <= rounded up 10 percent of qualified_costs.
+claim lower "A credit of $100,000 becomes $79,000 with the choice of the lower credit, and the deduction stays whole" :
+  when whole_credit = $100,000 and lower_credit and year_begins on_or_after 2018-01-01, then credit = $79,000 and deduction_cut = $0.
+claim contractor_or_employee "The same $100,000 counts for $35,000 less when it goes to a contractor and not to an employee" :
+  when contractors = $100,000, then contract_part = $65,000.
+claim one_dollar_of_revenue "The first dollar of receipts more than five years ago ends the use against payroll tax for good" :
+  when receipts_long_ago, then payroll_offset = $0.
+claim half_million "The credit never saves more than $500,000 of payroll tax in one year" :
+  then payroll_offset <= $500,000.
+claim five_million "A startup with exactly $5,000,000 of receipts can still use it" :
+  when receipts_year = $5,000,000, then may_offset.
+claim first_year_method "In the first years, the regular method gives more than the simplified one" :
+  when early_years and gap_year and average_receipts_4 = $0 and qualified_costs = $1,000,000, then regular_credit > simple_credit.
+
+question "How large is our R&D credit?" answers credit, qualified_costs.
+question "We make no profit. Is the credit worth anything?" answers payroll_offset, may_offset.
+question "Regular or simplified method?" answers regular_credit, simple_credit.
+question "Should we elect the reduced credit under section 280C(c)?" answers credit, credit_given_up, deduction_cut.
+question "Do our contractors count?" answers contract_part.
+
+omits "What qualified research is: new or better function, a technical uncertainty and a process of experiments, done in the United States, not paid for by somebody else; and research for internal software, which has a higher bar".
+omits "The base for companies in their sixth year with research costs and later, and the limit of 16 percent".
+omits "What the whole credit costs in deductions for tax years before 2025, which was mostly nothing for 2022 to 2024 and the amount of the credit before (26 U.S.C. § 280C(c)(1) as it stood then); groups of companies that count as one, and payments to universities or for energy research".
+omits "Which payroll taxes the credit is used against, and in which quarter (26 U.S.C. § 3111(f)); records and forms".

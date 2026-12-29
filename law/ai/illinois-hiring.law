@@ -1,0 +1,71 @@
+law il_hiring "Artificial intelligence in employment in Illinois" of "Illinois, United States".
+uses hiring_software.
+
+source hra "Illinois Human Rights Act, 775 ILCS 5/2-101, 2-102(L) and 8A-104" url "https://www.ilga.gov/Legislation/ILCS/Articles?ActID=2266&ChapterID=64" file "sources/ai/illinois-human-rights-act.txt".
+source video "Artificial Intelligence Video Interview Act, 820 ILCS 42" url "https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68" file "sources/ai/illinois-video-interview-act.txt".
+
+fact il_employees "the number of people employed in Illinois in at least 20 weeks of this year or last year" : count, ask "How many people does the employer employ in Illinois (in at least 20 calendar weeks of this year or of the last one, which need not follow each other)?".
+fact il_job "the job is in Illinois" or "the job is not in Illinois" : yes or no, ask "Is the job based in Illinois?".
+fact biased "the software puts a protected group at a disadvantage" or "the software puts no protected group at a disadvantage" : yes or no, ask "Does the software have the effect, meant or not, of putting people at a disadvantage by a protected class: race, color, religion, sex, pregnancy, national origin, ancestry, age, marital status, sexual orientation, disability, military status or discharge, order of protection, citizenship or work authorization status, family responsibilities, or another class that the act protects?".
+fact zip_codes "the software uses zip codes in place of a protected class" or "the software does not use zip codes in place of a protected class" : yes or no, ask "Does the software use zip codes as a stand-in for race or another protected class? (using them for something else, such as the way to work, is not enough by itself)".
+fact il_told "the employees were told that artificial intelligence is used" or "the employees were not told that artificial intelligence is used" : yes or no, ask "Were the employees told that the employer uses artificial intelligence in decisions on recruitment, hiring, promotion, renewal, choice for training or apprenticeship, dismissal, discipline, tenure or terms of work?".
+fact earlier_il "the number of earlier violations of the Human Rights Act found in the last years" : count, ask "How many earlier violations of the Illinois Human Rights Act by this employer were found in a decision, in the 7 years before the charge was filed? (if it is only one, count it only if it was in the last 5 years; charges without a decision do not count)".
+fact recorded "applicants record a video that artificial intelligence analyzes" or "artificial intelligence analyzes no video of applicants" : yes or no, ask "Do applicants record a video interview that artificial intelligence analyzes?".
+fact agreed "the applicant was told how it works and agreed before the interview" or "the applicant was not told how it works or did not agree before the interview" : yes or no, ask "Before the interview, was the applicant told that artificial intelligence may analyze the video, how it works and what general traits it looks at, and did they agree to that?".
+fact deletion_asked_on "the day on which the applicant asked to have the video deleted" : date, ask "On what day did the employer get the applicant's request to delete the video interview?".
+fact deleted_on "the day on which the video was deleted" : date, ask "On what day were the video and all its copies deleted, also those that others had received (or today's date, if they still are not)?".
+usually "no earlier violation by the employer was found": earlier_il = 0.
+
+define il_employer "the Human Rights Act applies to the employer" or "the Human Rights Act does not apply to the employer" : yes or no.
+  §2-101(B)(1)(a) of hra "Any person employing one or more employees within Illinois during 20 or more calendar weeks"
+    yes if il_employees >= 1.
+  otherwise no.
+
+duty il_no_bias "the employer must not use software that discriminates, or zip codes as a stand-in" or "the rule on artificial intelligence does not apply"
+  must not be done: biased or zip_codes.
+  §2-102(L)(1) of hra "for an employer to use artificial intelligence that has the effect of subjecting employees to discrimination on the basis of protected classes under this Article or to use zip codes as a proxy"
+    yes if il_employer and (scores_people or judges_staff) and on_day on_or_after 2026-01-01.
+  otherwise no.
+
+duty il_tell "the employer must tell employees that it uses artificial intelligence" or "the employer need not tell anybody"
+  must be done: il_told.
+  §2-102(L)(2) of hra "For an employer to fail to provide notice to an employee that the employer is using artificial intelligence for the purposes described in paragraph (1)."
+    yes if il_employer and (scores_people or judges_staff) and on_day on_or_after 2026-01-01.
+  otherwise no.
+
+duty il_video "the employer must explain the analysis and get the applicant's consent before the interview" or "the act on video interviews does not apply"
+  must be done: agreed.
+  §5 of video "Obtain, before the interview, consent from the applicant to be evaluated by the artificial intelligence program as described in the information provided."
+    yes if il_job and recorded and on_day on_or_after 2020-01-01.
+  otherwise no.
+
+define delete_video_by "the last day to delete the video" : date.
+  §15 of video "employers, within 30 days after receipt of the request, must delete an applicant's interviews"
+    is [deletion_asked_on + 30 days] if il_job and recorded and deletion_asked_on on_or_after 2020-01-01.
+  otherwise silent.
+
+duty delete_video "the employer must delete the video within 30 days of the request" or "the act on video interviews asks for no deletion"
+  must be done: deleted_on on_or_before [deletion_asked_on + 30 days].
+  §15 of video "employers, within 30 days after receipt of the request, must delete an applicant's interviews"
+    yes if il_job and recorded and deletion_asked_on on_or_after 2020-01-01.
+  otherwise no.
+
+define il_penalty "the highest civil penalty for each violation and each person" : money.
+  §8A-104(K)(1) of hra "in an amount not exceeding $16,000 if the respondent has not been adjudged to have committed any prior civil rights violation"
+    is $16,000 if (breach of il_no_bias or breach of il_tell) and earlier_il = 0.
+  §8A-104(K)(2) of hra "in an amount not exceeding $42,500"
+    is $42,500 if (breach of il_no_bias or breach of il_tell) and earlier_il = 1.
+  §8A-104(K)(3) of hra "in an amount not exceeding $70,000"
+    is $70,000 if (breach of il_no_bias or breach of il_tell) and earlier_il >= 2.
+  otherwise is $0.
+
+claim no_intent "One employee in Illinois is enough, and nobody has to have meant harm" :
+  when il_employees = 1 and scores_people and biased and on_day on_or_after 2026-01-01, then breach of il_no_bias.
+
+question "May we use AI to screen applicants in Illinois?" answers il_employer, il_no_bias, il_tell, il_video, il_penalty.
+
+omits "The text of section 2-102(L) speaks of employees; whether applicants must be told as well is left to rules of the Department of Human Rights, none of which was found in final form on December 27, 2026".
+omits "Damages, back pay, lawyers' fees and the procedure before the Department; other groups of employers (public bodies, contractors, apprenticeships); religious organizations".
+question "An applicant wants their video deleted: by when?" answers delete_video_by, delete_video.
+
+omits "Limits on sharing them, and the yearly report on race by employers that rely on the analysis alone (sections 10 to 20 of the video act)".

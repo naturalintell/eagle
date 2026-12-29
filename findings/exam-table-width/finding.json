@@ -1,0 +1,53 @@
+{
+ "rank": 14,
+ "provisions": [
+  [
+   "36 CFR part 1195, App., M302.2.3, M305.2.2.2",
+   "https://www.ecfr.gov/current/title-36/chapter-XI/part-1195/appendix-Appendix%20to%20Part%201195"
+  ]
+ ],
+ "kind": "number",
+ "says": "The standard for accessible examination chairs asks for a seat “21 inches (610 mm)” wide and speaks of beds “24 inches (533 mm)” wide: the two metric numbers have changed places.",
+ "fault": [
+  "claim beds is false",
+  "claim seats is false"
+ ],
+ "who": "Makers and buyers of examination chairs and imaging beds, and patients who move over from a wheelchair: 77 millimeters, or three inches.",
+ "outside": "width >= 533 and width <= 610",
+ "cases": [
+  {
+   "facts": {
+    "width": "560"
+   },
+   "answers": {
+    "seat_inches": "yes",
+    "seat_metric": "no",
+    "short_inches": "no",
+    "short_metric": "yes"
+   }
+  }
+ ],
+ "repair": "21 inches (533 mm) and 24 inches (610 mm).",
+ "sources": [
+  {
+   "file": "cfr-36-1195-app.txt",
+   "cite": "36 CFR [3.0.9.1.12.0.5.2.21] Appendix to Part 1195—Standards for Accessible Medical Diagnostic Equipment",
+   "url": "https://www.ecfr.gov/current/title-36/chapter-XI/part-1195/appendix-Appendix%20to%20Part%201195",
+   "pieces": [
+    [
+     "M101.7 Units",
+     "M101.7 Units"
+    ],
+    [
+     "M302.2.3 Size",
+     "M302.2.3 Size"
+    ],
+    [
+     "2. Where the width of an imaging bed is more than 24 inches (533 mm)",
+     "2. Where the width of an imaging bed is more than 24 inches (533 mm)"
+    ]
+   ]
+  }
+ ],
+ "practice": "The Access Board's own page repeats the first of the two. Elsewhere the standard has 21 inches as 535 mm and 24 inches as 610 mm. M101.7 lets a maker keep to one of the two systems, so whoever works in inches is safe."
+}

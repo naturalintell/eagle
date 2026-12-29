@@ -1,0 +1,2 @@
+gap  # overtime on a flat bonus is worked out for 8, 16, 24, 32 and 40 straight hours only: the language cannot divide by a variable
+false forty_is_enough  # Nobody who works 40 hours or less in the week is owed overtime

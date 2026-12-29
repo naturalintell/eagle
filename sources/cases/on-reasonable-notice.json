@@ -1,0 +1,542 @@
+[
+  {
+    "id": "bardal-1960",
+    "name": "Bardal v. Globe & Mail Ltd.",
+    "cite": "(1960), 24 D.L.R. (2d) 140 (Ont. H.C.)",
+    "court": "Ontario High Court of Justice",
+    "date": "1960-04-21",
+    "service_months": 198,
+    "age": null,
+    "position": "director of advertising and a member of the Board of Directors",
+    "senior": true,
+    "notice_months": 12,
+    "exceptional": null,
+    "url": "https://freedlaw.ca/files/AMBX545453KPG5T/documents/Bardal-v-Globe-and-Mail.pdf",
+    "quotes": {
+      "service": "his employment commencing on the 1st of October, 1942",
+      "age": null,
+      "position": "in 1955 he was appointed director of advertising and a member of the Board of Directors of the defendant",
+      "notice": "one year's notice would have been reasonable, having regard to all the circumstances of this case"
+    }
+  },
+  {
+    "id": "cronk-1995",
+    "name": "Cronk v. Canadian General Insurance Co.",
+    "cite": "(1995), 25 O.R. (3d) 505 (C.A.), 1995 CanLII 814 (ON CA)",
+    "court": "Court of Appeal for Ontario",
+    "date": "1995-09-21",
+    "service_months": null,
+    "age": 55,
+    "position": "assistant underwriter",
+    "senior": false,
+    "notice_months": 12,
+    "exceptional": null,
+    "url": "https://www.stringerllp.com/wp-content/uploads/2021/09/cronk_v_canadian_general_insurance_co-1.pdf",
+    "quotes": {
+      "service": "the period of notice should take into account the employee's total service",
+      "age": "At the time of termination, the respondent was 55 years of age.",
+      "position": "her duties at the company were essentially clerical, and that, despite the length of her tenure, her position was junior",
+      "notice": "the plaintiff respondent will recover damages based on a salary calculation covering 12 months from September 9, 1993"
+    }
+  },
+  {
+    "id": "noseworthy-1998",
+    "name": "Noseworthy v. Riverside Pontiac-Buick Ltd.",
+    "cite": "(1998), 168 D.L.R. (4th) 629 (Ont. C.A.)",
+    "court": "Court of Appeal for Ontario",
+    "date": "1998-12-21",
+    "service_months": 48,
+    "age": 60,
+    "position": "office manager",
+    "senior": true,
+    "notice_months": 10,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/1998/december/noseworthy.htm",
+    "quotes": {
+      "service": "he had only four years of service",
+      "age": "He was then sixty years old.",
+      "position": "Mr. Noseworthy's position was that of office manager for the defendant car dealership. He had responsibility for only one subordinate.",
+      "notice": "In all the circumstances, in my view the appropriate period of reasonable notice is ten months."
+    }
+  },
+  {
+    "id": "minott-1999",
+    "name": "Minott v. O'Shanter Development Co.",
+    "cite": "(1999), 42 O.R. (3d) 321 (C.A.)",
+    "court": "Court of Appeal for Ontario",
+    "date": "1999-01-07",
+    "service_months": 132,
+    "age": 43,
+    "position": "manual worker",
+    "senior": false,
+    "notice_months": 13,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/1999/january/minott.htm",
+    "quotes": {
+      "service": "worked in the maintenance department of the appellant O'Shanter Development Company Ltd. for eleven years",
+      "age": "He was hired in 1979 and fired on November 14, 1990, at age 43.",
+      "position": "an upper limit of 12 months notice for a manual worker such as Minott",
+      "notice": "Although perhaps at the very high end, 13 months notice for Minott is within an acceptable range."
+    }
+  },
+  {
+    "id": "lowndes-2006",
+    "name": "Lowndes v. Summit Ford Sales Ltd.",
+    "cite": "2006 CanLII 14 (ON CA), 206 O.A.C. 55",
+    "court": "Court of Appeal for Ontario",
+    "date": "2006-01-06",
+    "service_months": 336,
+    "age": 59,
+    "position": "general manager of the car dealership and a director of at least one of the corporate appellants",
+    "senior": true,
+    "notice_months": 24,
+    "exceptional": false,
+    "url": "https://www.ontariocourts.ca/decisions/2006/january/C42746.htm",
+    "quotes": {
+      "service": "had worked for the Vickers family at the dealership for approximately 28 years",
+      "age": "When he was fired, the respondent was 59 years of age",
+      "position": "he became the general manager of the car dealership and a director of at least one of the corporate appellants",
+      "notice": "I would reduce the base notice period to which the respondent is entitled from 30 to 24 months"
+    }
+  },
+  {
+    "id": "sommerard-2006",
+    "name": "Sommerard v. I.B.M. Canada Ltd.",
+    "cite": "(2006), 265 D.L.R. (4th) 484 (Ont. C.A.)",
+    "court": "Court of Appeal for Ontario",
+    "date": "2006-03-30",
+    "service_months": 48,
+    "age": 42,
+    "position": "non-managerial technical support position",
+    "senior": false,
+    "notice_months": 4,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2006/march/C42224.htm",
+    "quotes": {
+      "service": "worked for IBM Canada Ltd. for almost four years",
+      "age": "He was 42 years old at the time of the dismissal.",
+      "position": "He had been employed in a non-managerial technical support position",
+      "notice": "We would allow this aspect of the appeal and award four months notice."
+    }
+  },
+  {
+    "id": "mcnevan-2008",
+    "name": "McNevan v. AmeriCredit Corp.",
+    "cite": "2008 ONCA 846",
+    "court": "Court of Appeal for Ontario",
+    "date": "2008-12-15",
+    "service_months": 13,
+    "age": 44,
+    "position": "Assistant Vice-President, Collections",
+    "senior": true,
+    "notice_months": 6,
+    "exceptional": null,
+    "url": "https://api.a2aj.ca/fetch?doc_type=cases&citation=2008%20ONCA%20846",
+    "quotes": {
+      "service": "Although McNevan worked for AmeriCredit for just 13 months, he did hold a responsible management position.",
+      "age": "McNevan was 44 years old at the time of termination",
+      "position": "Peterborough call centre as Assistant Vice-President, Collections",
+      "notice": "I would not interfere with the base notice period of six months"
+    }
+  },
+  {
+    "id": "love-2011",
+    "name": "Love v. Acuity Investment Management Inc.",
+    "cite": "2011 ONCA 130",
+    "court": "Court of Appeal for Ontario",
+    "date": "2011-02-16",
+    "service_months": 30.36,
+    "age": 50,
+    "position": "senior vice president",
+    "senior": true,
+    "notice_months": 9,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2011/2011ONCA0130.htm",
+    "quotes": {
+      "service": "had 2.53 years of service with the respondent",
+      "age": "He was 50 years of age",
+      "position": "He was a chartered accountant and a senior vice president",
+      "notice": "I would set aside the 5 months awarded at trial and substitute a period of 9 months"
+    }
+  },
+  {
+    "id": "di-tomaso-2011",
+    "name": "Di Tomaso v. Crown Metal Packaging Canada LP",
+    "cite": "2011 ONCA 469",
+    "court": "Court of Appeal for Ontario",
+    "date": "2011-06-22",
+    "service_months": 396,
+    "age": 62,
+    "position": "two-piece mechanic and press maintainer",
+    "senior": false,
+    "notice_months": 22,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2011/2011ONCA0469.htm",
+    "quotes": {
+      "service": "he had served the company for 33 years",
+      "age": "he was 62 years old at the time of his dismissal",
+      "position": "employed by Crown Metal for over 33 years as a two-piece mechanic and press maintainer",
+      "notice": "The 22 months awarded by the motion judge is within the upper end of the range"
+    }
+  },
+  {
+    "id": "farwell-2014",
+    "name": "Farwell v. Citair, Inc. (General Coach Canada)",
+    "cite": "2014 ONCA 177",
+    "court": "Court of Appeal for Ontario",
+    "date": "2014-03-07",
+    "service_months": 456,
+    "age": 58,
+    "position": "Operations Manager/Vice President of Operations",
+    "senior": true,
+    "notice_months": 24,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2014/2014ONCA0177.htm",
+    "quotes": {
+      "service": "had been employed for 38 years",
+      "age": "Ken was 58 years of age in May 2009",
+      "position": "He had a high level managerial employment",
+      "notice": "She fixed the damages in lieu of notice at 24 months"
+    }
+  },
+  {
+    "id": "arnone-2015",
+    "name": "Arnone v. Best Theratronics Ltd.",
+    "cite": "2015 ONCA 63",
+    "court": "Court of Appeal for Ontario",
+    "date": "2015-02-02",
+    "service_months": 372,
+    "age": 53,
+    "position": "Manager Customer Service",
+    "senior": true,
+    "notice_months": 22,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2015/2015ONCA0063.htm",
+    "quotes": {
+      "service": "had worked with the company and its predecessor for about 31 years",
+      "age": "Arnone was 53 years old at the time.",
+      "position": "described Arnone as “Manager Customer Service” and showed 11 employees reporting to him",
+      "notice": "increase the period of reasonable notice for calculating damages for wrongful dismissal from 16.8 months to 22 months"
+    }
+  },
+  {
+    "id": "beatty-2015",
+    "name": "Beatty v. Best Theratronics Ltd.",
+    "cite": "2015 ONCA 247",
+    "court": "Court of Appeal for Ontario",
+    "date": "2015-04-14",
+    "service_months": 192,
+    "age": 58,
+    "position": "radiation safety officer",
+    "senior": null,
+    "notice_months": 16,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2015/2015ONCA0247.htm",
+    "quotes": {
+      "service": "He had 16 years of continuous employment with the appellant and its predecessors.",
+      "age": "The respondent was 58 years old when his employment was terminated",
+      "position": "Throughout his employment he was the “radiation safety officer” for the appellant’s facility",
+      "notice": "determining that 16 months was an appropriate notice period"
+    }
+  },
+  {
+    "id": "keenan-lawrence-2016",
+    "name": "Keenan v. Canac Kitchens Ltd. (Lawrence Keenan)",
+    "cite": "2016 ONCA 79",
+    "court": "Court of Appeal for Ontario",
+    "date": "2016-01-27",
+    "service_months": 384,
+    "age": 63,
+    "position": "Delivery and Installation Leader",
+    "senior": true,
+    "notice_months": 26,
+    "exceptional": true,
+    "url": "https://www.ontariocourts.ca/decisions/2016/2016ONCA0079.htm",
+    "quotes": {
+      "service": "Lawrence Keenan and Marilyn Keenan worked for Canac for approximately 32 and 25 years respectively.",
+      "age": "They were 63 and 61 years of age at the time of termination.",
+      "position": "They held supervisory, responsible positions in which they oversaw the installation of Canac’s products",
+      "notice": "I see nothing wrong in the trial judge’s finding that 26 months’ notice was reasonable"
+    }
+  },
+  {
+    "id": "keenan-marilyn-2016",
+    "name": "Keenan v. Canac Kitchens Ltd. (Marilyn Keenan)",
+    "cite": "2016 ONCA 79",
+    "court": "Court of Appeal for Ontario",
+    "date": "2016-01-27",
+    "service_months": 300,
+    "age": 61,
+    "position": "Delivery and Installation Leader",
+    "senior": true,
+    "notice_months": 26,
+    "exceptional": true,
+    "url": "https://www.ontariocourts.ca/decisions/2016/2016ONCA0079.htm",
+    "quotes": {
+      "service": "Lawrence Keenan and Marilyn Keenan worked for Canac for approximately 32 and 25 years respectively.",
+      "age": "They were 63 and 61 years of age at the time of termination.",
+      "position": "They held supervisory, responsible positions in which they oversaw the installation of Canac’s products",
+      "notice": "I see nothing wrong in the trial judge’s finding that 26 months’ notice was reasonable"
+    }
+  },
+  {
+    "id": "strudwick-2016",
+    "name": "Strudwick v. Applied Consumer & Clinical Evaluations Inc.",
+    "cite": "2016 ONCA 520",
+    "court": "Court of Appeal for Ontario",
+    "date": "2016-06-30",
+    "service_months": 188,
+    "age": 56,
+    "position": "initially in data entry and later instructing recruiting staff",
+    "senior": null,
+    "notice_months": 20,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2016/2016ONCA0520.htm",
+    "quotes": {
+      "service": "Ms. Strudwick had worked for Applied Consumer for 15 years and 8 months",
+      "age": "she was 56 years old at the time of termination",
+      "position": "initially in data entry and later instructing recruiting staff",
+      "notice": "In determining a base notice period of 20 months, I see no error in principle."
+    }
+  },
+  {
+    "id": "paquette-2016",
+    "name": "Paquette v. TeraGo Networks Inc.",
+    "cite": "2016 ONCA 618",
+    "court": "Court of Appeal for Ontario",
+    "date": "2016-08-09",
+    "service_months": null,
+    "age": 49,
+    "position": "Director, Billing and Operations Support Services",
+    "senior": true,
+    "notice_months": 17,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2016/2016ONCA0618.htm",
+    "quotes": {
+      "service": "from 2000 until his employment was terminated without cause in November 2014",
+      "age": "At the time of dismissal, he was 49 years old.",
+      "position": "He was working as Director, Billing and Operations Support Services",
+      "notice": "The motion judge fixed the reasonable notice period at 17 months"
+    }
+  },
+  {
+    "id": "singer-2018",
+    "name": "Singer v. Nordstrong Equipment Limited",
+    "cite": "2018 ONCA 364",
+    "court": "Court of Appeal for Ontario",
+    "date": "2018-04-13",
+    "service_months": 132,
+    "age": 51,
+    "position": "President and General Manager of one of two of its divisions",
+    "senior": true,
+    "notice_months": 17,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2018/2018ONCA0364.htm",
+    "quotes": {
+      "service": "had been employed by the respondent for 11 years, 4 years as President",
+      "age": "The appellant was 51 years old at the time",
+      "position": "President and General Manager of one of two of its divisions, the East Division",
+      "notice": "The motion judge awarded the appellant 17 months’ salary in lieu of reasonable notice"
+    }
+  },
+  {
+    "id": "filice-2018",
+    "name": "Filice v. Complex Services Inc.",
+    "cite": "2018 ONCA 625",
+    "court": "Court of Appeal for Ontario",
+    "date": "2018-07-10",
+    "service_months": 104,
+    "age": null,
+    "position": "Security Shift Supervisor",
+    "senior": true,
+    "notice_months": 7,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2018/2018ONCA0625.htm",
+    "quotes": {
+      "service": "The respondent’s length of service was approximately 8 years and 8 months",
+      "age": "He was almost 50 years old at the time of his dismissal",
+      "position": "The respondent was employed as a Security Shift Supervisor by the appellant at the Casino.",
+      "notice": "I find that reasonable notice in this case is seven months"
+    }
+  },
+  {
+    "id": "dawe-2019",
+    "name": "Dawe v. The Equitable Life Insurance Company of Canada",
+    "cite": "2019 ONCA 512",
+    "court": "Court of Appeal for Ontario",
+    "date": "2019-06-19",
+    "service_months": 444,
+    "age": 62,
+    "position": "Senior Vice President",
+    "senior": true,
+    "notice_months": 24,
+    "exceptional": false,
+    "url": "https://www.ontariocourts.ca/decisions/2019/2019ONCA0512.htm",
+    "quotes": {
+      "service": "He had worked with Allstate/Equitable Life for 37 years",
+      "age": "Mr. Dawe was 62 years old when he was terminated.",
+      "position": "When he was terminated without cause, he was a Senior Vice President.",
+      "notice": "I would allow this ground of appeal and reduce the notice period to 24 months."
+    }
+  },
+  {
+    "id": "groves-2020",
+    "name": "Groves v. UTS Consultants Inc.",
+    "cite": "2020 ONCA 630",
+    "court": "Court of Appeal for Ontario",
+    "date": "2020-10-02",
+    "service_months": 300,
+    "age": 65,
+    "position": null,
+    "senior": null,
+    "notice_months": 24,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2020/2020ONCA0630.htm",
+    "quotes": {
+      "service": "as a 65-year-old with over 25 years of service",
+      "age": "as a 65-year-old with over 25 years of service",
+      "position": null,
+      "notice": "was entitled to a notice period of 24 months' notice"
+    }
+  },
+  {
+    "id": "currie-2022",
+    "name": "Currie v. Nylene Canada Inc.",
+    "cite": "2022 ONCA 209",
+    "court": "Court of Appeal for Ontario",
+    "date": "2022-03-14",
+    "service_months": 480,
+    "age": 58,
+    "position": "Chief Operator",
+    "senior": null,
+    "notice_months": 26,
+    "exceptional": true,
+    "url": "https://www.ontariocourts.ca/decisions/2022/2022ONCA0209.htm",
+    "quotes": {
+      "service": "After working at Nylene for 40 years, her employment was terminated",
+      "age": "she was 58 years old",
+      "position": "ultimately rising to become the Chief Operator reporting to the Shift Leader",
+      "notice": "we disagree that the trial judge erred in awarding a 26-month notice period"
+    }
+  },
+  {
+    "id": "antchipalovskaia-2022",
+    "name": "Antchipalovskaia v. Guestlogix Inc.",
+    "cite": "2022 ONCA 454",
+    "court": "Court of Appeal for Ontario",
+    "date": "2022-06-09",
+    "service_months": 33,
+    "age": 55,
+    "position": "Senior Business Analyst",
+    "senior": null,
+    "notice_months": 7,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2022/2022ONCA0454.htm",
+    "quotes": {
+      "service": "which is approximately 2.75 years following her September 22, 2016 “reset” start date",
+      "age": "At the time of her 2019 termination, the respondent was 55 years old.",
+      "position": "first started her employment with the appellant in July 2011 as a Senior Business Analyst",
+      "notice": "a notice period of seven months is appropriate in the circumstances of this case"
+    }
+  },
+  {
+    "id": "humphrey-2022",
+    "name": "Humphrey v. Mene Inc.",
+    "cite": "2022 ONCA 531",
+    "court": "Court of Appeal for Ontario",
+    "date": "2022-07-15",
+    "service_months": 36,
+    "age": 32,
+    "position": "Chief Operating Officer",
+    "senior": true,
+    "notice_months": 12,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2022/2022ONCA0531.htm",
+    "quotes": {
+      "service": "her length of service (three years)",
+      "age": "she was 32 years old and was Mene’s Chief Operating Officer",
+      "position": "she was 32 years old and was Mene’s Chief Operating Officer",
+      "notice": "Nor am I persuaded that 12 months is entirely outside of an appropriate range in the circumstances of this case."
+    }
+  },
+  {
+    "id": "pavlov-2022",
+    "name": "Pavlov v. The New Zealand and Australian Lamb Company Limited",
+    "cite": "2022 ONCA 655",
+    "court": "Court of Appeal for Ontario",
+    "date": "2022-09-20",
+    "service_months": 36,
+    "age": 47,
+    "position": "Director of Marketing Communications and Public Relations",
+    "senior": true,
+    "notice_months": 10,
+    "exceptional": null,
+    "url": "https://www.ontariocourts.ca/decisions/2022/2022ONCA0655.htm",
+    "quotes": {
+      "service": "had been employed for just under three years",
+      "age": "he was 47 years old",
+      "position": "The respondent was the appellant’s Director of Marketing Communications and Public Relations.",
+      "notice": "In the result, she awarded 10 months’ notice."
+    }
+  },
+  {
+    "id": "lynch-2023",
+    "name": "Lynch v. Avaya Canada Corporation",
+    "cite": "2023 ONCA 696",
+    "court": "Court of Appeal for Ontario",
+    "date": "2023-10-23",
+    "service_months": 462,
+    "age": null,
+    "position": "professional engineer",
+    "senior": false,
+    "notice_months": 30,
+    "exceptional": true,
+    "url": "https://api.a2aj.ca/fetch?doc_type=cases&citation=2023%20ONCA%20696",
+    "quotes": {
+      "service": "during his lengthy employment of 38.5 years",
+      "age": null,
+      "position": "John Lynch, a professional engineer",
+      "notice": "The motion judge found that a 30-month notice period was appropriate in all the circumstances"
+    }
+  },
+  {
+    "id": "milwid-2023",
+    "name": "Milwid v. IBM Canada Ltd.",
+    "cite": "2023 ONCA 702",
+    "court": "Court of Appeal for Ontario",
+    "date": "2023-10-23",
+    "service_months": null,
+    "age": null,
+    "position": null,
+    "senior": true,
+    "notice_months": 27,
+    "exceptional": true,
+    "url": "https://api.a2aj.ca/fetch?doc_type=cases&citation=2023%20ONCA%20702",
+    "quotes": {
+      "service": null,
+      "age": null,
+      "position": "managerial position",
+      "notice": "an additional month of notice, bringing the total to 27 months’ notice, was appropriate to reflect the circumstances of the COVID-19 pandemic"
+    }
+  },
+  {
+    "id": "pohl-2022-trial",
+    "name": "Pohl v. Hudson's Bay Company (trial decision)",
+    "cite": "2022 ONSC 5230",
+    "court": "Ontario Superior Court of Justice (trial-level summary judgment)",
+    "date": "2022-09-15",
+    "service_months": 336,
+    "age": 53,
+    "position": "Sales Manager or Customer Experience Manager",
+    "senior": true,
+    "notice_months": 24,
+    "exceptional": false,
+    "url": "https://www.minicounsel.ca/scj/2022/5230",
+    "quotes": {
+      "service": "Mr. Pohl worked at HBC for 28 years.",
+      "age": "HBC terminated Mr. Pohl when he was 53 years old",
+      "position": "I find this to be a senior supervisory position in the store.",
+      "notice": "I find that Mr. Pohl is entitled to a reasonable notice period of 24 months"
+    }
+  }
+]

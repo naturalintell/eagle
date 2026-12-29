@@ -1,0 +1,25 @@
+law copyright_gap "The author's right to take back a copyright that was signed away, mended" of "United States".
+
+source s203 "17 U.S.C. § 203: termination of transfers and licenses granted by the author" url "https://uscode.house.gov/us/usc/t17/s203/" file "findings/copyright-gap/usc-17-203.txt".
+source s304 "17 U.S.C. § 304: duration of copyright, subsisting copyrights" url "https://uscode.house.gov/us/usc/t17/s304/" file "findings/copyright-gap/usc-17-304.txt".
+
+fact signed "the day on which the author signed the grant" : date, ask "On what day did the author sign the contract?".
+fact created "the day on which the work was created" : date, ask "On what day was the work finished?".
+fact protected "the work was published or registered before 1978, so that a copyright in its first or renewal term existed on January 1, 1978" or "no copyright in its first or renewal term existed on January 1, 1978" : yes or no, ask "Was the work published or registered with the Copyright Office before 1978?".
+
+given "a work is published or registered only once it exists": not protected or created before 1978-01-01.
+
+define may_end "the author has a right to end the grant after enough years" or "the author has no right to end the grant" : yes or no.
+  §203(a) of s203 "executed by the author on or after January 1, 1978, otherwise than by will, is subject to termination under the following conditions"
+    yes if signed on_or_after 1978-01-01 or created on_or_after 1978-01-01.
+  §304(c) of s304 "In the case of any copyright subsisting in either its first or renewal term on January 1, 1978, other than a copyright in a work made for hire, the exclusive or nonexclusive grant of a transfer or license of the renewal copyright or any right under it, executed before January 1, 1978"
+    yes if protected and signed before 1978-01-01.
+  otherwise no.
+
+claim every_author "Whoever signs away a work that is made in 1978 or later can take it back after enough years" :
+  when created on_or_after 1978-01-01, then may_end.
+
+question "Can the author take back a song, a book or a film that was signed away?" answers may_end.
+
+omits "When the right can be used (35 to 40 years after the grant under § 203, 56 to 61 years after the copyright was secured under § 304(c)), the notice, and works made for hire and grants by will, which neither section covers".
+omits "The argument that a grant of a work that does not exist yet is executed only when the work is created".

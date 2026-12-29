@@ -1,0 +1,119 @@
+law overtime "Overtime pay under the Fair Labor Standards Act" of "United States".
+uses employee_status.
+
+source s207 "29 U.S.C. § 207: maximum hours" url "https://uscode.house.gov/us/usc/t29/s207/" file "sources/us/usc-29-207a.txt".
+source s213 "29 U.S.C. § 213: exemptions" url "https://uscode.house.gov/us/usc/t29/s213/" file "sources/us/usc-29-213a1.txt".
+source r541 "29 CFR Part 541" url "https://www.ecfr.gov/current/title-29/part-541" file "sources/us/cfr-29-541.txt".
+source fr2019 "84 FR 51230 (September 27, 2019): the salary levels until the end of 2019" url "https://www.govinfo.gov/content/pkg/FR-2019-09-27/html/2019-20353.htm" file "sources/us/fr-2019-20353.txt".
+source fr2026 "91 FR 27833 (May 15, 2026): the salary levels since January 1, 2020" url "https://www.govinfo.gov/content/pkg/FR-2026-05-15/html/2026-09839.htm" file "sources/us/fr-2026-09839.txt".
+case helix "Helix Energy Solutions Group, Inc. v. Hewitt" cited "598 U.S. 39 (2023)" court "Supreme Court of the United States" decided 2023-02-22 url "https://www.supremecourt.gov/opinions/22pdf/21-984_j426.pdf" file "sources/cases/us/helix.txt".
+case encino "Encino Motorcars, LLC v. Navarro" cited "584 U.S. 79 (2018)" court "Supreme Court of the United States" decided 2018-04-02 url "https://www.supremecourt.gov/opinions/boundvolumes/584BV.pdf" file "sources/cases/us/encino.txt".
+case emd "E.M.D. Sales, Inc. v. Carrera" cited "604 U.S. 45 (2025)" court "Supreme Court of the United States" decided 2025-01-15 url "https://www.supremecourt.gov/opinions/24pdf/23-217_9o6b.pdf" file "sources/cases/us/emd.txt".
+
+fact hours "the time worked in the week" : hours, ask "How many hours were worked in that week? (Take this week by itself, never an average over the pay period. Paid holidays, vacation, sick days and meal breaks free of all work are not hours worked; short breaks are, and so is extra work that the employer knew of, even if nobody asked for it.)".
+fact regular_rate "the regular rate of pay for one hour" : money, ask "What is the regular rate per hour, without any overtime premium? (By the hour: that rate. By the day or job: the pay for the week divided by all hours worked. Salary: the salary divided by the hours it is meant to cover. Two rates: the average by hours. Commissions, extra pay for a shift and promised bonuses for the week come on top, divided by all hours worked; gifts, bonuses that were never promised, refunded expenses and pay for days off do not.)".
+fact overtime_paid "the pay for the time over forty hours" : money, ask "How much was paid for the hours over forty, straight time included? (If a day rate, a commission or a bonus covers those hours, count the regular rate for each of them, and add any premium that was paid.)".
+fact week_from "the first day of the week in question" : date, ask "On which day did the week begin? (The salary levels changed on January 1, 2020. Give the first day of the workweek of the employer, not the day of payment.)".
+given "this file has the salary levels since 2019": week_from on_or_after 2019-01-01.
+fact paid_by_day "the pay is worked out by the hour, the day or the shift" or "the pay is a fixed amount for each pay period" : yes or no, ask "Is the pay worked out by the hour, day or shift, rather than a fixed salary? (A fixed salary with extras on top, such as a commission or pay for extra hours, is a fixed salary.)".
+fact weekly_guarantee "the fixed pay guaranteed for any week with some work" : money, ask "What fixed amount is guaranteed for any week in which the person does any work, without board and lodging? ($0 if none. A monthly salary: times 12, divided by 52. A salary that is cut when there is less work or the work is not good enough is not guaranteed; one that is cut only for whole days taken off for private reasons is.)".
+fact guarantee_related "the guarantee is reasonably related to what is usually earned" or "the guarantee is not reasonably related to what is usually earned" : yes or no, ask "Is that guarantee close to what the person usually earns in a normal week?".
+fact management "the primary duty is management of the business or a department of it" or "the primary duty is not management" : yes or no, ask "Is managing the business or a recognized department the person's main duty: the most important one, even if other work takes more hours? (For example planning and directing the work of others, hiring, training, setting hours and pay.)".
+fact directs_two "the employee regularly directs two or more other employees" or "the employee does not regularly direct two or more other employees" : yes or no, ask "Does the person regularly direct the work of at least two others? (Two full-time workers, or part-timers who together make up two.)".
+fact hires "the employee can hire or fire, or is listened to on it" or "the employee has no say in hiring or firing" : yes or no, ask "Can the person hire or fire, or does their recommendation on hiring, firing, promotion or another change of somebody's position carry particular weight?".
+fact annual_pay "the total pay in the year" : money, ask "What is the person's total pay for the year (any 52 weeks that the employer chose in advance, otherwise the calendar year), with commissions and promised bonuses, but without discretionary bonuses, board, lodging and benefits? (Employed for part of the year: what the pay comes to over 52 weeks. A payment that makes up the difference within a month after the year counts.)".
+fact office_work "the primary duty includes office or non-manual work" or "the primary duty is manual work" : yes or no, ask "Does the main duty include office or other non-manual work? (Not for production, maintenance, construction and similar work with the hands, however well paid, unless the person manages.)".
+
+fact duty_kind "the main duty beside management" : one of "none of these" or "office work with judgment of one's own" or "a learned or creative profession" or "work on software or systems" or "the practice of law or medicine, or teaching at a school" or "sales outside the office", ask "What is the person's main duty, if it is not managing? Office work with judgment of one's own: work on policy or on running the business or that of its customers (finance, HR, marketing, purchasing, legal compliance), with real decisions on matters that count; not clerical work, not producing or selling what the company sells. A learned profession needs a specialized degree (engineer, accountant with CPA, registered nurse, scientist); a creative one invention or talent. Work on software or systems: analysis, design, programming, testing of programs; not help desk, repair or data entry. Sales outside the office: regularly at the customer's place, not by phone. A title alone decides nothing.".
+usually "somebody paid by the hour or the day does none of the special work": not paid_by_day or duty_kind is "none of these".
+usually "somebody paid by the hour or the day has no salary guaranteed beside it": not paid_by_day or weekly_guarantee = $0.
+
+define salary_level "the weekly salary that the exemption needs" : money.
+  §541.600(a)(2019) of fr2019 "the Department is enforcing the regulations in effect on November 30, 2016, including the $455 per week standard salary level"
+    is $455 if week_from before 2020-01-01.
+  §541.600(a) of fr2026 "that rule raised the salary level from $455 per week to $684 per week"
+    is $684 if week_from on_or_after 2020-01-01.
+  otherwise silent.
+
+define high_level "the yearly pay from which the easier test is enough" : money.
+  §541.601(a)(2019) of fr2019 "the Department has continued to enforce the $100,000 level"
+    is $100,000 if week_from before 2020-01-01.
+  §541.601(a)(2020) of fr2026 "test's total annual compensation requirement from $100,000 per year to $107,432 per year"
+    is $107,432 if week_from on_or_after 2020-01-01.
+  otherwise silent.
+
+define salary_basis "the employee is paid on a salary basis" or "the employee is not paid on a salary basis" : yes or no.
+  §541.602(a) of r541 "a predetermined amount constituting all or part of the employee's compensation, which amount is not subject to reduction because of variations in the quality or quantity of the work performed"
+    yes if weekly_guarantee > $0 and not paid_by_day.
+  §604(b) of helix "Daily-rate workers, of whatever income level, are paid on a salary basis only through the test set out in §604(b)"
+    yes if paid_by_day and weekly_guarantee >= salary_level and guarantee_related.
+  otherwise no.
+
+define exempt "the employee is exempt from overtime" or "the employee is not exempt from overtime" : yes or no.
+  §541.100(a) of r541 "Compensated on a salary basis pursuant to § 541.600 at a rate of not less than $684 per week"
+    yes if salary_basis and weekly_guarantee >= salary_level and management and directs_two and hires.
+  §541.601(a) of r541 "an employee with total annual compensation of at least $107,432 is deemed exempt under section 13(a)(1) of the Act if the employee customarily and regularly performs any one or more of the exempt duties or responsibilities"
+    yes if annual_pay >= high_level and salary_basis and weekly_guarantee >= salary_level and office_work and (management or directs_two or hires or duty_kind is "office work with judgment of one's own" or duty_kind is "a learned or creative profession").
+  §541.200(a) of r541 "Whose primary duty includes the exercise of discretion and independent judgment with respect to matters of significance"
+    yes if duty_kind is "office work with judgment of one's own" and salary_basis and weekly_guarantee >= salary_level.
+  §541.300(a) of r541 "Requiring knowledge of an advanced type in a field of science or learning customarily acquired by a prolonged course of specialized intellectual instruction"
+    yes if duty_kind is "a learned or creative profession" and salary_basis and weekly_guarantee >= salary_level.
+  §541.400(b) of r541 "The section 13(a)(1) exemption applies to any computer employee who is compensated on a salary or fee basis at a rate of not less than $684 per week"
+    yes if duty_kind is "work on software or systems" and salary_basis and weekly_guarantee >= salary_level.
+  §541.400(b)(hourly) of r541 "The section 13(a)(17) exemption applies to any computer employee compensated on an hourly basis at a rate of not less than $27.63 an hour"
+    yes if duty_kind is "work on software or systems" and paid_by_day and regular_rate >= $27.63.
+  §541.304(d) of r541 "The requirements of § 541.300 and subpart G (salary requirements) of this part do not apply to the employees described in this section."
+    yes if duty_kind is "the practice of law or medicine, or teaching at a school".
+  §541.500(a) of r541 "Who is customarily and regularly engaged away from the employer's place or places of business in performing such primary duty"
+    yes if duty_kind is "sales outside the office".
+  otherwise no.
+
+define salary_missing "the weekly salary that is missing to the level of the exemption" : money.
+  §541.600(a)(missing) of r541 "an employee must be compensated on a salary basis at a rate of not less than $684 per week"
+    is greater of [salary_level - weekly_guarantee] and $0 always.
+
+define pay_missing "the yearly pay that is missing for the easier test" : money.
+  §541.601(b)(2) of r541 "during the last pay period or within one month after the end of the 52-week period, make one final payment sufficient to achieve the required level"
+    is greater of [high_level - annual_pay] and $0 always.
+
+define overtime_hours "the time over forty hours" : hours.
+  §207(a)(1) of s207 "for a workweek longer than forty hours unless such employee receives compensation for his employment in excess of the hours above specified"
+    is greater of [hours - 40 hours] and 0 hours always.
+
+define overtime_owed "the overtime pay owed for the week" : money.
+  §207(a)(1) of s207 "at a rate not less than one and one-half times the regular rate at which he is employed"
+    is rounded nearest 3/2 of [regular_rate * number of hours in overtime_hours] if employee and not exempt.
+  otherwise is $0.
+
+define overtime_short "the overtime pay still owed for the week" : money.
+  §207(a)(1) of s207 "unless such employee receives compensation for his employment in excess of the hours above specified at a rate not less than one and one-half times the regular rate"
+    is greater of [overtime_owed - overtime_paid] and $0 always.
+
+duty pay_overtime "the employer must pay overtime" or "the employer owes no overtime"
+  must be done: overtime_paid >= overtime_owed.
+  §207(a)(1) of s207 "no employer shall employ any of his employees who in any workweek is engaged in commerce or in the production of goods for commerce"
+    yes if employee and hours > 40 hours.
+  §213(a)(1) of s213 "any employee employed in a bona fide executive, administrative, or professional capacity"
+    despite §207(a)(1): no if exempt.
+  otherwise no.
+
+claim high_pay "An executive paid by the day is owed overtime, however much they earn, unless a salary is guaranteed" :
+  when paid_by_day and weekly_guarantee < salary_level and duty_kind is "none of these" and employee and hours > 40 hours and regular_rate >= $1, then overtime_owed > $0.
+claim programmer "A programmer paid $27.63 an hour is exempt under federal law without any salary" :
+  when duty_kind is "work on software or systems" and paid_by_day and regular_rate >= $27.63, then exempt.
+claim assistant "Nobody becomes exempt by a salary alone" :
+  when not management and not directs_two and not hires and duty_kind is "none of these", then not exempt.
+claim high_salary "Whoever earns $107,432 a year is exempt" :
+  when annual_pay >= $107,432, then exempt.
+
+question "Am I owed overtime?" answers pay_overtime, overtime_short, overtime_owed.
+question "How much more must we pay so that the person is exempt?" answers salary_missing, pay_missing, salary_level, high_level.
+question "Is it legal not to pay overtime here?" answers pay_overtime.
+question "Is this employee exempt?" answers exempt, salary_basis.
+
+omits "The rule of 2024, which put $844 a week and $132,964 a year in the regulation from July 1, 2024 until a court set it aside on November 15, 2024: this file counts $684 and $107,432 for that time too, as the Department of Labor does; whether somebody paid less can still claim overtime for those weeks is not settled here".
+omits "The many exemptions for particular trades, such as drivers, seasonal businesses and commissioned sales staff in shops: no here means that none of the exemptions for executive, administrative, professional, computer and outside sales work and none for high pay is met. If it is established that another exemption applies, give exempt as a fact".
+omits "State overtime law, which may give more; what counts as hours worked; how the regular rate is worked out; time limits for claims".
+omits "Whether the law covers this work at all: the worker or the business must be engaged in interstate commerce (for a business, usually sales of at least $500,000 a year)".
+omits "The lower salary levels in Puerto Rico and other territories; bonuses that make up to ten percent of the salary; working owners of at least 20 percent; under the $107,432 test a person who regularly does only one of the exempt duties, but not as the main duty".
+omits "Pay by the project (a fee), which can take the place of a salary for administrative, professional and computer work; software workers paid by the day or the shift: the exemption at $27.63 is for pay by the hour".

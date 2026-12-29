@@ -1,0 +1,2 @@
+false offer_letter  # Options promised in a signed offer letter are granted
+false open_power  # A power without a highest number of shares is enough

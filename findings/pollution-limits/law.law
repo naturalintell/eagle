@@ -1,0 +1,40 @@
+law pollution_limits "Four discharge limits of the Clean Water Act" of "United States".
+source s156 "40 CFR § 421.156: pretreatment standards for new sources, primary beryllium" url "https://www.ecfr.gov/current/title-40/section-421.156" file "findings/pollution-limits/cfr-40-421.156.txt".
+source s336 "40 CFR § 421.336: pretreatment standards for new sources, primary zirconium and hafnium" url "https://www.ecfr.gov/current/title-40/section-421.336" file "findings/pollution-limits/cfr-40-421.336.txt".
+source s464 "40 CFR § 464.34: new source performance standards, ferrous casting" url "https://www.ecfr.gov/current/title-40/section-464.34" file "findings/pollution-limits/cfr-40-464.34.txt".
+source s439 "40 CFR § 439.14: best available technology, pharmaceutical fermentation" url "https://www.ecfr.gov/current/title-40/section-439.14" file "findings/pollution-limits/cfr-40-439.14.txt".
+
+-- Every table has the same heading: the first number is the most for any one day, the second the most for the average of a month.
+-- Units are those of the tables, or a ten-thousandth of them where the table has decimals.
+define fluoride_day "the most fluoride from a new beryllium refinery on any one day" : count.
+  §421.156(c)(fluoride-day) of s156 "Fluoride | 7,508.000 | 4,269,000"
+    is 7508 always.
+define fluoride_month "the most fluoride from a new beryllium refinery as the average of a month" : count.
+  §421.156(c)(fluoride-month) of s156 "Fluoride | 7,508.000 | 4,269,000"
+    is 4269000 always.
+define ammonia_day "the most ammonia from a new zirconium refinery on any one day" : count.
+  §421.336(j)(ammonia-day) of s336 "Ammonia (as N) | 5,108.000 | 2,245,000"
+    is 5108 always.
+define ammonia_month "the most ammonia from a new zirconium refinery as the average of a month" : count.
+  §421.336(j)(ammonia-month) of s336 "Ammonia (as N) | 5,108.000 | 2,245,000"
+    is 2245000 always.
+define zinc_day "the most zinc from a new iron foundry on any one day" : count.
+  §464.34(g)(zinc-day) of s464 "Zinc (T) | 0.0145 | 0.0546"
+    is 145 always.
+define zinc_month "the most zinc from a new iron foundry as the average of a month" : count.
+  §464.34(g)(zinc-month) of s464 "Zinc (T) | 0.0145 | 0.0546"
+    is 546 always.
+define chloroform_day "the most chloroform from a fermentation plant on any one day" : count.
+  §439.14(chloroform-day) of s439 "Chloroform | 0.02 | 0.13"
+    is 200 always.
+define chloroform_month "the most chloroform from a fermentation plant as the average of a month" : count.
+  §439.14(chloroform-month) of s439 "Chloroform | 0.02 | 0.13"
+    is 1300 always.
+
+claim fluoride "The monthly average for fluoride is below the limit for one day" : then fluoride_month < fluoride_day.
+claim ammonia "The monthly average for ammonia is below the limit for one day" : then ammonia_month < ammonia_day.
+claim zinc "The monthly average for zinc is below the limit for one day" : then zinc_month < zinc_day.
+claim chloroform "The monthly average for chloroform is below the limit for one day" : then chloroform_month < chloroform_day.
+
+question "How much may the plant discharge?" answers fluoride_day, fluoride_month, ammonia_day, ammonia_month, zinc_day, zinc_month, chloroform_day, chloroform_month.
+omits "The other rows of the same tables, and the permit of the plant, which may set lower limits".

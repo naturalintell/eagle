@@ -1,0 +1,29 @@
+law chip_designers "Which chip designers can vouch for their own chips, mended" of "United States".
+source ccl "15 CFR Part 774, Supplement No. 1, ECCN 3A090, Note 1 to 3A090.a" url "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-774/appendix-Supplement%20No.%201%20to%20Part%20774" file "findings/chip-designers/cfr-15-774-supp-1.txt".
+
+fact day "the day on which the chip is shipped" : date, ask "On what day is the chip shipped?".
+fact place "the designer is based in Taiwan or an allied country and agrees to report to the foundry" or "the designer does not meet the conditions on place and reports" : yes or no, ask "Is the designer based in Taiwan or a country of group A:1 or A:5, without a parent in Macau or group D:5, and has it agreed to give the foundry the information in § 743.9(b)?".
+fact applied "the designer has applied to become an approved designer" or "the designer has not applied to become an approved designer" : yes or no, ask "Has the designer applied to BIS to become an approved designer?".
+fact application "the day of the application" : date, ask "On what day did the designer apply?".
+given "an application lies before the shipment": application on_or_before day.
+given "the rule in its present form is in force": day on_or_after 2026-04-07.
+given "applications began with the rule of 2025": application on_or_after 2025-01-16.
+
+define authorized "the designer is an authorized designer whose data sheet clears the chip" or "the designer is not an authorized designer" : yes or no.
+  §3A090(note-1.a.2) of ccl "Prior to December 31, 2026, authorized integrated circuit designers include all integrated circuit designers:"
+    yes if place and day on_or_before 2026-12-31.
+  §3A090(note-1.a.2.i) of ccl "Headquartered in Taiwan or a destination specified in Country Group A:1 or A:5, that are neither located in nor have an ultimate parent headquartered in Macau or a destination specified in Country Group D:5"
+    no if not place.
+  §3A090(note-1.a.3) of ccl "After December 31, 2026, authorized integrated circuit designers include any integrated circuit designer that both meets the criteria specified in subparagraph (2) and has submitted an application to become an approved integrated circuit designer."
+    yes if day after 2026-12-31 and place and applied and (day before [application + 180 days] or day before 2027-06-29).
+  §3A090(note-1.a.3)(no-application) of ccl "and has submitted an application to become an approved integrated circuit designer"
+    no if day after 2026-12-31 and not applied.
+  §3A090(note-1.a.3)(end) of ccl "However, any company deemed an authorized IC designer after December 31, 2026, will cease to be an authorized IC designer 180 days after the submission of its application to become an approved IC designer."
+    no if day after 2026-12-31 and applied and day on_or_after [application + 180 days] and day on_or_after 2027-06-29.
+  otherwise silent.
+
+claim early "Whoever applied before the deadline is still authorized on the day after it" :
+  when place and applied and application on_or_before 2026-12-31 and day = 2027-01-01, then authorized.
+
+question "Can the foundry ship on the word of the designer?" answers authorized.
+omits "The approved designers named in Supplement No. 6 to part 740, and the two other ways to overcome the presumption, in Note 1.b and 1.c".

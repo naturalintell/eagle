@@ -1,0 +1,111 @@
+law de_inspection "The right of a stockholder to see books and records" of "Delaware".
+
+source s220 "8 Del. C. § 220: inspection of books and records" url "https://delcode.delaware.gov/title8/c001/sc07/#220" file "sources/us-de/del-8-220.txt".
+
+fact who "the person who asks" : one of "a holder of record" or "a person whose shares a broker or a voting trust holds" or "a holder of options, a SAFE or a note only" or "a director", ask "Who asks: a stockholder of record, the owner of shares that a broker or a voting trust holds, somebody without shares (only options, a SAFE or a note, or shares already sold), or a director? A director who also holds shares is a director only when asking for the work on the board.".
+fact proof_attached "the demand comes with proof of the ownership" or "the demand comes without proof of the ownership" : yes or no, ask "If the shares are held through a broker or a trust: does the demand include documents that prove the ownership?".
+fact written_oath "the demand is in writing and under oath" or "the demand is not in writing or not under oath" : yes or no, ask "Is the demand in writing, does the person affirm it under penalty of perjury, and, if a lawyer or another agent makes it, is a power of attorney or the like attached?".
+fact to_right_place "the demand went to the registered office or the main office" or "the demand went elsewhere" : yes or no, ask "Was it sent to the company's registered office in Delaware or its principal place of business?".
+fact good_purpose "the purpose has to do with the interest of the person as a stockholder or director" or "the purpose has nothing to do with the interest of the person as a stockholder or director" : yes or no, ask "Is the purpose reasonably related to the person's interest as a stockholder, such as to value the shares or to look into a wrong that there is a credible basis to suspect? (for a director: to the work as a director)".
+fact particular "the demand says with reasonable detail what is wanted and why" or "the demand does not say with reasonable detail what is wanted and why" : yes or no, ask "Does the demand describe the purpose and the records with reasonable particularity?".
+fact related "the records have specifically to do with the purpose" or "the records have not specifically to do with the purpose" : yes or no, ask "Are the records specifically related to that purpose?".
+fact wanted "the records that the person wants" : one of "the stock ledger or the list of stockholders" or "the charter, the bylaws, and minutes, materials and decisions of the board" or "yearly financial statements, minutes of stockholders and letters to all stockholders" or "a stockholder agreement under section 122(18), or the independence questionnaires of directors and officers" or "emails, messages, contracts and other records", ask "What does the person want to see? The cap table is the stock ledger; materials of the board count only if they were given to it for a decision; monthly or quarterly figures, budgets, forecasts and tax returns are other records. If several kinds are wanted, ask about each by itself.".
+fact age "the age of those records on the day of the demand" : years, ask "How many years old are these records, counted back from the demand? (this matters only for yearly financial statements, minutes and consents of stockholders, and letters to them; minutes and materials of the board have no limit of time)".
+fact missing "the company has no minutes or yearly financial statements" or "the company has minutes and yearly financial statements" : yes or no, ask "Does the company lack any of these: minutes and consents of stockholders of the last 3 years, minutes and records of decisions of the board and its committees, or yearly financial statements of the last 3 years (in a listed company also the independence questionnaires)?".
+fact compelling "the person has shown a compelling need, and with clear evidence that these records are necessary" or "the person has not shown a compelling need with clear evidence" : yes or no, ask "Has the person shown a compelling need for exactly these records, and proved by clear and convincing evidence that they are necessary and essential?".
+fact answer "the answer of the company" : one of "it lets the person see the records" or "it refuses" or "it has not answered", ask "What has the company answered? (if it gives only a part, it refuses the rest)".
+fact business_days "the number of business days since the demand" : count, ask "How many business days have passed since the demand was made? (the day of the demand, weekends and holidays do not count)".
+
+fact demanded_on "the day on which the company got the demand" : date, ask "On what day did the demand reach the company?".
+
+define is_stockholder "the person counts as a stockholder" or "the person does not count as a stockholder" : yes or no.
+  §220(a)(3) of s220 "means a person who is a holder of record of stock in a stock corporation"
+    yes if who is "a holder of record".
+  §220(a)(3)(beneficial) of s220 "a person who is the beneficial owner of shares of such stock held either in a voting trust or by a nominee on behalf of such person"
+    yes if who is "a person whose shares a broker or a voting trust holds".
+  otherwise no.
+
+define form_right "the demand has the right form" or "the demand does not have the right form" : yes or no.
+  §220(b)(1) of s220 "upon written demand under oath"
+    yes if written_oath and to_right_place and (who is not "a person whose shares a broker or a voting trust holds" or proof_attached).
+  otherwise no.
+
+define on_the_list "the records are among those that the law lists" or "the records are not among those that the law lists" : yes or no.
+  §220(a)(1)(e) of s220 "Minutes of any meeting of the board of directors or any committee of the board of directors and records of any action of the board of directors or any such committee"
+    yes if wanted is "the charter, the bylaws, and minutes, materials and decisions of the board".
+  §220(a)(1)(g) of s220 "Annual financial statements of the corporation for the 3 years preceding the date of the demand"
+    yes if wanted is "yearly financial statements, minutes of stockholders and letters to all stockholders" and age <= 3 years.
+  §220(a)(1)(h) of s220 "Any agreement entered into under § 122(18) of this title."
+    yes if wanted is "a stockholder agreement under section 122(18), or the independence questionnaires of directors and officers".
+  otherwise no.
+
+define may_see "the person has a right to see the records" or "the person has no right to see the records" : yes or no.
+  §220(b)(1)(a) of s220 "The corporation’s stock ledger, a list of its stockholders, and its other books and records"
+    yes if is_stockholder and form_right and good_purpose and wanted is "the stock ledger or the list of stockholders".
+  §220(b)(2) of s220 "A stockholder may inspect and copy the corporation’s books and records only if all of the following apply"
+    yes if is_stockholder and form_right and good_purpose and particular and related and on_the_list.
+  §220(d) of s220 "Any director shall have the right to examine the corporation’s stock ledger, a list of its stockholders, its books and records, and other corporate records for a purpose reasonably related to the director’s position as a director"
+    yes if who is "a director" and good_purpose.
+  otherwise no.
+
+define court_may_add "the court may order these further records" or "the court may not order these further records" : yes or no.
+  §220(f) of s220 "constituting the functional equivalent of any such books and records"
+    yes if is_stockholder and form_right and good_purpose and particular and related and missing.
+  §220(g) of s220 "Such stockholder has demonstrated by clear and convincing evidence that such specific records are necessary and essential to further such purpose"
+    yes if is_stockholder and form_right and good_purpose and particular and related and compelling and not on_the_list and wanted is not "the stock ledger or the list of stockholders".
+  otherwise no.
+
+define demand_days "the number of days from Monday January 5, 1970 to the demand" : count.
+  §220(c)(days) of s220 "does not reply to the demand within 5 business days after the demand has been made"
+    is number of days in [demanded_on - 1970-01-05] always.
+define demand_weekday "the place of the demand in its week with Monday as 0" : count.
+  §220(c)(weekday) of s220 "does not reply to the demand within 5 business days after the demand has been made"
+    is [demand_days - [7 * rounded down 1/7 of demand_days]] always.
+define reply_by "the fifth business day after the demand, if no holiday comes in between" : date.
+  §220(c)(reply) of s220 "does not reply to the demand within 5 business days after the demand has been made"
+    is [demanded_on + 7 days] if demand_weekday <= 4.
+  §220(c)(Saturday) of s220 "within 5 business days after the demand has been made"
+    is [demanded_on + 6 days] if demand_weekday = 5.
+  §220(c)(Sunday) of s220 "within 5 business days after the demand"
+    is [demanded_on + 5 days] if demand_weekday = 6.
+  otherwise silent.
+
+define may_sue "the person may go to the Court of Chancery now" or "the person may not go to the Court of Chancery yet" : yes or no.
+  §220(c) of s220 "refuses to permit an inspection sought by a stockholder or attorney or other agent acting for the stockholder"
+    yes if is_stockholder and form_right and answer is "it refuses".
+  §220(c)(silence) of s220 "does not reply to the demand within 5 business days after the demand has been made"
+    yes if is_stockholder and form_right and answer is "it has not answered" and business_days > 5.
+  §220(d)(court) of s220 "The Court of Chancery is hereby vested with the exclusive jurisdiction to determine whether a director is entitled to the inspection sought"
+    yes if who is "a director" and answer is not "it lets the person see the records".
+  otherwise no.
+
+define company_must_prove "the company has to prove that the purpose is improper" or "the person has to prove that the purpose is proper" : yes or no.
+  §220(c)(list) of s220 "the burden of proof shall be upon the corporation to establish that the inspection such stockholder seeks is for an improper purpose"
+    yes if is_stockholder and form_right and wanted is "the stock ledger or the list of stockholders".
+  §220(d)(burden) of s220 "The burden of proof shall be upon the corporation to establish that the inspection such director seeks is for an improper purpose"
+    yes if who is "a director".
+  otherwise no.
+
+claim options "An employee with only options can ask to see the books" :
+  when who is "a holder of options, a SAFE or a note only", then may_see or court_may_add.
+claim one_share "One share is enough: the size of the holding does not matter" :
+  when who is "a holder of record" and form_right and good_purpose and particular and related and on_the_list, then may_see.
+claim emails "A stockholder of record with a proper purpose can always get the emails" :
+  when is_stockholder and form_right and good_purpose and particular and related and wanted is "emails, messages, contracts and other records", then may_see or court_may_add.
+claim no_minutes "A company that keeps no minutes opens the door to its other records" :
+  when is_stockholder and form_right and good_purpose and particular and related and missing, then court_may_add.
+claim five_days "On the fifth business day without an answer the holder can already sue" :
+  when answer is "it has not answered" and business_days = 5 and who is not "a director", then may_sue.
+
+question "I own shares in a startup. Can I see its financials?" answers may_see, on_the_list.
+question "They do not answer. When can I go to court?" answers may_sue.
+question "Until when does the company have time to answer?" answers reply_by.
+question "Can I get emails and Slack messages?" answers court_may_add, may_see.
+question "Who has to prove what?" answers company_must_prove.
+
+omits "That substitute records are ordered only as far as they are necessary and essential".
+omits "What a proper purpose is and how much a holder must show to suspect a wrong: the courts decide this case by case".
+omits "Agreements in which holders of stock or options gave up this right, which many option plans contain, and information rights of investors by contract".
+omits "Records of subsidiaries, limits on confidentiality and use, and who pays".
+omits "Older demands and cases, to which the text from before the change of 2025 applies (85 Del. Laws, c. 6, § 3)".
+omits "The right of employees of a California company to information under California law".

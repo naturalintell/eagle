@@ -1,0 +1,15 @@
+law spy_building "When Congress hears about a new building for the intelligence agencies, mended" of "United States".
+source act "50 U.S.C. § 3304: limitation on construction of facilities" url "https://uscode.house.gov/us/usc/t50/s3304/" file "findings/spy-building/usc-50-3304.txt".
+
+fact cost "the estimated federal cost of the new building" : money, ask "What is the estimated cost?".
+
+define hears "Congress must authorize the building or be told of it" or "Congress need not hear of the building" : yes or no.
+  §3304(a)(1) of act "in excess of $9,000,000 may be undertaken in any fiscal year unless such project is specifically identified as a separate item in the President’s annual fiscal year budget request and is specifically authorized by the Congress"
+    yes if cost > $9,000,000.
+  §3304(a)(2) of act "which has an estimated Federal cost greater than $4,000,000 but less than $9,000,000"
+    yes if cost > $4,000,000 and cost <= $9,000,000.
+  otherwise no.
+claim above "Congress hears of every new building that costs more than $4,000,000" : when cost > $4,000,000, then hears.
+question "Must Congress be told?" answers hears.
+omits "Repairs and changes of existing buildings, for which the duty to notify has no upper end, and the exceptions in subsection (b)".
+omits "The law on small military buildings, 10 U.S.C. § 2805, which asks for a notice about some of these buildings".

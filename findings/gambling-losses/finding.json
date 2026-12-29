@@ -1,0 +1,58 @@
+{
+ "rank": 53,
+ "provisions": [
+  [
+   "26 U.S.C. § 165(d)",
+   "https://uscode.house.gov/us/usc/t26/s165/"
+  ],
+  [
+   "26 U.S.C. § 61(a)",
+   "https://uscode.house.gov/us/usc/t26/s61/"
+  ]
+ ],
+ "kind": "design",
+ "says": "Since 2026 a gambler who wins $100,000, loses $100,000 and deducts the losses pays tax on $10,000.",
+ "fault": [
+  "claim only_gains is false"
+ ],
+ "who": "Everybody who gambles and itemizes, and professionals. Whoever does not itemize is taxed on all winnings, as before.",
+ "outside": "won > $0 and lost > $0 and [9 * lost] < [10 * won]",
+ "cases": [
+  {
+   "facts": {
+    "won": "$100,000",
+    "lost": "$100,000"
+   },
+   "answers": {
+    "taxed": "$10,000",
+    "deduction": "$90,000"
+   }
+  }
+ ],
+ "repair": "All of the losses, up to the winnings.",
+ "sources": [
+  {
+   "file": "usc-26-165.txt",
+   "cite": "26 USC 165",
+   "url": "https://uscode.house.gov/us/usc/t26/s165/",
+   "pieces": [
+    [
+     "(d) Wagering losses",
+     "(2) Special rule"
+    ]
+   ]
+  },
+  {
+   "file": "usc-26-61.txt",
+   "cite": "26 USC 61",
+   "url": "https://uscode.house.gov/us/usc/t26/s61/",
+   "pieces": [
+    [
+     "(a) General definition",
+     "(a) General definition"
+    ]
+   ]
+  }
+ ],
+ "practice": "Congress capped the deduction at 90 percent of losses on purpose (Pub. L. 119-21, § 70114)."
+}

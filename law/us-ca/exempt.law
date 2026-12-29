@@ -1,0 +1,197 @@
+law ca_exempt "Exempt from overtime in California" of "California, United States".
+
+-- A salary alone exempts nobody. Two ways out of overtime matter to a software company: the general one (more than half of the time
+-- on managerial, administrative or professional work, and twice the State's minimum wage as a monthly salary), and the one for
+-- software work with a much higher line. Federal law asks for less, so California decides.
+
+source labor "Labor Code, sections 510 to 558" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=515.5." file "sources/us-ca/labor-500.txt".
+source soft "Notices of the Department of Industrial Relations on software employees" url "https://www.dir.ca.gov/oprl/ComputerSoftware.htm" file "sources/us-ca/regs/computer-professional.txt".
+source soft_old "Notices of the Department on software employees for the years before" url "https://www.dir.ca.gov/oprl/ComputerSoftware.htm" file "sources/us-ca/regs/computer-professional-earlier.txt".
+source mw "Minimum wage rates of the Department of Industrial Relations" url "https://www.dir.ca.gov/dlse/faq_minimumwage.htm" file "sources/us-ca/regs/minimum-wage.txt".
+source fed "29 CFR Part 541" url "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-A/part-541" file "sources/us/cfr-29-541.txt".
+source fed_2019 "84 FR 51230 (September 27, 2019): the federal salary lines until the end of 2019 and after" url "https://www.govinfo.gov/content/pkg/FR-2019-09-27/html/2019-20353.htm" file "sources/us/fr-2019-20353.txt".
+
+fact ex_year "the year" : one of "2019" or "2020" or "2021" or "2022" or "2023" or "2024" or "2025" or "2026" or "2027", ask "Which year is it about (2019 to 2027)?".
+fact few_employees "the employer has 25 or fewer employees" or "the employer has more than 25 employees" : yes or no, ask "If it is about a year before 2023: did the employer have 25 or fewer employees then? (The State's minimum wage was lower for them until the end of 2022.)".
+fact office_work "more than half of the time goes to managerial, administrative or professional work with independent judgment" or "not more than half of the time goes to managerial, administrative or professional work" : yes or no, ask "Does more than half of the working time go, with real independent judgment, to managing the business or a department (directing two or more employees, with a say in hiring and firing); to office work on policy or on running the business or that of its customers; or to a licensed (law, medicine, dentistry, optometry, architecture, engineering, teaching, accounting), learned or artistic profession? A title alone, or routine, sales or production work: no.".
+fact software_work "more than half of the time goes to designing, developing or analysing software with independent judgment" or "not more than half of the time goes to designing, developing or analysing software" : yes or no, ask "Does more than half of the working time go, with real independent judgment, to systems analysis (also finding out what users need) or to designing, developing, documenting, testing or changing software? Operating or repairing computers, drafting with design software, writing manuals or web content, or making film effects: no.".
+fact highly_skilled "the employee is highly skilled and works without close supervision" or "the employee is still learning or closely supervised" : yes or no, ask "Is the person highly skilled in software and able to work without close supervision (not a trainee or entry-level)?".
+fact by_the_hour "the employee is paid by the hour" or "the employee is paid a salary" : yes or no, ask "Is the person paid by the hour rather than a fixed salary?".
+fact month_salary "the salary for a month" : money, ask "What is the salary for one month, before taxes (without bonus and stock)? For part-time work take what is really paid: the line is that of a full-time job and does not go down.".
+fact year_salary "the salary for a year" : money, ask "What is the salary for one year (without bonus and stock; for part-time work what is really paid)?".
+fact hour_pay "the pay for an hour" : money, ask "If paid by the hour, how much?".
+fact usual_week "the time worked in a usual week" : hours, ask "How many hours does the person work in a usual week?".
+
+define state_wage "the State's minimum wage for one hour in that year" : money.
+  §1182.12(2019)(small) of mw "January 1, 2019 | $11.00/hour | $12.00/hour"
+    is $11 if ex_year is "2019" and few_employees.
+  §1182.12(2019) of mw "January 1, 2019 | $11.00/hour | $12.00/hour"
+    is $12 if ex_year is "2019" and not few_employees.
+  §1182.12(2020)(small) of mw "January 1, 2020 | $12.00/hour | $13.00/hour"
+    is $12 if ex_year is "2020" and few_employees.
+  §1182.12(2020) of mw "January 1, 2020 | $12.00/hour | $13.00/hour"
+    is $13 if ex_year is "2020" and not few_employees.
+  §1182.12(2021)(small) of mw "January 1, 2021 | $13.00/hour | $14.00/hour"
+    is $13 if ex_year is "2021" and few_employees.
+  §1182.12(2021) of mw "January 1, 2021 | $13.00/hour | $14.00/hour"
+    is $14 if ex_year is "2021" and not few_employees.
+  §1182.12(2022)(small) of mw "January 1, 2022 | $14.00/hour | $15.00/hour"
+    is $14 if ex_year is "2022" and few_employees.
+  §1182.12(2022) of mw "January 1, 2022 | $14.00/hour | $15.00/hour"
+    is $15 if ex_year is "2022" and not few_employees.
+  §1182.12(2023) of mw "January 1, 2023 | $15.50/hour | $15.50/hour"
+    is $15.50 if ex_year is "2023".
+  §1182.12(2024) of mw "January 1, 2024 | $16.00/hour | $16.00/hour"
+    is $16 if ex_year is "2024".
+  §1182.12(2025) of mw "January 1, 2025 | $16.50/hour | $16.50/hour"
+    is $16.50 if ex_year is "2025".
+  §1182.12(2026) of mw "January 1, 2026 | $16.90/hour | $16.90/hour"
+    is $16.90 if ex_year is "2026".
+  §1182.12(2027) of mw "January 1, 2027 | $17.40/hour | $17.40/hour"
+    is $17.40 if ex_year is "2027".
+  otherwise silent.
+
+-- twice the minimum wage for 40 hours in 52 weeks makes 4,160 hourly wages a year
+define office_line "the monthly salary that the general exemption needs" : money.
+  §515(a) of labor "earns a monthly salary equivalent to no less than two times the state minimum wage for full-time employment"
+    is rounded up 1/12 of [state_wage * 4160] always.
+
+define soft_month "the monthly salary that the software exemption needs" : money.
+  §515.5(a)(4)(month)(2019) of soft_old "minimum monthly salary exemption from $7,565.85 to $7,883.62"
+    is $7,883.62 if ex_year is "2019".
+  §515.5(a)(4)(month)(2020) of soft_old "minimum monthly salary exemption from $7,883.62 to $8,080.71"
+    is $8,080.71 if ex_year is "2020".
+  §515.5(a)(4)(month)(2021) of soft_old "minimum monthly salary exemption from $8,080.71 to $8,242.32"
+    is $8,242.32 if ex_year is "2021".
+  §515.5(a)(4)(month)(2022) of soft_old "minimum monthly salary exemption from $8,242.32 to $8,679.16"
+    is $8,679.16 if ex_year is "2022".
+  §515.5(a)(4)(month)(2023) of soft_old "minimum monthly salary exemption from $8,679.16 to $9,338.78"
+    is $9,338.78 if ex_year is "2023".
+  §515.5(a)(4)(month)(2024) of soft_old "minimum monthly salary exemption from $9,338.78 to $9,646.96"
+    is $9,646.96 if ex_year is "2024".
+  §515.5(a)(4)(month)(2025) of soft_old "minimum monthly salary exemption from $9,646.96 to $9,888.13"
+    is $9,888.13 if ex_year is "2025".
+  §515.5(a)(4)(month)(2026) of soft "minimum monthly salary exemption from $10,214.44 to $10,592.37"
+    is $10,214.44 if ex_year is "2026".
+  §515.5(a)(4)(month)(2027) of soft "minimum monthly salary exemption from $10,214.44 to $10,592.37"
+    is $10,592.37 if ex_year is "2027".
+  otherwise silent.
+
+define soft_year "the yearly salary that the software exemption needs" : money.
+  §515.5(a)(4)(year)(2019) of soft_old "minimum annual salary exemption from $90,790.07 to $94,603.25 effective January 1, 2019"
+    is $94,603.25 if ex_year is "2019".
+  §515.5(a)(4)(year)(2020) of soft_old "minimum annual salary exemption from $94,603.25 to $96,968.33 effective January 1, 2020"
+    is $96,968.33 if ex_year is "2020".
+  §515.5(a)(4)(year)(2021) of soft_old "minimum annual salary exemption from $96,968.33 to $98,907.70 effective January 1, 2021"
+    is $98,907.70 if ex_year is "2021".
+  §515.5(a)(4)(year)(2022) of soft_old "minimum annual salary exemption from $98,907.70 to $104,149.81 effective January 1, 2022"
+    is $104,149.81 if ex_year is "2022".
+  §515.5(a)(4)(year)(2023) of soft_old "minimum annual salary exemption from $104,149.81 to $112,065.20 effective January 1, 2023"
+    is $112,065.20 if ex_year is "2023".
+  §515.5(a)(4)(year)(2024) of soft_old "minimum annual salary exemption from $112,065.20 to $115,763.35 effective January 1, 2024"
+    is $115,763.35 if ex_year is "2024".
+  §515.5(a)(4)(year)(2025) of soft_old "minimum annual salary exemption from $115,763.35 to $118,657.43 effective January 1, 2025"
+    is $118,657.43 if ex_year is "2025".
+  §515.5(a)(4)(year)(2026) of soft "minimum annual salary exemption from $122,573.13 to $127,108.34 effective January 1, 2027"
+    is $122,573.13 if ex_year is "2026".
+  §515.5(a)(4)(year)(2027) of soft "minimum annual salary exemption from $122,573.13 to $127,108.34 effective January 1, 2027"
+    is $127,108.34 if ex_year is "2027".
+  otherwise silent.
+
+define soft_hour "the hourly pay that the software exemption needs" : money.
+  §515.5(a)(4)(hour)(2019) of soft_old "computer software employee's minimum hourly rate of pay exemption from $43.58 to $45.41"
+    is $45.41 if ex_year is "2019".
+  §515.5(a)(4)(hour)(2020) of soft_old "computer software employee's minimum hourly rate of pay exemption from $45.41 to $46.55"
+    is $46.55 if ex_year is "2020".
+  §515.5(a)(4)(hour)(2021) of soft_old "computer software employee's minimum hourly rate of pay exemption from $46.55 to $47.48"
+    is $47.48 if ex_year is "2021".
+  §515.5(a)(4)(hour)(2022) of soft_old "computer software employee's minimum hourly rate of pay exemption from $47.48 to $50.00"
+    is $50 if ex_year is "2022".
+  §515.5(a)(4)(hour)(2023) of soft_old "computer software employee's minimum hourly rate of pay exemption from $50.00 to $53.80"
+    is $53.80 if ex_year is "2023".
+  §515.5(a)(4)(hour)(2024) of soft_old "computer software employee's minimum hourly rate of pay exemption from $53.80 to $55.58"
+    is $55.58 if ex_year is "2024".
+  §515.5(a)(4)(hour)(2025) of soft_old "computer software employee’s minimum hourly rate of pay exemption from $55.58 to $56.97"
+    is $56.97 if ex_year is "2025".
+  §515.5(a)(4)(hour)(2026) of soft "computer software employee’s minimum hourly rate of pay exemption from $58.85 to $61.03"
+    is $58.85 if ex_year is "2026".
+  §515.5(a)(4)(hour)(2027) of soft "computer software employee’s minimum hourly rate of pay exemption from $58.85 to $61.03"
+    is $61.03 if ex_year is "2027".
+  otherwise silent.
+
+define office_exempt "the general exemption applies" or "the general exemption does not apply" : yes or no.
+  §515(a) of labor "if the employee is primarily engaged in the duties that meet the test of the exemption, customarily and regularly exercises discretion and independent judgment in performing those duties"
+    yes if office_work and not by_the_hour and month_salary >= office_line.
+  otherwise no.
+
+define soft_exempt "the software exemption applies" or "the software exemption does not apply" : yes or no.
+  §515.5(a) of labor "an employee in the computer software field shall be exempt from the requirement that an overtime rate of compensation be paid pursuant to Section 510 if all of the following apply"
+    yes if software_work and highly_skilled and ((by_the_hour and hour_pay >= soft_hour) or (not by_the_hour and month_salary >= soft_month and year_salary >= soft_year)).
+  otherwise no.
+
+define ca_is_exempt "the employee is exempt from overtime in California" or "the employee is owed overtime in California" : yes or no.
+  §515(a)(either) of labor "The Industrial Welfare Commission may establish exemptions from the requirement that an overtime rate of compensation be paid"
+    yes if office_exempt or soft_exempt.
+  otherwise no.
+
+define federal_line "the yearly salary that federal law needs" : money.
+  §541.600(a)(2019) of fed_2019 "the Department is enforcing the regulations in effect on November 30, 2016, including the $455 per week standard salary level"
+    is $23,660 if ex_year is "2019".
+  §541.600(a)(2020) of fed "an employee must be compensated on a salary basis at a rate of not less than"
+    is $35,568 if ex_year is not "2019".
+  otherwise silent.
+
+define federal_line_met "the salary reaches the federal line" or "the salary does not reach the federal line" : yes or no.
+  §541.600(a) of fed "an employee must be compensated on a salary basis at a rate of not less than"
+    yes if not by_the_hour and [12 * month_salary] >= federal_line.
+  otherwise no.
+
+define extra_week "the time beyond 40 hours in a usual week" : hours.
+  §510(a) of labor "any work in excess of 40 hours in any one workweek"
+    is greater of [usual_week - 40 hours] and 0 hours always.
+
+define salary_overtime "the overtime pay for a year on top of the salary" : money.
+  §515(d) of labor "the employee’s regular hourly rate shall be 1/40th of the employee’s weekly salary"
+    is rounded nearest 3/80 of [year_salary * number of hours in extra_week] if not ca_is_exempt and not by_the_hour.
+  otherwise is $0.
+
+define soft_raise "the raise of the yearly salary that reaches the line for software work" : money.
+  §515.5(a)(4)(raise) of labor "an employee in the computer software field shall be exempt from the requirement that an overtime rate of compensation be paid pursuant to Section 510 if all of the following apply"
+    is greater of [soft_year - year_salary] and $0 always.
+
+define office_raise "the raise of the monthly salary that reaches the line of the general exemption" : money.
+  §515(a)(raise) of labor "earns a monthly salary equivalent to no less than two times the state minimum wage for full-time employment"
+    is greater of [office_line - month_salary] and $0 always.
+
+claim salary_exempts "Whoever is paid a yearly salary of $120,000 for writing software is exempt in 2027" :
+  when ex_year is "2027" and year_salary = $120,000 and month_salary = $10,000 and software_work and highly_skilled and not by_the_hour and not office_work, then ca_is_exempt.
+claim one_cent "At 50 hours a week, one cent of yearly salary below the line costs the company $47,665.62 a year in overtime in 2027" :
+  when ex_year is "2027" and software_work and highly_skilled and not office_work and not by_the_hour and usual_week = 50 hours and month_salary = $10,592.37 and year_salary = $127,108.33,
+  then salary_overtime = $47,665.62.
+claim two_figures "Twelve equal payments of the State's yearly figure for software work meet its monthly figure" :
+  when not by_the_hour and software_work and highly_skilled and ex_year is "2027" and year_salary = $127,108.34 and month_salary = $10,592.36, then soft_exempt.
+claim federal_enough "A salary that is high enough for federal law is high enough for California" :
+  when federal_line_met and office_work and not by_the_hour, then office_exempt.
+claim manager_line "An engineering manager is exempt at a salary far below that of the engineers" :
+  when ex_year is "2027" and month_salary = $6,032 and year_salary = $72,384 and not by_the_hour and highly_skilled,
+  then (not office_work or ca_is_exempt) and (office_work or not ca_is_exempt).
+claim small_firm "In 2021 a manager with $55,000 a year was exempt in a firm of 25 people and owed overtime in a firm of 26" :
+  when ex_year is "2021" and office_work and not software_work and not by_the_hour and month_salary = $4,583.33,
+  then (few_employees and ca_is_exempt) or (not few_employees and not ca_is_exempt).
+claim every_year "Whoever writes software for $110,000 a year was owed overtime in every year from 2023 to 2027" :
+  when software_work and not office_work and not by_the_hour and year_salary = $110,000
+    and ex_year is not "2019" and ex_year is not "2020" and ex_year is not "2021" and ex_year is not "2022", then not ca_is_exempt.
+
+question "I am paid a salary: am I owed overtime in California?" answers ca_is_exempt, office_exempt, soft_exempt.
+question "How much must we pay software engineers to owe no overtime?" answers soft_year, soft_month, soft_hour, soft_raise.
+question "Must we raise the salaries of our managers so that they stay exempt?" answers office_line, office_raise.
+question "What does it cost if we got this wrong?" answers salary_overtime, extra_week.
+
+omits "The duties are a judgement: what somebody really does counts, not the title; the wage orders and the courts set out what managerial, administrative and professional mean".
+omits "Software employees who are left out in any case: trainees, support and repair of hardware, CAD users, writers of manuals and web content, and film effects (section 515.5(b))".
+omits "The salary must not be cut for part days or for the quality of work; a year with a raise or a bonus paid instead of salary".
+omits "The overtime here counts 52 usual weeks and only hours beyond 40 in the week; days longer than eight hours can add to it (the law ca_overtime)".
+omits "The other exemptions (outside sales, commissioned sales, physicians, union contracts); the federal duties tests, for which see the law overtime".
+omits "The monthly line of the general exemption is worked out here from the minimum wage of the year (for 2026: $16.90 × 2 × 40 × 52 / 12) and rounded up to a cent".
+omits "The federal line of $844 a week, which stood in the regulation from July 1, 2024 until a court set it aside on November 15, 2024: this file counts $684 a week for the whole of 2024, as the Department of Labor does. California's line was higher than either in every year".
+omits "Employers whom the State's minimum wage treated as small by special rules, and higher minimum wages for fast food and health care, which can raise the monthly line; years before 2019; a week that lies in two years".

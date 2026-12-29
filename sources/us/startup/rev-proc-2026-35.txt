@@ -1,0 +1,7 @@
+URL: https://www.irs.gov/pub/irs-drop/rp-26-35.pdf
+Current to: published November 2026; taxable years beginning in 2027 (sections 3.32 and 3.42 only)
+Retrieved: 2026-12-27
+
+Rev. Proc. 2026-35, SECTION 3. 2027 ADJUSTED ITEMS
+.32 Limitation on Use of Cash Method of Accounting. For taxable years beginning in 2027, a corporation or partnership meets the gross receipts test of § 448(c) for any taxable year if the average annual gross receipts of such entity for the 3-taxable-year period ending with the taxable year which precedes such taxable year does not exceed $33,000,000.
+.42 Partial Exclusion for Gain from Certain Small Business Stock. (1) For taxable years beginning in 2027, the $15,000,000 amount referred to in § 1202(b)(4)(B) is adjusted to $15,480,000. (2) For taxable years beginning in 2027, the $75,000,000 amount referred to in the introductory clause in § 1202(b)(4) is adjusted to $77,390,000.

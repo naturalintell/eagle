@@ -1,0 +1,124 @@
+law ca_chatbots "Companion chatbots in California" of "California, United States".
+uses chatbot.
+
+source sb243 "Business and Professions Code, sections 22601 to 22606 (SB 243, SB 867 and SB 1119)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22601." file "sources/us-ca/bpc-22601.txt".
+source sb243_2025 "Business and Professions Code, section 22602, as in force in 2026 (SB 243)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22602." file "sources/us-ca/bpc-22602-2026.txt".
+source adam "Business and Professions Code, sections 21810 to 21818 (SB 1119, Adam’s Law)" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=21812." file "sources/us-ca/bpc-21810.txt".
+
+fact seems_human "a reasonable person could take the chatbot for a human" or "no reasonable person would take the chatbot for a human" : yes or no, ask "Could a reasonable person using the chatbot believe that it is a human?".
+fact yearly_report "the Office of Suicide Prevention got this year's report" or "the Office of Suicide Prevention did not get this year's report" : yes or no, ask "Did the company send this year's report to California's Office of Suicide Prevention: how often it referred users to a crisis line, and its protocols on suicidal thoughts?".
+fact adults_only "the company keeps children out by an age check that the law accepts" or "children can use the chatbot, or nobody checks the age" : yes or no, ask "Does the company keep everybody under 18 out, with an age check that California law accepts (the age determined under Civil Code sections 1798.500 and following)?".
+fact session "the longest session that the chatbot allows without a parent's change" : hours, ask "How long may a child use the chatbot in one go, by default, in hours (24 if there is no limit)?".
+fact per_day "the longest time in a day that the chatbot allows without a parent's change" : hours, ask "How long may a child use the company's companion chatbots, all together, in one day, by default, in hours (24 if there is no limit)?".
+fact memory_on "the chatbot remembers earlier conversations with a child by default" or "the chatbot does not remember earlier conversations with a child by default" : yes or no, ask "By default, does the chatbot use earlier conversations with a child in later ones? Memory needed only for safety, to know the user or for settings does not count, nor do saved conversations that a child of 16 or older can reopen and that build no profile.".
+fact guardrails "the user is 16 or 17, and strong controls keep old conversations from weakening the protection of children" or "the user is younger than 16, or no such controls exist" : yes or no, ask "Is the user 16 or older, and do effective controls keep earlier conversations from weakening the safety measures for children?".
+fact risk_report "the risks for children were assessed and written down before the release" or "the risks for children were not assessed before the release" : yes or no, ask "Before the chatbot or a big change to it came out, did the company assess in writing the risks for children (physical, financial and severe emotional harm, privacy, discrimination), say how it did so, and reduce the risks that it found?".
+fact bot_released "the day on which the chatbot, or its latest substantial change, reached users in California" : date, ask "On what day did the chatbot, or the latest substantial change to it, become available to people in California?".
+fact audited "an independent auditor checked the safety of children in the last two years" or "no independent auditor checked the safety of children in the last two years" : yes or no, ask "Did an independent auditor check the safety of children in the last two years?".
+fact toy "the chatbot is part of a toy for children under 16" or "the chatbot is not part of a toy" : yes or no, ask "Is the chatbot built into a physical toy designed, sold or made for play by children under 16?".
+fact children "the number of children affected" : count, ask "How many children were affected?".
+fact on_purpose "the violation was intentional" or "the violation was negligent" : yes or no, ask "Was the violation intentional?".
+fact breaches "the number of violations that injured this person" : count, ask "How many violations injured this person?".
+fact real_loss "the actual damages of this person" : money, ask "What are the actual damages of this person?".
+
+given "where children are kept out, the users are adults": not adults_only or age is "adult".
+usually "the chatbot is not part of a toy": not toy.
+
+define ca_companion "the chatbot is a companion chatbot under California law" or "the chatbot is not a companion chatbot under California law" : yes or no.
+  §22601(b)(1) of sb243 "is capable of meeting a user’s social needs, including by exhibiting anthropomorphic features and being able to sustain a relationship across multiple interactions"
+    yes if in_ca and social.
+  §22601(b)(2)(A) of sb243 "A bot that is used only for customer service, a business’ operational purposes, productivity and analysis related to source information, internal research, or technical assistance."
+    despite §22601(b)(1): no if business_tool or internal_only.
+  otherwise no.
+
+define as_child "California protects this user as a child" or "California does not protect this user as a child" : yes or no.
+  §21811(b) of adam "Apply the protections afforded to children under subdivision (d) of Section 21812 and Section 21813 to all users"
+    yes if ca_companion and on_day on_or_after 2027-07-01 and age is not "adult".
+  otherwise no.
+
+duty ca_say_machine "the company must say clearly that the chatbot is not human" or "California does not ask for this notice"
+  must be done: says_at_start.
+  §22602(a) of sb243 "an operator shall issue a clear and conspicuous notification indicating that the companion chatbot is artificially generated and not human"
+    yes if ca_companion and on_day on_or_after 2026-01-01 and seems_human.
+  otherwise no.
+
+duty ca_remind_child "in 2026 the company must tell a child that the chatbot is a machine, and remind the child of it at least every three hours" or "California does not ask for reminders every three hours"
+  must be done: says_at_start and reminder <= 3 hours.
+  §22602(c) of sb243_2025 "An operator shall, for a user that the operator knows is a minor, do all of the following"
+    yes if ca_companion and age is "child" and on_day on_or_after 2026-01-01 and on_day before 2027-01-01.
+  otherwise no.
+
+duty ca_protocol "the company must have a protocol for talk of suicide and self-harm under California law" or "California asks for no such protocol"
+  must be done: protocol.
+  §22602(b)(1) of sb243 "unless the operator maintains a protocol for preventing the production of suicidal ideation, suicide, or self-harm content to the user"
+    yes if ca_companion and on_day on_or_after 2026-01-01.
+  otherwise no.
+
+duty ca_yearly "the company must report every year to the Office of Suicide Prevention" or "California asks for no yearly report yet"
+  must be done: yearly_report.
+  §22603(a) of sb243 "Beginning July 1, 2027, an operator shall annually report to the office all of the following"
+    yes if ca_companion and on_day on_or_after 2027-07-01.
+  otherwise no.
+
+duty ca_assess "the company must assess and reduce the risks for children before the release" or "California asks for no assessment of the risks for children yet"
+  must be done: risk_report.
+  §21812(a)(1) of adam "Perform and document a comprehensive risk assessment related to"
+    yes if ca_companion and bot_released on_or_after 2027-07-01 and on_day on_or_after bot_released and not adults_only.
+  otherwise no.
+
+duty ca_limits "the chatbot must stop after one hour in a session and two hours in a day, and forget earlier conversations except under strong controls from the age of 16, unless a parent changes it" or "California sets no such defaults for this user"
+  must be done: session <= 1 hour and per_day <= 2 hours and (not memory_on or guardrails).
+  §21812(d)(3)(A)(iii) of adam "Limit the amount of time a child user can spend in a single continuous usage session with a companion chatbot to one hour."
+    yes if as_child.
+  otherwise no.
+
+duty ca_audit "an independent auditor must check the safety of children" or "California asks for no audit yet"
+  must be done: audited.
+  §21814(a)(1)(A)(i) of adam "On or before January 1, 2029, or before an operator first makes a companion chatbot publicly available, whichever is later"
+    yes if ca_companion and not adults_only and on_day on_or_after 2029-01-01.
+  §21814(c) of adam "Before January 1, 2032, this section does not apply to an operator that had less than five hundred million dollars ($500,000,000) in gross revenue in the prior calendar year."
+    despite §21814(a)(1)(A)(i): no if on_day before 2032-01-01 and revenue < $500,000,000.
+  otherwise no.
+
+duty no_toys "nobody may make or sell toys with a companion chatbot" or "the ban on toys with a companion chatbot does not apply"
+  must not be done: toy.
+  §22604.5(a) of sb243 "No person shall manufacture, sell, or exchange, possess with intent to sell or exchange, or expose or offer for sale or exchange to any retailer any toy that includes a companion chatbot."
+    yes if ca_companion and on_day on_or_after 2027-01-01.
+  §22604.5(b) of sb243 "This section shall remain in effect only until January 1, 2031, and as of that date is repealed."
+    despite §22604.5(a): no if on_day on_or_after 2031-01-01.
+  otherwise no.
+
+define child_fine "the highest civil penalty for violations of the rules for children" : money.
+  §21816(a)(1)(A) of adam "A civil penalty of not more than five thousand dollars ($5,000) per affected child for each negligent violation."
+    is [$5,000 * children] if (breach of ca_assess or breach of ca_limits or breach of ca_audit) and not on_purpose.
+  §21816(a)(1)(B) of adam "thousand dollars ($15,000) per affected child for each intentional violation."
+    is [$15,000 * children] if (breach of ca_assess or breach of ca_limits or breach of ca_audit) and on_purpose.
+  otherwise is $0.
+
+define injured_gets "the damages for a person injured by a violation" : money.
+  §22605(b) of sb243 "Damages in an amount equal to the greater of actual damages or one thousand dollars ($1,000) per violation."
+    is greater of real_loss and [$1,000 * breaches] if breach of ca_say_machine or breach of ca_remind_child or breach of ca_protocol or breach of ca_yearly or breach of no_toys.
+  otherwise is $0.
+
+claim no_check "Without an age check every user gets the limits for children" :
+  when ca_companion and on_day on_or_after 2027-07-01 and age is "not determined", then ca_limits.
+claim no_reminders "From January to June 2027 no rule of California asks for reminders to a child every three hours" :
+  when on_day on_or_after 2027-01-01 and on_day before 2027-07-01, then not ca_remind_child and not ca_limits.
+claim startup_audit "A startup needs no child safety audit before 2032" :
+  when revenue < $500,000,000 and on_day before 2032-01-01, then not ca_audit.
+claim school "A thousand children and a session of 61 minutes cost up to $5 million" :
+  when as_child and session = 61 minutes and children = 1000 and not on_purpose, then child_fine = $5,000,000.
+
+question "What must our companion chatbot do in California?" answers ca_companion, ca_say_machine, ca_remind_child, ca_protocol, ca_yearly, ca_assess, ca_limits, ca_audit.
+question "May we sell a toy with a chatbot in it?" answers no_toys.
+question "A chatbot broke the law and hurt me: what can I claim in California?" answers injured_gets.
+
+omits "The highest penalty for the rules for children is counted for one violation for each child; a second kind of violation adds to it".
+omits "Most of what section 21812(d) asks for: parental controls, no push notices, a list of fourteen things that the chatbot must not do or say to a child, crisis steps, usage reminders, notices to parents, public reports of incidents; advertising and data of children (section 21813)".
+omits "In 2026, for a child: that the reminder must also tell the child to take a break, and reasonable measures against sexually explicit pictures and talk (section 22602(c) until December 31, 2026). SB 1119 repealed that subdivision from January 1, 2027, and its own rules for children begin on July 1, 2027".
+omits "Whether children may use the chatbot at all is the company's choice; an operator that shuts children out must check age and publish how (section 21812(b))".
+omits "The exceptions for video games, voice assistants, universities and workplaces; damages for injured children under section 21816(b)".
+omits "Notice to a parent and the keeping of conversations after a child was seriously harmed (section 21812.5)".
+omits "The audit rule depends on another act, AB 1405, which was signed on September 9, 2026. In section 21814 revenue is that of the operator, without affiliates".
+omits "The notice that companion chatbots may not suit some minors (section 22604), the publication of the protocol (section 22602(b)(2)), and a new audit before a riskier change (section 21814(a)(1)(A)(ii))".
+omits "Most duties for children reach operators that let children in once their age is determined (section 21810.5(j)); whether the assessment and the audit reach a company that checks no ages is open, and this file says yes".

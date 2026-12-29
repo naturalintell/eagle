@@ -1,0 +1,19 @@
+McNevan v. AmeriCredit Corp.
+2008 ONCA 846
+Court of Appeal for Ontario
+Decided 2008-12-15
+https://api.a2aj.ca/fetch?doc_type=cases&citation=2008%20ONCA%20846
+
+Passages of the decision that Eagle relies on, word for word.
+
+[service]
+Although McNevan worked for AmeriCredit for just 13 months, he did hold a responsible management position.
+
+[age]
+McNevan was 44 years old at the time of termination
+
+[position]
+Peterborough call centre as Assistant Vice-President, Collections
+
+[notice]
+I would not interfere with the base notice period of six months

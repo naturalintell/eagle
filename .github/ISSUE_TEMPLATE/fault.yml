@@ -1,0 +1,12 @@
+name: Mistake in a law
+description: A statute or regulation that contradicts itself, leaves a gap or gets its own numbers wrong
+labels: [mistake in a law]
+body:
+  - type: input
+    id: provision
+    attributes: { label: Provision, placeholder: "33 USC 1321(b)(7)(D)" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What is wrong, description: The words that clash and a case where they do }
+    validations: { required: true }

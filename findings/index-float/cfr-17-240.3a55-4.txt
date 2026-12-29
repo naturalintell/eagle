@@ -1,0 +1,11 @@
+17 CFR 240.3a55-4  § 240.3a55-4 Exclusion from definition of narrow-based security index for indexes composed of debt securities.
+https://www.ecfr.gov/current/title-17/section-240.3a55-4
+Electronic Code of Federal Regulations, title 17, as amended through Dec. 9, 2026 (bulk file of 17 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-17/ECFR-title17.xml)
+Retrieved 2026-12-27
+
+[...]
+(vi) Except as provided in paragraph (a)(1)(viii) of this section, for each security of an issuer included in the index one of the following criteria is satisfied:
+(A) The issuer of the security is required to file reports pursuant to section 13 or section 15(d) of the Act (15 U.S.C. 78m and 78o(d));
+(B) The issuer of the security has a [Worldwide market value of its outstanding common equity held by non-affiliates of $71 million or more;
+(C) The issuer of the security has outstanding securities that are notes, bonds, debentures, or evidences of indebtedness having a total remaining principal amount of at least $1 billion;
+[...]

@@ -1,0 +1,12 @@
+law offshore_240 "Stability after damage of a ship that carries offshore workers, mended" of "United States".
+source rule "46 CFR § 127.610: damage stability" url "https://www.ecfr.gov/current/title-46/section-127.610" file "findings/offshore-240/cfr-46-127.610.txt".
+
+fact persons "the number of persons whom the ship is authorized to carry" : count, ask "How many persons is the ship authorized to carry?".
+define full "the ship must meet the passenger-ship standard in full" or "the ship must meet the reduced passenger-ship standard" : yes or no.
+  §127.610(a) of rule "Each OSV that is authorized to carry more than 240 persons must comply with the following provisions of SOLAS"
+    yes if persons > 240.
+  §127.610(b) of rule "Each OSV that is authorized to carry less than 240 persons must comply with the provisions of chapter II-1 of SOLAS"
+    no if persons <= 240.
+  otherwise silent.
+question "Which standard must the ship meet?" answers full.
+omits "What the two standards require, and which offshore supply vessels part 127 covers".

@@ -1,0 +1,14 @@
+{
+  "name": "eagle-law",
+  "version": "0.1.0",
+  "description": "Eagle: what a law says, worked out from facts and proved, with the provisions quoted. Client for Node, and the server for agents (MCP).",
+  "keywords": ["law", "legal", "legaltech", "rules as code", "compliance", "mcp", "agent", "lean", "formal verification", "deterministic"],
+  "type": "module",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "types": "./index.d.ts",
+  "bin": { "eagle-law": "cli.js" },
+  "files": ["index.js", "index.d.ts", "laws.d.ts", "cli.js", "README.md"],
+  "engines": { "node": ">=18" },
+  "license": "SEE LICENSE IN README.md",
+  "optionalDependencies": { "eagle-law-darwin-arm64": "0.1.0", "eagle-law-linux-x64": "0.1.0" }
+}

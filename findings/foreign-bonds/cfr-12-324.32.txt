@@ -1,0 +1,13 @@
+12 CFR 324.32  § 324.32 General risk weights.
+https://www.ecfr.gov/current/title-12/section-324.32
+Electronic Code of Federal Regulations, title 12, as amended through Dec. 2, 2026 (bulk file of 23 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-12/ECFR-title12.xml)
+Retrieved 2026-12-27
+
+[...]
+Table 4 to § 324.32—Risk Weights for non-U.S. PSE Revenue Obligations
+Risk Weight
+(in percent)
+CRC | 0-1 | 50
+2-3 | 50
+4-7 | 150
+[...]

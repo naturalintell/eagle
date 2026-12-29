@@ -1,0 +1,20 @@
+law guam_attorney_general "Filling a vacancy in the office of the Attorney General of Guam" of "United States".
+source act "48 U.S.C. § 1421g: establishment and maintenance of public bodies and offices" url "https://uscode.house.gov/us/usc/t48/s1421g/" file "findings/guam-attorney-general/usc-48-1421g.txt".
+
+fact ahead "the time from the vacancy to the next general election for Attorney General" : months, ask "How many months before the next general election for Attorney General did the office fall vacant?".
+
+define governor "the Governor fills the office until the general election" or "the office is to be filled by a special election" : yes or no.
+  §1421g(d)(2)(A) of act "by appointment by the Governor of Guam if such vacancy occurs less than 6 months before a general election for the Office of Attorney General of Guam"
+    yes if ahead < 6 months.
+  otherwise no.
+define earliest "the shortest time from the vacancy to a special election" : months.
+  §1421g(d)(2)(B)(earliest) of act "by a special election held no sooner than 3 months after such vacancy occurs"
+    is 3 months always.
+define before_general "the shortest time from a special election to the general election" : months.
+  §1421g(d)(2)(B)(latest) of act "and no later than 6 months before a general election for Attorney General of Guam"
+    is 6 months always.
+
+claim possible "Whenever the law calls for a special election there is a day on which it can be held" : when not governor, then [earliest + before_general] <= ahead.
+
+question "Who fills the office?" answers governor.
+omits "The appointment by the Governor that lasts until the special election, which the same words allow, and the law of Guam on how the election is run".

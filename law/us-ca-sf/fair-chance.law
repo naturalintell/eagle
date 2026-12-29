@@ -1,0 +1,141 @@
+law sf_fair_chance "Criminal records in hiring" of "San Francisco, California, United States".
+
+-- The State and the City both forbid asking before a conditional offer. The City adds a limit of seven years, the State does
+-- not, but the State gives five business days to answer and the City seven days: an employer has to keep to both.
+
+source city "San Francisco Police Code, Article 49" url "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_police/0-0-0-8898" file "sources/us-ca-sf/fair-chance.txt".
+source city_2018 "San Francisco Police Code, section 4909, as amended by Ordinance 54-18, for violations until August 9, 2026" url "https://sfbos.org/sites/default/files/o0054-18.pdf" file "sources/us-ca-sf/fair-chance-2018.txt".
+source state "Government Code, section 12952" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=12952." file "sources/us-ca/gov-12952.txt".
+
+fact staff_everywhere "the number of people whom the employer employs, everywhere" : count, ask "How many people does the employer have in all, owners included, everywhere?".
+fact state_staff "the number of employees of the employer, without owners who are not employees" : count, ask "How many of them are employees (leave out owners who are not employed)?".
+fact job_in_city "the time that the job takes place in the City in a week" : hours, ask "For how many hours a week is the work done in San Francisco?".
+fact check_required "a law requires the employer to check criminal records for the job" or "no law requires the employer to check criminal records for the job" : yes or no, ask "Does a law (for example a securities or child care rule) require a criminal record check for this job, or bar people with such a record from it? A policy of the company or of a client: no.".
+fact offered "the employer made a conditional offer first" or "the employer had made no conditional offer yet" : yes or no, ask "Had the employer made a conditional offer of the job before it asked about or looked at the record?".
+fact asked_record "the employer asked about or looked at the criminal record" or "the employer neither asked about nor looked at the criminal record" : yes or no, ask "Did the employer ask about the criminal record (on a form, in an interview), search for it or get a report? Only asking for consent to a later check: no.".
+fact record_age "the time since the sentence" : years, ask "How long ago was the person sentenced (not: the offense or the release)? In years, or in months when it is close to seven years: 7 years and a few days are 85 months.".
+fact with_vulnerable "the job is with minors or dependent adults, or is care or support for people of 65 or older" or "the job is not with minors or dependent adults, nor care or support for people of 65 or older" : yes or no, ask "Does the job involve services to, or authority over, minors or dependent adults, or care, support or supervision of people of 65 or older (serving older customers does not count)?".
+fact now_legal "the conduct has since been made legal" or "the conduct is still a crime" : yes or no, ask "Is what the person did no longer a crime today (for example possession of a little cannabis)?".
+fact refused "the employer refuses because of the record" or "the employer does not refuse because of the record" : yes or no, ask "Does the employer refuse the person, wholly or partly because of the record (for an employee also: dismiss or not promote)?".
+fact weighed "the employer weighed the record against the duties of the job, case by case" or "the employer did not weigh the record against the duties of the job" : yes or no, ask "Did the employer look, for this person, at how serious the conviction is, how it relates to the duties of this job, how long ago it was, and what shows rehabilitation or a mistake in the record? A blanket rule: no.".
+fact warned_on "the day on which the applicant got the written warning" : date, ask "On what day did the applicant get the written warning that the employer means to refuse because of the record?".
+fact calendar_wait "the calendar days between the warning and the final refusal" : days, ask "How many whole calendar days lay between the written warning of a refusal and the final refusal, neither of these two days counted (warning on the 1st, refusal on the 9th: 7; in a table: refusal - warning - 1)?".
+fact working_wait "the working days between the warning and the final refusal" : days, ask "How many whole business days (without weekends and holidays) lay between the warning and the final refusal, neither of these two days counted (in a table: workdays(warning + 1, refusal - 1))?".
+fact applicants "the number of applicants whom the same mistake touched" : count, ask "How many applicants or employees did the same mistake touch (for example everybody who filled in the form)?".
+fact earlier "the number of earlier violations found" : count, ask "How many violations has the City found against this employer before?".
+fact violated_on "the day of the violation" : date, ask "On which day did the violation happen, or would it happen (for example the day on which the applicant was asked about the record; for a violation that goes on, its last day so far)?".
+
+given "this file has the fines for violations from October 1, 2018 on": violated_on on_or_after 2018-10-01.
+given "employees are among all who work there": state_staff <= staff_everywhere.
+given "working days are among the calendar days": working_wait <= calendar_wait.
+usually "no law requires a check of criminal records for the job": not check_required.
+usually "the City has found no earlier violation of the employer": earlier = 0.
+
+define city_applies "the City's rules on criminal records apply" or "the City's rules on criminal records do not apply" : yes or no.
+  §4903 of city "and that employs five or more persons regardless of location, including the owner or owners and management and supervisorial employees"
+    yes if staff_everywhere >= 5 and job_in_city >= 8 hours.
+  otherwise no.
+
+define state_applies "the State's rules on criminal records apply" or "the State's rules on criminal records do not apply" : yes or no.
+  §12952(a) of state "it is an unlawful employment practice for an employer with five or more employees to do any of the following"
+    yes if state_staff >= 5.
+  §12952(d)(4) of state "To a position where an employer or agent thereof is required by any state, federal, or local law to conduct criminal background checks for employment purposes"
+    despite §12952(a): no if check_required.
+  otherwise no.
+
+duty offer_first "the employer may ask about the record only after a conditional offer" or "the employer may ask about the record before an offer"
+  must be done: offered or not asked_record.
+  §12952(a)(2) of state "To inquire into or consider the conviction history of the applicant, including any inquiry about conviction history on any employment application, until after the employer has made a conditional offer"
+    yes if state_applies.
+  §4904(c) of city "shall not inquire into or discuss, their Conviction History or an Unresolved Arrest until after a conditional offer of employment"
+    yes if city_applies.
+  otherwise no.
+
+define too_old "the conviction may not be used at all" or "the conviction may be weighed" : yes or no.
+  §4904(a)(5) of city "A Conviction that is more than seven years old, the date of Conviction being the date of sentencing"
+    yes if city_applies and record_age > 7 years and not with_vulnerable.
+  §4904(a)(7) of city "A Conviction that arises out of conduct that has been decriminalized since the date of the Conviction"
+    yes if city_applies and now_legal.
+  otherwise no.
+
+duty not_use_old "the employer must not refuse because of this conviction" or "the employer may weigh this conviction"
+  must not be done: refused.
+  §4904(a) of city "Accordingly, the matters identified in this subsection (a) may not be considered in any manner by the Employer."
+    yes if too_old.
+  otherwise no.
+
+duty weigh_it "the employer must weigh the record against the duties of the job before it refuses" or "the employer need not weigh the record"
+  must be done: weighed or not refused.
+  §12952(c)(1)(A) of state "shall make an individualized assessment of whether the applicant’s conviction history has a direct and adverse relationship with the specific duties of the job"
+    yes if state_applies.
+  §4904(f) of city "an Employer shall conduct an individualized assessment, considering only Directly-Related Convictions"
+    yes if city_applies.
+  otherwise no.
+
+duty wait_state "the employer must wait five business days after the warning" or "the State does not make the employer wait"
+  must be done: working_wait >= 5 days or not refused.
+  §12952(c)(3) of state "The applicant shall have at least five business days to respond to the notice provided to the applicant under paragraph (2) before the employer may make a final decision."
+    yes if state_applies.
+  otherwise no.
+
+duty wait_city "the employer must wait seven days after the warning" or "the City does not make the employer wait"
+  must be done: calendar_wait >= 7 days or not refused.
+  §4904(h) of city "If, within seven days of the date that the notice described in subsection (g) is provided by the Employer to the applicant or employee"
+    yes if city_applies.
+  otherwise no.
+
+define refuse_from "the first day on which the City lets the employer refuse for good" : date.
+  §4904(h)(day) of city "If, within seven days of the date that the notice described in subsection (g) is provided by the Employer to the applicant or employee"
+    is [warned_on + 8 days] if city_applies.
+  otherwise silent.
+
+define violation_count "the number of violations when one mistake touches many applicants" : count.
+  §4909(a)(2) of city "the violation shall be treated as a single violation rather than multiple violations"
+    is 1 if city_applies and applicants >= 1 and violated_on on_or_after 2026-08-10.
+  §4909(a)(6)(2018) of city_2018 "the violation shall be treated as one violation for each impacted employee or applicant"
+    is applicants if city_applies and applicants >= 1 and violated_on before 2026-08-10.
+  §4909(a)(4) of city "the violation shall be treated as one violation for each impacted employee or applicant"
+    is applicants if city_applies and applicants >= 1 and violated_on on_or_after 2026-08-10.
+  otherwise is 0.
+
+define fine_each "the most that the City can fine for each applicant if one of its rules was broken" : money.
+  §4909(a)(7)(first2018) of city_2018 "impose an administrative penalty of no more than $500 for each employee or applicant as to whom the violation occurred or continued"
+    is $500 if city_applies and earlier = 0 and violated_on before 2026-08-10.
+  §4909(a)(7)(second2018) of city_2018 "impose an administrative penalty of no more than $1,000 for each employee or applicant as to whom the violation occurred or continued"
+    is $1,000 if city_applies and earlier = 1 and violated_on before 2026-08-10.
+  §4909(a)(7)(later2018) of city_2018 "impose an administrative penalty of no more than $2,000 for each employee or applicant whose rights were, or continue to be, violated"
+    is $2,000 if city_applies and earlier >= 2 and violated_on before 2026-08-10.
+  §4909(a)(5)(first) of city "For a first violation, the OLSE may impose an administrative penalty of no more than $1,000 for each employee or applicant"
+    is $1,000 if city_applies and earlier = 0 and violated_on on_or_after 2026-08-10.
+  §4909(a)(5)(second) of city "For a second violation, the OLSE may impose an administrative penalty of no more than $2,000 for each employee or applicant"
+    is $2,000 if city_applies and earlier = 1 and violated_on on_or_after 2026-08-10.
+  §4909(a)(5)(later) of city "for subsequent violations, the OLSE may impose an administrative penalty of no more than $4,000 for each employee or applicant"
+    is $4,000 if city_applies and earlier >= 2 and violated_on on_or_after 2026-08-10.
+  otherwise is $0.
+
+define fine_in_all "the most that the City can fine for the mistake if it broke one of its rules" : money.
+  §4909(a)(5) of city "the Employer shall be assessed the same administrative penalty for each of the employees or applicants affected by that procedural violation"
+    is [fine_each * applicants] always.
+
+claim eight_years "In the City, a conviction of eight years ago cannot cost anybody a job at a software company" :
+  when city_applies and record_age = 8 years and not with_vulnerable and refused, then breach of not_use_old.
+claim state_is_enough "An employer in the City that follows the State's rules has done enough" :
+  when city_applies and state_applies and not breach of offer_first and not breach of weigh_it and not breach of wait_state,
+  then not breach of not_use_old and not breach of wait_city.
+claim one_checkbox "One question on a form that 200 people filled in can cost $200,000 the first time" :
+  when city_applies and applicants = 200 and earlier = 0 and violated_on on_or_after 2026-08-10, then fine_in_all = $200,000.
+claim checkbox_before "Until August 9, 2026 it was half of that" :
+  when city_applies and applicants = 200 and earlier = 0 and violated_on on_or_before 2026-08-09, then fine_in_all = $100,000.
+
+question "Can an employer in San Francisco ask about my criminal record?" answers offer_first, too_old.
+question "Can they refuse me for a conviction?" answers not_use_old, weigh_it, wait_state, wait_city, refuse_from.
+question "Our application form asked about convictions: what can it cost?" answers fine_in_all, fine_each, violation_count.
+
+omits "Arrests without a conviction, diversion, dismissed and juvenile cases and infractions, which can never be used; and since August 10, 2026 convictions elsewhere for abortion, drag and gender-affirming care that would be lawful here".
+omits "What a conviction has to do with the job (directly related), and what counts as rehabilitation; the City does not review that judgement of the employer".
+omits "An adverse action must also relate to work that is in the City wholly or in substantial part (section 4903, Adverse Action); this file counts the eight hours a week of the definition of employment only".
+omits "The notices themselves, a further five business days when the person disputes the report, the final notice with the right to complain, and the City's duty to wait a reasonable time after hearing from the applicant".
+omits "The City's rules when another law requires a check, the rules for city contractors and for housing, and the federal Fair Credit Reporting Act".
+omits "The ordinance says what must happen if the applicant answers within seven days; that the employer has to wait for these seven days is a reading. Both periods are counted here as full days between the warning and the refusal, since the applicant may still answer on the last of them. Seven calendar days hold five weekdays, so the City's first day is also late enough for the State unless a holiday falls into them".
+omits "Ordinance 128-26 doubled the fines with effect from August 10, 2026. Its own words on older violations were not read, because the City's websites refuse programs; that the day of the violation decides is a reading".
+omits "Lawsuits by the City Attorney, and by the applicant after a complaint and a waiting time, for $1,000 a day ($500 for violations until August 9, 2026) and lawyers' fees (section 4909(b)); claims under the Fair Employment and Housing Act".

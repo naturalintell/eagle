@@ -1,0 +1,1 @@
+false weekend  # Working only on weekends and on your own machine keeps a project yours

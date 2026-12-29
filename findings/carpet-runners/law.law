@@ -1,0 +1,19 @@
+law carpet_runners "Which flammability standard a rug must meet" of "United States".
+source large "16 CFR § 1630.1: standard for the surface flammability of carpets and rugs" url "https://www.ecfr.gov/current/title-16/section-1630.1" file "findings/carpet-runners/cfr-16-1630.1.txt".
+source small "16 CFR § 1631.1: standard for the surface flammability of small carpets and rugs" url "https://www.ecfr.gov/current/title-16/section-1631.1" file "findings/carpet-runners/cfr-16-1631.1.txt".
+
+fact length "the longer side in inches" : count, ask "How many inches long is the longer side?".
+fact width "the shorter side in inches" : count, ask "How many inches long is the shorter side?".
+given "the longer side is not shorter than the other": length >= width.
+given "a rug has a size": width >= 1.
+
+-- 6 feet are 72 inches; 24 square feet are 3456 square inches.
+define large "the rug must meet the standard for carpets and rugs" or "the rug must meet the standard for small carpets and rugs" : yes or no.
+  §1630.1(c) of large "and which has one dimension greater than 1.83 m. (6 ft.) and a surface area greater than 2.23 m. 2 (24 sq. ft.)"
+    yes if length > 72 and [length * width] > 3456.
+  §1631.1(c) of small "and which has no dimension greater than 1.83 m. (6 ft.) and an area not greater than 2.23 m. 2 (24 sq. ft.)"
+    no if length <= 72 and [length * width] <= 3456.
+  otherwise silent.
+
+question "Which flammability standard must this rug meet?" answers large.
+omits "Round rugs, carpet squares that are put together on the floor, and one-of-a-kind rugs such as antiques".

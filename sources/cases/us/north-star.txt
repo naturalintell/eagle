@@ -1,0 +1,10 @@
+United Steelworkers of America v. North Star Steel Co.
+5 F.3d 39 (3d Cir. 1993)
+United States Court of Appeals for the Third Circuit
+Decided 1993-09-14
+https://static.case.law/f3d/5/cases/0039-01.json
+
+Passages of the decision that Eagle relies on, word for word.
+
+[days]
+It is undisputed that the days of the violation period are “calendar days” rather than workdays. See 20 C.F.R. § 639.1(a) (1992) (“[WARN] ... requires]' employers to provide notification 60 calendar days in advance of plant closings or mass layoffs.”); id. § 639.5(a) (“[N]otice must be given at least 60 calendar days prior to any planned plant closing or mass layoff_”). In fact, no section of WARN expressly refers to “workdays” (as opposed to calendar days). Thus, under the plain language of the statute, a violating employer is liable for “back pay” for each of the calendar days of the violation.

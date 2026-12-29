@@ -1,0 +1,21 @@
+law born_1959 "Applicable age for required minimum distributions, mended" of "United States".
+
+source irc "26 U.S.C. § 401: qualified pension, profit-sharing, and stock bonus plans" url "https://uscode.house.gov/us/usc/t26/s401/" file "findings/born-1959/usc-26-401.txt".
+
+fact born "the date of birth of the saver" : date, ask "On what day was the person born?".
+
+-- Ages are written as days of birth: whoever is born by December 31, 1959 reaches 73 before January 1, 2033, and whoever is
+-- born from January 1, 1959 on reaches 74 after December 31, 2032.
+given "the people who reach 72 after 2022": born on_or_after 1951-01-01.
+
+define applicable_age "the age from which money must be taken out of the retirement account" : years.
+  §401(a)(9)(C)(v)(I) of irc "In the case of an individual who attains age 72 after December 31, 2022, and age 73 before January 1, 2033, the applicable age is 73."
+    is 73 years if born on_or_after 1951-01-01 and born on_or_before 1959-12-31.
+  §401(a)(9)(C)(v)(II) of irc "In the case of an individual who attains age 74 after December 31, 2032, the applicable age is 75."
+    is 75 years if born on_or_after 1960-01-01.
+  otherwise silent.
+
+question "From what age must I take money out of my retirement account?" answers applicable_age.
+
+omits "The required beginning date itself, which is April 1 of the year after the applicable age or after retirement, and the penalty in 26 U.S.C. § 4974".
+omits "People who reached 72 before 2023, whose age is 70½ or 72".

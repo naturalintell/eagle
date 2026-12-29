@@ -1,0 +1,12 @@
+14 CFR 135.271  § 135.271 Helicopter hospital emergency medical evacuation service (HEMES).
+https://www.ecfr.gov/current/title-14/section-135.271
+Electronic Code of Federal Regulations, title 14, as amended through Nov. 23, 2026 (bulk file of 14 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-14/ECFR-title14.xml)
+Retrieved 2026-12-27
+
+[...]
+(e) A HEMES assignment may not exceed 72 consecutive hours at the hospital.
+[...]
+(h) Each pilot must be given a rest period upon completion of the HEMES assignment and prior to being assigned any further duty with the certificate holder of—
+(1) At least 12 consecutive hours for an assignment of less than 48 hours.
+(2) At least 16 consecutive hours for an assignment of more than 48 hours.
+[...]

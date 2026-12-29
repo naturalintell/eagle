@@ -1,0 +1,84 @@
+{
+ "rank": 21,
+ "provisions": [
+  [
+   "16 CFR § 1630.1(c)",
+   "https://www.ecfr.gov/current/title-16/section-1630.1"
+  ],
+  [
+   "16 CFR § 1631.1(c)",
+   "https://www.ecfr.gov/current/title-16/section-1631.1"
+  ]
+ ],
+ "kind": "gap",
+ "says": "A rug falls under one fire standard if it is longer than six feet and larger than 24 square feet, and under another if it is neither; a runner of 2 by 8 feet is only the first of the two and falls under none.",
+ "fault": [
+  "gap large"
+ ],
+ "who": "Makers and importers of runners and of rugs such as 5 by 6 feet. The test is the same; a small rug that fails it may be sold with a warning label, a large one may not be sold.",
+ "outside": "(length > 72 and [length * width] <= 3456) or (length <= 72 and [length * width] > 3456)",
+ "cases": [
+  {
+   "facts": {
+    "length": "96",
+    "width": "24"
+   },
+   "answers": {
+    "large": "silent"
+   }
+  },
+  {
+   "facts": {
+    "length": "72",
+    "width": "60"
+   },
+   "answers": {
+    "large": "silent"
+   }
+  },
+  {
+   "facts": {
+    "length": "96",
+    "width": "60"
+   },
+   "answers": {
+    "large": "yes"
+   }
+  },
+  {
+   "facts": {
+    "length": "60",
+    "width": "36"
+   },
+   "answers": {
+    "large": "no"
+   }
+  }
+ ],
+ "repair": "In 16 CFR 1631.1(c), “or” for “and”.",
+ "sources": [
+  {
+   "file": "cfr-16-1630.1.txt",
+   "cite": "16 CFR 1630.1",
+   "url": "https://www.ecfr.gov/current/title-16/section-1630.1",
+   "pieces": [
+    [
+     "(c) Carpet means",
+     "(d) Rug means"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-16-1631.1.txt",
+   "cite": "16 CFR 1631.1",
+   "url": "https://www.ecfr.gov/current/title-16/section-1631.1",
+   "pieces": [
+    [
+     "(c) Small Carpet means",
+     "(d) Small Rug means"
+    ]
+   ]
+  }
+ ],
+ "practice": "The Consumer Product Safety Commission repeats both definitions in its guidance and says that every rug must meet one of the two standards."
+}

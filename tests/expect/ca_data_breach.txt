@@ -1,0 +1,3 @@
+gap  # the last day to tell the people, where nobody has to be told, the police asked to wait, or the breach was found before the 30 days became law
+gap  # the last day for the copy to the Attorney General, where none is owed
+false small_company  # A startup below the lines of the privacy act pays the same damages for a leak

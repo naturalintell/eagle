@@ -1,0 +1,57 @@
+{
+ "rank": 27,
+ "provisions": [
+  [
+   "46 CFR § 127.610(a), (b)",
+   "https://www.ecfr.gov/current/title-46/section-127.610"
+  ]
+ ],
+ "kind": "gap",
+ "says": "A supply ship that may carry more than 240 persons has one standard for staying afloat after damage, and one that may carry fewer than 240 has another; neither names a ship for exactly 240.",
+ "fault": [
+  "gap full"
+ ],
+ "who": "Owners and builders of large offshore supply vessels.",
+ "outside": "persons = 240",
+ "cases": [
+  {
+   "facts": {
+    "persons": "240"
+   },
+   "answers": {
+    "full": "silent"
+   }
+  },
+  {
+   "facts": {
+    "persons": "241"
+   },
+   "answers": {
+    "full": "yes"
+   }
+  },
+  {
+   "facts": {
+    "persons": "239"
+   },
+   "answers": {
+    "full": "no"
+   }
+  }
+ ],
+ "repair": "“240 or fewer persons” in paragraph (b), as in § 127.640.",
+ "sources": [
+  {
+   "file": "cfr-46-127.610.txt",
+   "cite": "46 CFR 127.610",
+   "url": "https://www.ecfr.gov/current/title-46/section-127.610",
+   "pieces": [
+    [
+     "(a) Each OSV",
+     "(b) Each OSV"
+    ]
+   ]
+  }
+ ],
+ "practice": ""
+}

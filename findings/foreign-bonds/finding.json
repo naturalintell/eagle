@@ -1,0 +1,66 @@
+{
+ "rank": 17,
+ "provisions": [
+  [
+   "12 CFR § 324.32(e), table 4",
+   "https://www.ecfr.gov/current/title-12/section-324.32"
+  ],
+  [
+   "12 CFR § 3.32(e), table 4",
+   "https://www.ecfr.gov/current/title-12/section-3.32"
+  ]
+ ],
+ "kind": "conflict",
+ "says": "A revenue bond of a foreign city weighs 50 percent at a bank under the FDIC and 100 percent at a national bank, though the tables of the agencies are otherwise the same.",
+ "fault": [
+  "claim same_rule is false"
+ ],
+ "who": "Banks under the FDIC that hold revenue bonds of public bodies in countries classed 2 or 3: they set aside half the capital.",
+ "outside": "crc = 2 or crc = 3",
+ "cases": [
+  {
+   "facts": {
+    "crc": "2"
+   },
+   "answers": {
+    "state_bank": "50 percent",
+    "national_bank": "100 percent"
+   }
+  },
+  {
+   "facts": {
+    "crc": "1"
+   },
+   "answers": {
+    "state_bank": "50 percent",
+    "national_bank": "50 percent"
+   }
+  }
+ ],
+ "repair": "100 in the row for classes 2 and 3 of 12 CFR 324.32, table 4.",
+ "sources": [
+  {
+   "file": "cfr-12-324.32.txt",
+   "cite": "12 CFR 324.32",
+   "url": "https://www.ecfr.gov/current/title-12/section-324.32",
+   "pieces": [
+    [
+     "Table 4 to § 324.32—",
+     "4-7 | 150"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-12-3.32.txt",
+   "cite": "12 CFR 3.32",
+   "url": "https://www.ecfr.gov/current/title-12/section-3.32",
+   "pieces": [
+    [
+     "Table 4 to § 3.32—",
+     "4-7 | 150"
+    ]
+   ]
+  }
+ ],
+ "practice": "In the FDIC's own table 3 a general bond of the same city in a country of class 3 weighs 100, so the weaker bond counts as the safer one."
+}

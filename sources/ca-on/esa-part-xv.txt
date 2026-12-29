@@ -1,0 +1,277 @@
+https://www.ontario.ca/laws/statute/00e41 (text from https://www.ontario.ca/laws/docs/00e41_e.doc)
+Consolidation Period: From December 10, 2026 to the e-Laws currency date (e-Laws currency date shown as December 10, 2026). Last amendment: 2026, c. 13, Sched. 1.
+Retrieved: 2026-12-27
+
+PART XV TERMINATION AND SEVERANCE OF EMPLOYMENT
+INTERPRETATION
+Meaning of “establishment”
+53.2  In this Part, except for clause 58 (2) (b) and subsection 58 (5), and for the purposes of Part XVIII (Reprisal), section 74.12, Part XXI (Who Enforces this Act and What They Can Do), Part XXII (Complaints and Enforcement), Part XXIII (Reviews by the Board), Part XXIV (Collection), Part XXV (Offences and Prosecutions), Part XXVI (Miscellaneous Evidentiary Provisions) and Part XXVII (Regulations) insofar as matters concerning this Part are concerned, “establishment” means an establishment as defined in subsection 1 (1) subject to the following modification:
+	1.	The phrase “location at which the employer carries on business” includes a private residence of the employer’s employee if the employee performs work in the private residence and the employee does not perform work at any other location where the employer carries on business. 2023, c. 15, Sched. 2, s. 2.
+Section Amendments with date in force (d/m/y)
+2023, c. 15, Sched. 2, s. 2 - 26/10/2023
+TERMINATION OF EMPLOYMENT
+No termination without notice
+54 No employer shall terminate the employment of an employee who has been continuously employed for three months or more unless the employer,
+	(a)	has given to the employee written notice of termination in accordance with section 57 or 58 and the notice has expired; or
+	(b)	has complied with section 61.  2000, c. 41, s. 54.
+Prescribed employees not entitled
+55 Prescribed employees are not entitled to notice of termination or termination pay under this Part.  2000, c. 41, s. 55.
+What constitutes termination
+56 (1)  An employer terminates the employment of an employee for purposes of section 54 if,
+	(a)	the employer dismisses the employee or otherwise refuses or is unable to continue employing him or her;
+	(b)	the employer constructively dismisses the employee and the employee resigns from his or her employment in response to that within a reasonable period; or
+	(c)	the employer lays the employee off for a period longer than the period of a temporary lay-off.  2000, c. 41, s. 56 (1).
+Temporary lay-off
+(2)  For the purpose of clause (1) (c), a temporary layoff is,
+	(a)	a lay-off of not more than 13 weeks in any period of 20 consecutive weeks;
+	(b)	a lay-off of more than 13 weeks in any period of 20 consecutive weeks, if the lay-off is less than 35 weeks in any period of 52 consecutive weeks and,
+	(i)	the employee continues to receive substantial payments from the employer,
+	(ii)	the employer continues to make payments for the benefit of the employee under a legitimate retirement or pension plan or a legitimate group or employee insurance plan,
+	(iii)	the employee receives supplementary unemployment benefits,
+	(iv)	the employee is employed elsewhere during the lay-off and would be entitled to receive supplementary unemployment benefits if that were not so,
+	(v)	the employer recalls the employee within the time approved by the Director, or
+	(vi)	in the case of an employee who is not represented by a trade union, the employer recalls the employee within the time set out in an agreement between the employer and the employee;
+	(c)	in the case of an employee represented by a trade union, a lay-off of 35 or more weeks in any period of 52 consecutive weeks where the employer recalls the employee within the time set out in an agreement between the employer and the trade union; or
+	(d)	in the case of an employee who is not represented by a trade union, a lay-off of 35 or more weeks in any period of 52 consecutive weeks, if the lay-off is less than 52 weeks in any period of 78 consecutive weeks and,
+	(i)	the employer recalls the employee within the time set out in an agreement between the employer and employee, and
+	(ii)	the employer has received an approval for an extended lay-off from the Director under subsection 66.1 (6). 2000, c. 41, s. 56 (2); 2001, c. 9, Sched. I, s. 1 (12); 2025, c. 13, Sched. 2, s. 5 (1, 2).
+Definition
+(3)  In subsections (3.1) to (3.8),
+“excluded week” means a week during which, for one or more days, the employee is not able to work, is not available for work, is subject to a disciplinary suspension or is not provided with work because of a strike or lock-out occurring at his or her place of employment or elsewhere.  2002, c. 18, Sched. J, s. 3 (23); 2025, c. 13, Sched. 2, s. 5 (3).
+Lay-off, regular work week
+(3.1)  For the purpose of subsection (2), an employee who has a regular work week is laid off for a week if,
+	(a)	in that week, the employee earns less than one-half the amount he or she would earn at his or her regular rate in a regular work week; and
+	(b)	the week is not an excluded week.  2002, c. 18, Sched. J, s. 3 (23).
+Effect of excluded week
+(3.2)  For the purposes of clauses (2) (a), (b) and (d), an excluded week shall be counted as part of the periods of 20, 52 and 78 weeks, as the case may be. 2025, c. 13, Sched. 2, s. 5 (4).
+Lay-off, no regular work week
+(3.3)  For the purposes of clauses (1) (c) and (2) (a), an employee who does not have a regular work week is laid off for a period longer than the period of a temporary lay-off if for more than 13 weeks in any period of 20 consecutive weeks he or she earns less than one-half the average amount he or she earned per week in the period of 12 consecutive weeks that preceded the 20-week period.  2002, c. 18, Sched. J, s. 3 (23).
+Effect of excluded week
+(3.4)  For the purposes of subsection (3.3),
+	(a)	an excluded week shall not be counted as part of the 13 or more weeks but shall be counted as part of the 20-week period; and
+	(b)	if the 12-week period contains an excluded week, the average amount earned shall be calculated based on the earnings in weeks that were not excluded weeks and the number of weeks that were not excluded.  2002, c. 18, Sched. J, s. 3 (23).
+Lay-off, no regular work week
+(3.5)  For the purposes of clauses (1) (c) and (2) (b), an employee who does not have a regular work week is laid off for a period longer than the period of a temporary lay-off if for 35 or more weeks in any period of 52 consecutive weeks he or she earns less than one-half the average amount he or she earned per week in the period of 12 consecutive weeks that preceded the 52-week period.  2002, c. 18, Sched. J, s. 3 (23).
+Effect of excluded week
+(3.6)  For the purposes of subsection (3.5),
+	(a)	an excluded week shall not be counted as part of the 35 or more weeks but shall be counted as part of the 52-week period; and
+	(b)	if the 12-week period contains an excluded week, the average amount earned shall be calculated based on the earnings in weeks that were not excluded weeks and the number of weeks that were not excluded.  2002, c. 18, Sched. J, s. 3 (23).
+Lay-off, no regular work week
+(3.7)  For the purposes of clauses (1) (c) and (2) (d) and subject to the regulations, if any, an employee who does not have a regular work week is laid off for a period longer than the period of a temporary lay-off if for 52 or more weeks in any period of 78 consecutive weeks the employee earns less than one-half the average amount the employee earned per week in the period of 12 consecutive weeks that preceded the 78-week period. 2025, c. 13, Sched. 2, s. 5 (5).
+Effect of excluded week
+(3.8)  For the purposes of subsection (3.7) and subject to the regulations, if any,
+	(a)	an excluded week shall not be counted as part of the 52 or more weeks but shall be counted as part of the 78-week period; and
+	(b)	if the 12-week period contains an excluded week, the average amount earned shall be calculated based on the earnings in weeks that were not excluded weeks and the number of weeks that were not excluded. 2025, c. 13, Sched. 2, s. 5 (5).
+Temporary lay-off not termination
+(4)  An employer who lays an employee off without specifying a recall date shall not be considered to terminate the employment of the employee, unless the period of the lay-off exceeds that of a temporary lay-off.  2000, c. 41, s. 56 (4).
+Deemed termination date
+(5)  If an employer terminates the employment of an employee under clause (1) (c), the employment shall be deemed to be terminated on the first day of the lay-off.  2000, c. 41, s. 56 (5).
+Section Amendments with date in force (d/m/y)
+2001, c. 9, Sched. I, s. 1 (12) - 4/09/2001
+2002, c. 18, Sched. J, s. 3 (23) - 26/11/2002
+2025, c. 13, Sched. 2, s. 5 (1-5) - 27/11/2025
+Employer notice period
+57 The notice of termination under section 54 shall be given,
+	(a)	at least one week before the termination, if the employee’s period of employment is less than one year;
+	(b)	at least two weeks before the termination, if the employee’s period of employment is one year or more and fewer than three years;
+	(c)	at least three weeks before the termination, if the employee’s period of employment is three years or more and fewer than four years;
+	(d)	at least four weeks before the termination, if the employee’s period of employment is four years or more and fewer than five years;
+	(e)	at least five weeks before the termination, if the employee’s period of employment is five years or more and fewer than six years;
+	(f)	at least six weeks before the termination, if the employee’s period of employment is six years or more and fewer than seven years;
+	(g)	at least seven weeks before the termination, if the employee’s period of employment is seven years or more and fewer than eight years; or
+	(h)	at least eight weeks before the termination, if the employee’s period of employment is eight years or more.  2000, c. 41, s. 57.
+Notice, 50 or more employees
+58 (1)  Despite section 57, the employer shall give notice of termination in the prescribed manner and for the prescribed period if the employer terminates the employment of 50 or more employees at the employer’s establishment in the same four-week period.  2000, c. 41, s. 58 (1).
+Information
+(2)  An employer who is required to give notice under this section,
+	(a)	shall provide to the Director the prescribed information in a form approved by the Director;
+	(b)	shall, on the first day of the notice period, post in the employer’s establishment the prescribed information in a form approved by the Director; and
+	(c)	shall, on the first day of the notice period, provide the prescribed information in a form approved by the Director to each of the affected employees. 2023, c. 15, Sched. 2, s. 3.
+Content
+(3)  The information required under subsection (2) may include,
+	(a)	the economic circumstances surrounding the terminations;
+	(b)	any consultations that have been or are proposed to take place with communities in which the terminations will take place or with the affected employees or their agent in connection with the terminations;
+	(c)	any proposed adjustment measures and the number of employees expected to benefit from each; and
+	(d)	a statistical profile of the affected employees.  2000, c. 41, s. 58 (3).
+When notice effective
+(4)  The notice required under subsection (1) shall be deemed not to have been given until the Director receives the information required under clause (2) (a).  2000, c. 41, s. 58 (4).
+Posting
+(5)  The employer shall post the information required under clause (2) (b) in at least one conspicuous place in the employer’s establishment where it is likely to come to the attention of the affected employees and the employer shall keep that information posted throughout the notice period required under this section.  2000, c. 41, s. 58 (5).
+Employee notice
+(6)  An employee to whom notice has been given under this section shall not terminate his or her employment without first giving the employer written notice,
+	(a)	at least one week before doing so, if his or her period of employment is less than two years; or
+	(b)	at least two weeks before doing so, if his or her period of employment is two years or more.  2000, c. 41, s. 58 (6).
+Exception
+(7)  Subsection (6) does not apply if the employer constructively dismisses the employee or breaches a term of the employment contract, whether or not such a breach would constitute a constructive dismissal.  2000, c. 41, s. 58 (7).
+Section Amendments with date in force (d/m/y)
+2023, c. 15, Sched. 2, s. 3 - 26/10/2023
+Period of employment: included, excluded time
+59 (1)  Time spent by an employee on leave or other inactive employment is included in determining his or her period of employment.  2000, c. 41, s. 59 (1).
+Exception
+(2)  Despite subsection (1), if an employee’s employment was terminated as a result of a lay-off, no part of the lay-off period after the deemed termination date shall be included in determining his or her period of employment.  2000, c. 41, s. 59 (2).
+Requirements during notice period
+60 (1)  During a notice period under section 57 or 58, the employer,
+	(a)	shall not reduce the employee’s wage rate or alter any other term or condition of employment;
+	(b)	shall in each week pay the employee the wages the employee is entitled to receive, which in no case shall be less than his or her regular wages for a regular work week; and
+	(c)	shall continue to make whatever benefit plan contributions would be required to be made in order to maintain the employee’s benefits under the plan until the end of the notice period.  2000, c. 41, s. 60 (1).
+No regular work week
+(2)  For the purposes of clause (1) (b), if the employee does not have a regular work week or if the employee is paid on a basis other than time, the employer shall pay the employee an amount equal to the average amount of regular wages earned by the employee per week for the weeks in which the employee worked in the period of 12 weeks immediately preceding the day on which notice was given.  2001, c. 9, Sched. I, s. 1 (13).
+Benefit plan contributions
+(3)  If an employer fails to contribute to a benefit plan contrary to clause (1) (c), an amount equal to the amount the employer should have contributed shall be deemed to be unpaid wages for the purpose of section 103.  2000, c. 41, s. 60 (3).
+Same
+(4)  Nothing in subsection (3) precludes the employee from an entitlement that he or she may have under a benefit plan.  2000, c. 41, s. 60 (4).
+Section Amendments with date in force (d/m/y)
+2001, c. 9, Sched. I, s. 1 (13) - 4/09/2001
+Pay instead of notice
+61 (1)  An employer may terminate the employment of an employee without notice or with less notice than is required under section 57 or 58 if the employer,
+	(a)	pays to the employee termination pay in a lump sum equal to the amount the employee would have been entitled to receive under section 60 had notice been given in accordance with that section; and
+	(b)	continues to make whatever benefit plan contributions would be required to be made in order to maintain the benefits to which the employee would have been entitled had he or she continued to be employed during the period of notice that he or she would otherwise have been entitled to receive.  2000, c. 41, s. 61 (1); 2001, c. 9, Sched. I, s. 1 (14).
+No regular work week
+(1.1)  For the purposes of clause (1) (a), if the employee does not have a regular work week or is paid on a basis other than time, the amount the employee would have been entitled to receive under section 60 shall be calculated as if the period of 12 weeks referred to in subsection 60 (2) were the 12-week period immediately preceding the day of termination.  2001, c. 9, Sched. I, s. 1 (15).
+Information to Director
+(2)  An employer who terminates the employment of employees under this section and would otherwise be required to provide notices of termination under section 58 shall comply with clause 58 (2) (a).  2000, c. 41, s. 61 (2).
+Section Amendments with date in force (d/m/y)
+2001, c. 9, Sched. I, s. 1 (14, 15) - 4/09/2001
+Deemed active employment
+62 (1)  If an employer terminates the employment of employees without giving them part or all of the period of notice required under this Part, the employees shall be deemed to have been actively employed during the period for which there should have been notice for the purposes of any benefit plan under which entitlement to benefits might be lost or affected if the employees cease to be actively employed.  2000, c. 41, s. 62 (1).
+Benefit plan contributions
+(2)  If an employer fails to contribute to a benefit plan contrary to clause 61 (1) (b), an amount equal to the amount the employer should have contributed shall be deemed to be unpaid wages for the purpose of section 103.  2000, c. 41, s. 62 (2).
+Same
+(3)  Nothing in subsection (2) precludes the employee from an entitlement he or she may have under a benefit plan.  2000, c. 41, s. 62 (3).
+SEVERANCE OF EMPLOYMENT
+What constitutes severance
+63 (1)  An employer severs the employment of an employee if,
+	(a)	the employer dismisses the employee or otherwise refuses or is unable to continue employing the employee;
+	(b)	the employer constructively dismisses the employee and the employee resigns from his or her employment in response within a reasonable period;
+	(c)	the employer lays the employee off for 35 or more weeks in any period of 52 consecutive weeks or, where the Director has approved an extended lay-off under subsection 66.1 (6), beyond the date the approval expires under subsection 66.1 (8).
+	(d)	the employer lays the employee off because of a permanent discontinuance of all of the employer’s business at an establishment; or
+	(e)	the employer gives the employee notice of termination in accordance with section 57 or 58, the employee gives the employer written notice at least two weeks before resigning and the employee’s notice of resignation is to take effect during the statutory notice period.  2000, c. 41, s. 63 (1); 2002, c. 18, Sched. J, s. 3 (24); 2025, c. 13, Sched. 2, s. 6 (1).
+Definition
+(2)  In subsections (2.1) to (2.4),
+“excluded week” means a week during which, for one or more days, the employee is not able to work, is not available for work, is subject to a disciplinary suspension or is not provided with work because of a strike or lock-out occurring at his or her place of employment or elsewhere.  2002, c. 18, Sched. J, s. 3 (25).
+Lay-off, regular work week
+(2.1)  For the purpose of clause (1) (c), an employee who has a regular work week is laid off for a week if,
+	(a)	in that week, the employee earns less than one-quarter the amount he or she would earn at his or her regular rate in a regular work week; and
+	(b)	the week is not an excluded week.  2002, c. 18, Sched. J, s. 3 (25).
+Effect of excluded week
+(2.2)  For the purposes of clause (1) (c), an excluded week shall be counted as part of the period of 52 weeks or 78 weeks, as the case may be. 2025, c. 13, Sched. 2, s. 6 (2).
+Lay-off, no regular work week
+(2.3)  For the purposes of clause (1) (c) and subject to the regulations, if any,
+	(a)	an employee who does not have a regular work week is laid off for 35 or more weeks in any period of 52 consecutive weeks if, for 35 or more weeks in any period of 52 consecutive weeks the employee earns less than one-quarter the average amount the employee earned per week in the period of 12 consecutive weeks that preceded the 52-week period; or
+	(b)	an employee who does not have a regular work week is laid off for 52 or more weeks in any period of 78 consecutive weeks if, for 52 or more weeks in any period of 78 consecutive weeks the employee earns less than one-quarter the average amount the employee earned per week in the period of 12 consecutive weeks that preceded the 78-week period. 2025, c. 13, Sched. 2, s. 6 (2).
+Effect of excluded week
+(2.4)  For the purposes of subsection (2.3) and subject to the regulations, if any,
+	(a)	an excluded week shall not be counted as part of the 35 or more weeks, but shall be counted as part of the 52-week period or, where the Director has approved an extended lay-off under subsection 66.1 (6), an excluded week shall not be counted as part of the 52 or more weeks, but shall be counted as part of the 78-week period; and
+	(b)	if the 12-week period contains an excluded week, the average amount earned shall be calculated based on the earnings in weeks that were not excluded weeks and the number of weeks that were not excluded. 2025, c. 13, Sched. 2, s. 6 (2).
+Resignation
+(3)  An employee’s employment that is severed under clause (1) (e) shall be deemed to have been severed on the day the employer’s notice of termination would have taken effect if the employee had not resigned.  2000, c. 41, s. 63 (3).
+Section Amendments with date in force (d/m/y)
+2002, c. 18, Sched. J, s. 3 (24, 25) - 26/11/2002
+2025, c. 13, Sched. 2, s. 6 (1, 2) - 27/11/2025
+Entitlement to severance pay
+64 (1)  An employer who severs an employment relationship with an employee shall pay severance pay to the employee if the employee was employed by the employer for five years or more and,
+	(a)	the severance occurred because of a permanent discontinuance of all or part of the employer’s business at an establishment and the employee is one of 50 or more employees who have their employment relationship severed within a six-month period as a result; or
+	(b)	the employer has a payroll of $2.5 million or more.  2000, c. 41, s. 64 (1).
+Payroll
+(2)  For the purposes of subsection (1), an employer shall be considered to have a payroll of $2.5 million or more if,
+	(a)	the total wages earned by all of the employer’s employees in the four weeks that ended with the last day of the last pay period completed prior to the severance of an employee’s employment, when multiplied by 13, was $2.5 million or more; or
+	(b)	the total wages earned by all of the employer’s employees in the last or second-last fiscal year of the employer prior to the severance of an employee’s employment was $2.5 million or more.  2000, c. 41, s. 64 (2); 2001, c. 9, Sched. I, s. 1 (16).
+Exceptions
+(3)  Prescribed employees are not entitled to severance pay under this section.  2000, c. 41, s. 64 (3).
+Location deemed an establishment
+(4)  A location shall be deemed to be an establishment under subsection (1) if,
+	(a)	there is a permanent discontinuance of all or part of an employer’s business at the location;
+	(b)	the location is part of an establishment consisting of two or more locations; and
+	(c)	the employer severs the employment relationship of 50 or more employees within a six-month period as a result.  2000, c. 41, s. 64 (4).
+Section Amendments with date in force (d/m/y)
+2001, c. 9, Sched. I, s. 1 (16) - 4/09/2001
+Calculating severance pay
+65 (1)  Severance pay under this section shall be calculated by multiplying the employee’s regular wages for a regular work week by the sum of,
+	(a)	the number of years of employment the employee has completed; and
+	(b)	the number of months of employment not included in clause (a) that the employee has completed, divided by 12.  2000, c. 41, s. 65 (1).
+Non-continuous employment
+(2)  All time spent by the employee in the employer’s employ, whether or not continuous and whether or not active, shall be included in determining whether he or she is eligible for severance pay under subsection 64 (1) and in calculating his or her severance pay under subsection (1).  2000, c. 41, s. 65 (2).
+Exception
+(2.1)  Despite subsection (2), when an employee in receipt of an actuarially unreduced pension benefit has his or her employment severed by an employer on or after November 6, 2009, time spent in the employer’s employ for which the employee received service credits in the calculation of that benefit shall not be included in determining whether he or she is eligible for severance pay under subsection 64 (1) and in calculating his or her severance pay under subsection (1).  2009, c. 33, Sched. 20, s. 1 (1).
+Where employee resigns
+(3)  If an employee’s employment is severed under clause 63 (1) (e), the period between the day the employee’s notice of resignation took effect and the day the employer’s notice of termination would have taken effect shall not be considered in calculating the amount of severance pay to which the employee is entitled.  2000, c. 41, s. 65 (3).
+Termination without notice
+(4)  If an employer terminates the employment of an employee without providing the notice, if any, required under section 57 or 58, the amount of severance pay to which the employee is entitled shall be calculated as if the employee continued to be employed for a period equal to the period of notice that should have been given and was not.  2000, c. 41, s. 65 (4).
+Limit
+(5)  An employee’s severance pay entitlement under this section shall not exceed an amount equal to the employee’s regular wages for a regular work week for 26 weeks.  2000, c. 41, s. 65 (5).
+Where no regular work week
+(6)  For the purposes of subsections (1) and (5), if the employee does not have a regular work week or if the employee is paid on a basis other than time, the employee’s regular wages for a regular work week shall be deemed to be the average amount of regular wages earned by the employee for the weeks in which the employee worked in the period of 12 weeks preceding the date on which,
+	(a)	the employee’s employment was severed; or
+	(b)	if the employee’s employment was severed under clause 63 (1) (c) or (d), the date on which the lay-off began.  2000, c. 41, s. 65 (6); 2002, c. 18, Sched. J, s. 3 (26).
+In addition to other amounts
+(7)  Subject to subsection (8), severance pay under this section is in addition to any other amount to which an employee is entitled under this Act or his or her employment contract.  2000, c. 41, s. 65 (7).
+Set-off, deduction
+(8)  Only the following set-offs and deductions may be made in calculating severance pay under this section:
+	1.	Supplementary unemployment benefits the employee receives after his or her employment is severed and before the severance pay becomes payable to the employee.
+	2.	An amount paid to an employee for loss of employment under a provision of the employment contract if it is based upon length of employment, length of service or seniority.
+	3.	Severance pay that was previously paid to the employee under this Act, a predecessor of this Act or a contractual provision described in paragraph 2.  2000, c. 41, s. 65 (8).
+Section Amendments with date in force (d/m/y)
+2002, c. 18, Sched. J, s. 3 (26) - 26/11/2002
+2009, c. 33, Sched. 20, s. 1 (1) - 15/12/2009
+Instalments
+66 (1)  An employer may pay severance pay to an employee who is entitled to it in instalments with the agreement of the employee or the approval of the Director.  2001, c. 9, Sched. I, s. 1 (17).
+Restriction
+(2)  The period over which instalments can be paid must not exceed three years.  2000, c. 41, s. 66 (2).
+Default
+(3)  If the employer fails to make an instalment payment, all severance pay not previously paid shall become payable immediately.  2000, c. 41, s. 66 (3).
+Section Amendments with date in force (d/m/y)
+2001, c. 9, Sched. I, s. 1 (17) - 4/09/2001
+Extended lay-off
+Agreement with employee
+66.1  (1)  An employer and an employee may agree to a lay-off that is 35 or more weeks in any period of 52 consecutive weeks, but may not agree to a lay-off of 52 or more weeks in any period of 78 consecutive weeks. 2025, c. 13, Sched. 2, s. 7.
+No withdrawal
+(2)  Once an employee has agreed to an extended lay-off described in subsection (1), the employee may not withdraw such agreement. 2025, c. 13, Sched. 2, s. 7.
+Agreement
+(3)  An agreement for an extended lay-off is not valid unless, before the agreement was made, the employer had provided to the employee, in writing,
+	(a)	the latest date the employer intends to recall the employee; and
+	(b)	a statement of the rule set out in subsection (2). 2025, c. 13, Sched. 2, s. 7.
+Application for approval
+(4)  An employer who has entered into an agreement described in subsection (1) with one or more employees may apply to the Director for approval of the extended lay-off. 2025, c. 13, Sched. 2, s. 7.
+Application form
+(5)  The application shall be in a form approved by the Director and shall include the prescribed information, if any. 2025, c. 13, Sched. 2, s. 7.
+Approval
+(6)  The Director may issue an approval to the employer allowing an extended lay-off. 2025, c. 13, Sched. 2, s. 7.
+Employees to whom approval applies
+(7)  An approval only applies to an employee who entered into an agreement described in subsection (1). 2025, c. 13, Sched. 2, s. 7.
+Expiry
+(8)  An approval expires on the earlier of,
+	(a)	the date referred to in clause (3) (a); and
+	(b)	the first day on which the lay-off is 52 or more weeks in any period of 78 consecutive weeks. 2025, c. 13, Sched. 2, s. 7.
+Further applications
+(9)  For greater certainty, nothing in this section prevents an employer from applying for a further approval before an approval expires pursuant to clause (8) (a), provided that the period the employee has been laid off and the further period applied for is not 52 or more weeks in any period of 78 consecutive weeks. 2025, c. 13, Sched. 2, s. 7.
+Same
+(10)  The requirements of this section apply to any further applications and approvals. 2025, c. 13, Sched. 2, s. 7.
+Exception
+(11)  This section does not apply to an employee who is represented by a trade union. 2025, c. 13, Sched. 2, s. 7.
+Section Amendments with date in force (d/m/y)
+2025, c. 13, Sched. 2, s. 7 - 27/11/2025
+ELECTION RE RECALL RIGHTS
+Where election may be made
+67 (1)  This section applies if an employee who has a right to be recalled for employment under his or her employment contract is entitled to,
+	(a)	termination pay under section 61 because of a lay-off of 35 or more weeks or, where the Director has approved an extended lay-off under subsection 66.1 (6), beyond the date the approval expires under subsection 66.1 (8).
+	(b)	severance pay.  2000, c. 41, s. 67 (1); 2025, c. 13, Sched. 2, s. 8.
+Exception
+(2)  Clause (1) (b) does not apply if the employer and employee have agreed that the severance pay shall be paid in instalments under section 66.  2000, c. 41, s. 67 (2).
+Nature of election
+(3)  The employee may elect to be paid the termination pay or severance pay forthwith or to retain the right to be recalled.  2000, c. 41, s. 67 (3).
+Consistency
+(4)  An employee who is entitled to both termination pay and severance pay shall make the same election in respect of each.  2000, c. 41, s. 67 (4).
+Deemed abandonment
+(5)  An employee who elects to be paid shall be deemed to have abandoned the right to be recalled.  2000, c. 41, s. 67 (5).
+Employee not represented by trade union
+(6)  If an employee who is not represented by a trade union elects to retain the right to be recalled or fails to make an election, the employer shall pay the termination pay and severance pay to which the employee is entitled to the Director in trust.  2000, c. 41, s. 67 (6).
+Employee represented by trade union
+(7)  If an employee who is represented by a trade union elects to retain the right to be recalled or fails to make an election,
+	(a)	the employer and the trade union shall attempt to negotiate an arrangement for holding the money in trust, and, if the negotiations are successful, the money shall be held in trust in accordance with the arrangement agreed upon; and
+	(b)	if the trade union advises the Director and the employer in writing that efforts to negotiate such an arrangement have been unsuccessful, the employer shall pay the termination pay and severance pay to which the employee is entitled to the Director in trust.  2000, c. 41, s. 67 (7).
+Where employee accepts recall
+(8)  If the employee accepts employment made available under the right of recall, the amount held in trust shall be paid out of trust to the employer and the employee shall be deemed to have abandoned the right to termination pay and severance pay paid into trust.  2000, c. 41, s. 67 (8).
+Recall rights expired or renounced
+(9)  If the employee renounces the right to be recalled or the right expires, the amount held in trust shall be paid to the employee and, if the right to be recalled had not expired, the employee shall be deemed to have abandoned the right.  2000, c. 41, s. 67 (9).
+Section Amendments with date in force (d/m/y)
+2025, c. 13, Sched. 2, s. 8 - 27/11/2025

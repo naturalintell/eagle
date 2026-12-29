@@ -1,0 +1,112 @@
+law private_fund "Funds and SPVs without registration: sections 3(c)(1) and 3(c)(7)" of "United States".
+uses fund_adviser, accredited.
+
+source s3 "15 U.S.C. § 80a-3: definition of investment company" url "https://uscode.house.gov/us/usc/t15/s80a-3/" file "sources/us/startup/usc-15-80a-3.txt".
+source s2 "15 U.S.C. § 80a-2: definitions" url "https://uscode.house.gov/us/usc/t15/s80a-2/" file "sources/us/startup/usc-15-80a-2.txt".
+source r3c7 "17 CFR § 270.3c-7: qualifying venture capital fund" url "https://www.ecfr.gov/current/title-17/section-270.3c-7" file "sources/us/startup/cfr-17-270.3c-7.txt".
+source r3c5 "17 CFR § 270.3c-5: knowledgeable employees" url "https://www.ecfr.gov/current/title-17/section-270.3c-5" file "sources/us/startup/cfr-17-270.3c-5.txt".
+source r3c6 "17 CFR § 270.3c-6: gifts, inheritance and divorce" url "https://www.ecfr.gov/current/title-17/section-270.3c-6" file "sources/us/startup/cfr-17-270.3c-6.txt".
+
+fact invests "the main business of the entity is to hold or trade securities, or more than 40 percent of its assets are investment securities" or "the entity mainly runs a business of its own" : yes or no, ask "Does the entity (a fund, an SPV, a syndicate) mainly hold securities, or are more than 40 percent of its assets investment securities? Leave cash and government securities out of the sum, and do not count shares of majority-owned subsidiaries that are not funds as investment securities. Answer no if it mainly runs another business, itself or through wholly owned subsidiaries.".
+fact direct_owners "the number of owners of the fund" : count, ask "How many owners of the fund or SPV count, holders of its longer-term notes included? Leave out knowledgeable employees of the fund or its manager, and companies that only such employees own. Whoever got an interest as a gift, by inheritance or in a divorce does not count; the person who gave it does, once, even if they kept nothing. (owner_kind and owner_counts settle this for one owner.)".
+fact large_fund_owners "the number of owners that are funds with ten percent or more of the votes" : count, ask "How many of these owners are themselves funds (3(c)(1) or 3(c)(7) funds, SPVs, registered investment companies) that hold 10 percent or more of the voting interests? (0 if none; a smaller fund, or a company with a business of its own, is one owner)".
+fact owners_behind "the number of owners behind those large funds" : count, ask "How many owners do those funds have themselves, all together, counted in the same way? (0 if there is no such fund)".
+fact all_qualified "every owner is a qualified purchaser or a knowledgeable employee" or "some owner is not a qualified purchaser" : yes or no, ask "Is every owner a qualified purchaser? Treat as one: a knowledgeable employee of the fund or its manager, a company that only such employees own, and whoever got the interest from a qualified purchaser as a gift, by inheritance or in a divorce. Being accredited is not enough.".
+fact fund_offered_publicly "the fund makes a public offering of its interests" or "the fund makes no public offering of its interests" : yes or no, ask "Is the fund making a public offering of its interests? (an offering that keeps to Rule 506 is not a public offering)".
+fact owner_kind "the kind of the owner" : one of "a knowledgeable employee of the fund or its manager when they got the interest" or "a company that only knowledgeable employees own" or "somebody who got the interest as a gift, by inheritance or in a divorce" or "any other person or company", ask "For one owner: what kind of owner is it? (a knowledgeable employee is an executive, a director, a trustee, a general partner or an advisory board member of the fund or its manager, or somebody on its staff who has taken part in its investing for at least 12 months, similar work elsewhere included; not office staff)".
+given "A part is not more than the whole": large_fund_owners <= direct_owners.
+
+fact fund_day "the day on which the fund is looked at" : date, ask "On which day do you want to know it? (the size of a small venture fund went from $10,000,000 to $12,000,000 on September 30, 2024) If it is already settled that the fund is a venture capital fund, for example because counsel confirmed it, give is_vc_fund = yes and leave out strategy, other assets, borrowing and redemption.".
+
+fact person_investments "the investments owned by the investor" : money, ask "How much does the investor own in investments: stocks, bonds, fund interests, investment property, cash held to invest (not the home and not a business they run)?".
+fact investor_form "the form of the investor" : one of "a person, alone or with a spouse" or "a company of one family" or "a trust not formed for this purchase whose trustee and donors are all qualified" or "another company that invests for itself or for qualified purchasers", ask "What form does the investor have? A family company is owned by two or more close relatives (siblings, spouses, former spouses, descendants), their spouses and estates, or trusts and charities for them. A trust that does not fit the third option, and any other company, is the last one.".
+
+define looks_like_fund "the entity would be an investment company" or "the entity is not an investment company" : yes or no.
+  §3(a)(1)(A) of s3 "is or holds itself out as being engaged primarily, or proposes to engage primarily, in the business of investing, reinvesting, or trading in securities"
+    yes if invests.
+  otherwise no.
+
+define owner_count "the number of owners that count" : count.
+  §3(c)(1)(A) of s3 "the beneficial ownership shall be deemed to be that of the holders of such company’s outstanding securities"
+    is [[direct_owners - large_fund_owners] + owners_behind] always.
+
+define owner_counts "this owner counts toward the limit" or "this owner does not count toward the limit" : yes or no.
+  §3(c)(1)(A)(one) of s3 "Beneficial ownership by a company shall be deemed to be beneficial ownership by one person"
+    yes if owner_kind is "any other person or company".
+  §3c-5(b)(1) of r3c5 "A person who at the time such securities were acquired was a Knowledgeable Employee of such Company"
+    no if owner_kind is "a knowledgeable employee of the fund or its manager when they got the interest".
+  §3c-5(b)(2) of r3c5 "A company owned exclusively by Knowledgeable Employees"
+    no if owner_kind is "a company that only knowledgeable employees own".
+  §3c-6(b) of r3c6 "shall be deemed to be beneficial ownership by the person from whom such transfer was made"
+    no if owner_kind is "somebody who got the interest as a gift, by inheritance or in a divorce".
+  otherwise silent.
+
+define small_fund_line "the most money that a small venture capital fund may have" : money.
+  §3(c)(1)(C)(i) of s3 "a venture capital fund that has not more than $10,000,000 in aggregate capital contributions and uncalled committed capital"
+    is $10,000,000 if fund_day before 2024-09-30.
+  §3c-7(a)(line) of r3c7 "that has not more than $12,000,000 in aggregate capital contributions and uncalled committed capital"
+    is $12,000,000 if fund_day on_or_after 2024-09-30.
+  otherwise silent.
+
+define small_vc_fund "the fund is a small venture capital fund" or "the fund is not a small venture capital fund" : yes or no.
+  §3c-7(a) of r3c7 "that has not more than $12,000,000 in aggregate capital contributions and uncalled committed capital"
+    yes if is_vc_fund and commitments <= small_fund_line.
+  otherwise no.
+
+define owner_limit "the most owners that the fund may have" : count.
+  §3(c)(1)(limit) of s3 "are beneficially owned by not more than one hundred persons"
+    is 100 if not small_vc_fund.
+  §3(c)(1)(venture) of s3 "in the case of a qualifying venture capital fund, 250 persons"
+    is 250 if small_vc_fund.
+  otherwise silent.
+
+define owners_left "the owners that the fund can still take" : count.
+  §3(c)(1)(rest) of s3 "beneficially owned by not more than one hundred persons"
+    is greater of [owner_limit - owner_count] and 0 always.
+
+define fund_exempt "the fund need not register as an investment company" or "the fund would have to register as an investment company" : yes or no.
+  §3(a)(1) of s3 "is or holds itself out as being engaged primarily"
+    yes if not looks_like_fund.
+  §3(c)(1) of s3 "which is not making and does not presently propose to make a public offering of its securities"
+    yes if owner_count <= owner_limit and not fund_offered_publicly.
+  §3(c)(7)(A) of s3 "owned exclusively by persons who, at the time of acquisition of such securities, are qualified purchasers"
+    yes if all_qualified and not fund_offered_publicly.
+  otherwise no.
+
+define qualified_purchaser "the investor is a qualified purchaser" or "the investor is not a qualified purchaser" : yes or no.
+  §2(a)(51)(A)(i) of s2 "who owns not less than $5,000,000 in investments, as defined by the Commission"
+    yes if investor_form is "a person, alone or with a spouse" and person_investments >= $5,000,000.
+  §2(a)(51)(A)(ii) of s2 "any company that owns not less than $5,000,000 in investments and that is owned directly or indirectly by or for 2 or more natural persons who are related"
+    yes if investor_form is "a company of one family" and person_investments >= $5,000,000.
+  §2(a)(51)(A)(iii) of s2 "as to which the trustee or other person authorized to make decisions with respect to the trust, and each settlor or other person who has contributed assets to the trust, is a person described in clause (i), (ii), or (iv)"
+    yes if investor_form is "a trust not formed for this purchase whose trustee and donors are all qualified".
+  §2(a)(51)(A)(iv) of s2 "who in the aggregate owns and invests on a discretionary basis, not less than $25,000,000 in investments"
+    yes if investor_form is not "a trust not formed for this purchase whose trustee and donors are all qualified" and person_investments >= $25,000,000.
+  otherwise no.
+
+claim hundred "A fund with 101 investors always has to register, unless each of them is a qualified purchaser" :
+  when invests and direct_owners = 101 and large_fund_owners = 0 and owners_behind = 0 and not all_qualified, then not fund_exempt.
+claim angel_group "A syndicate of 250 angels fits into one SPV of $5,000,000" :
+  when direct_owners = 250 and large_fund_owners = 0 and owners_behind = 0 and commitments = $5,000,000 and not fund_offered_publicly, then fund_exempt.
+claim thirteen_million "Raising the last dollar above $12,000,000 cuts the number of investors from 250 to 100" :
+  when commitments > $12,000,000, then owner_limit = 100.
+claim fund_behind_fund "One fund as an investor counts as one owner" :
+  when direct_owners = 60 and large_fund_owners = 1, then owner_count = 60.
+claim gift "An investor who gives parts of an interest to three children adds three owners" :
+  when owner_kind is "somebody who got the interest as a gift, by inheritance or in a divorce", then owner_counts.
+claim accredited_enough "Whoever is accredited is a qualified purchaser" :
+  when accredited and is_person and investor_form is "a person, alone or with a spouse", then qualified_purchaser.
+
+question "How many investors can my fund or SPV have?" answers owner_limit, owner_count, fund_exempt.
+question "How many more investors can we take?" answers owners_left, owner_limit.
+question "Does this investor count toward the limit?" answers owner_counts.
+question "Am I a qualified purchaser?" answers qualified_purchaser.
+question "Is our angel syndicate an investment company?" answers fund_exempt, looks_like_fund.
+
+omits "The time before May 24, 2018, when no fund could have more than 100 owners under section 3(c)(1)".
+omits "Whether a startup that holds much of its money in securities is itself an investment company, with the ways out for operating and research companies".
+omits "What counts as an investment, and at what value, for a qualified purchaser (17 CFR § 270.2a51-1)".
+omits "Who exactly is a knowledgeable employee (17 CFR § 270.3c-5(a)); a company that a giver sets up for themself and their donees, which counts as the giver too (17 CFR § 270.3c-6(b)(3)); and whether a couple who own together count once".
+omits "Funds that count as one because they are offered together, and funds from before 1996".
+omits "How the interests in the fund are sold, which needs an exemption of its own (see private_round), and the registration of the manager (see fund_adviser)".
+omits "Real estate, small loan, pension and other funds that section 3(c) also leaves out".

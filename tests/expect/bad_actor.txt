@@ -1,0 +1,2 @@
+gap                  # a bar, a suspension or an expulsion counts as long as it is in force: there is no last day by the calendar
+false bars_expire  # After ten years no order closes the exemption any more

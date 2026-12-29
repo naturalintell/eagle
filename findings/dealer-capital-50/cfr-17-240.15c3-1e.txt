@@ -1,0 +1,13 @@
+17 CFR 240.15c3-1e  § 240.15c3-1e Deductions for market and credit risk for certain brokers or dealers (Appendix E to 17 CFR 240.15c3-1).
+https://www.ecfr.gov/current/title-17/section-240.15c3-1e
+Electronic Code of Federal Regulations, title 17, as amended through Dec. 9, 2026 (bulk file of 17 Dec 2026, https://www.govinfo.gov/bulkdata/ECFR/title-17/ECFR-title17.xml)
+Retrieved 2026-12-27
+
+[...]
+(2) A concentration charge by counterparty in an amount equal to the sum of the following:
+(i) For each counterparty with a credit risk weight of 20% or less, 5% of the amount of the current exposure to the counterparty in excess of 5% of the tentative net capital of the broker or dealer;
+(ii) For each counterparty with a credit risk weight of greater than 20% but less than 50%, 20% of the amount of the current exposure to the counterparty in excess of 5% of the tentative net capital of the broker or dealer; and
+(iii) For each counterparty with a credit risk weight of greater than 50%, 50% of the amount of the current exposure to the counterparty in excess of 5% of the tentative net capital of the broker or dealer; and
+[...]
+(vi) Credit risk weights of counterparties. A broker or dealer that computes its deductions for credit risk pursuant to this Appendix E shall apply a credit risk weight for transactions with a counterparty of either 20%, 50%, or 150% based on an internal credit rating the broker or dealer determines for the counterparty.
+[...]

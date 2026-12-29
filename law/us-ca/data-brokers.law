@@ -1,0 +1,75 @@
+law ca_data_brokers "Data brokers in California (Delete Act)" of "California, United States".
+uses ca_privacy.
+
+source broker "Civil Code, sections 1798.99.80 to 1798.99.89" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.99.86." file "sources/us-ca/civ-1798.99.80.txt".
+source broker_2020 "Civil Code, sections 1798.99.80 and 1798.99.82, as in force until the end of 2023" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.99.82." file "sources/us-ca/civ-1798.99.80-2020.txt".
+source broker_2026 "Civil Code, section 1798.99.86, as in force in 2026" url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.99.86." file "sources/us-ca/civ-1798.99.86-2026.txt".
+
+fact sells_strangers "the company knowingly collects and sells data of people with whom it has no direct relationship" or "the company does not sell data of people with whom it has no direct relationship" : yes or no, ask "Does the company knowingly collect personal data of people it has no direct relationship with, and sell them to others, for money or anything else of value? Data only of its own customers, or handed only to its own service providers: no.".
+fact other_regime "the federal laws on credit reports or banks, or the State's laws on insurance or health data, cover these data" or "no law on credit reports, banks, insurance or health data covers these data" : yes or no, ask "Are these data covered by the Fair Credit Reporting Act, the Gramm-Leach-Bliley Act (banks and finance), or California's insurance or health privacy laws? Only the data that such a law covers are free: if the company also sells other data, no.".
+fact registered "the company is registered as a data broker for the year" or "the company is not registered as a data broker for the year" : yes or no, ask "Is the company registered as a data broker with the State (since 2024 with the California Privacy Protection Agency, before with the Attorney General)?".
+fact unregistered_days "the number of days without registration" : count, ask "For how many days was the registration missing, counted from February 1 (it is due by January 31 for the year before) until it was made, or until today?".
+fact delete_days "the number of days that a request to delete waited" : count, ask "How many calendar days after a request through the State's deletion system reached the company were the data deleted (or: how long has it been waiting)? Do not count a request for which the company held no data about the person, nor one that it need not follow because an exception lets it keep the data.".
+fact received_on "the day on which the company received the requests to delete" : date, ask "On which day did the company receive these requests through the State's deletion system? (Not the day of the violation, nor today. The time to delete was 45 days for requests received until the end of 2026, and is 30 days for later ones: ask about the two groups apart.)".
+fact delete_requests "the number of requests that waited so long" : count, ask "How many requests to delete waited so long (leave out those without any data about the person, and those under an exception)?".
+
+define data_broker "the company is a data broker" or "the company is not a data broker" : yes or no.
+  §1798.99.80(c) of broker "means a business that knowingly collects and sells to third parties the personal information of a consumer with whom the business does not have a direct relationship."
+    yes if ccpa_business and sells_strangers.
+  §1798.99.80(c)(1) of broker "Reporting Act (15 U.S.C. Sec. 1681 et seq.)."
+    despite §1798.99.80(c): no if other_regime.
+  otherwise no.
+
+duty register_broker "the company must register as a data broker" or "the company need not register as a data broker"
+  must be done: registered.
+  §1798.99.82(a) of broker "On or before January 31 following each year in which a business meets the definition of data broker"
+    yes if data_broker.
+  otherwise no.
+
+define days_allowed "the number of days that the company has to carry out a request to delete" : count.
+  §1798.99.86(c)(1)(A)(2026) of broker_2026 "45 days after receiving a request made pursuant to this section, process all deletion requests made pursuant to this section"
+    is 45 if received_on before 2027-01-01.
+  §1798.99.86(c)(1)(A)(days) of broker "Within 30 days after receiving a request"
+    is 30 if received_on on_or_after 2027-01-01.
+  otherwise silent.
+
+duty delete_all "the company must delete in time what a request on the State's list names" or "the rule on the State's deletion list does not apply"
+  must be done: delete_days <= days_allowed.
+  §1798.99.86(c)(1)(A) of broker "delete all personal information related to the consumers making the requests consistent with the requirements of this section"
+    yes if data_broker and on_day on_or_after 2026-08-01.
+  otherwise no.
+
+define last_day "the last day to carry out the requests" : date.
+  §1798.99.86(c)(1)(A)(last2026) of broker_2026 "45 days after receiving a request made pursuant to this section"
+    is [received_on + 45 days] if received_on before 2027-01-01.
+  §1798.99.86(c)(1)(A)(last) of broker "Within 30 days after receiving a request made pursuant to this section"
+    is [received_on + 30 days] if received_on on_or_after 2027-01-01.
+  otherwise silent.
+
+define broker_fine "the fines for a data broker" : money.
+  §1798.99.82(c)(1)(2020) of broker_2020 "A civil penalty of one hundred dollars ($100) for each day the data broker fails to register as required by this section."
+    is [$100 * unregistered_days] if breach of register_broker and on_day before 2024-01-01.
+  §1798.99.82(c)(1) of broker "An administrative fine of two hundred dollars ($200) for each day the data broker fails to register as required by this section."
+    is [$200 * unregistered_days] if breach of register_broker and not breach of delete_all and on_day on_or_after 2024-01-01.
+  §1798.99.82(d)(1) of broker "An administrative fine of two hundred dollars ($200) for each deletion request for each day the data broker fails to delete information"
+    is [[$200 * delete_requests] * [delete_days - days_allowed]] if breach of delete_all and not breach of register_broker.
+  §1798.99.82(both) of broker "liable for administrative fines and costs in an administrative action"
+    is [[$200 * unregistered_days] + [[$200 * delete_requests] * [delete_days - days_allowed]]] if breach of delete_all and breach of register_broker.
+  otherwise is $0.
+
+claim ten_days_late "Ten days' delay with 10,000 requests costs $20 million" :
+  when data_broker and registered and on_day on_or_after 2026-08-01 and received_on before 2027-01-01 and delete_requests = 10000 and delete_days = 55, then broker_fine = $20,000,000.
+claim old_limit "Forty days are in time for a request received in 2026" :
+  when received_on on_or_before 2026-12-31 and delete_days = 40, then not breach of delete_all.
+claim new_limit "Forty days are too long for a request received in 2027" :
+  when data_broker and on_day on_or_after 2027-01-01 and received_on on_or_after 2027-01-01 and delete_days = 40, then breach of delete_all.
+
+question "Are we a data broker in California, and what follows?" answers data_broker, register_broker, delete_all, broker_fine.
+question "By when must a data broker in California carry out a request to delete?" answers delete_all, last_day, days_allowed.
+
+omits "The first 31 days of the year: the duty to register for a year begins on January 31 of the next year; the fact about registration must be given for that time".
+omits "Until the end of 2023 the $100 a day were a civil penalty, which only the Attorney General could seek in court; days without registration on both sides of January 1, 2024 have to be asked about apart".
+omits "Requests received before 2027 and still open then: the act that shortened the time from 45 to 30 days (AB 883, Stats. 2026, Ch. 507) has no rule for them; that the day of receipt decides is a reading".
+omits "Whether a request counts as received on the day it was made or on the day the company fetched the State's list with it, and requests made before August 1, 2026, when companies first had to fetch the list".
+omits "From July 1, 2027 the Attorney General, a county counsel or a city attorney can sue a data broker over the data of judges and elected officials (section 1798.99.86.5)".
+omits "Registration fees, what must be disclosed, the visit to the State's list at least every 30 days (45 in 2026), repeated deletion, audits from January 1, 2028, and what may be kept".

@@ -1,0 +1,76 @@
+{
+ "rank": 4,
+ "provisions": [
+  [
+   "14 CFR § 250.5(a)(3)",
+   "https://www.ecfr.gov/current/title-14/section-250.5"
+  ],
+  [
+   "14 CFR § 250.9(b)",
+   "https://www.ecfr.gov/current/title-14/section-250.9"
+  ]
+ ],
+ "kind": "conflict",
+ "says": "An airline that bumps a passenger and books them on a flight planned to arrive exactly two hours late owes 400 percent of the fare under the rule, and 200 percent under the chart in the notice that it must hand out.",
+ "fault": [
+  "conflict rate §250.5(a)(3) and §250.9(b)(chart-second-hour)"
+ ],
+ "who": "Passengers who are bumped from a domestic flight against their will and whose replacement is planned to arrive exactly 120 minutes later; the difference is up to $1,075. Flights abroad have the same at four hours.",
+ "outside": "delay = 120 minutes",
+ "cases": [
+  {
+   "facts": {
+    "delay": "120 minutes"
+   },
+   "answers": {
+    "rate": "contradiction"
+   }
+  },
+  {
+   "facts": {
+    "delay": "119 minutes"
+   },
+   "answers": {
+    "rate": "200 percent"
+   }
+  },
+  {
+   "facts": {
+    "delay": "121 minutes"
+   },
+   "answers": {
+    "rate": "400 percent"
+   }
+  }
+ ],
+ "repair": "In the chart, “More than 1 but less than 2 hours” and “2 hours or more”.",
+ "sources": [
+  {
+   "file": "cfr-14-250.5.txt",
+   "cite": "14 CFR 250.5",
+   "url": "https://www.ecfr.gov/current/title-14/section-250.5",
+   "pieces": [
+    [
+     "(a) Subject to the exceptions",
+     "(3) Compensation shall be at least 400 percent"
+    ]
+   ]
+  },
+  {
+   "file": "cfr-14-250.9.txt",
+   "cite": "14 CFR 250.9",
+   "url": "https://www.ecfr.gov/current/title-14/section-250.9",
+   "pieces": [
+    [
+     "(b) The statement shall read",
+     "(b) The statement shall read"
+    ],
+    [
+     "Domestic Transportation",
+     "Over 2 hours arrival delay"
+    ]
+   ]
+  }
+ ],
+ "practice": "The same notice states the rule correctly just above the chart, so it contradicts itself."
+}

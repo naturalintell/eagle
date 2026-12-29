@@ -1,0 +1,18 @@
+law chatbot_states "One chatbot, three States" of "United States".
+uses ca_chatbots, ny_chatbots, co_chatbots.
+
+-- No new rule: claims about one design that has to serve users in California, New York and Colorado at once.
+
+claim one_design "A chatbot with the notice at the start, a reminder every three hours, a crisis protocol, no old memory, no flattery and no questions about feelings, whose maker files the reports, has the risks for children assessed and audited and claims no license, breaks no duty of the three States towards an adult" :
+  when age is "adult" and says_at_start and reminder <= 3 hours and protocol and not remembers and not flatters and not asks_feelings and not claims_license and yearly_report and risk_report and audited,
+  then not breach of ca_say_machine and not breach of ca_protocol and not breach of ca_yearly and not breach of ca_assess and not breach of ca_audit and not breach of ny_say_machine and not breach of ny_protocol and not breach of ny_unsafe and not breach of co_say_machine and not breach of co_protocol and not breach of co_no_license.
+claim california_enough "A chatbot that meets California's rules meets New York's" :
+  when in_ca and in_ny and not breach of ca_say_machine and not breach of ca_protocol and not breach of ca_limits and not breach of ca_yearly,
+  then not breach of ny_say_machine and not breach of ny_protocol and not breach of ny_unsafe.
+claim unchecked "From July 1, 2027 a companion that does not check ages must treat everybody in California and in New York as a child" :
+  when in_ca and in_ny and social and not narrow and not business_tool and not internal_only and on_day on_or_after 2027-07-01 and age is "not determined",
+  then ca_limits and ny_unsafe.
+
+question "What must our chatbot do in California, New York and Colorado?" answers ca_say_machine, ca_remind_child, ca_protocol, ca_yearly, ca_assess, ca_limits, ca_audit, ny_say_machine, ny_protocol, ny_unsafe, co_say_machine, co_protocol, co_no_license, co_no_rewards.
+
+omits "Everything that the three laws leave out; chatbot laws of other States, among them Utah's act on mental health chatbots".

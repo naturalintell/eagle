@@ -1,0 +1,105 @@
+law record_holders "Too many shareholders: registration under section 12(g)" of "United States".
+
+source s12 "15 U.S.C. § 78l: registration of securities" url "https://uscode.house.gov/us/usc/t15/s78l/" file "sources/us/startup/usc-15-78l.txt".
+source r12g1 "17 CFR § 240.12g-1" url "https://www.ecfr.gov/current/title-17/section-240.12g-1" file "sources/us/startup/cfr-17-240.12g-1.txt".
+source r12g5 "17 CFR § 240.12g5-1: held of record" url "https://www.ecfr.gov/current/title-17/section-240.12g5-1" file "sources/us/startup/cfr-17-240.12g5-1.txt".
+source r12g6 "17 CFR § 240.12g-6: crowdfunding securities" url "https://www.ecfr.gov/current/title-17/section-240.12g-6" file "sources/us/startup/cfr-17-240.12g-6.txt".
+
+fact fiscal_year_end "the last day of the fiscal year" : date, ask "On which day did the company's last fiscal year end?".
+fact total_assets "the total of the assets on that day" : money, ask "What were the company's total assets on that day?".
+fact holders "the number of holders of one class of shares apart from staff and crowdfunding" : count, ask "On that day, how many people and organizations were in the company's books as holders of one class of shares (for example common stock), leaving out those who got them as staff and those who got them in crowdfunding? (A company, a fund or a trust counts as one holder, and so do people who own shares together. Somebody who bought shares from an employee counts here.)".
+fact plain_holders "the number of those holders without accreditation" : count, ask "How many of those are not accredited investors? (Go by the last day of the fiscal year, not by the day on which they bought.)".
+fact staff_holders "the number of holders who got their shares under a pay plan" : count, ask "How many people hold shares that they got under an employee compensation plan: staff, former staff, directors, contractors and advisers, and staff of a company that was bought whose plan shares were exchanged? (Exercised options and stock, not options that are still open; count nobody twice who was counted above.)".
+fact staff_plain "the number of those staff holders without accreditation" : count, ask "How many of those staff holders are not accredited investors on that day?".
+fact staff_exempt "the staff shares were issued under an exemption such as Rule 701" or "the staff shares were not issued under an exemption" : yes or no, ask "Were the staff's shares issued in transactions exempt from registration, for example under Rule 701?".
+fact crowd_holders "the number of holders who got their shares in crowdfunding" : count, ask "How many people hold shares that they got under Regulation Crowdfunding? (count nobody twice who was counted above)".
+fact crowd_plain "the number of those crowdfunding holders without accreditation" : count, ask "How many of those crowdfunding holders are not accredited investors on that day?".
+fact crowd_reports "the yearly crowdfunding reports are up to date" or "a yearly crowdfunding report is missing" : yes or no, ask "Has the company filed every annual report that Regulation Crowdfunding asks for?".
+fact crowd_agent "a registered transfer agent keeps the books for the crowdfunding shares" or "no registered transfer agent keeps the books for the crowdfunding shares" : yes or no, ask "Does a transfer agent registered with the SEC keep the records of the crowdfunding shares?".
+fact is_bank "the company is a bank or a bank or savings and loan holding company" or "the company is not a bank or a holding company of one" : yes or no, ask "Is the company a bank, a bank holding company or a savings and loan holding company?".
+fact registered_on "the date on which the registration statement was filed" : date, ask "On which date did the company file its registration statement on Form 10?".
+fact registered "a registration statement for the class has been filed" or "no registration statement for the class has been filed" : yes or no, ask "Has the company filed a registration statement for this class of shares?".
+fact date_now "the date of the question" : date, ask "What is the date today?".
+given "A part is not more than the whole": plain_holders <= holders and staff_plain <= staff_holders and crowd_plain <= crowd_holders.
+usually "the company is not a bank or a holding company of one": not is_bank.
+
+define crowd_left_out "the crowdfunding shares are left out of the count" or "the crowdfunding shares are counted" : yes or no.
+  §12g-6(a) of r12g6 "the definition of held of record shall not include securities issued pursuant to the offering exemption under section 4(a)(6) of the Securities Act"
+    yes if crowd_reports and total_assets <= $25,000,000 and crowd_agent.
+  otherwise no.
+
+define staff_left_out "the staff shares are left out of the count" or "the staff shares are counted" : yes or no.
+  §12g5-1(a)(8)(i)(A) of r12g5 "Held by persons who received the securities pursuant to an employee compensation plan in transactions exempt from, or not subject to, the registration requirements of section 5 of the Securities Act of 1933"
+    yes if staff_exempt.
+  otherwise no.
+
+define crowd_counted "the crowdfunding holders that count" : count.
+  §12g-6(a)(count) of r12g6 "the definition of held of record shall not include securities"
+    is 0 if crowd_left_out.
+  otherwise is crowd_holders.
+define crowd_plain_counted "the crowdfunding holders without accreditation that count" : count.
+  §12g-6(a)(count) of r12g6 "the definition of held of record shall not include securities"
+    is 0 if crowd_left_out.
+  otherwise is crowd_plain.
+define staff_counted "the staff holders that count" : count.
+  §12g5-1(a)(8)(i) of r12g5 "an issuer may exclude securities"
+    is 0 if staff_left_out.
+  otherwise is staff_holders.
+define staff_plain_counted "the staff holders without accreditation that count" : count.
+  §12g5-1(a)(8)(i) of r12g5 "an issuer may exclude securities"
+    is 0 if staff_left_out.
+  otherwise is staff_plain.
+
+define counted "the number of holders of record that count" : count.
+  §12g5-1(a) of r12g5 "each person who is identified as the owner of such securities on records of security holders maintained by or on behalf of the issuer"
+    is [holders + [staff_counted + crowd_counted]] always.
+define counted_plain "the number of holders without accreditation that count" : count.
+  §12g-1(b)(1)(count) of r12g1 "fewer than 500 of those persons were not accredited investors"
+    is [plain_holders + [staff_plain_counted + crowd_plain_counted]] always.
+
+define holders_left "the holders that can still be added to a company with assets above $10,000,000 before it must register" : count.
+  §12(g)(1)(A)(i) of s12 "within 120 days after the last day of its first fiscal year ended on which the issuer has total assets exceeding $10,000,000 and a class of equity security"
+    is greater of [1999 - counted] and 0 always.
+define plain_left "the holders without accreditation that can still be added to a company with assets above $10,000,000 before it must register" : count.
+  §12g-1(b)(1)(rest) of r12g1 "fewer than 500 of those persons were not accredited investors"
+    is greater of lesser of [499 - counted_plain] and holders_left and 0 if not is_bank.
+  otherwise is holders_left.
+
+define must_register "the company must register its shares with the SEC" or "the company need not register its shares for the number of its holders" : yes or no.
+  §12(g)(1)(A) of s12 "within 120 days after the last day of its first fiscal year ended on which the issuer has total assets exceeding $10,000,000 and a class of equity security (other than an exempted security) held of record by either"
+    yes if not is_bank and total_assets > $10,000,000 and (counted >= 2000 or counted_plain >= 500).
+  §12(g)(1)(B) of s12 "on which the issuer has total assets exceeding $10,000,000 and a class of equity security (other than an exempted security) held of record by 2,000 or more persons"
+    yes if is_bank and total_assets > $10,000,000 and counted >= 2000.
+  §12g-1(a) of r12g1 "The issuer had total assets not exceeding $10 million"
+    no if total_assets <= $10,000,000.
+  otherwise no.
+
+define register_by "the last day for the registration statement" : date.
+  §12(g)(1)(day) of s12 "within 120 days after the last day of its first fiscal year ended on which the issuer has total assets exceeding $10,000,000"
+    is [fiscal_year_end + 120 days] always.
+
+duty register "the company must file a registration statement" or "the company need not file a registration statement"
+  must be done: (registered and registered_on on_or_before register_by) or (not registered and date_now on_or_before register_by).
+  §12(g)(1) of s12 "register such security by filing with the Commission a registration statement"
+    yes if must_register.
+  otherwise no.
+
+claim staff_never_count "However many employees hold stock, they alone never force a company to register" :
+  when staff_exempt and holders < 500 and crowd_holders = 0 and not is_bank, then not must_register.
+claim crowd_never_counts "However many people bought in crowdfunding, they alone never force a company to register" :
+  when holders < 500 and staff_exempt and crowd_reports and crowd_agent, then not must_register.
+claim two_thousand "A company with fewer than 2,000 holders never has to register" :
+  when counted < 2000, then not must_register.
+claim small_company "A company with at most $10,000,000 in assets never has to register, whatever the number of holders" :
+  when total_assets <= $10,000,000, then not must_register.
+
+question "How many shareholders can we have before we must report like a public company?" answers must_register, counted, counted_plain.
+question "How many more holders can we add?" answers holders_left, plain_left.
+question "Do employees who exercised their options count?" answers staff_left_out, counted.
+question "By when would we have to register?" answers register_by, register.
+question "Does our crowdfunding push us over the limit?" answers crowd_left_out, counted.
+
+omits "Securities from a Tier 2 offering under Regulation A, which can be left out under conditions of their own".
+omits "The time of about two years in which a company that outgrows $25,000,000 may still leave out its crowdfunding shares".
+omits "Options themselves as a class of securities (17 CFR § 240.12h-1), foreign private issuers, and shares held in order to get around the rule, which are counted by their real owners".
+omits "How registration ends again (fewer than 300 holders), and the reports that follow from a registered public offering or a listing".
