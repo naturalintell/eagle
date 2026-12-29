@@ -28,13 +28,13 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: The tag and the version agree
         if: github.ref_type == 'tag'
         run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" lakefile.toml || { echo "lakefile.toml has another version than the tag $GITHUB_REF_NAME"; exit 1; }
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -43,7 +43,7 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .lake
           key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', '**/*.lean', 'docs/LANGUAGE.md') }}
@@ -62,7 +62,7 @@ jobs:
         if: runner.os == 'Linux'
         run: docker run --rm -v "$PWD/dist:/dist:ro" debian:11-slim sh -c 'mkdir /p && tar -xzf /dist/eagle-*-linux-x64.tar.gz -C /p && /p/eagle-*/bin/eagle-law laws cash'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: eagle-${{ runner.os }}
           path: dist/*
@@ -75,7 +75,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true

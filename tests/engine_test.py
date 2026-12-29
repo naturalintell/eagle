@@ -664,8 +664,8 @@ def fractions():
 
 def first_questions():
     """Nobody waits long for the first question about a law. The limit is far above what most take (under half a second), so that only a slow law fails.
-    Time of the processor is measured and not the clock, because other tests run at the same time."""
-    limit = 8
+    Time of the processor is measured and not the clock, because other tests run at the same time. The shared machines of GitHub take about four times as long."""
+    limit = 30 if os.environ.get("CI") else 8
     p = subprocess.Popen([BIN, "lines"], cwd=HOME, env={**os.environ, "EAGLE_HOME": HOME}, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
     def used():
         t = subprocess.run(["ps", "-o", "time=", "-p", str(p.pid)], capture_output=True, text=True).stdout.strip().replace("-", ":").split(":")
