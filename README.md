@@ -1,22 +1,31 @@
-<p align="center"><a href="https://natural.inc/eagle/"><img src="docs/images/eagle.png" alt="A white-headed eagle with spread wings on a blue field. The law, compiled. A programming language for US law. Every answer comes with a proof." width="100%"></a></p>
-
-<h1 align="center">Eagle: US law as code, for AI agents</h1>
-
-<p align="center"><b>Ask about a case. Get the answer, the clause that decides it, and a proof.</b><br>Statutes, regulations and court decisions as programs, in a language built on Lean 4.</p>
+<h1 align="center"><a href="https://natural.inc/eagle/"><img src="docs/images/mark.svg" alt="Eagle logo" width="60" valign="middle"></a> Eagle: US law as code</h1>
 
 <p align="center">
-  <a href="https://natural.inc/eagle/"><img src="docs/images/badges/live.svg" alt="Live demo: natural.inc/eagle"></a>
-  <a href="docs/COVERAGE.md"><img src="docs/images/badges/law.svg" alt="US law: federal and 50 states"></a>
-  <a href="docs/PROOFS.md"><img src="docs/images/badges/lean.svg" alt="Proved in Lean 4"></a>
-  <a href="#give-it-to-your-agent"><img src="docs/images/badges/mcp.svg" alt="MCP server"></a>
-  <a href="skills/eagle-law/SKILL.md"><img src="docs/images/badges/claude.svg" alt="Claude Code skill"></a>
-  <a href="sdk"><img src="docs/images/badges/sdk.svg" alt="SDK for Python and TypeScript"></a>
-  <a href="#questions"><img src="docs/images/badges/private.svg" alt="Runs on your machine"></a>
+  <a href="https://github.com/naturalintell/eagle/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/naturalintell/eagle/release.yml?branch=main&style=flat&label=Build&logo=githubactions&logoColor=white" alt="Build status"></a>
+  <a href="docs/COVERAGE.md"><img src="https://img.shields.io/badge/US%20law-federal%20%2B%2050%20states-c8321f?style=flat" alt="US law: federal and 50 states"></a>
+  <a href="docs/PROOFS.md"><img src="https://img.shields.io/badge/Lean%204-proved-7a52cc?style=flat" alt="Proved in Lean 4"></a>
+  <a href="#add-it-to-claude-or-any-mcp-client"><img src="https://img.shields.io/badge/MCP-server-0f9d8a?style=flat&logo=modelcontextprotocol&logoColor=white" alt="MCP server"></a>
+  <a href="skills/eagle-law/SKILL.md"><img src="https://img.shields.io/badge/Claude-skill-d97757?style=flat&logo=claude&logoColor=white" alt="Claude skill"></a>
+  <a href="sdk"><img src="https://img.shields.io/badge/SDK-Python%20%7C%20TypeScript-3776ab?style=flat&logo=python&logoColor=white" alt="SDK for Python and TypeScript"></a>
+  <a href="https://huggingface.co/spaces/naturalinc/eagle"><img src="https://img.shields.io/badge/Hugging%20Face-Space-ffd21e?style=flat&logo=huggingface" alt="Eagle on Hugging Face Spaces"></a>
+  <a href="https://x.com/naturalintelinc"><img src="https://img.shields.io/badge/Follow-%40naturalintelinc-15181e?style=flat&logo=x" alt="Follow @naturalintelinc on X"></a>
 </p>
 
-<p align="center"><a href="https://github.com/naturalintell/eagle"><img src="docs/images/star.svg" alt="Star Eagle on GitHub" height="46"></a></p>
+<p align="center">
+  <b>A programming language for US law, made for legal AI agents.</b><br>
+  Ask Claude, or any MCP client, about a case. Get the answer, the clause that decides it, and a formal proof.<br>
+  Statutes, regulations and court decisions as programs, built on Lean 4.
+</p>
 
-<p align="center"><a href="https://natural.inc/eagle/">Try it live</a> · <a href="#quick-start">Quick start</a> · <a href="#benchmark">Benchmark</a> · <a href="#proof-not-probability">Proof</a> · <a href="#what-only-a-language-can-do">Features</a> · <a href="#the-law-inside">The law inside</a> · <a href="docs/LANGUAGE.md">Language guide</a></p>
+<p align="center">
+  <a href="https://natural.inc/eagle/"><b>Try it live</b></a> &nbsp;·&nbsp;
+  <a href="#quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
+  <a href="#benchmark"><b>Benchmark</b></a> &nbsp;·&nbsp;
+  <a href="#the-law-inside"><b>The law inside</b></a> &nbsp;·&nbsp;
+  <a href="docs/LANGUAGE.md"><b>Language guide</b></a>
+</p>
+
+<p align="center">A work of <a href="https://natural.inc"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/natural-intelligence-light.png"><img alt="Natural Intelligence logo" src="docs/images/natural-intelligence.png" height="18" align="top"></picture> <b>Natural Intelligence</b></a></p>
 
 <p align="center"><a href="https://natural.inc/eagle/#check/final_pay"><img src="docs/images/demo.gif" width="620" alt="A last paycheck came late. The words of California Labor Code section 203, the program made from them, the facts, the answer of $11,200 and its proof. When the day of payment moves, the answer and the proof follow. When the claimed amount is changed to $11,300, the checker refuses it."></a></p>
 
@@ -26,7 +35,7 @@ A model that reads law gives you its best guess. Eagle runs the law. The same fa
 
 ## Try it in your browser
 
-Each picture opens the live version.
+Each picture opens the live version. Eagle is also on [Hugging Face Spaces](https://huggingface.co/spaces/naturalinc/eagle).
 
 <p align="center">
   <a href="https://natural.inc/eagle/#change/29/8"><img src="docs/images/cards/repeal.png" width="49%" alt="Repeal a law, see what breaks: 1,012 provisions still point to the Fair Labor Standards Act. An eagle whose golden feathers are the titles and states that refer to it."></a>
@@ -56,13 +65,27 @@ An engineer in San Francisco who earns $800 a day is let go on October 2 and pai
 SETTLED  penalty: the penalty owed for paying late is $11,200.
 ```
 
-### Give it to your agent
+### Add it to Claude or any MCP client
+
+Eagle is a legal MCP server and a [skill for Claude](skills/eagle-law/SKILL.md). For Claude Code it is one command:
 
 ```bash
 claude mcp add eagle -- "$PWD/.lake/build/bin/eagle" mcp
 ```
 
-Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and Codex: [settings to copy](skills/eagle-law/mcp/README.md). Then ask in plain English:
+These all work with Eagle, and each has [settings to copy](skills/eagle-law/mcp/README.md):
+
+<p>
+  <a href="skills/eagle-law/mcp/README.md"><kbd><img src="https://www.google.com/s2/favicons?domain=claude.com&sz=64" alt="" width="16" valign="middle"> Claude Code</kbd></a> &nbsp;
+  <a href="skills/eagle-law/mcp/README.md"><kbd><img src="https://www.google.com/s2/favicons?domain=claude.com&sz=64" alt="" width="16" valign="middle"> Claude Desktop</kbd></a> &nbsp;
+  <a href="skills/eagle-law/mcp/README.md"><kbd><img src="https://www.google.com/s2/favicons?domain=cursor.com&sz=64" alt="" width="16" valign="middle"> Cursor</kbd></a> &nbsp;
+  <a href="skills/eagle-law/mcp/README.md"><kbd><img src="https://www.google.com/s2/favicons?domain=code.visualstudio.com&sz=64" alt="" width="16" valign="middle"> VS Code</kbd></a> &nbsp;
+  <a href="skills/eagle-law/mcp/README.md"><kbd><img src="https://www.google.com/s2/favicons?domain=windsurf.com&sz=64" alt="" width="16" valign="middle"> Windsurf</kbd></a> &nbsp;
+  <a href="skills/eagle-law/mcp/README.md"><kbd><img src="https://www.google.com/s2/favicons?domain=geminicli.com&sz=64" alt="" width="16" valign="middle"> Gemini CLI</kbd></a> &nbsp;
+  <a href="skills/eagle-law/mcp/README.md"><kbd><img src="https://www.google.com/s2/favicons?domain=openai.com&sz=64" alt="" width="16" valign="middle"> Codex</kbd></a>
+</p>
+
+Then ask in plain English:
 
 | You are | Say to your agent |
 | --- | --- |
@@ -333,6 +356,11 @@ Nothing about any law is written into Eagle itself. The engine knows what a duty
 No. Eagle gives information about the law. Every answer lists what it does not cover. Have a lawyer check before you rely on one.
 </details>
 
+<details><summary><b>Does it work with Claude?</b></summary><br>
+
+Yes. Claude calls Eagle as an MCP server, and the [skill](skills/eagle-law/SKILL.md) tells Claude when to ask it and how to read a reply. Cursor, VS Code, Codex and other MCP clients work the same way.
+</details>
+
 <details><summary><b>How is it different from RAG or legal search?</b></summary><br>
 
 Search finds passages, and a model then guesses what follows from them. Eagle works out what follows, with every exception, date and amount, and proves it. The two go well together: search for news and facts about the world, Eagle for what the law makes of them.
@@ -367,4 +395,12 @@ A law that is missing, an answer that looks wrong, a mistake in a statute: [open
 
 ---
 
-<p align="center">Information about the law, not legal advice.<br>Made by <a href="https://natural.inc/">Natural Intelligence</a>. Built on <a href="https://lean-lang.org">Lean 4</a>.</p>
+<p align="center">Information about the law, not legal advice. Built on <a href="https://lean-lang.org">Lean 4</a>.</p>
+
+<p align="center">
+  A work of <a href="https://natural.inc"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/natural-intelligence-light.png"><img alt="Natural Intelligence logo" src="docs/images/natural-intelligence.png" height="18" align="top"></picture> <b>Natural Intelligence</b></a><br>
+  <a href="https://natural.inc">Website</a> &nbsp;·&nbsp;
+  <a href="https://x.com/naturalintelinc">X</a> &nbsp;·&nbsp;
+  <a href="https://github.com/naturalintell">GitHub</a> &nbsp;·&nbsp;
+  <a href="https://huggingface.co/naturalinc">Hugging Face</a>
+</p>

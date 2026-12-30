@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the charts of the README, each for light and for dark pages: docs/images/{numbers,rules,proof,benchmark}.svg and …-dark.svg, and the badges.
+"""Draw the charts of the README, each for light and for dark pages: docs/images/{numbers,rules,proof,benchmark}.svg and …-dark.svg.
 
     python3 scripts/images.py       the numbers come from the corpus and from benchmark/summary.json
 """
@@ -88,18 +88,7 @@ def benchmark():
     save("benchmark.svg", 1000, y, "Share of right answers. " + " ".join(f"{k['name']}: " + ", ".join(f"{n} {pct(k[s])}%" for s, n, _ in sets) + "." for k in d["kinds"]), b)
 
 
-def badge(name, left, right, fill, ink="#fff"):
-    """A label of two parts, in capitals."""
-    left, right = left.upper(), right.upper(); wide = lambda t, c: round(sum(4 if x in " .,I1" else 11 if x in "MW" else c for x in t) + 22)
-    a, b = wide(left, 8.1), wide(right, 8.9)
-    (OUT / "badges").mkdir(exist_ok=True)
-    (OUT / "badges" / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{a + b}" height="28" role="img" aria-label="{esc(left)}: {esc(right)}"><rect width="{a + b}" height="28" rx="5" fill="{fill}"/><path d="M5 0H{a}V28H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Z" fill="{NAVY}"/>'
-        f'<g text-anchor="middle" font-family="Verdana,Geneva,\'DejaVu Sans\',sans-serif" font-size="10.5" letter-spacing=".6"><text x="{a / 2}" y="18" fill="#fff">{esc(left)}</text><text x="{a + b / 2}" y="18" fill="{ink}" font-weight="700">{esc(right)}</text></g></svg>\n', encoding="utf-8")
-
-
 if __name__ == "__main__":
     for colours in (LIGHT, DARK):
         globals().update(colours); numbers(); rules(); proof(); benchmark()
-    badge("law", "US law", "Federal and 50 states", "#1746d1"); badge("lean", "Lean 4", "Proved", "#1746d1"); badge("mcp", "MCP", "Server", "#1746d1"); badge("claude", "Claude Code", "Skill", "#1746d1")
-    badge("sdk", "SDK", "Python and TypeScript", "#1746d1"); badge("private", "Runs", "On your machine", "#1746d1"); badge("live", "Live demo", "natural.inc/eagle", YELLOW, NAVY)
     print(*sorted(p.name for p in OUT.iterdir()))
